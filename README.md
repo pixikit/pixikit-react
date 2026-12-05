@@ -252,6 +252,7 @@ Each kind folder's README says what goes in it and where it installs.
 | [Product Tour](https://pixikit.com/r/demos-product-tour.json) | Steps on the left play one after another, each with its own animated screen in a dark window. A click or key press ends the tour and hands it to the visitor. | `demos-product-tour` |
 | [Steps Rail](https://pixikit.com/r/demos-steps-rail.json) | Numbered steps on a rail: each node pops and lights, the rail grows to the next and its card fades up, in order, once in view. Each step can hold a small drawn screen. Runs down the left on a phone. | `demos-steps-rail` |
 | [Usage Calculator](https://pixikit.com/r/pricing-usage-calculator.json) | Sliders split into price bands on one side and a rolling total on the other, for any product priced by usage. | `pricing-usage-calculator` |
+| [Plan Switch](https://pixikit.com/r/pricing-plan-switch.json) | Three plan cards with a monthly and yearly switch: a thumb that glides and stretches, prices that roll, a featured card with a slow border sheen and checks that draw in. | `pricing-plan-switch` |
 | [Comparison Lights](https://pixikit.com/r/comparison-lights.json) | A head-to-head header with your product highlighted, and rows of yes, partly, no and unknown lights for each side. | `comparison-lights` |
 | [Card Rail](https://pixikit.com/r/features-card-rail.json) | A horizontal rail of feature cards that snaps as it scrolls, with arrow buttons and a mini screen on each card that a scanline sweeps on hover. | `features-card-rail` |
 | [Pill Header](https://pixikit.com/r/navigation-pill-header.json) | A floating pill header that tightens and deepens its shadow on scroll, glides a highlight under its links, and unfolds its menu out of the pill on narrow widths. | `navigation-pill-header` |
@@ -264,6 +265,10 @@ Each kind folder's README says what goes in it and where it installs.
 | [Link Grid](https://pixikit.com/r/integrations-link-grid.json) | An integrations directory: filter chips with a gliding marker, a search field and a grid of cards that shuffle into place as the results change, with a connect button that morphs to a check and draws a line around the card. | `integrations-link-grid` |
 | [Logo Shuffle](https://pixikit.com/r/proof-logo-shuffle.json) | A logo cloud in a fixed grid where one cell at a time swaps its logo for another from the pool, with a rising, flipping or blurring swap. | `proof-logo-shuffle` |
 | [Stat Band](https://pixikit.com/r/proof-stat-band.json) | A band of three or four large numbers that count up when it scrolls into view, with accent bars, drawing dividers and a note that opens on hover. | `proof-stat-band` |
+| [Beam Banner](https://pixikit.com/r/cta-beam-banner.json) | A closing call-to-action card with a light beam that runs around its border, a spotlight that follows the pointer, words that rise in and an arrow button. | `cta-beam-banner` |
+| [Command CTA](https://pixikit.com/r/cta-command-cta.json) | A developer call to action: heading and buttons beside a terminal-style box with package-manager tabs, a command that types itself and re-types only what differs, and a copy button. | `cta-command-cta` |
+| [Fold List](https://pixikit.com/r/faq-fold-list.json) | A question and answer accordion with a smooth fold, a plus that turns into a minus, a tinted open row with an accent bar, and a search field that highlights matches and opens the rows they appear in. | `faq-fold-list` |
+| [Topic Tabs](https://pixikit.com/r/faq-topic-tabs.json) | An FAQ grouped by topic: a topic list with a gliding highlight and a progress rail beside the questions of the chosen topic, which cross-fade and resize as you switch. The list becomes a scrolling row in a narrow container. | `faq-topic-tabs` |
 
 ### Helpers
 
