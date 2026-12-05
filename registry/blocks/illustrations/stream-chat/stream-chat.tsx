@@ -42,6 +42,8 @@ export type StreamChatProps = {
   autoplay?: boolean;
   /** The height of the scene in px. */
   height?: number;
+  /** The widest the scene grows, in px. */
+  width?: number;
   /** What screen readers call the replay button. */
   replayLabel?: string;
   /** The turn on screen, as an index, when you control it. */
@@ -56,7 +58,7 @@ export type StreamChatProps = {
 type Phase = 'idle' | 'prompt' | 'thinking' | 'writing' | 'result' | 'hold';
 
 const S = {
-  root: 'block w-full @container',
+  root: 'mx-auto block w-full @container',
   card: 'relative flex w-full flex-col overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] text-[color:var(--foreground)] shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_6%,transparent),0_14px_32px_-14px_color-mix(in_oklab,var(--foreground)_16%,transparent)]',
   top: 'flex shrink-0 items-center gap-2 border-b border-solid border-[var(--border)] px-3 py-2 @md:px-4',
   mark: 'grid size-6 shrink-0 place-items-center rounded-lg bg-[color-mix(in_oklab,var(--primary)_14%,transparent)] text-[color:var(--primary)]',
@@ -259,6 +261,7 @@ export function StreamChat({
   loop = true,
   autoplay = true,
   height = 360,
+  width = 560,
   replayLabel = 'Replay',
   turn,
   defaultTurn = 0,
@@ -490,7 +493,7 @@ export function StreamChat({
       data-slot="illustrations-stream-chat"
       data-phase={live ? phase : 'idle'}
       className={[S.root, className].filter(Boolean).join(' ')}
-      style={{ ['--pk-sc-ok' as string]: 'var(--success, oklch(0.6 0.15 155))' }}
+      style={{ maxWidth: width, ['--pk-sc-ok' as string]: 'var(--success, oklch(0.6 0.15 155))' }}
     >
       <div
         className={S.card}

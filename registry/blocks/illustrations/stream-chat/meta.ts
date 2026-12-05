@@ -12,6 +12,7 @@ export default {
   order: 0,
   prompt: "Use <StreamChat /> as a drawing inside a hero, a bento tile or a feature tab; it fills the width of its container and takes its height from the height prop. Write turns as { chip, prompt, reply, result? }: a short chip label, the question, a reply of one or two sentences, and an optional result of kind 'bars' (label, values), 'list' (items) or 'none'. Three turns work best. speed sets the words per second, hold the pause before the next turn, loop and autoplay turn the playing on or off. Pass turn and onTurnChange to control it, or defaultTurn.",
   thumb: {
+    props: { width: 1200 },
     script: [
       { type: 'move', from: [50, 40], to: [38, 91], ms: 500 },
       { type: 'wait', ms: 150 },
@@ -84,6 +85,14 @@ export default {
       description: 'The height of the scene in px.',
       default: 360,
       control: { type: 'slider', min: 260, max: 520, step: 10, unit: 'px' },
+    },
+    {
+      name: 'width',
+      type: 'number',
+      optional: true,
+      description: 'The widest the scene grows, in px. It shrinks to fit a narrower parent.',
+      default: 560,
+      control: { type: 'slider', min: 320, max: 960, step: 10, unit: 'px' },
     },
     {
       name: 'replayLabel',

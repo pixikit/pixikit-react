@@ -12,6 +12,7 @@ export default {
   order: 1,
   prompt: "Use <DocScan /> as a drawing inside a hero, a bento tile or a feature tab about document capture; it fills the width of its container and takes its height from the height prop. Pass fields as { label, value } pairs (up to nine; the last one sits in the total row) and a title for the sheet heading. Hovering or focusing a row in the panel lights its field on the sheet and the other way round; arrow keys move between rows. autoplay, loop and speed control the playing.",
   thumb: {
+    props: { width: 1200 },
     script: [
       { type: 'wait', ms: 4300 },
       { type: 'move', from: [50, 50], to: [78, 52], ms: 600 },
@@ -87,6 +88,14 @@ export default {
       description: 'The height of the scene in px.',
       default: 360,
       control: { type: 'slider', min: 240, max: 520, step: 10, unit: 'px' },
+    },
+    {
+      name: 'width',
+      type: 'number',
+      optional: true,
+      description: 'The widest the scene grows, in px. It shrinks to fit a narrower parent.',
+      default: 560,
+      control: { type: 'slider', min: 320, max: 960, step: 10, unit: 'px' },
     },
     {
       name: 'replayLabel',

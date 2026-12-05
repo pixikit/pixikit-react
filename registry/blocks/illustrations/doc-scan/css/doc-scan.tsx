@@ -33,51 +33,53 @@ export type DocScanProps = {
   speed?: number;
   /** The height of the scene in px. */
   height?: number;
+  /** The widest the scene grows, in px. */
+  width?: number;
   /** What screen readers call the replay button. */
   replayLabel?: string;
   className?: string;
 };
 
 const S = {
-  root: 'pk-.-doc-scan',
-  card: 'pk-.-doc-scan__card',
-  scene: 'pk-.-doc-scan__scene',
-  sheet: 'pk-.-doc-scan__sheet',
-  head: 'pk-.-doc-scan__head',
-  mark: 'pk-.-doc-scan__mark',
-  rule: 'pk-.-doc-scan__rule',
-  field: 'pk-.-doc-scan__field',
-  label: 'pk-.-doc-scan__label',
-  value: 'pk-.-doc-scan__value',
-  table: 'pk-.-doc-scan__table',
-  trow: 'pk-.-doc-scan__trow',
-  item: 'pk-.-doc-scan__item',
-  amount: 'pk-.-doc-scan__amount',
-  box: 'pk-.-doc-scan__box',
-  corner: 'pk-.-doc-scan__corner',
-  scan: 'pk-.-doc-scan__scan',
-  glow: 'pk-.-doc-scan__glow',
-  panel: 'pk-.-doc-scan__panel',
-  top: 'pk-.-doc-scan__top',
-  name: 'pk-.-doc-scan__name',
-  count: 'pk-.-doc-scan__count',
-  status: 'pk-.-doc-scan__status',
-  rows: 'pk-.-doc-scan__rows',
-  row: 'pk-.-doc-scan__row',
-  slot: 'pk-.-doc-scan__slot',
-  rlabel: 'pk-.-doc-scan__rlabel',
-  rvalue: 'pk-.-doc-scan__rvalue',
-  caret: 'pk-.-doc-scan__caret',
-  check: 'pk-.-doc-scan__check',
-  tick: 'pk-.-doc-scan__tick',
-  stroke: 'pk-.-doc-scan__stroke',
-  foot: 'pk-.-doc-scan__foot',
-  track: 'pk-.-doc-scan__track',
-  fill: 'pk-.-doc-scan__fill',
-  pct: 'pk-.-doc-scan__pct',
-  replay: 'pk-.-doc-scan__replay',
-  icon: 'pk-.-doc-scan__icon',
-  hidden: 'pk-.-doc-scan__hidden',
+  root: 'pk-illustrations-doc-scan',
+  card: 'pk-illustrations-doc-scan__card',
+  scene: 'pk-illustrations-doc-scan__scene',
+  sheet: 'pk-illustrations-doc-scan__sheet',
+  head: 'pk-illustrations-doc-scan__head',
+  mark: 'pk-illustrations-doc-scan__mark',
+  rule: 'pk-illustrations-doc-scan__rule',
+  field: 'pk-illustrations-doc-scan__field',
+  label: 'pk-illustrations-doc-scan__label',
+  value: 'pk-illustrations-doc-scan__value',
+  table: 'pk-illustrations-doc-scan__table',
+  trow: 'pk-illustrations-doc-scan__trow',
+  item: 'pk-illustrations-doc-scan__item',
+  amount: 'pk-illustrations-doc-scan__amount',
+  box: 'pk-illustrations-doc-scan__box',
+  corner: 'pk-illustrations-doc-scan__corner',
+  scan: 'pk-illustrations-doc-scan__scan',
+  glow: 'pk-illustrations-doc-scan__glow',
+  panel: 'pk-illustrations-doc-scan__panel',
+  top: 'pk-illustrations-doc-scan__top',
+  name: 'pk-illustrations-doc-scan__name',
+  count: 'pk-illustrations-doc-scan__count',
+  status: 'pk-illustrations-doc-scan__status',
+  rows: 'pk-illustrations-doc-scan__rows',
+  row: 'pk-illustrations-doc-scan__row',
+  slot: 'pk-illustrations-doc-scan__slot',
+  rlabel: 'pk-illustrations-doc-scan__rlabel',
+  rvalue: 'pk-illustrations-doc-scan__rvalue',
+  caret: 'pk-illustrations-doc-scan__caret',
+  check: 'pk-illustrations-doc-scan__check',
+  tick: 'pk-illustrations-doc-scan__tick',
+  stroke: 'pk-illustrations-doc-scan__stroke',
+  foot: 'pk-illustrations-doc-scan__foot',
+  track: 'pk-illustrations-doc-scan__track',
+  fill: 'pk-illustrations-doc-scan__fill',
+  pct: 'pk-illustrations-doc-scan__pct',
+  replay: 'pk-illustrations-doc-scan__replay',
+  icon: 'pk-illustrations-doc-scan__icon',
+  hidden: 'pk-illustrations-doc-scan__hidden',
 };
 
 const DEFAULT_FIELDS: DocScanField[] = [
@@ -257,6 +259,7 @@ export function DocScan({
   loop = true,
   speed = 1,
   height = 360,
+  width = 560,
   replayLabel = 'Replay',
   className,
 }: DocScanProps) {
@@ -400,7 +403,7 @@ export function DocScan({
       data-slot="illustrations-doc-scan"
       data-phase={phase}
       className={[S.root, className].filter(Boolean).join(' ')}
-      style={{ ['--pk-ds-ok' as string]: 'var(--success, oklch(0.6 0.15 155))' }}
+      style={{ maxWidth: width, ['--pk-ds-ok' as string]: 'var(--success, oklch(0.6 0.15 155))' }}
     >
       <div
         className={S.card}

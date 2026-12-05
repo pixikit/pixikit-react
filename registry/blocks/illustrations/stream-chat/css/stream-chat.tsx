@@ -43,6 +43,8 @@ export type StreamChatProps = {
   autoplay?: boolean;
   /** The height of the scene in px. */
   height?: number;
+  /** The widest the scene grows, in px. */
+  width?: number;
   /** What screen readers call the replay button. */
   replayLabel?: string;
   /** The turn on screen, as an index, when you control it. */
@@ -260,6 +262,7 @@ export function StreamChat({
   loop = true,
   autoplay = true,
   height = 360,
+  width = 560,
   replayLabel = 'Replay',
   turn,
   defaultTurn = 0,
@@ -491,7 +494,7 @@ export function StreamChat({
       data-slot="illustrations-stream-chat"
       data-phase={live ? phase : 'idle'}
       className={[S.root, className].filter(Boolean).join(' ')}
-      style={{ ['--pk-sc-ok' as string]: 'var(--success, oklch(0.6 0.15 155))' }}
+      style={{ maxWidth: width, ['--pk-sc-ok' as string]: 'var(--success, oklch(0.6 0.15 155))' }}
     >
       <div
         className={S.card}
