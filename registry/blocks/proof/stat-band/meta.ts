@@ -1,0 +1,83 @@
+import type { ItemMeta } from '../../../types';
+
+export default {
+  name: 'proof-stat-band',
+  title: 'Stat Band',
+  label: 'Stat Band',
+  description: 'A band of three or four large numbers that count up when it scrolls into view, with accent bars, drawing dividers and a note that opens on hover.',
+  kind: 'block',
+  category: 'proof',
+  categories: ['proof'],
+  access: 'free',
+  order: 1,
+  prompt: "Use <StatBand /> as a results strip with three or four numbers. Each stat has a value, optional prefix, suffix and decimals, a label and an optional note that opens on hover or focus. Use layout 'row' for one row with thin dividers or 'grid' for cards; pick align 'left' or 'center'. Numbers count up from 0 when the band scrolls into view unless countOnView is off. Use only real figures.",
+  thumb: {
+    script: [
+      { type: 'move', from: [50, 95], to: [22, 50], ms: 600 },
+      { type: 'wait', ms: 800 },
+      { type: 'move', from: [22, 50], to: [62, 50], ms: 600 },
+      { type: 'wait', ms: 800 },
+      { type: 'move', from: [62, 50], to: [99, 1], ms: 400 },
+    ],
+  },
+  dependencies: [],
+  registryDependencies: ['rolling-number'],
+  files: [
+    {
+      source: 'stat-band.tsx',
+      target: 'components/marketing/proof/stat-band.tsx',
+    },
+  ],
+  component: 'StatBand',
+  props: [
+    {
+      name: 'heading',
+      type: 'string',
+      optional: true,
+      description: 'The heading above the band. Leave empty for none.',
+      default: '',
+      control: { type: 'text' },
+    },
+    {
+      name: 'stats',
+      type: 'StatBandItem[]',
+      optional: true,
+      description: 'The stats, three or four read best.',
+      defaultCode: 'DEFAULT_STATS',
+      control: null,
+    },
+    {
+      name: 'layout',
+      type: "'row' | 'grid'",
+      optional: true,
+      description: '`row` puts the stats in one row with thin dividers; `grid` shows them as cards, two per row.',
+      default: 'row',
+      control: { type: 'select', options: ['row', 'grid'] },
+    },
+    {
+      name: 'align',
+      type: "'left' | 'center'",
+      optional: true,
+      description: 'Aligns each stat and the heading.',
+      default: 'center',
+      control: { type: 'select', options: ['left', 'center'] },
+    },
+    {
+      name: 'accent',
+      type: 'boolean',
+      optional: true,
+      description: 'Shows a short bar above each number that grows as the number counts.',
+      default: true,
+      control: { type: 'switch' },
+    },
+    {
+      name: 'countOnView',
+      type: 'boolean',
+      optional: true,
+      description: 'Counts each number up from 0 the first time the band scrolls into view.',
+      default: true,
+      control: { type: 'switch' },
+    },
+    { name: 'className', type: 'string', optional: true, control: null },
+  ],
+} satisfies ItemMeta;

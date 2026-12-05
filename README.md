@@ -254,6 +254,7 @@ Each kind folder's README says what goes in it and where it installs.
 | [Usage Calculator](https://pixikit.com/r/pricing-usage-calculator.json) | Sliders split into price bands on one side and a rolling total on the other, for any product priced by usage. | `pricing-usage-calculator` |
 | [Comparison Lights](https://pixikit.com/r/comparison-lights.json) | A head-to-head header with your product highlighted, and rows of yes, partly, no and unknown lights for each side. | `comparison-lights` |
 | [Card Rail](https://pixikit.com/r/features-card-rail.json) | A horizontal rail of feature cards that snaps as it scrolls, with arrow buttons and a mini screen on each card that a scanline sweeps on hover. | `features-card-rail` |
+| [Pill Header](https://pixikit.com/r/navigation-pill-header.json) | A floating pill header that tightens and deepens its shadow on scroll, glides a highlight under its links, and unfolds its menu out of the pill on narrow widths. | `navigation-pill-header` |
 | [Scene Grid](https://pixikit.com/r/bento-scene-grid.json) | An uneven grid of feature tiles with large scenes that idle in a loop and play a short beat on hover, in three layout presets. | `bento-scene-grid` |
 | [Metric Bento](https://pixikit.com/r/bento-metric-bento.json) | A bento grid of number-led tiles for a by-the-numbers section: rolling numbers and small charts that draw themselves, replay on hover and can be read point by point. | `bento-metric-bento` |
 | [Stream Chat](https://pixikit.com/r/illustrations-stream-chat.json) | A small self-playing scene of an assistant answering a question: the reply streams in word by word, a result card draws in, and chips switch between conversations. | `illustrations-stream-chat` |
@@ -261,6 +262,8 @@ Each kind folder's README says what goes in it and where it installs.
 | [Step Track](https://pixikit.com/r/steps-step-track.json) | A how-it-works section: numbered steps joined by a track line that fills as each step plays, with a small picture that animates for the active step. Click or use the arrow keys to jump. | `steps-step-track` |
 | [Orbit Hub](https://pixikit.com/r/integrations-orbit-hub.json) | An integrations section: text and a button on one side, and on the other a hub with integration chips orbiting on dashed rings, beams that run from a chip to the hub, and a name list that mirrors hover. | `integrations-orbit-hub` |
 | [Link Grid](https://pixikit.com/r/integrations-link-grid.json) | An integrations directory: filter chips with a gliding marker, a search field and a grid of cards that shuffle into place as the results change, with a connect button that morphs to a check and draws a line around the card. | `integrations-link-grid` |
+| [Logo Shuffle](https://pixikit.com/r/proof-logo-shuffle.json) | A logo cloud in a fixed grid where one cell at a time swaps its logo for another from the pool, with a rising, flipping or blurring swap. | `proof-logo-shuffle` |
+| [Stat Band](https://pixikit.com/r/proof-stat-band.json) | A band of three or four large numbers that count up when it scrolls into view, with accent bars, drawing dividers and a note that opens on hover. | `proof-stat-band` |
 
 ### Helpers
 
