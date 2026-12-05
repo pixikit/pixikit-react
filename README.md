@@ -204,6 +204,44 @@ Each kind folder's README says what goes in it and where it installs.
 | [Site Navbar](https://pixikit.com/r/site-navbar.json) | A site header: brand with a small tag, links that dim until hovered, a thin marker that slides under the current link, dropdowns that drop in on hover, two buttons, and a folding menu on narrow widths. | `site-navbar` |
 | [Coin Stack](https://pixikit.com/r/coin-stack.json) | A tilted stack of discs that cycles through your images: the discs above the active one lift to show it, then the stack settles and starts again. | `coin-stack` |
 | [Ring Orbits](https://pixikit.com/r/ring-orbits.json) | Rings of round images orbiting a centre: each ring turns on its own dashed path, the images stay upright, and outer rings can fade and blur away. | `ring-orbits` |
+| [Button](https://pixikit.com/r/button.json) | A button with five variants, four sizes, icon slots and a loading state that keeps its width. | `button` |
+| [Badge](https://pixikit.com/r/badge.json) | A small label for a status, a count or a tag, with tones, a pulsing dot and a remove button. | `badge` |
+| [Avatar](https://pixikit.com/r/avatar.json) | A picture that falls back to initials on a tint picked from the name, with a presence dot. | `avatar` |
+| [Card](https://pixikit.com/r/card.json) | A framed surface with an optional header and footer, a muted well tone and a hover lift. | `card` |
+| [Divider](https://pixikit.com/r/divider.json) | A line between sections or items, with an optional label or button on it. | `divider` |
+| [Progress](https://pixikit.com/r/progress.json) | A progress bar that counts with its fill, slides when the value is unknown and can name its stages. | `progress` |
+| [Field](https://pixikit.com/r/field.json) | A text input that covers the whole family through props: floating, inset or hidden labels, hint, error, add-ons, clear, password reveal, count and shortcut, on a native input. | `field` |
+| [Checkbox](https://pixikit.com/r/checkbox.json) | A native checkbox whose check draws itself and whose dash marks a mixed state, with a label, a description and a group with select all. | `checkbox` |
+| [Radio](https://pixikit.com/r/radio.json) | A single choice out of a few on native radios, with descriptions, a dot that springs in and a ring that changes colour. | `radio` |
+| [Switch](https://pixikit.com/r/switch.json) | A native switch whose thumb slides on a light spring and stretches while pressed, with optional icons and a pending state for settings that save to a server. | `switch` |
+| [Popover](https://pixikit.com/r/popover.json) | A panel anchored to a trigger. It scales out from the side it opens on, flips and shifts to stay in view, closes on Escape or an outside click, and can trap focus when modal. | `popover` |
+| [Tooltip](https://pixikit.com/r/tooltip.json) | A short label for an element. It opens on hover and keyboard focus, waits a beat the first time and not between neighbours, and closes on Escape, leave and blur. | `tooltip` |
+| [Menu](https://pixikit.com/r/menu.json) | An action menu on a trigger button. Arrow keys, Home, End and typing move a soft highlight that slides between rows; Escape closes and returns focus to the trigger. | `menu` |
+| [Dialog](https://pixikit.com/r/dialog.json) | A centred modal with a fading backdrop. It traps focus, locks page scroll, returns focus on close, and docks to the bottom as a sheet when its container is narrow. | `dialog` |
+| [Sheet](https://pixikit.com/r/sheet.json) | A panel that slides in from an edge with a scrolling body and a sticky footer. A drag toward the edge moves it and closes it past a third of its size or on a flick. | `sheet` |
+
+### Application blocks
+
+| Item | What | Name |
+| :-- | :-- | :-- |
+| [Choice Cards](https://pixikit.com/r/choice-cards.json) | One choice out of a few, as cards. A frame slides to the card you pick, a check draws itself, and it works as a radio group in a form. | `choice-cards` |
+| [Glide Tabs](https://pixikit.com/r/glide-tabs.json) | Tabs with a marker that glides to the open one. Arrow keys move between them, a long row scrolls with faded edges, and each panel slides in from the side its tab is on. | `glide-tabs` |
+| [Link Cards](https://pixikit.com/r/link-cards.json) | A grid of cards that link to pages, for section index pages. Cards can take their title and icon from a page map, show a badge, point outside, or sit disabled; the icon lifts and an arrow slides in on hover. | `link-cards` |
+| [Page Masthead](https://pixikit.com/r/page-masthead.json) | The top of a page: breadcrumbs, title, status, meta, actions and tabs. Actions that do not fit move into a More menu, and a sticky masthead condenses into a slim bar once the page scrolls past it. | `page-masthead` |
+| [Pulse Stats](https://pixikit.com/r/pulse-stats.json) | Headline figures that count to their value, show the change from the period before in words and colour, and draw a small chart you can read point by point. | `pulse-stats` |
+| [Rail Shell](https://pixikit.com/r/rail-shell.json) | A sidebar app frame. The sidebar narrows to an icon rail with tooltips, one highlight glides between the links, and on a narrow frame the sidebar opens as a drawer. | `rail-shell` |
+| [Side Sheet](https://pixikit.com/r/side-sheet.json) | A sheet for creating or editing something. It wraps its fields in a real form, shows the submit as a spinner then a drawn check, asks before discarding changes, and can add tabs with a sliding marker or steps that slide sideways. | `side-sheet` |
+| [Signal Alert](https://pixikit.com/r/signal-alert.json) | An inline message with five tones, each with its own icon shape that draws itself. It can carry a list, actions and a link, collapses when dismissed, remembers a dismissal, and can close itself on a timer. | `signal-alert` |
+| [Stack List](https://pixikit.com/r/stack-list.json) | A dense one-column list for people, projects and conversations. Rows enter in a short stagger, glide to their new place when the data changes and collapse away when removed. It groups under sticky headings with a jump rail, shows presence, a badge, a few avatars and a row menu. | `stack-list` |
+| [Blank Slate](https://pixikit.com/r/blank-slate.json) | An empty state with a small line drawing for each situation (empty, no results, error, offline, done) that draws itself and then idles. It takes words, up to two buttons, and starting points that lift on hover. | `blank-slate` |
+| [Deck Shell](https://pixikit.com/r/deck-shell.json) | A top navigation app frame. A marker glides to the current link, links that do not fit move into a More menu, the bar can slide away on scroll, and on a narrow frame the links open as a panel under the bar. | `deck-shell` |
+| [Fact Sheet](https://pixikit.com/r/fact-sheet.json) | The details of one record as label and value rows, with dates and money formatted, long notes that fold, copy buttons, files and inline editing. | `fact-sheet` |
+| [Next Links](https://pixikit.com/r/next-links.json) | The foot of a docs page: a collapsible list of related pages, previous and next cards that name their section, and a last-updated row with an edit link. | `next-links` |
+| [Section Bar](https://pixikit.com/r/section-bar.json) | The heading of a section or card. A title with a rolling count and a badge, tabs with a sliding marker, a search that folds into an icon when the bar is narrow, and actions that wrap under the title. | `section-bar` |
+| [Setting Row](https://pixikit.com/r/setting-row.json) | One setting with its explanation and its control. A switch, button, link or small field that shows pending, success, error with Retry, an inline confirm and undo. | `setting-row` |
+| [Tile Grid](https://pixikit.com/r/tile-grid.json) | A collection as cards. Tiles enter in a stagger, glide when the order changes and fade away when removed. Images fade in from a soft blur, tiles can be selected with a corner check and a Shift range, and arrow keys move between tiles in two dimensions. | `tile-grid` |
+| [Trail Crumbs](https://pixikit.com/r/trail-crumbs.json) | Breadcrumbs that stay usable when the path is deep. The middle folds into a small list, and a narrow row turns into one back link. | `trail-crumbs` |
+| [Verdict Dialog](https://pixikit.com/r/verdict-dialog.json) | A confirmation dialog that waits for the result. The icon draws itself, the buttons lock while the action runs, success turns the icon into a check, and a failure shakes the dialog and offers Retry. It can hold the confirm button behind a countdown and remember a Do not ask again choice. | `verdict-dialog` |
 
 ### Marketing blocks
 
@@ -222,6 +260,7 @@ Each kind folder's README says what goes in it and where it installs.
 | Item | What | Name |
 | :-- | :-- | :-- |
 | [Shader Canvas](https://pixikit.com/r/shader-canvas.json) | Draws a fragment shader over a canvas with no library: resizing, pausing off screen, reduced motion and the pointer are handled. | `shader-canvas` |
+| [Layer](https://pixikit.com/r/layer.json) | Hooks for things that float above a page: dismissing on Escape and outside clicks, focus trapping, scroll locking, anchored positioning, exit presence and a portal. | `layer` |
 
 ## License
 

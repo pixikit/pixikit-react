@@ -1,0 +1,68 @@
+'use client';
+
+import { useState } from 'react';
+import { PulseStats, type PulseStat } from '@/components/blocks/pulse-stats';
+
+const MONEY = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 } as const;
+const RATE = { style: 'percent', maximumFractionDigits: 1 } as const;
+
+const PERIODS: Record<string, PulseStat[]> = {
+  Week: [
+    { id: 'revenue', label: 'Revenue', value: 12480, previous: 11210, trend: [14, 15, 13, 17, 18, 17, 20], format: MONEY },
+    { id: 'orders', label: 'Orders', value: 318, previous: 334, trend: [52, 49, 50, 46, 47, 44, 45] },
+    { id: 'refunds', label: 'Refund rate', value: 0.018, previous: 0.024, trend: [26, 25, 24, 22, 21, 19, 18], format: RATE, better: 'down' },
+    { id: 'reply', label: 'First reply, minutes', value: 42, previous: 42, trend: [44, 41, 43, 42, 40, 43, 42], better: 'down' },
+  ],
+  Month: [
+    { id: 'revenue', label: 'Revenue', value: 48210, previous: 43980, trend: [31, 34, 33, 38, 41, 40, 45, 48], format: MONEY },
+    { id: 'orders', label: 'Orders', value: 1284, previous: 1190, trend: [90, 96, 94, 101, 99, 108, 112, 118] },
+    { id: 'refunds', label: 'Refund rate', value: 0.021, previous: 0.027, trend: [30, 29, 31, 27, 26, 24, 23, 21], format: RATE, better: 'down' },
+    { id: 'reply', label: 'First reply, minutes', value: 38, previous: 46, trend: [48, 47, 45, 44, 41, 42, 39, 38], better: 'down' },
+  ],
+  Year: [
+    { id: 'revenue', label: 'Revenue', value: 512400, previous: 398700, trend: [22, 25, 24, 29, 33, 31, 37, 42, 41, 46, 49, 53], format: MONEY },
+    { id: 'orders', label: 'Orders', value: 14920, previous: 12310, trend: [70, 74, 73, 80, 86, 84, 91, 97, 95, 102, 108, 113] },
+    { id: 'refunds', label: 'Refund rate', value: 0.026, previous: 0.022, trend: [20, 21, 20, 22, 23, 22, 24, 25, 24, 26, 25, 26], format: RATE, better: 'down' },
+    { id: 'reply', label: 'First reply, minutes', value: 51, previous: 64, trend: [66, 64, 63, 60, 61, 58, 57, 55, 54, 53, 52, 51], better: 'down' },
+  ],
+};
+
+export default function Demo() {
+  const [period, setPeriod] = useState('Month');
+  const [loading, setLoading] = useState(false);
+  const choose = (next: string) => {
+    setPeriod(next);
+    setLoading(true);
+    window.setTimeout(() => setLoading(false), 500);
+  };
+  return (
+    <div className="mx-auto grid w-full max-w-2xl gap-5 p-8">
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-sm font-medium text-foreground">Shop overview</p>
+        <div className="flex gap-1">
+          {Object.keys(PERIODS).map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={name === period}
+              onClick={() => choose(name)}
+              className="h-8 cursor-pointer rounded-md border border-border px-3 text-xs font-medium text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <PulseStats
+        stats={PERIODS[period]}
+        surface="cards"
+        minColumnWidth={240}
+        locale="en-US"
+        duration={900}
+        showTrend
+        loading={loading}
+        compareLabel="from the period before"
+      />
+    </div>
+  );
+}

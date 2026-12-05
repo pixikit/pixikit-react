@@ -1,0 +1,174 @@
+@layer components {
+  .pk-glide-tabs {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pk-glide-tabs__strip {
+    position: relative;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pk-glide-tabs__strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pk-glide-tabs__strip[data-variant='underline'] {
+    box-shadow: inset 0 -1px 0 var(--border);
+  }
+
+  .pk-glide-tabs__list {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    min-width: 100%;
+    vertical-align: top;
+    box-sizing: border-box;
+  }
+
+  .pk-glide-tabs__list[data-variant='underline'] {
+    gap: 1.5rem;
+  }
+
+  .pk-glide-tabs__list[data-variant='pill'] {
+    gap: 0.25rem;
+  }
+
+  .pk-glide-tabs__list[data-variant='bar'] {
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.75rem;
+    background-color: var(--muted);
+  }
+
+  .pk-glide-tabs__mark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .pk-glide-tabs__mark[data-variant='underline'] {
+    border-radius: calc(infinity * 1px);
+    background-color: var(--foreground);
+  }
+
+  .pk-glide-tabs__mark[data-variant='pill'] {
+    border-radius: calc(infinity * 1px);
+    background-color: var(--muted);
+  }
+
+  .pk-glide-tabs__mark[data-variant='bar'] {
+    border-radius: 0.5rem;
+    background-color: var(--background);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.08),
+      0 0 0 1px var(--border);
+  }
+
+  .pk-glide-tabs__tab {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition: color 200ms;
+  }
+
+  .pk-glide-tabs__tab:hover,
+  .pk-glide-tabs__tab[data-active='true'] {
+    color: var(--foreground);
+  }
+
+  .pk-glide-tabs__tab:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--ring);
+  }
+
+  .pk-glide-tabs__tab:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+    color: var(--muted-foreground);
+  }
+
+  .pk-glide-tabs__tab[data-size='sm'] {
+    height: 2rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .pk-glide-tabs__tab[data-size='md'] {
+    height: 2.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .pk-glide-tabs__tab[data-variant='underline'] {
+    padding: 0 0.125rem;
+    border-radius: 0.125rem;
+  }
+
+  .pk-glide-tabs__tab[data-variant='pill'] {
+    padding: 0 0.875rem;
+    border-radius: calc(infinity * 1px);
+  }
+
+  .pk-glide-tabs__tab[data-variant='bar'] {
+    padding: 0 0.875rem;
+    border-radius: 0.5rem;
+  }
+
+  .pk-glide-tabs__tab[data-full='true'] {
+    flex: 1 1 0%;
+  }
+
+  .pk-glide-tabs__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 1.25rem;
+    min-width: 1.25rem;
+    padding: 0 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: calc(infinity * 1px);
+    background-color: var(--background);
+    font-size: 11px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+  }
+
+  .pk-glide-tabs__panel {
+    padding-top: 1rem;
+    border-radius: 0.375rem;
+    outline: none;
+  }
+
+  .pk-glide-tabs__panel:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-glide-tabs__mark {
+      transition: none !important;
+    }
+
+    .pk-glide-tabs__tab {
+      transition: none;
+    }
+  }
+}

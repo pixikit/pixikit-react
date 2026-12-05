@@ -1,0 +1,265 @@
+@layer components {
+  .pk-signal-alert {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-signal-alert[data-open='false'] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  .pk-signal-alert__clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .pk-signal-alert__box {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0.875rem;
+    overflow: hidden;
+    border: 1px solid;
+    border-radius: 0.75rem;
+    color: var(--foreground);
+  }
+
+  .pk-signal-alert__box[data-tone='success'] {
+    --pk-sa-tone: var(--success, oklch(0.6 0.15 155));
+  }
+
+  .pk-signal-alert__box[data-tone='info'] {
+    --pk-sa-tone: var(--info, oklch(0.6 0.15 250));
+  }
+
+  .pk-signal-alert__box[data-tone='warning'] {
+    --pk-sa-tone: var(--warning, oklch(0.72 0.16 70));
+  }
+
+  .pk-signal-alert__box[data-tone='danger'] {
+    --pk-sa-tone: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-signal-alert__box[data-variant='soft'] {
+    border-color: color-mix(in oklab, var(--pk-sa-tone, var(--foreground)) 26%, var(--background));
+    background-color: color-mix(in oklab, var(--pk-sa-tone, var(--foreground)) 8%, var(--background));
+  }
+
+  .pk-signal-alert__box[data-variant='outline'] {
+    border-color: color-mix(in oklab, var(--pk-sa-tone, var(--foreground)) 55%, var(--background));
+    background-color: var(--background);
+  }
+
+  .pk-signal-alert__box[data-variant='accent'] {
+    padding-left: 1.25rem;
+    border-color: var(--border);
+    background-color: var(--card);
+  }
+
+  .pk-signal-alert__edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0.25rem;
+    background-color: var(--pk-sa-tone, var(--foreground));
+  }
+
+  .pk-signal-alert__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 1px;
+    color: var(--pk-sa-tone, var(--foreground));
+  }
+
+  .pk-signal-alert__glyph {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .pk-signal-alert__trace {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 500ms 100ms;
+  }
+
+  .pk-signal-alert__trace[data-drawn='true'] {
+    stroke-dashoffset: 0;
+  }
+
+  .pk-signal-alert__main {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .pk-signal-alert__title {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .pk-signal-alert__text {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-signal-alert__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0 0 0 1rem;
+    list-style: disc;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-signal-alert__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.375rem;
+  }
+
+  .pk-signal-alert__button {
+    display: inline-flex;
+    align-items: center;
+    height: 1.75rem;
+    padding: 0 0.625rem;
+    border: 0;
+    border-radius: 0.375rem;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    cursor: pointer;
+    outline: none;
+    transition: color 150ms, background-color 150ms, opacity 150ms;
+  }
+
+  .pk-signal-alert__button:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px var(--ring);
+  }
+
+  .pk-signal-alert__button[data-kind='primary'] {
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+
+  .pk-signal-alert__button[data-kind='primary']:hover {
+    opacity: 0.85;
+  }
+
+  .pk-signal-alert__button[data-kind='quiet'] {
+    background-color: transparent;
+    color: var(--foreground);
+  }
+
+  .pk-signal-alert__button[data-kind='quiet']:hover {
+    background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+  }
+
+  .pk-signal-alert__link {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 0.125rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+    text-underline-offset: 4px;
+    outline: none;
+  }
+
+  .pk-signal-alert__link:hover {
+    text-decoration-color: var(--foreground);
+  }
+
+  .pk-signal-alert__link:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .pk-signal-alert__link[data-wide='true'] {
+    align-self: center;
+  }
+
+  .pk-signal-alert__close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: -0.25rem -0.25rem 0 0;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    outline: none;
+    transition: color 150ms, background-color 150ms;
+  }
+
+  .pk-signal-alert__close:hover {
+    background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+    color: var(--foreground);
+  }
+
+  .pk-signal-alert__close:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .pk-signal-alert__bar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 0.125rem;
+    background-color: var(--pk-sa-tone, var(--muted-foreground));
+    opacity: 0.6;
+    transform-origin: left;
+  }
+
+  .pk-signal-alert__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-signal-alert,
+    .pk-signal-alert__trace {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,150 @@
+'use client';
+
+import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  originFor,
+  tabbables,
+  useControlledOpen,
+  useDismiss,
+  useFocusTrap,
+  usePortal,
+  usePosition,
+  usePresence,
+  type Placement,
+} from '@/lib/pixikit/layer';
+import './popover.css';
+
+export type PopoverProps = {
+  /** What the trigger button shows. The button is owned by the popover and carries aria-expanded and aria-controls. */
+  trigger?: ReactNode;
+  /** The panel content. */
+  children?: ReactNode;
+  /** Whether the panel is open, when you hold the state. */
+  open?: boolean;
+  /** Whether the panel is open at first, when the popover holds the state. */
+  defaultOpen?: boolean;
+  /** Called with the next open state. */
+  onOpenChange?: (open: boolean) => void;
+  /** Where the panel sits around the trigger; it flips when there is no room. */
+  placement?: Placement;
+  /** Gap in px between the trigger and the panel. */
+  offset?: number;
+  /** Gives the panel the width of the trigger. */
+  matchWidth?: boolean;
+  /** Traps focus inside the panel and returns it to the trigger on close. */
+  modal?: boolean;
+  /** Draws a small arrow pointing at the trigger. */
+  arrow?: boolean;
+  /** Width of the panel in px; leave out to fit the content. */
+  width?: number;
+  /** Renders the panel in a portal on the page body; turn off to keep it inline. */
+  portal?: boolean;
+  /** Extra classes for the panel. */
+  className?: string;
+};
+
+const S = {
+  root: 'pk-popover',
+  trigger: 'pk-popover__trigger',
+  panel: 'pk-popover__panel',
+  arrow: 'pk-popover__arrow',
+};
+
+/** A panel anchored to a trigger button. It opens on click, closes on Escape or an outside click, flips and shifts to stay in view, and can trap focus when it is modal. */
+export function Popover({
+  trigger = 'Open',
+  children,
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
+  placement = 'bottom',
+  offset = 8,
+  matchWidth = false,
+  modal = false,
+  arrow = false,
+  width,
+  portal = true,
+  className,
+}: PopoverProps) {
+  const uid = useId();
+  const [open, setOpen] = useControlledOpen(openProp, defaultOpen, onOpenChange);
+  const anchor = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const { mounted, state } = usePresence(open, 140);
+  const place = usePortal(portal);
+  const pos = usePosition(anchor, panel, { open: mounted, placement, offset, matchWidth });
+  const side = pos.placement.split('-')[0];
+  const vertical = side === 'top' || side === 'bottom';
+
+  const close = () => {
+    const active = document.activeElement;
+    if (!active || active === document.body || panel.current?.contains(active)) anchor.current?.focus();
+    setOpen(false);
+  };
+  useDismiss(open, close, [panel, anchor]);
+  useFocusTrap(panel, open && modal, { returnFocus: anchor });
+
+  useEffect(() => {
+    const el = panel.current;
+    if (open && !modal && el) (tabbables(el)[0] ?? el).focus({ preventScroll: true });
+  }, [open, modal, mounted]);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (modal || event.key !== 'Tab' || !panel.current) return;
+    const items = tabbables(panel.current);
+    const edge = event.shiftKey ? items[0] : items[items.length - 1];
+    if (!edge || document.activeElement === edge || document.activeElement === panel.current) {
+      anchor.current?.focus();
+      setOpen(false);
+    }
+  };
+
+  return (
+    <span data-slot="popover" className={S.root}>
+      <button
+        ref={anchor}
+        id={`${uid}-trigger`}
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls={open ? `${uid}-panel` : undefined}
+        data-state={open ? 'open' : 'closed'}
+        onClick={() => setOpen(!open)}
+        className={S.trigger}
+      >
+        {trigger}
+      </button>
+      {place(
+        mounted && (
+          <div
+            ref={panel}
+            id={`${uid}-panel`}
+            role="dialog"
+            aria-modal={modal || undefined}
+            aria-labelledby={`${uid}-trigger`}
+            tabIndex={-1}
+            data-slot="popover-panel"
+            data-state={state}
+            onKeyDown={onKeyDown}
+            className={[S.panel, className].filter(Boolean).join(' ')}
+            style={{
+              ...pos.style,
+              width: width ?? pos.style.width,
+              transformOrigin: originFor(pos.placement, arrow ? pos.arrow : undefined),
+            }}
+          >
+            {children}
+            {arrow && (
+              <span
+                aria-hidden="true"
+                data-side={side}
+                className={S.arrow}
+                style={vertical ? { left: pos.arrow - 5 } : { top: pos.arrow - 5 }}
+              />
+            )}
+          </div>
+        ),
+      )}
+    </span>
+  );
+}

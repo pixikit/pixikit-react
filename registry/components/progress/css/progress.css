@@ -1,0 +1,108 @@
+@layer components {
+  .pk-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .pk-progress__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .pk-progress__label {
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .pk-progress__value {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+  }
+
+  .pk-progress__track {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: calc(infinity * 1px);
+    background-color: var(--muted);
+  }
+
+  .pk-progress__track[data-size='sm'] {
+    height: 0.25rem;
+  }
+
+  .pk-progress__track[data-size='md'] {
+    height: 0.5rem;
+  }
+
+  .pk-progress__track[data-size='lg'] {
+    height: 0.75rem;
+  }
+
+  .pk-progress__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: calc(infinity * 1px);
+  }
+
+  .pk-progress__fill[data-tone='neutral'] {
+    background-color: var(--foreground);
+  }
+
+  .pk-progress__fill[data-tone='success'] {
+    background-color: var(--success, oklch(0.6 0.15 155));
+  }
+
+  .pk-progress__fill[data-tone='info'] {
+    background-color: var(--info, oklch(0.6 0.15 250));
+  }
+
+  .pk-progress__fill[data-tone='warning'] {
+    background-color: var(--warning, oklch(0.72 0.16 70));
+  }
+
+  .pk-progress__fill[data-tone='danger'] {
+    background-color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-progress__fill[data-indeterminate='true'] {
+    width: 40%;
+  }
+
+  .pk-progress__stages {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .pk-progress__stage {
+    color: var(--muted-foreground);
+    transition: color 300ms;
+  }
+
+  .pk-progress__stage[data-reached='true'] {
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-progress__stage {
+      transition: none;
+    }
+  }
+}

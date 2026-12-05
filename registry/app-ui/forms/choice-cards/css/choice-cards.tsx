@@ -1,0 +1,193 @@
+'use client';
+
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import './choice-cards.css';
+
+export type ChoiceOption = {
+  /** What `value` and `onValueChange` name the option by. */
+  value: string;
+  label: string;
+  /** A line under the label. */
+  description?: string;
+  /** A short fact that stands out, such as a price. */
+  note?: string;
+  disabled?: boolean;
+};
+
+export type ChoiceCardsProps = {
+  /** The choices, in order. */
+  options?: ChoiceOption[];
+  /** The chosen option, when you hold the state. */
+  value?: string;
+  /** The option chosen at first, when the cards hold the state. */
+  defaultValue?: string;
+  /** Called with the option the user picks. */
+  onValueChange?: (value: string) => void;
+  /** The field name sent with a form. */
+  name?: string;
+  /** The question the cards answer, shown above them. */
+  legend?: string;
+  /** `stack` puts one card per row, `grid` sets them side by side. */
+  layout?: 'stack' | 'grid';
+  /** The most cards in a row of the grid; fewer when there is no room. */
+  columns?: number;
+  /** The sign of the chosen card: a check that draws itself, a radio dot, or only the frame. */
+  indicator?: 'check' | 'dot' | 'none';
+  /** Milliseconds the frame takes to move to the chosen card. */
+  duration?: number;
+  /** How the frame moves. */
+  easing?: 'spring' | 'smooth' | 'linear';
+  /** Turns every card off. */
+  disabled?: boolean;
+  className?: string;
+};
+
+const S = {
+  root: 'pk-choice-cards',
+  legend: 'pk-choice-cards__legend',
+  grid: 'pk-choice-cards__grid',
+  mark: 'pk-choice-cards__mark',
+  card: 'pk-choice-cards__card',
+  input: 'pk-choice-cards__input',
+  text: 'pk-choice-cards__text',
+  label: 'pk-choice-cards__label',
+  description: 'pk-choice-cards__description',
+  note: 'pk-choice-cards__note',
+  sign: 'pk-choice-cards__sign',
+  check: 'pk-choice-cards__check',
+  dot: 'pk-choice-cards__dot',
+};
+
+const DEFAULT_OPTIONS: ChoiceOption[] = [
+  { value: 'starter', label: 'Starter', description: 'For one person and a first project.', note: '$9 a month' },
+  { value: 'team', label: 'Team', description: 'Shared projects and roles for up to ten.', note: '$29 a month' },
+  { value: 'studio', label: 'Studio', description: 'Unlimited members and priority help.', note: '$79 a month' },
+];
+
+const CURVES = {
+  spring: 'cubic-bezier(0.34, 1.3, 0.5, 1)',
+  smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  linear: 'linear',
+};
+
+type Box = { x: number; y: number; w: number; h: number };
+
+/** A single choice as cards: a frame slides to the one you pick, and the arrow keys move it like any radio group. */
+export function ChoiceCards({
+  options = DEFAULT_OPTIONS,
+  value,
+  defaultValue,
+  onValueChange,
+  name,
+  legend,
+  layout = 'stack',
+  columns = 3,
+  indicator = 'check',
+  duration = 380,
+  easing = 'spring',
+  disabled = false,
+  className,
+}: ChoiceCardsProps) {
+  const uid = useId();
+  const [inner, setInner] = useState(defaultValue);
+  const chosen = value ?? inner;
+  const index = options.findIndex((option) => option.value === chosen);
+  const grid = useRef<HTMLDivElement>(null);
+  const cards = useRef<(HTMLLabelElement | null)[]>([]);
+  const [box, setBox] = useState<Box | null>(null);
+  const shape = options.map((o) => `${o.value}:${o.label}:${o.description ?? ''}:${o.note ?? ''}`).join('\u0001');
+
+  const measure = useCallback(() => {
+    const el = cards.current[index];
+    if (!el) return setBox(null);
+    const next = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+    setBox((prev) => (prev && prev.x === next.x && prev.y === next.y && prev.w === next.w && prev.h === next.h ? prev : next));
+  }, [index]);
+
+  useEffect(() => {
+    measure();
+    const el = grid.current;
+    if (!el) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    let live = true;
+    document.fonts?.ready.then(() => live && measure());
+    return () => {
+      live = false;
+      observer.disconnect();
+    };
+  }, [measure, shape, layout, columns, indicator]);
+
+  const pick = (next: string) => {
+    if (value === undefined) setInner(next);
+    onValueChange?.(next);
+  };
+
+  const curve = CURVES[easing];
+  const most = Math.max(1, Math.round(columns));
+  const template =
+    layout === 'grid'
+      ? `repeat(auto-fit, minmax(min(100%, max(11rem, calc((100% - ${(most - 1) * 0.75}rem) / ${most}))), 1fr))`
+      : 'minmax(0, 1fr)';
+
+  return (
+    <fieldset data-slot="choice-cards" disabled={disabled} className={[S.root, className].filter(Boolean).join(' ')}>
+      {legend && <legend className={S.legend}>{legend}</legend>}
+      <div ref={grid} className={S.grid} style={{ gridTemplateColumns: template }}>
+        {options.map((option, i) => {
+          const checked = i === index;
+          const off = disabled || !!option.disabled;
+          return (
+            <label
+              key={option.value}
+              ref={(node) => {
+                cards.current[i] = node;
+              }}
+              data-checked={checked}
+              data-disabled={off}
+              className={S.card}
+            >
+              <input
+                type="radio"
+                name={name ?? uid}
+                value={option.value}
+                checked={checked}
+                disabled={off}
+                onChange={() => pick(option.value)}
+                className={S.input}
+              />
+              <span className={S.text}>
+                <span className={S.label}>{option.label}</span>
+                {option.description && <span className={S.description}>{option.description}</span>}
+                {option.note && <span className={S.note}>{option.note}</span>}
+              </span>
+              {indicator !== 'none' && (
+                <span aria-hidden="true" data-checked={checked} className={S.sign}>
+                  {indicator === 'check' ? (
+                    <svg viewBox="0 0 12 12" fill="none" data-checked={checked} className={S.check}>
+                      <path d="M2.5 6.25 5 8.75l4.5-5.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  ) : (
+                    <span data-checked={checked} className={S.dot} />
+                  )}
+                </span>
+              )}
+            </label>
+          );
+        })}
+        {box && (
+          <span
+            aria-hidden="true"
+            className={S.mark}
+            style={{
+              width: box.w,
+              height: box.h,
+              transform: `translate(${box.x}px, ${box.y}px)`,
+              transition: `transform ${duration}ms ${curve}, width ${duration}ms ${curve}, height ${duration}ms ${curve}`,
+            }}
+          />
+        )}
+      </div>
+    </fieldset>
+  );
+}

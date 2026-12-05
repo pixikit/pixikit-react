@@ -1,0 +1,121 @@
+@layer components {
+  .pk-avatar {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  .pk-avatar__face {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    user-select: none;
+    font-weight: 500;
+    line-height: 1;
+    background-color: color-mix(in oklab, oklch(0.68 0.13 var(--pk-hue)) 24%, var(--background));
+    color: color-mix(in oklab, oklch(0.5 0.15 var(--pk-hue)) 70%, var(--foreground));
+  }
+
+  .pk-avatar__face[data-shape='circle'] {
+    border-radius: calc(infinity * 1px);
+  }
+
+  .pk-avatar__face[data-shape='rounded'] {
+    border-radius: 28%;
+  }
+
+  .pk-avatar__initials {
+    letter-spacing: 0.025em;
+  }
+
+  .pk-avatar__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-avatar__photo[data-loaded='true'] {
+    opacity: 1;
+  }
+
+  .pk-avatar__dot {
+    position: absolute;
+    right: 0;
+    box-sizing: content-box;
+    border-style: solid;
+    border-color: var(--background);
+    border-radius: calc(infinity * 1px);
+  }
+
+  .pk-avatar__dot[data-position='top'] {
+    top: 0;
+  }
+
+  .pk-avatar__dot[data-position='bottom'] {
+    bottom: 0;
+  }
+
+  .pk-avatar__dot[data-status='online'] {
+    background-color: var(--success, oklch(0.6 0.15 155));
+  }
+
+  .pk-avatar__dot[data-status='away'] {
+    background-color: var(--warning, oklch(0.72 0.16 70));
+  }
+
+  .pk-avatar__dot[data-status='busy'] {
+    background-color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-avatar__dot[data-status='offline'] {
+    background-color: var(--muted-foreground);
+  }
+
+  .pk-avatar__ping {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(infinity * 1px);
+    background-color: var(--success, oklch(0.6 0.15 155));
+    opacity: 0.6;
+    animation: pk-avatar-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .pk-avatar__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-avatar__photo {
+      transition: none;
+    }
+
+    .pk-avatar__ping {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pk-avatar-ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}

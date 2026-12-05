@@ -186,7 +186,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'An image the trail reveals: each pixel takes the colour of the image beneath it.',
-      control: { type: 'text' },
+      control: { type: 'file' },
     },
     {
       name: 'dpr',
