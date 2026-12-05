@@ -1,0 +1,18 @@
+@layer components {
+  .pk-tear-card__root {
+    position: relative;
+  }
+
+  .pk-tear-card__art {
+    position: absolute;
+    display: block;
+    overflow: visible;
+  }
+
+  .pk-tear-card__body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+}

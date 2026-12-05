@@ -1,0 +1,36 @@
+@layer components {
+  .pk-focus-frame {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: 1em;
+    row-gap: 0.5em;
+  }
+
+  .pk-focus-frame__word {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    cursor: pointer;
+    outline: none;
+    transition-property: filter, opacity, transform;
+  }
+
+  .pk-focus-frame__frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    pointer-events: none;
+    transition-property: transform, width, height, opacity;
+  }
+
+  .pk-focus-frame__mark {
+    position: absolute;
+    box-sizing: border-box;
+    border-style: solid;
+  }
+}

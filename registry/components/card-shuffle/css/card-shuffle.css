@@ -1,0 +1,28 @@
+@layer components {
+  .pk-card-shuffle__root {
+    position: relative;
+    touch-action: pan-y;
+    user-select: none;
+    perspective: 900px;
+  }
+
+  .pk-card-shuffle__card {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    outline: none;
+    transform-style: preserve-3d;
+  }
+
+  .pk-card-shuffle__tile {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pk-card-shuffle__card:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+}

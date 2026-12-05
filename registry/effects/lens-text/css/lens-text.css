@@ -1,0 +1,31 @@
+@layer components {
+  .pk-lens-text {
+    position:relative;
+    display:inline-block;
+    max-width:100%;
+    cursor:default;
+  }
+
+  .pk-lens-text__ghost {
+    display:inline-block;
+    white-space:pre;
+    text-align:center;
+    color:transparent;
+  }
+
+  .pk-lens-text__line {
+    display:block;
+  }
+
+  .pk-lens-text__probe {
+    display:inline-block;
+    width:0;
+    height:0;
+  }
+
+  .pk-lens-text__canvas {
+    position:absolute;
+    pointer-events:none;
+    max-width:none;
+  }
+}

@@ -1,0 +1,95 @@
+@layer components {
+  .pk-fluid-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-style: solid;
+    font-family: inherit;
+    font-weight: 400;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition: border-color 300ms, opacity 300ms, transform 300ms;
+  }
+
+  .pk-fluid-button[data-full='true'] {
+    display: flex;
+    width: 100%;
+  }
+
+  .pk-fluid-button[data-variant='outline'] {
+    border-color: var(--fb-outline);
+  }
+
+  .pk-fluid-button[data-variant='outline']:hover,
+  .pk-fluid-button[data-variant='outline']:focus-visible {
+    border-color: var(--fb-outline-hover);
+  }
+
+  .pk-fluid-button:focus-visible {
+    box-shadow: 0 0 0 2px var(--background, #fff), 0 0 0 4px var(--ring, currentColor);
+  }
+
+  .pk-fluid-button:active {
+    transform: scale(0.97);
+  }
+
+  .pk-fluid-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .pk-fluid-button__stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition-property: transform;
+    transition-timing-function: ease-out;
+  }
+
+  .pk-fluid-button__blob {
+    position: absolute;
+    border-radius: 9999px;
+    will-change: transform;
+    transition-property: transform;
+    transition-timing-function: ease-in-out;
+  }
+
+  .pk-fluid-button__cover {
+    position: absolute;
+    pointer-events: none;
+    transition-property: opacity, transform, filter;
+    transition-timing-function: ease-out;
+  }
+
+  .pk-fluid-button__sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(105% 135% at 65% 50%, transparent 27%, rgba(217, 217, 217, 0.3));
+  }
+
+  .pk-fluid-button__label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-fluid-button,
+    .pk-fluid-button__stage,
+    .pk-fluid-button__blob,
+    .pk-fluid-button__cover {
+      transition: none;
+    }
+  }
+}

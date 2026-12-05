@@ -1,0 +1,204 @@
+@layer components {
+  .pk-unfold-nav {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+  }
+
+  .pk-unfold-nav__nav {
+    position: absolute;
+    inset: 0 0 auto;
+    overflow: hidden;
+    border-radius: 18px;
+  }
+
+  .pk-unfold-nav__bar {
+    position: relative;
+    display: flex;
+    height: 60px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+
+  .pk-unfold-nav__toggle {
+    display: flex;
+    height: 44px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-unfold-nav__toggle:focus-visible,
+  .pk-unfold-nav__logo:focus-visible,
+  .pk-unfold-nav__cta:focus-visible,
+  .pk-unfold-nav__link:focus-visible {
+    box-shadow: 0 0 0 2px currentColor;
+  }
+
+  .pk-unfold-nav__burger {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 12px;
+  }
+
+  .pk-unfold-nav__line {
+    position: absolute;
+    left: 2px;
+    width: 14px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      top 0.3s,
+      rotate 0.3s;
+  }
+
+  .pk-unfold-nav__roll {
+    position: relative;
+    display: block;
+    height: 20px;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .pk-unfold-nav__word {
+    display: block;
+    height: 20px;
+    line-height: 20px;
+    transition: translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .pk-unfold-nav__logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    translate: -50% -50%;
+    text-decoration: none;
+    outline: none;
+  }
+
+  .pk-unfold-nav__logo > img {
+    width: auto;
+    height: 24px;
+  }
+
+  .pk-unfold-nav__cta {
+    display: inline-flex;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+    transition: filter 0.15s;
+  }
+
+  .pk-unfold-nav__cta:hover {
+    filter: brightness(0.95);
+  }
+
+  .pk-unfold-nav__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 8px 8px;
+  }
+
+  .pk-unfold-nav__cards {
+    display: flex;
+    gap: 8px;
+  }
+
+  .pk-unfold-nav__card {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .pk-unfold-nav__title {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .pk-unfold-nav__text {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 19px;
+    opacity: 0.6;
+  }
+
+  .pk-unfold-nav__links {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pk-unfold-nav__link {
+    display: inline-flex;
+    height: 26px;
+    align-items: center;
+    gap: 6px;
+    padding: 0 6px 0 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-unfold-nav__arrow {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 14px;
+    overflow: hidden;
+  }
+
+  .pk-unfold-nav__arrow > svg {
+    position: absolute;
+    inset: 0;
+    width: 14px;
+    height: 14px;
+    transition: translate 0.3s;
+  }
+
+  .pk-unfold-nav__arrow > svg:last-child {
+    translate: -100% 100%;
+  }
+
+  .pk-unfold-nav__link:hover .pk-unfold-nav__arrow > svg:first-child {
+    translate: 100% -100%;
+  }
+
+  .pk-unfold-nav__link:hover .pk-unfold-nav__arrow > svg:last-child {
+    translate: 0 0;
+  }
+}

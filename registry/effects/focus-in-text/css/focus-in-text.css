@@ -1,0 +1,28 @@
+@layer components {
+  .pk-focus-in-text {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+
+  .pk-focus-in-text__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .pk-focus-in-text__word {
+    display: inline-block;
+    white-space: pre;
+    transition: filter 0.3s ease-out, opacity 0.3s ease-out;
+  }
+
+  .pk-focus-in-text__piece {
+    display: inline-block;
+    opacity: 0;
+    will-change: transform, filter, opacity;
+  }
+}

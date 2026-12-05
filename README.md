@@ -43,6 +43,108 @@ Each kind folder's README says what goes in it and where it installs.
 | [Dot Matrix](https://pixikit.com/r/dot-matrix.json) | Text on a board of dots in a 5x7 font, the lit ones glowing and twinkling, whose numbers count up into view. | `dot-matrix` |
 | [Marching Border](https://pixikit.com/r/marching-border.json) | A wrapper with a moving dashed border and corner marks, for a drop zone or a placeholder. | `marching-border` |
 | [Scanline](https://pixikit.com/r/scanline.json) | A wrapper that sweeps a glowing band of light across its children, for a terminal, a screenshot or a card. | `scanline` |
+| [Live Cursors](https://pixikit.com/r/live-cursors.json) | Named pointers of other people drifting over a section, the way a shared canvas shows who else is there. | `live-cursors` |
+| [Silk Flow](https://pixikit.com/r/silk-flow.json) | Flowing silk with glossy folds that sway across the area, follow the pointer with their light and ripple on click. | `silk-flow` |
+| [Molten Chrome](https://pixikit.com/r/molten-chrome.json) | Molten chrome that swirls and folds like mirrored metal, leaves a wake behind the pointer and ripples on click. | `molten-chrome` |
+| [Pearl Sheen](https://pixikit.com/r/pearl-sheen.json) | An iridescent surface of silky, colour-shifting folds that drift toward the pointer, stir like liquid and swirl on click. | `pearl-sheen` |
+| [Plasma Field](https://pixikit.com/r/plasma-field.json) | Veils of plasma light that twist and fold like satin, turn toward the pointer and brighten near it. | `plasma-field` |
+| [Grain Gradient](https://pixikit.com/r/grain-gradient.json) | A grainy gradient that bends into slow waves: drag the colours around like paint with the pointer and twist them with a click. | `grain-gradient` |
+| [Hue Ribbons](https://pixikit.com/r/hue-ribbons.json) | Soft ribbons of colour that bend and warp across the area and lean toward the pointer. | `hue-ribbons` |
+| [Night Drape](https://pixikit.com/r/night-drape.json) | A dark veil of folded light that drifts and changes shape, and swirls, morphs and lights up around the pointer. | `night-drape` |
+| [Shutter Glow](https://pixikit.com/r/shutter-glow.json) | Slatted blinds of coloured light with a soft light that follows the pointer; the slats sway, turn toward it and ripple on click. | `shutter-glow` |
+| [Heat Haze](https://pixikit.com/r/heat-haze.json) | Glowing arcs of heat that travel out from a source, heat up near the pointer and pulse when clicked. | `heat-haze` |
+| [Orb Glow](https://pixikit.com/r/orb-glow.json) | A glowing ring of swirling colour with a light orbiting it, which reaches toward the pointer, turns while hovered and pulses on click. | `orb-glow` |
+| [Galaxy Field](https://pixikit.com/r/galaxy-field.json) | A starfield you fly through: layered stars with glow, cross flares and twinkle that part around the pointer and jump to warp speed on click. | `galaxy-field` |
+| [Sun Shafts](https://pixikit.com/r/sun-shafts.json) | Shafts of light fanning out from an edge or corner, with haze, a glow at the source, a cursor that turns the beam and casts a shadow, and a pulse of light on click. | `sun-shafts` |
+| [Edge Shafts](https://pixikit.com/r/edge-shafts.json) | Two layers of light fanning in from a corner or side, a warm one and a cool one, that shimmer, lean toward the cursor and brighten under it. | `edge-shafts` |
+| [Lightning Bolt](https://pixikit.com/r/lightning-bolt.json) | Crawling bolts of lightning with glowing fog, branches and flicker that bend toward the cursor and strike where you click. | `lightning-bolt` |
+| [Paint Swirl](https://pixikit.com/r/paint-swirl.json) | Two paints swirled into each other around a center, with glossy highlights, chunky pixels and an optional CRT finish; the cursor stirs it and a click spins a whirlpool. | `paint-swirl` |
+| [Pulse Mesh](https://pixikit.com/r/pulse-mesh.json) | A fine grid that ripples: waves bend the lines and light their crests, on their own, behind the cursor and from every click. | `pulse-mesh` |
+| [Tube Warp](https://pixikit.com/r/tube-warp.json) | A chunky plasma shown on an old tube: posterized blocks, scanlines, a phosphor mask, bloom and curved glass. The cursor twists the picture like a magnet and a click flips the channel. | `tube-warp` |
+| [Dither Waves](https://pixikit.com/r/dither-waves.json) | Slow folding waves drawn in a few dithered shades, like an old one bit screen. The cursor erases, reveals or bends them and a click sends a ring through. | `dither-waves` |
+| [Contour Drift](https://pixikit.com/r/contour-drift.json) | Fine parallel lines that bend into slow silk-like waves, with a band of light drifting through them. The lines open up around the cursor and a click rolls a wave through. | `contour-drift` |
+| [Topo Lines](https://pixikit.com/r/topo-lines.json) | A flight over a map made of glowing contour lines: mountains rise out of a dark plain and fade into fog. The land lifts under the cursor and a click rolls a ring of light across it. | `topo-lines` |
+| [Ion Ribbon](https://pixikit.com/r/ion-ribbon.json) | Two ribbons of glowing plasma that twist around each other and travel across the area, with white-hot cores and soft light spilling around them. They swell and brighten near the cursor. | `ion-ribbon` |
+| [Letter Cascade](https://pixikit.com/r/letter-cascade.json) | Text split into characters, words or lines that reveal one after another, with seven effects, loops and hover reactions. | `letter-cascade` |
+| [Focus In Text](https://pixikit.com/r/focus-in-text.json) | Words or letters come into focus one after another, with five effects, loops and a hover focus. | `focus-in-text` |
+| [Typed Line](https://pixikit.com/r/typed-line.json) | Sentences type themselves out, pause, clear and move on, with typos, type effects and a gliding cursor. | `typed-line` |
+| [Sheen Text](https://pixikit.com/r/sheen-text.json) | A band of light sweeps across text, on a loop, on hover or when it scrolls into view. | `sheen-text` |
+| [Scramble Decode](https://pixikit.com/r/scramble-decode.json) | Text that decodes from scrambled glyphs into the real letters, on hover, in view or on click, all at once or near the cursor. | `scramble-decode` |
+| [Scramble Hover](https://pixikit.com/r/scramble-hover.json) | Letters near the pointer scramble, lift, blur or swell, with a click wave and a decoding intro. | `scramble-hover` |
+| [Static Text](https://pixikit.com/r/static-text.json) | Text drawn on a canvas in thin strips that shake apart: harder on hover, in bursts on click or on a timer, with a static intro and a colour split. | `static-text` |
+| [Signal Glitch](https://pixikit.com/r/signal-glitch.json) | Text that tears into shifted slices, split colours, a scanning band or swapped glyphs, all the time, on hover or on click. | `signal-glitch` |
+| [Ring Text](https://pixikit.com/r/ring-text.json) | Text set around a ring that spins, speeds up or slows on hover, tilts toward the pointer and can be flung. | `ring-text` |
+| [Arc Marquee](https://pixikit.com/r/arc-marquee.json) | Text that loops along an arc, a wave, a line or a ring, and can be dragged, flung and sped up by scrolling. | `arc-marquee` |
+| [Focus Frame](https://pixikit.com/r/focus-frame.json) | A focus frame moves from word to word while the other words stay blurred, as brackets, a box, an underline or a highlight. | `focus-frame` |
+| [Pressure Type](https://pixikit.com/r/pressure-type.json) | Letters swell in width and weight as the pointer comes close, on a variable font, with idle motion and a click ripple. | `pressure-type` |
+| [Proximity Type](https://pixikit.com/r/proximity-type.json) | Letters shift their font variation settings, colour and size by their distance from the cursor, with an idle wave. | `proximity-type` |
+| [Scroll Reveal Text](https://pixikit.com/r/scroll-reveal-text.json) | Text that reveals piece by piece with the scroll: words, characters or lines brighten, sharpen and settle into place while the whole block levels out. Tie it to the scroll position or play it once on entry, with fade, rise, flip and scale effects and an optional highlight colour. | `scroll-reveal-text` |
+| [Rise On Scroll](https://pixikit.com/r/rise-on-scroll.json) | A big heading that assembles with the scroll: letters or words float up stretched out of a slot, roll in on a drum, gather from scattered spots, pull into focus or swell in on a wave, staggered in any order and tied to the scroll position. | `rise-on-scroll` |
+| [Scroll Velocity Text](https://pixikit.com/r/scroll-velocity-text.json) | Rows of repeated text that drift in alternating directions and react to the scroll: they speed up, flip direction, lean and stretch with it. Rows can be grabbed and thrown, paused on hover, outlined on alternate rows and faded at the edges. | `scroll-velocity-text` |
+| [Cursor Text Trail](https://pixikit.com/r/cursor-text-trail.json) | A trail of text or emoji behind the pointer: copies stamped along its path, a chain that follows like a snake, or the letters laid along the path as a ribbon. Copies turn to face the movement, shrink and fade toward the end and pull back in when the pointer stops. | `cursor-text-trail` |
+| [Echo Stack](https://pixikit.com/r/echo-stack.json) | A heading with a trail of ghost copies: the echoes settle in on entrance, lag behind as the text leans toward the pointer, drift on their own or stretch with the scroll, and burst out from a click. | `echo-stack` |
+| [Outline Draw](https://pixikit.com/r/outline-draw.json) | A heading drawn on as outlines: each letter traces itself, then the fill wipes or fades in. Solid, dashed or dotted strokes, marching dashes, a soft shadow, redraw on hover and a loop. | `outline-draw` |
+| [Media Heading](https://pixikit.com/r/media-heading.json) | A heading whose letters are windows onto an image or looping video. The media drifts and slides under the letters with the pointer, and the heading arrives by rising, scaling, focusing, wiping or fading in, with an optional spotlight, outline and duotone tint. | `media-heading` |
+| [Origami Text](https://pixikit.com/r/origami-text.json) | Text that unfolds into place like creased paper: every character, word or line is a panel that swings open in 3D, as paper, blinds or a flipped card, with crease shading, a loop and panels that fold away under the pointer. | `origami-text` |
+| [Extrude Text](https://pixikit.com/r/extrude-text.json) | Extruded 3D type: a stack of layers behind a crisp face that tilts toward the pointer, orbits on its own when idle, grows out on mount and presses into the page on hover. | `extrude-text` |
+| [Lens Text](https://pixikit.com/r/lens-text.json) | A headline seen through moving glass, drawn with WebGL: it undulates gently at rest, bulges, pinches or swirls under a lens that follows the pointer, splits into colour fringes and sends a shockwave through the letters on click. | `lens-text` |
+| [Particle Field](https://pixikit.com/r/particle-field.json) | A slowly turning cloud of particles in depth that twinkles, shifts with the pointer and ripples with light on a click. | `particle-field` |
+| [Thread Lines](https://pixikit.com/r/thread-lines.json) | A bundle of fine threads that peels apart into a waving sheet of light, folding where the threads cross. | `thread-lines` |
+| [Wave Lines](https://pixikit.com/r/wave-lines.json) | A field of fine lines that sway on slow noise waves; the pointer drags them like fabric and a click parts them in a ripple. | `wave-lines` |
+| [Square Grid](https://pixikit.com/r/square-grid.json) | A drifting grid of cells that light up under the pointer, leave a fading trail and send a ring of light out from a click. | `square-grid` |
+| [Char Static](https://pixikit.com/r/char-static.json) | A wall of dim monospace letters that scramble, glitch in coloured runs, light up near the pointer and tear on a click. | `char-static` |
+| [Drift Strands](https://pixikit.com/r/drift-strands.json) | Three bundles of glowing lines that sweep across the section on slow waves, bend around the pointer and curl when clicked. | `drift-strands` |
+| [Dot Repel](https://pixikit.com/r/dot-repel.json) | A springy dot grid the pointer lights up, flicks and drags through like jelly, with a shockwave on click. | `dot-repel` |
+| [Pixel Flurry](https://pixikit.com/r/pixel-flurry.json) | Pixel-art snow that falls in depth with wind and sway, sparkles, parts around the pointer and can pile up along the bottom. | `pixel-flurry` |
+| [Strand Web](https://pixikit.com/r/strand-web.json) | Glowing threads that weave across the section and converge at a pinch; the strand under the pointer lights up and a click sends light along them. | `strand-web` |
+| [Blob Merge](https://pixikit.com/r/blob-merge.json) | Gooey blobs that drift, merge and split; one follows the pointer and pushes the rest, and a click splashes them apart. | `blob-merge` |
+| [Lift Field](https://pixikit.com/r/lift-field.json) | A field of particles that gather into a rippling ring around the pointer, trail behind it, and blast outward on a click. | `lift-field` |
+| [Sliding Grid](https://pixikit.com/r/sliding-grid.json) | A slanted wall of tiles whose rows drift past each other, slide with the pointer and come back to full colour under a spotlight. | `sliding-grid` |
+| [Tile Relief](https://pixikit.com/r/tile-relief.json) | A rolling field of glossy squares in perspective that ripples under two drifting coloured lights and dips under the cursor. | `tile-relief` |
+| [Prism Tiles](https://pixikit.com/r/prism-tiles.json) | A mosaic of etched metal tiles that splits a drifting light into swirling bands, sparkles, and tilts toward the cursor. | `prism-tiles` |
+| [Fine Louvers](https://pixikit.com/r/fine-louvers.json) | A field of small pill slats that rolls like a sea towards a horizon, catches light on its crests and swells where the cursor stirs it. | `fine-louvers` |
+| [Wave Slices](https://pixikit.com/r/wave-slices.json) | Waves of coloured light sliced into upright bars, with depth of field that follows the cursor and white heat where the waves overlap. | `wave-slices` |
+| [Symbol Swell](https://pixikit.com/r/symbol-swell.json) | A field of tiny triangles, circles and squares that follows slow wave bands, lights up where the cursor splashes and can carve text out of itself. | `symbol-swell` |
+| [Motif Tide](https://pixikit.com/r/motif-tide.json) | A draped, rolling surface printed in one colour with dots, squares, plus signs, contour lines or characters that grow where the light hits. | `motif-tide` |
+| [Dune Sea](https://pixikit.com/r/dune-sea.json) | Soft gradient waves rolling in from a hazy horizon, with light that follows the cursor and a swell wherever you click. | `dune-sea` |
+| [ASCII Horizon](https://pixikit.com/r/ascii-horizon.json) | A drifting gradient of light drawn in characters, where brighter light picks denser characters and the cursor scrambles them. | `ascii-horizon` |
+| [Current Lines](https://pixikit.com/r/current-lines.json) | Thin glowing lines traced through a churning fluid, mostly hidden until the cursor reveals them and curls them around itself. | `current-lines` |
+| [Spectral Strands](https://pixikit.com/r/spectral-strands.json) | Ribbons of fine glowing fibres twisting and folding in depth, with soft focus and drifting dust; the cursor pulls them into focus. | `spectral-strands` |
+| [Coil Lines](https://pixikit.com/r/coil-lines.json) | A spiral tunnel of thin glowing lines winding into the centre, leaning toward the cursor and flashing on click. | `coil-lines` |
+| [Halo Rings](https://pixikit.com/r/halo-rings.json) | Concentric glowing rings that pulse one by one, taper into side arcs, swell on hover and send out a bright burst on click. | `halo-rings` |
+| [Streak Rain](https://pixikit.com/r/streak-rain.json) | Streaks of light falling down a tunnel, each with a bright tip and a fading tail, bending around the cursor like a lens. | `streak-rain` |
+| [Scan Beam](https://pixikit.com/r/scan-beam.json) | Stacked wavy lines swept by a travelling scan that lights them one after another, leaving an afterglow behind it. | `scan-beam` |
+| [Watching Eye](https://pixikit.com/r/watching-eye.json) | A burning eye made of flame, with a bright iris ring and a dark slit pupil that follows the cursor. | `watching-eye` |
+| [Chrome Bead](https://pixikit.com/r/chrome-bead.json) | A bead of liquid becomes the cursor: it stretches into a teardrop as it moves, trails a tail, wobbles when it stops and bursts into droplets on click. | `chrome-bead` |
+| [Bracket Cursor](https://pixikit.com/r/bracket-cursor.json) | A reticle cursor whose four corner brackets spin while it roams and snap around the element it hovers, matching its shape. | `bracket-cursor` |
+| [Axis Cursor](https://pixikit.com/r/axis-cursor.json) | Two full-length hairlines cross at the pointer, read out its position at the edges and frame the targets it hovers. | `axis-cursor` |
+| [Ember Cursor](https://pixikit.com/r/ember-cursor.json) | The pointer draws a thread of light that glows, drifts and cools before it fades, with a white-hot tip and a swirl of light on click. | `ember-cursor` |
+| [Flock Cursor](https://pixikit.com/r/flock-cursor.json) | A swarm of particles eddies around the pointer, streams behind it when it rushes, pours around the buttons it hovers and bursts on click. | `flock-cursor` |
+| [Trace Grid](https://pixikit.com/r/trace-grid.json) | A grid whose cells light up around the pointer, linger and fade, with a ring of cells that runs out from each click. | `trace-grid` |
+| [Block Trail](https://pixikit.com/r/block-trail.json) | Big pixels light up under the pointer and melt away, leaving a blocky liquid trail with bevels and glow. | `block-trail` |
+| [Photo Trail](https://pixikit.com/r/photo-trail.json) | Images pop up along the pointer path one after another, then shrink and fade away. | `photo-trail` |
+| [Silk Trail](https://pixikit.com/r/silk-trail.json) | Flat silk ribbons stream behind the pointer, one per colour, and fold back into it when it stops. | `silk-trail` |
+| [Magnetic Pull](https://pixikit.com/r/magnetic-pull.json) | Wraps anything so it is pulled toward the pointer on a spring when the pointer comes close, and springs back when it leaves. | `magnetic-pull` |
+| [Enter Motion](https://pixikit.com/r/enter-motion.json) | Content that travels into place when it scrolls into view: slide, scale, blur, rotate, tilt or wipe, staggered across its children, scrubbed by the scroll or hidden again after a pause. | `enter-motion` |
+| [Soft Reveal](https://pixikit.com/r/soft-reveal.json) | Content that fades in when it scrolls into view: a plain fade, out of focus, from washed-out gray, through fine grain, through mist or block by block, with stagger, scrub, exit and auto hide. | `soft-reveal` |
+| [Pixel Swap](https://pixikit.com/r/pixel-swap.json) | Swaps two pieces of content behind a wave of pixels: they cover the card in a random, dithered, rippling or wiping order, the content changes underneath, and they clear again. | `pixel-swap` |
+| [Print Reveal](https://pixikit.com/r/print-reveal.json) | Prints an image as a halftone screen and lets the pointer swell the dots back into the real photo, with a lingering trail, a click burst and an intro that grows the dots from the centre. | `print-reveal` |
+| [Glint Hover](https://pixikit.com/r/glint-hover.json) | A glossy light streak that sweeps across any element on hover, follows the pointer, shines on a timer or sweeps on click, with an edge that catches the light. | `glint-hover` |
+| [Blur Ramp](https://pixikit.com/r/blur-ramp.json) | An edge overlay whose blur builds layer by layer toward the edge, so content melts away under a header, a tab bar or the foot of a scroll area. | `blur-ramp` |
+| [Noise Overlay](https://pixikit.com/r/noise-overlay.json) | Animated film grain laid over a section or the whole page, with optional dust, scratches, scanlines and projector flicker. | `noise-overlay` |
+| [Expand Frame](https://pixikit.com/r/expand-frame.json) | A framed image or video that opens up to full bleed as you scroll: the title lifts away, the media eases back from its zoom, and overlay content fades in once it fills the stage. | `expand-frame` |
+| [Cube Grid](https://pixikit.com/r/cube-grid.json) | A grid of 3D cubes that turn to face the pointer, spin when it sweeps past, ripple with light on a click and drift in a slow wave on their own. | `cube-grid` |
+| [Guide Lines](https://pixikit.com/r/guide-lines.json) | Thin layout lines that frame a section, with a small dot at every crossing. Two rails run down the page and horizontal rules cross them. | `guide-lines` |
+| [Fling Letters](https://pixikit.com/r/fling-letters.json) | A line of text whose letters fly off when the pointer touches them, each with its own throw and spin, then drop back into place after a pause. | `fling-letters` |
+| [Flip Letters](https://pixikit.com/r/flip-letters.json) | Text whose letters roll over in 3D when hovered, one after another, each turning up a fresh copy of itself, with an optional blur while it turns. | `flip-letters` |
+| [Tone Columns](https://pixikit.com/r/tone-columns.json) | Columns of a soft gradient that slide against each other in a mirrored wave. | `tone-columns` |
+| [Wash Bleed](https://pixikit.com/r/wash-bleed.json) | Two colors bleeding into each other like wet watercolor, with fine rippled edges that drift and warp. | `wash-bleed` |
+| [Dawn Lines](https://pixikit.com/r/dawn-lines.json) | Thin lines of light lift off a glowing horizon and fade as they climb, with fine sparks drifting between them. The column under the pointer rises faster and a click launches a volley. | `dawn-lines` |
+| [Tendril Pulse](https://pixikit.com/r/tendril-pulse.json) | A slow web of glowing tendrils: soft veins of haze wrap around large cells, and where veins meet they flare into thin hot filaments that keep shifting. | `tendril-pulse` |
+| [Pebble Grid](https://pixikit.com/r/pebble-grid.json) | A grid of soft rounded squares that swell and shrink in turn, their phase winding around a centre so the pattern keeps folding into itself. Colour layers split the rings into fringes. | `pebble-grid` |
+| [Reed Glass](https://pixikit.com/r/reed-glass.json) | An image seen through slanted fluted glass whose reeds slide slowly across it. | `reed-glass` |
+| [Pole Trails](https://pixikit.com/r/pole-trails.json) | Star trails turning around a common center: one arc per ring, in three tones of one color. | `pole-trails` |
+| [Haze Tube](https://pixikit.com/r/haze-tube.json) | A twisting tube of streaked haze, pinched in the middle, with dust drifting along it. | `haze-tube` |
 
 ### Components
 
@@ -62,6 +164,46 @@ Each kind folder's README says what goes in it and where it installs.
 | [Avatar Stack](https://pixikit.com/r/avatar-stack.json) | Overlapping round items that lift on hover with an instant tooltip, an optional copy action and a "+N" for the rest. | `avatar-stack` |
 | [Demo Cursor](https://pixikit.com/r/demo-cursor.json) | A pretend pointer that glides between targets in a scene and presses them, with the useStory timeline hook that plays a product demo once it is on screen. | `demo-cursor` |
 | [Prop Controls](https://pixikit.com/r/prop-controls.json) | A panel of hand-written controls driven by a schema: a ruler slider, colour, colour list, select, switch and text, for any demo or playground page. | `prop-controls` |
+| [Torch Card](https://pixikit.com/r/torch-card.json) | A card lit by a soft spotlight that follows the pointer, catches its edge and reaches nearby cards. | `torch-card` |
+| [Lean Card](https://pixikit.com/r/lean-card.json) | A photo card that tilts in 3D toward the cursor with glare, a shifting shadow, floating layers, a caption tag that follows the pointer and a back side it flips to on click. | `lean-card` |
+| [Pixel Bloom Card](https://pixikit.com/r/pixel-bloom-card.json) | A card whose surface fills with twinkling pixels in a wave on hover, with a cursor spotlight, a soft glow and a ripple on click. | `pixel-bloom-card` |
+| [Tear Card](https://pixikit.com/r/tear-card.json) | An image card whose edges fray and tear apart as the pointer moves, while the card drifts and tilts after it, then pulls itself back together. | `tear-card` |
+| [Mirror Card](https://pixikit.com/r/mirror-card.json) | A brushed metal ID card that mirrors a soft studio, a video or the camera, with a light band that sweeps across it as it tilts toward the cursor. | `mirror-card` |
+| [Edge Glow](https://pixikit.com/r/edge-glow.json) | A card whose border lights up with a colored mesh gradient and an outer glow in the direction of the pointer as it nears the edge. | `edge-glow` |
+| [Glass Pane](https://pixikit.com/r/glass-pane.json) | A pane of glass that bends and splits the light of whatever is behind it at its edges, with a calm center for content. | `glass-pane` |
+| [Paper Folder](https://pixikit.com/r/paper-folder.json) | A folder that teases its pages on hover and opens on click: the flap drops, the pages spread out, and each one can be dragged out, dropped back or brought up close. | `paper-folder` |
+| [Card Stack](https://pixikit.com/r/card-stack.json) | A stack of cards you can drag, flick or click through: the top card leans in 3D as it is dragged and slides to the back once it passes the threshold. | `card-stack` |
+| [Card Shuffle](https://pixikit.com/r/card-shuffle.json) | A slanted stack of cards receding into depth: on a timer, a drag or a click the front card drops away and returns at the back while the others step forward. | `card-shuffle` |
+| [Magnify Dock](https://pixikit.com/r/magnify-dock.json) | A macOS-style dock: icons swell under the pointer on a spring, hop when clicked, and carry labels, open-app dots, badges and right-click menus. | `magnify-dock` |
+| [Goo Tabs](https://pixikit.com/r/goo-tabs.json) | A pill nav whose active pill breaks into droplets that fly to the picked item and melt back into a wobbling pill. | `goo-tabs` |
+| [Capsule Nav](https://pixikit.com/r/capsule-nav.json) | A logo bubble and a bar of pill links: a circle rises through the hovered pill as its label rolls over, or one pill glides between items, and a dot marks the current page. | `capsule-nav` |
+| [Unfold Nav](https://pixikit.com/r/unfold-nav.json) | A frosted bar with a menu button, a centered logo and a call to action that springs open into cards of links, arriving one after another. | `unfold-nav` |
+| [Pop Menu](https://pixikit.com/r/pop-menu.json) | A logo bubble and a round menu button that open an overlay of big tilted pill links, popping in one after another and taking their own color on hover. | `pop-menu` |
+| [Band Menu](https://pixikit.com/r/band-menu.json) | A tall list of large links with one liquid band that glides to the row under the pointer, stretching as it moves, and scrolls a marquee of words and pictures inside it. | `band-menu` |
+| [Tick Rail](https://pixikit.com/r/tick-rail.json) | A numbered index with marker lines: entries near the pointer slide out, lengthen their line and take the accent color in a soft wave, and the picked one stays out. | `tick-rail` |
+| [Step Flow](https://pixikit.com/r/step-flow.json) | A multi-step flow in a frosted panel: a row of numbered steps with a pill that slides to the active one, content that slides or fades while the height animates, and Back and Continue buttons. | `step-flow` |
+| [Stretch Slider](https://pixikit.com/r/stretch-slider.json) | A range slider whose track thickens when active, stretches like rubber when pulled past an end and wobbles back. Icons, ticks, a handle, a value bubble and a vertical layout are options. | `stretch-slider` |
+| [Pick Wheel](https://pixikit.com/r/pick-wheel.json) | A picker whose options sit on a wheel curving around one edge: the middle one is sharp and bright, the rest tilt, blur and fade away. Scroll, drag, click or use the arrow keys. | `pick-wheel` |
+| [Arc Input](https://pixikit.com/r/arc-input.json) | A text field bent into an arch: the bar, the typed text, the caret and the submit button all follow the same curve. | `arc-input` |
+| [Carousel](https://pixikit.com/r/carousel.json) | A card carousel you can drag, fling, scroll sideways or step through with keys, with five transitions, three indicators, arrows, loop and autoplay. | `carousel` |
+| [Arc Gallery](https://pixikit.com/r/arc-gallery.json) | Image cards on an arc that you drag, scroll or step through: they ripple as they move, snap to the nearest card and open to the full image. | `arc-gallery` |
+| [Masonry](https://pixikit.com/r/masonry.json) | A masonry grid whose tiles spring into place as they scroll into view, zoom on hover, reorder by drag and open in a lightbox. | `masonry` |
+| [Tint Grid](https://pixikit.com/r/tint-grid.json) | A grid of image cards drained of color: a spotlight that trails the cursor brings the color back and lights each card's border and glow in its accent. | `tint-grid` |
+| [Expand Strips](https://pixikit.com/r/expand-strips.json) | A row of image panels: the hovered, focused or tapped one opens wide and shows its caption while the rest narrow, tilt and lose their color. | `expand-strips` |
+| [Stage Carousel](https://pixikit.com/r/stage-carousel.json) | A stack of image cards receding into depth: the front card leaves toward the viewer and the next comes forward, by arrows, dots, drag, wheel or keys. | `stage-carousel` |
+| [Pin Stack](https://pixikit.com/r/pin-stack.json) | Cards that pin and pile up as you scroll: each buried card shrinks, dims and settles under the next, with smooth wheel scrolling and optional snap. | `pin-stack` |
+| [Live List](https://pixikit.com/r/live-list.json) | A scrolling list whose rows pop, slide or fade in as they come into view, with hover and keyboard selection, edge fades and a framed panel. | `live-list` |
+| [Tilt Wall](https://pixikit.com/r/tilt-wall.json) | A tilted 3D wall of image tiles whose columns drift past each other; it leans toward the pointer and the hovered tile lifts and lights up. | `tilt-wall` |
+| [Fluid Button](https://pixikit.com/r/fluid-button.json) | A pill button whose fill is a handful of blurred colours that never stop drifting. On hover a fill pulls back to a thin moving rim, and a rim floods into a full fill. | `fluid-button` |
+| [Gradient Badge](https://pixikit.com/r/gradient-badge.json) | A small pill label filled with soft colours that keep wandering under the text. For the "New" mark beside a menu item or a list row. | `gradient-badge` |
+| [Segmented Control](https://pixikit.com/r/segmented-control.json) | A row of options with a pill that slides and resizes to the one you pick. Arrow keys move the choice. | `segmented-control` |
+| [Plus Accordion](https://pixikit.com/r/plus-accordion.json) | A list of questions that open in place. The plus at the end of each row turns into a minus while the answer grows open, and several rows can stay open. | `plus-accordion` |
+| [Icon Cell](https://pixikit.com/r/icon-cell.json) | A square cell for an icon or asset picker. Hover lights the cell, marks its four corners with dots and brings up a small tag and an add button in the corner. | `icon-cell` |
+| [Comparison Table](https://pixikit.com/r/comparison-table.json) | A plan comparison table. A header of plan names sits over grouped, rounded boxes of feature rows, each cell a tick, a cross or a short value. | `comparison-table` |
+| [Logo Grid](https://pixikit.com/r/logo-grid.json) | A grid of logos, each sitting on a soft glow of itself. On hover the logo lifts off the glow, grows and tilts toward the pointer while its name brightens. | `logo-grid` |
+| [Site Navbar](https://pixikit.com/r/site-navbar.json) | A site header: brand with a small tag, links that dim until hovered, a thin marker that slides under the current link, dropdowns that drop in on hover, two buttons, and a folding menu on narrow widths. | `site-navbar` |
+| [Coin Stack](https://pixikit.com/r/coin-stack.json) | A tilted stack of discs that cycles through your images: the discs above the active one lift to show it, then the stack settles and starts again. | `coin-stack` |
+| [Ring Orbits](https://pixikit.com/r/ring-orbits.json) | Rings of round images orbiting a centre: each ring turns on its own dashed path, the images stay upright, and outer rings can fade and blur away. | `ring-orbits` |
 
 ### Marketing blocks
 
@@ -74,6 +216,12 @@ Each kind folder's README says what goes in it and where it installs.
 | [Usage Calculator](https://pixikit.com/r/pricing-usage-calculator.json) | Sliders split into price bands on one side and a rolling total on the other, for any product priced by usage. | `pricing-usage-calculator` |
 | [Comparison Lights](https://pixikit.com/r/comparison-lights.json) | A head-to-head header with your product highlighted, and rows of yes, partly, no and unknown lights for each side. | `comparison-lights` |
 | [Card Rail](https://pixikit.com/r/features-card-rail.json) | A horizontal rail of feature cards that snaps as it scrolls, with arrow buttons and a mini screen on each card that a scanline sweeps on hover. | `features-card-rail` |
+
+### Helpers
+
+| Item | What | Name |
+| :-- | :-- | :-- |
+| [Shader Canvas](https://pixikit.com/r/shader-canvas.json) | Draws a fragment shader over a canvas with no library: resizing, pausing off screen, reduced motion and the pointer are handled. | `shader-canvas` |
 
 ## License
 

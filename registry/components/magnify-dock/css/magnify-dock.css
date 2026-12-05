@@ -1,0 +1,124 @@
+@layer components {
+  .pk-magnify-dock {
+    position: absolute;
+    z-index: 10;
+    display: flex;
+    transition:
+      translate 0.3s ease-out,
+      opacity 0.3s ease-out;
+  }
+
+  .pk-magnify-dock__item {
+    position: relative;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-magnify-dock__tile {
+    position: absolute;
+    display: grid;
+    place-items: center;
+  }
+
+  .pk-magnify-dock__tile > svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  .pk-magnify-dock__ring {
+    position: absolute;
+    inset: -2px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pk-magnify-dock__item:focus-visible .pk-magnify-dock__ring {
+    opacity: 1;
+  }
+
+  .pk-magnify-dock__label {
+    position: absolute;
+    z-index: 20;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .pk-magnify-dock__badge {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .pk-magnify-dock__dot {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .pk-magnify-dock__sep {
+    flex-shrink: 0;
+    align-self: center;
+    border-radius: 1px;
+  }
+
+  .pk-magnify-dock__menu {
+    position: absolute;
+    z-index: 30;
+    min-width: 172px;
+    padding: 5px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 16px;
+    text-align: left;
+    outline: none;
+  }
+
+  .pk-magnify-dock__row {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    text-align: left;
+    cursor: default;
+    outline: none;
+  }
+
+  .pk-magnify-dock__row:disabled {
+    opacity: 0.4;
+  }
+
+  .pk-magnify-dock__rule {
+    height: 1px;
+    margin: 5px 8px;
+  }
+
+  .pk-magnify-dock__arrow {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    rotate: 45deg;
+    pointer-events: none;
+  }
+}

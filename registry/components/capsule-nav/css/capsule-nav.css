@@ -1,0 +1,187 @@
+@layer components {
+  .pk-capsule-nav {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+  }
+
+  .pk-capsule-nav__logo {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .pk-capsule-nav__mark {
+    display: grid;
+    place-items: center;
+    transition: rotate 0.7s ease-out;
+  }
+
+  .pk-capsule-nav__mark > img,
+  .pk-capsule-nav__mark > svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pk-capsule-nav__bar {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    border-radius: 999px;
+  }
+
+  .pk-capsule-nav__track {
+    position: relative;
+  }
+
+  .pk-capsule-nav__list {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pk-capsule-nav__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-capsule-nav__link:focus-visible,
+  .pk-capsule-nav__logo:focus-within,
+  .pk-capsule-nav__toggle:focus-visible {
+    box-shadow: 0 0 0 2px currentColor;
+  }
+
+  .pk-capsule-nav__link svg,
+  .pk-capsule-nav__row svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .pk-capsule-nav__fill {
+    position: absolute;
+    left: 50%;
+    border-radius: 999px;
+    pointer-events: none;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .pk-capsule-nav__face {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition:
+      translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      color 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .pk-capsule-nav__back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .pk-capsule-nav__glide {
+    position: absolute;
+    left: 0;
+    border-radius: 999px;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .pk-capsule-nav__dot {
+    position: absolute;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .pk-capsule-nav__toggle {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-capsule-nav__line {
+    position: absolute;
+    width: 16px;
+    height: 1.5px;
+    border-radius: 999px;
+    background: currentColor;
+    transition:
+      translate 0.3s,
+      rotate 0.3s;
+  }
+
+  .pk-capsule-nav__menu {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-radius: 24px;
+    transform-origin: top;
+    transition:
+      opacity 0.2s,
+      scale 0.2s;
+  }
+
+  .pk-capsule-nav__row {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    font: inherit;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-capsule-nav__row:hover,
+  .pk-capsule-nav__row:focus-visible {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}

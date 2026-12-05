@@ -1,0 +1,22 @@
+@layer components {
+  .pk-fling-letters {
+    display:inline-block;
+    cursor:default;
+    user-select:none;
+    white-space:pre-wrap;
+    font-size:3rem;
+    font-weight:600;
+    line-height:1.25;
+    letter-spacing:-0.025em;
+  }
+
+  .pk-fling-letters__word {
+    display:inline-block;
+    white-space:nowrap;
+  }
+
+  .pk-fling-letters__letter {
+    display:inline-block;
+    will-change:transform;
+  }
+}

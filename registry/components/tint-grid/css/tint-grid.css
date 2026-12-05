@@ -1,0 +1,78 @@
+@layer components {
+  .pk-tint-grid-frame {
+    width:100%;
+  }
+
+  .pk-tint-grid {
+    position:relative;
+    display:grid;
+    width:100%;
+  }
+
+  .pk-tint-grid__card {
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:0.625rem;
+    background:linear-gradient(to bottom, var(--cg-card), var(--cg-card2));
+    padding:0.5rem;
+    color:var(--cg-fg);
+    text-decoration:none;
+    outline:none;
+  }
+
+  .pk-tint-grid__glow {
+    pointer-events:none;
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, var(--accent), transparent 62%);
+  }
+
+  .pk-tint-grid__media {
+    position:relative;
+    display:block;
+    overflow:hidden;
+  }
+
+  .pk-tint-grid__image {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .pk-tint-grid__info {
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:0.125rem;
+    padding:0 0.375rem 0.375rem;
+  }
+
+  .pk-tint-grid__title {
+    font-size:0.875rem;
+    font-weight:600;
+    line-height:1.25;
+  }
+
+  .pk-tint-grid__subtitle {
+    font-size:0.75rem;
+    line-height:1.25;
+    color:var(--cg-dim);
+  }
+
+  .pk-tint-grid__border {
+    pointer-events:none;
+    position:absolute;
+    inset:0;
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite:exclude;
+  }
+
+  .pk-tint-grid__card:focus-visible {
+    box-shadow: 0 0 0 2px var(--cg-fg);
+  }
+}

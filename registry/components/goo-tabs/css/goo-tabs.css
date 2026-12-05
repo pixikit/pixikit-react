@@ -1,0 +1,61 @@
+@layer components {
+  .pk-goo-tabs {
+    position: relative;
+    display: inline-flex;
+    border-radius: 999px;
+  }
+
+  .pk-goo-tabs__inner {
+    position: relative;
+  }
+
+  .pk-goo-tabs__goo {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .pk-goo-tabs__pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 999px;
+    will-change: transform;
+  }
+
+  .pk-goo-tabs__list {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pk-goo-tabs__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  .pk-goo-tabs__link:focus-visible {
+    box-shadow: 0 0 0 2px currentColor;
+  }
+
+  .pk-goo-tabs__link > svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+}

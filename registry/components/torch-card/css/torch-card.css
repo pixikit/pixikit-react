@@ -1,0 +1,17 @@
+@layer components {
+  .pk-torch-card__root {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .pk-torch-card__layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .pk-torch-card__body {
+    position: relative;
+  }
+}

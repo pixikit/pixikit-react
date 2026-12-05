@@ -1,0 +1,68 @@
+@layer components {
+  .pk-guide-lines {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .pk-guide-lines__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pk-guide-lines__layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .pk-guide-lines__frame {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .pk-guide-lines__vline {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border: 0 solid;
+    transform-origin: top;
+    transition-property: transform;
+    transition-timing-function: ease-out;
+  }
+
+  .pk-guide-lines__hline {
+    position: absolute;
+    border: 0 solid;
+    transform-origin: left;
+    transition-property: transform;
+    transition-timing-function: ease-out;
+  }
+
+  .pk-guide-lines__dot {
+    position: absolute;
+    transition-property: transform, opacity;
+    transition-timing-function: ease-out;
+  }
+
+  .pk-guide-lines__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-inline: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-guide-lines__vline,
+    .pk-guide-lines__hline,
+    .pk-guide-lines__dot {
+      transition: none;
+    }
+  }
+}

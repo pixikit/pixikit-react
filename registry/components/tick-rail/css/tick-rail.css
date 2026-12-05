@@ -1,0 +1,54 @@
+@layer components {
+  .pk-tick-rail {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pk-tick-rail__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .pk-tick-rail__marker {
+    display: block;
+    height: 1px;
+    flex-shrink: 0;
+    transform-origin: left;
+  }
+
+  .pk-tick-rail__tick {
+    position: absolute;
+    left: 0;
+    height: 1px;
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  .pk-tick-rail__item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-tick-rail__item:focus-visible {
+    text-decoration: underline;
+  }
+
+  .pk-tick-rail__index {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+  }
+}

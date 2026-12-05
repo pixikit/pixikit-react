@@ -1,0 +1,89 @@
+@layer components {
+  .pk-expand-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    background: #120f17;
+    color: #fff;
+    scrollbar-width: none;
+  }
+
+  .pk-expand-frame__track {
+    position: relative;
+    width: 100%;
+  }
+
+  .pk-expand-frame__stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    width: 100%;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .pk-expand-frame__frame {
+    position: relative;
+    overflow: hidden;
+    will-change: width, height;
+  }
+
+  .pk-expand-frame__media {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+  }
+
+  .pk-expand-frame__scrim {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: #000;
+  }
+
+  .pk-expand-frame__title {
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    margin: 0;
+    padding-inline: 1.5rem;
+    text-align: center;
+    font-size: clamp(1.75rem, 7.5cqw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.45);
+  }
+
+  .pk-expand-frame__hint {
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 0;
+    bottom: 1.25rem;
+    margin: 0;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  .pk-expand-frame__content {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding-inline: 2rem;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+}

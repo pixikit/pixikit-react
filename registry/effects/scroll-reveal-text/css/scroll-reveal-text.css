@@ -1,0 +1,39 @@
+@layer components {
+  .pk-scroll-reveal-text {
+    margin:0;
+    display:block;
+    transform-origin:0% 50%;
+    font-size:clamp(1.6rem, 4vw, 3rem);
+    font-weight:600;
+    line-height:1.5;
+  }
+
+  .pk-scroll-reveal-text__label {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+  }
+
+  .pk-scroll-reveal-text__text {
+    display:block;
+  }
+
+  .pk-scroll-reveal-text__word {
+    display:inline-block;
+    white-space:nowrap;
+  }
+
+  .pk-scroll-reveal-text__clip {
+    display:inline-block;
+    overflow:hidden;
+    vertical-align:bottom;
+  }
+
+  .pk-scroll-reveal-text__piece {
+    display:inline-block;
+    will-change:opacity, filter, transform;
+  }
+}

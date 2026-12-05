@@ -1,0 +1,22 @@
+@layer components {
+  .pk-sheen-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  .pk-sheen-text__text,
+  .pk-sheen-text__glow {
+    display: inline-block;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .pk-sheen-text__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    filter: blur(6px);
+  }
+}

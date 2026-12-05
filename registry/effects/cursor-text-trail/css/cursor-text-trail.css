@@ -1,0 +1,25 @@
+@layer components {
+  .pk-cursor-text-trail {
+    position:relative;
+    display:block;
+    min-height:15rem;
+    width:100%;
+    overflow:hidden;
+  }
+
+  .pk-cursor-text-trail__layer {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    user-select:none;
+  }
+
+  .pk-cursor-text-trail__copy {
+    position:absolute;
+    left:0;
+    top:0;
+    white-space:nowrap;
+    opacity:0;
+    will-change:transform;
+  }
+}

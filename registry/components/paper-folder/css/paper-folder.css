@@ -1,0 +1,31 @@
+@layer components {
+  .pk-paper-folder__root {
+    position: relative;
+    user-select: none;
+  }
+
+  .pk-paper-folder__stage {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform-origin: center bottom;
+  }
+
+  .pk-paper-folder__piece {
+    position: absolute;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-paper-folder__page {
+    position: absolute;
+    left: 50%;
+    overflow: hidden;
+    outline: none;
+  }
+
+  .pk-paper-folder__piece:focus-visible,
+  .pk-paper-folder__page:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+}

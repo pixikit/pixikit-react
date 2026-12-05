@@ -1,0 +1,25 @@
+@layer components {
+  .pk-wash-bleed {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+  }
+
+  .pk-wash-bleed-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .pk-wash-bleed-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+}

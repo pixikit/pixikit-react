@@ -1,0 +1,36 @@
+@layer components {
+  .pk-letter-cascade {
+    display: block;
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .pk-letter-cascade__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .pk-letter-cascade__word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .pk-letter-cascade__clip {
+    display: inline-block;
+    overflow: hidden;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+    vertical-align: bottom;
+  }
+
+  .pk-letter-cascade__piece {
+    display: inline-block;
+    opacity: 0;
+    will-change: transform;
+  }
+}

@@ -1,0 +1,17 @@
+@layer components {
+  .pk-arc-marquee {
+    display: block;
+    width: 100%;
+    user-select: none;
+  }
+
+  .pk-arc-marquee__svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .pk-arc-marquee__text {
+    white-space: pre;
+  }
+}

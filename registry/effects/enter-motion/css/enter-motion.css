@@ -1,0 +1,5 @@
+@layer components {
+  .pk-enter-motion {
+    display: block;
+  }
+}

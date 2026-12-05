@@ -1,0 +1,32 @@
+@layer components {
+  .pk-signal-glitch {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .pk-signal-glitch__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .pk-signal-glitch__base {
+    position: relative;
+    display: block;
+  }
+
+  .pk-signal-glitch__layer {
+    position: absolute;
+    inset: 0;
+    display: block;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

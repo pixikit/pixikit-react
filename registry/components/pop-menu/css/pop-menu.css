@@ -1,0 +1,122 @@
+@layer components {
+  .pk-pop-menu {
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+  }
+
+  .pk-pop-menu__bar {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px;
+  }
+
+  .pk-pop-menu__bubble {
+    display: flex;
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+    pointer-events: auto;
+  }
+
+  .pk-pop-menu__bubble > img {
+    width: auto;
+    height: 24px;
+  }
+
+  .pk-pop-menu__toggle {
+    position: relative;
+    width: 56px;
+    border: 0;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-pop-menu__toggle:focus-visible,
+  .pk-pop-menu__pill:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .pk-pop-menu__line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 26px;
+    height: 2px;
+    margin: -1px 0 0 -13px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      translate 0.3s ease-out,
+      rotate 0.3s ease-out;
+  }
+
+  .pk-pop-menu__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0 16px;
+  }
+
+  .pk-pop-menu__list {
+    display: flex;
+    width: 100%;
+    max-width: 1600px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    row-gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pk-pop-menu__cell {
+    display: flex;
+    width: 33.3333%;
+    justify-content: center;
+  }
+
+  @media (max-width: 640px) {
+    .pk-pop-menu__cell {
+      width: 50%;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .pk-pop-menu__cell {
+      width: 100%;
+    }
+  }
+
+  .pk-pop-menu__pill {
+    display: flex;
+    width: calc(100% + 20px);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+    will-change: transform;
+  }
+
+  .pk-pop-menu__label {
+    display: block;
+    will-change: transform;
+  }
+}

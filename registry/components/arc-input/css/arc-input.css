@@ -1,0 +1,33 @@
+@layer components {
+  .pk-arc-input {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: middle;
+  }
+
+  .pk-arc-input__svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .pk-arc-input__input,
+  .pk-arc-input__button {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    opacity: 0;
+    appearance: none;
+  }
+
+  .pk-arc-input__input {
+    cursor: text;
+    outline: none;
+  }
+
+  .pk-arc-input__button {
+    cursor: pointer;
+  }
+}

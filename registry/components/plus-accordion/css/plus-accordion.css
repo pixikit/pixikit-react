@@ -1,0 +1,102 @@
+@layer components {
+  .pk-plus-accordion {
+    display: block;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .pk-plus-accordion__row {
+    border: 0 solid;
+  }
+
+  .pk-plus-accordion__row[data-divided='true'] {
+    border-bottom-width: 1px;
+  }
+
+  .pk-plus-accordion__heading {
+    margin: 0;
+    font: inherit;
+  }
+
+  .pk-plus-accordion__trigger {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    line-height: 1.25;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-plus-accordion__trigger[data-side='left'] {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  .pk-plus-accordion__trigger:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring, currentColor);
+  }
+
+  .pk-plus-accordion__title {
+    min-width: 0;
+    transition: opacity 200ms;
+  }
+
+  .pk-plus-accordion__trigger:hover .pk-plus-accordion__title {
+    opacity: var(--pk-pa-hover);
+  }
+
+  .pk-plus-accordion__icon {
+    position: relative;
+    flex-shrink: 0;
+    transition-property: transform;
+    transition-timing-function: ease-out;
+  }
+
+  .pk-plus-accordion__bar {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    border-radius: 9999px;
+    background-color: currentColor;
+    transform: translateY(-50%);
+    transition-property: transform, opacity;
+    transition-timing-function: ease-out;
+  }
+
+  .pk-plus-accordion__panel {
+    display: grid;
+    transition-property: grid-template-rows;
+    transition-timing-function: ease-out;
+  }
+
+  .pk-plus-accordion__clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .pk-plus-accordion__answer {
+    margin: 0;
+    line-height: 1.625;
+    transition-property: opacity;
+    transition-timing-function: ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-plus-accordion__title,
+    .pk-plus-accordion__icon,
+    .pk-plus-accordion__bar,
+    .pk-plus-accordion__panel,
+    .pk-plus-accordion__answer {
+      transition: none;
+    }
+  }
+}

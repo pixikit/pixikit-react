@@ -1,0 +1,51 @@
+@layer components {
+  .pk-typed-line {
+    position: relative;
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  .pk-typed-line__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .pk-typed-line__word,
+  .pk-typed-line__char {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .pk-typed-line__picked {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .pk-typed-line__anchor {
+    display: inline-block;
+    width: 0;
+    height: 1em;
+    vertical-align: baseline;
+  }
+
+  .pk-typed-line__cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: inline-block;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 0.2s;
+  }
+
+  .pk-typed-line__shape {
+    position: absolute;
+    left: 0.08em;
+    display: block;
+  }
+}

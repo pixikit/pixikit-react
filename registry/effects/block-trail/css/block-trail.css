@@ -1,0 +1,9 @@
+@layer components {
+  .pk-block-trail {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,23 @@
+@layer components {
+  .pk-proximity-type {
+    display: inline;
+  }
+
+  .pk-proximity-type__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .pk-proximity-type__word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .pk-proximity-type__letter {
+    display: inline-block;
+  }
+}

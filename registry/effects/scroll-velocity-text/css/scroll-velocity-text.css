@@ -1,0 +1,33 @@
+@layer components {
+  .pk-scroll-velocity-text {
+    display:block;
+    width:100%;
+    min-width:0;
+    overflow:hidden;
+    font-size:clamp(2rem, 6vw, 5rem);
+    font-weight:700;
+    line-height:1;
+    letter-spacing:-0.02em;
+  }
+
+  .pk-scroll-velocity-text__row {
+    position:relative;
+    user-select:none;
+    overflow:hidden;
+  }
+
+  .pk-scroll-velocity-text__track {
+    display:flex;
+    width:max-content;
+    white-space:nowrap;
+    will-change:transform;
+  }
+
+  .pk-scroll-velocity-text__copy {
+    flex-shrink:0;
+  }
+
+  .pk-scroll-velocity-text__sep {
+    display:inline-block;
+  }
+}

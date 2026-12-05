@@ -1,0 +1,17 @@
+@layer components {
+  .pk-print-reveal {
+    position: relative;
+    display: block;
+    min-height: 15rem;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .pk-print-reveal__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

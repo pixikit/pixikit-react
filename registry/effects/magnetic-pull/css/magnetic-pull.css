@@ -1,0 +1,10 @@
+@layer components {
+  .pk-magnetic-pull {
+    position: relative;
+    display: inline-block;
+  }
+
+  .pk-magnetic-pull__inner {
+    will-change: transform;
+  }
+}

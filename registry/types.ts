@@ -18,6 +18,10 @@ export type Control = {
   type: 'text' | 'list' | 'select' | 'color' | 'colors' | 'slider' | 'switch' | 'file';
   /** For `select`. */
   options?: (string | number)[];
+  /** For `select`: what an option is called in the panel, by its value. Default: the value in words. */
+  labels?: Record<string, string>;
+  /** For a `select` that picks a preset: the other props each option sets. */
+  presets?: Record<string, Record<string, unknown>>;
   /** For `slider`. */
   min?: number;
   max?: number;
