@@ -1,0 +1,600 @@
+@layer components {
+  .pk-contact-reach-form {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+    color: var(--foreground);
+  }
+
+  .pk-contact-reach-form__inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 3.5rem 1rem;
+  }
+
+  .pk-contact-reach-form__grid {
+    display: grid;
+    align-items: start;
+    gap: 2.5rem;
+  }
+
+  .pk-contact-reach-form__pitch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 0;
+  }
+
+  .pk-contact-reach-form__dots {
+    position: absolute;
+    inset: -1.5rem;
+    pointer-events: none;
+    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 22%, transparent) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+    mask-image: radial-gradient(ellipse 80% 70% at 0% 0%, black, transparent);
+  }
+
+  .pk-contact-reach-form__copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .pk-contact-reach-form__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: calc(infinity * 1px);
+    background-color: color-mix(in oklab, var(--primary) 8%, transparent);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    color: var(--primary);
+  }
+
+  .pk-contact-reach-form__title {
+    margin: 0;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .pk-contact-reach-form__lead {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+
+  .pk-contact-reach-form__routes {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pk-contact-reach-form__route {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--card);
+    cursor: pointer;
+    transition-property: background-color, border-color;
+    transition-duration: 200ms;
+  }
+
+  .pk-contact-reach-form__route:hover,
+  .pk-contact-reach-form__route:has(:focus-visible) {
+    border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+    background-color: color-mix(in oklab, var(--primary) 6%, var(--card));
+  }
+
+  .pk-contact-reach-form__ico {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    border-radius: 0.5rem;
+    background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+    color: var(--primary);
+  }
+
+  .pk-contact-reach-form__ico > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .pk-contact-reach-form__body {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .pk-contact-reach-form__rtitle {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+  }
+
+  .pk-contact-reach-form__rtext {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-contact-reach-form__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: fit-content;
+    margin-top: 0.25rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--primary);
+    text-decoration: none;
+    outline: none;
+  }
+
+  .pk-contact-reach-form__link:focus-visible {
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+  }
+
+  .pk-contact-reach-form__arrow {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition-property: transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-contact-reach-form__route:hover .pk-contact-reach-form__arrow,
+  .pk-contact-reach-form__route:has(:focus-visible) .pk-contact-reach-form__arrow {
+    transform: translateX(0.25rem);
+  }
+
+  .pk-contact-reach-form__panel {
+    position: relative;
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--card);
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent), 0 14px 32px -14px color-mix(in oklab, var(--foreground) 16%, transparent);
+  }
+
+  .pk-contact-reach-form__fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition-property: grid-template-rows;
+    transition-duration: 420ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-contact-reach-form__fold[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+
+  .pk-contact-reach-form__clip {
+    margin: -0.25rem;
+    padding: 0.25rem;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .pk-contact-reach-form__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .pk-contact-reach-form__legend {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+  }
+
+  .pk-contact-reach-form__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .pk-contact-reach-form__chips {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pk-contact-reach-form__marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    border-radius: calc(infinity * 1px);
+    background-color: var(--primary);
+    opacity: 0;
+  }
+
+  .pk-contact-reach-form__marker[data-ready='true'] {
+    opacity: 1;
+    transition-property: transform, width, height;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.34, 1.4, 0.5, 1);
+  }
+
+  .pk-contact-reach-form__chip {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: calc(infinity * 1px);
+    background-color: transparent;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition-property: color;
+    transition-duration: 200ms;
+  }
+
+  .pk-contact-reach-form__chip[data-checked='false']:hover {
+    color: var(--foreground);
+  }
+
+  .pk-contact-reach-form__chip:has(:focus-visible) {
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+  }
+
+  .pk-contact-reach-form__chip[data-checked='true'] {
+    border-color: transparent;
+    color: var(--primary-foreground);
+  }
+
+  .pk-contact-reach-form__radio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    border-radius: calc(infinity * 1px);
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .pk-contact-reach-form__area {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pk-contact-reach-form__label {
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+  }
+
+  .pk-contact-reach-form__text {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 7rem;
+    max-height: 14rem;
+    margin: 0;
+    padding: 0.625rem 0.75rem;
+    overflow-y: auto;
+    resize: none;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background-color: var(--background);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--foreground);
+    outline: none;
+    transition-property: border-color, box-shadow;
+    transition-duration: 200ms;
+  }
+
+  .pk-contact-reach-form__text[data-invalid='false']:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+  }
+
+  .pk-contact-reach-form__text[data-invalid='true'] {
+    border-color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-contact-reach-form__text[data-invalid='true']:focus {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 30%, transparent);
+  }
+
+  .pk-contact-reach-form__foot {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.375rem;
+  }
+
+  .pk-contact-reach-form__message {
+    flex: 1 1 0%;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-contact-reach-form__count {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+    transition-property: color;
+    transition-duration: 200ms;
+  }
+
+  .pk-contact-reach-form__count[data-low='true'] {
+    color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-contact-reach-form__fail {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 40%, var(--border));
+    border-radius: 0.5rem;
+    background-color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 8%, transparent);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-contact-reach-form__fail:empty {
+    display: none;
+  }
+
+  .pk-contact-reach-form__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: var(--primary);
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--primary-foreground);
+    cursor: pointer;
+    outline: none;
+    transition-property: opacity, transform;
+    transition-duration: 200ms;
+  }
+
+  .pk-contact-reach-form__submit[data-busy='false']:hover {
+    opacity: 0.9;
+  }
+
+  .pk-contact-reach-form__submit:active {
+    transform: scale(0.98);
+  }
+
+  .pk-contact-reach-form__submit:focus-visible {
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+  }
+
+  .pk-contact-reach-form__submit[data-busy='true'] {
+    opacity: 0.8;
+    cursor: progress;
+  }
+
+  .pk-contact-reach-form__spin {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    animation: pk-contact-reach-form-spin 1s linear infinite;
+  }
+
+  .pk-contact-reach-form__sent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2rem 0.5rem;
+    text-align: center;
+    outline: none;
+  }
+
+  .pk-contact-reach-form__badge {
+    width: 3.5rem;
+    height: 3.5rem;
+    color: var(--primary);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pk-contact-reach-form__draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition-property: stroke-dashoffset;
+    transition-duration: 500ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-contact-reach-form__draw[data-on='true'] {
+    stroke-dashoffset: 0;
+  }
+
+  .pk-contact-reach-form__tick {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition-property: stroke-dashoffset;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-contact-reach-form__tick[data-on='true'] {
+    stroke-dashoffset: 0;
+    transition-delay: 300ms;
+  }
+
+  .pk-contact-reach-form__done {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+  }
+
+  .pk-contact-reach-form__note {
+    max-width: 24rem;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-contact-reach-form__again {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    margin-top: 0.5rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--foreground);
+    cursor: pointer;
+    outline: none;
+    transition-property: color, background-color;
+    transition-duration: 200ms;
+  }
+
+  .pk-contact-reach-form__again:hover {
+    background-color: var(--muted);
+  }
+
+  .pk-contact-reach-form__again:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .pk-contact-reach-form__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @media (pointer: coarse) {
+    .pk-contact-reach-form__text {
+      font-size: 16px;
+    }
+  }
+
+  @container (min-width: 860px) {
+    .pk-contact-reach-form__inner {
+      padding: 5rem 2rem;
+    }
+
+    .pk-contact-reach-form__title {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+
+    .pk-contact-reach-form__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3.5rem;
+    }
+
+    .pk-contact-reach-form__panel {
+      padding: 1.75rem;
+    }
+
+    .pk-contact-reach-form__panel[data-side='left'] {
+      order: -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-contact-reach-form__marker {
+      transition: none !important;
+    }
+
+    .pk-contact-reach-form__route,
+    .pk-contact-reach-form__arrow,
+    .pk-contact-reach-form__fold,
+    .pk-contact-reach-form__chip,
+    .pk-contact-reach-form__text,
+    .pk-contact-reach-form__count,
+    .pk-contact-reach-form__submit,
+    .pk-contact-reach-form__draw,
+    .pk-contact-reach-form__tick,
+    .pk-contact-reach-form__again {
+      transition: none;
+    }
+  }
+}
+
+@keyframes pk-contact-reach-form-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
