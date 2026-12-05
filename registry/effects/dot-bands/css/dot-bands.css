@@ -1,0 +1,16 @@
+@layer components {
+  .pk-dot-bands {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .pk-dot-bands__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

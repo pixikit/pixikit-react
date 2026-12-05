@@ -145,6 +145,7 @@ Each kind folder's README says what goes in it and where it installs.
 | [Reed Glass](https://pixikit.com/r/reed-glass.json) | An image seen through slanted fluted glass whose reeds slide slowly across it. | `reed-glass` |
 | [Pole Trails](https://pixikit.com/r/pole-trails.json) | Star trails turning around a common center: one arc per ring, in three tones of one color. | `pole-trails` |
 | [Haze Tube](https://pixikit.com/r/haze-tube.json) | A twisting tube of streaked haze, pinched in the middle, with dust drifting along it. | `haze-tube` |
+| [Dot Bands](https://pixikit.com/r/dot-bands.json) | Diagonal bands of dots, dense in the middle and loose at the rim, that twinkle between faint, ring and solid and light up near the pointer. | `dot-bands` |
 
 ### Components
 
@@ -219,6 +220,7 @@ Each kind folder's README says what goes in it and where it installs.
 | [Menu](https://pixikit.com/r/menu.json) | An action menu on a trigger button. Arrow keys, Home, End and typing move a soft highlight that slides between rows; Escape closes and returns focus to the trigger. | `menu` |
 | [Dialog](https://pixikit.com/r/dialog.json) | A centred modal with a fading backdrop. It traps focus, locks page scroll, returns focus on close, and docks to the bottom as a sheet when its container is narrow. | `dialog` |
 | [Sheet](https://pixikit.com/r/sheet.json) | A panel that slides in from an edge with a scrolling body and a sticky footer. A drag toward the edge moves it and closes it past a third of its size or on a flick. | `sheet` |
+| [Dot Frame](https://pixikit.com/r/dot-frame.json) | A box whose border is rows of dots; on hover or focus a wave of solid dots runs around it. | `dot-frame` |
 
 ### Application blocks
 
