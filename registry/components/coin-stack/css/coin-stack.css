@@ -1,0 +1,29 @@
+@layer components {
+  .pk-coin-stack {
+    position:relative;
+    margin-inline:auto;
+  }
+
+  .pk-coin-stack__disc {
+    position:absolute;
+    left:0;
+    overflow:hidden;
+    border-radius:9999px;
+    border-style:solid;
+    will-change:transform;
+    @media (prefers-reduced-motion: reduce) {
+    transition:none !important;
+    }
+  }
+
+  .pk-coin-stack__image {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition-property:opacity;
+    @media (prefers-reduced-motion: reduce) {
+    transition:none !important;
+    }
+  }
+}

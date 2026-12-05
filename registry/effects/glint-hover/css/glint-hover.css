@@ -1,0 +1,35 @@
+@layer components {
+  .pk-glint-hover {
+    position: relative;
+    display: grid;
+    max-width: 100%;
+    place-items: center;
+    overflow: hidden;
+    border-width: 1px;
+    border-style: solid;
+  }
+
+  .pk-glint-hover__layer,
+  .pk-glint-hover__rim {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  .pk-glint-hover__rim {
+    padding: 1.5px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .pk-glint-hover__band {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    will-change: transform;
+  }
+}

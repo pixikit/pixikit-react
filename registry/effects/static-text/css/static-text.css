@@ -1,0 +1,6 @@
+@layer components {
+  .pk-static-text {
+    display: block;
+    max-width: 100%;
+  }
+}

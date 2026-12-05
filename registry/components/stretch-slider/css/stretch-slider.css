@@ -1,0 +1,109 @@
+@layer components {
+  .pk-stretch-slider {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    width: 100%;
+    transition: opacity 200ms;
+  }
+
+  .pk-stretch-slider__value {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pk-stretch-slider__row {
+    display: flex;
+    flex: 1 1 0%;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 0;
+  }
+
+  .pk-stretch-slider__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+
+  .pk-stretch-slider__area {
+    position: relative;
+    flex: 1 1 0%;
+    min-width: 0;
+    cursor: pointer;
+    outline: none;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .pk-stretch-slider__track {
+    position: absolute;
+    overflow: hidden;
+    transition: height 200ms ease-out, width 200ms ease-out;
+  }
+
+  .pk-stretch-slider__fill {
+    position: absolute;
+  }
+
+  .pk-stretch-slider__layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .pk-stretch-slider__tick {
+    position: absolute;
+    opacity: 0.6;
+  }
+
+  .pk-stretch-slider__inner {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pk-stretch-slider__text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pk-stretch-slider__thumb {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    transition: height 200ms ease-out, width 200ms ease-out;
+  }
+
+  .pk-stretch-slider__bubble {
+    position: absolute;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.375rem;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    transition: opacity 150ms, scale 150ms;
+  }
+
+  .pk-stretch-slider__ring {
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}

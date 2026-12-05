@@ -1,0 +1,24 @@
+@layer components {
+  .pk-glass-pane__root {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .pk-glass-pane__fill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .pk-glass-pane__body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+}

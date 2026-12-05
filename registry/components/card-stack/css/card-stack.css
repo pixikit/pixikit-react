@@ -1,0 +1,19 @@
+@layer components {
+  .pk-card-stack__root {
+    position: relative;
+    touch-action: none;
+    user-select: none;
+    perspective: 900px;
+  }
+
+  .pk-card-stack__card {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    outline: none;
+  }
+
+  .pk-card-stack__card:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+}

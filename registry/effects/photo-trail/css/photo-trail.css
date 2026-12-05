@@ -1,0 +1,9 @@
+@layer components {
+  .pk-photo-trail {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+    pointer-events: none;
+  }
+}

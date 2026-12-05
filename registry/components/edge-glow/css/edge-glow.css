@@ -1,0 +1,15 @@
+@layer components {
+  .pk-edge-glow__root {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .pk-edge-glow__fill {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .pk-edge-glow__body {
+    position: relative;
+  }
+}

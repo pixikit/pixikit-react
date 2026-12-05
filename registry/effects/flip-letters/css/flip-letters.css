@@ -1,0 +1,42 @@
+@layer components {
+  .pk-flip-letters {
+    display:inline-block;
+    cursor:default;
+    user-select:none;
+    white-space:pre-wrap;
+    font-size:3.75rem;
+    font-weight:700;
+    line-height:1.25;
+    letter-spacing:-0.025em;
+  }
+
+  .pk-flip-letters__word {
+    display:inline-block;
+    white-space:nowrap;
+  }
+
+  .pk-flip-letters__letter {
+    position:relative;
+    display:inline-block;
+    perspective:600px;
+  }
+
+  .pk-flip-letters__cube {
+    position:relative;
+    display:inline-block;
+    transform-style:preserve-3d;
+    will-change:transform;
+  }
+
+  .pk-flip-letters__front {
+    display:inline-block;
+    backface-visibility:hidden;
+  }
+
+  .pk-flip-letters__back {
+    position:absolute;
+    inset:0;
+    display:inline-block;
+    backface-visibility:hidden;
+  }
+}

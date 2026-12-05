@@ -1,0 +1,24 @@
+@layer components {
+  .pk-echo-stack {
+    position:relative;
+    display:inline-block;
+    cursor:default;
+    user-select:none;
+    white-space:nowrap;
+    line-height:1.1;
+    letter-spacing:-0.025em;
+  }
+
+  .pk-echo-stack__echo {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    will-change:transform;
+  }
+
+  .pk-echo-stack__face {
+    position:relative;
+    display:inline-block;
+    will-change:transform;
+  }
+}

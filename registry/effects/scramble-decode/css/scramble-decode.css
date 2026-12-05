@@ -1,0 +1,25 @@
+@layer components {
+  .pk-scramble-decode {
+    position: relative;
+    display: inline-block;
+    white-space: pre-wrap;
+  }
+
+  .pk-scramble-decode__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .pk-scramble-decode__word {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  .pk-scramble-decode__char {
+    transition: color 0.3s, opacity 0.3s;
+  }
+}

@@ -1,0 +1,58 @@
+@layer components {
+  .pk-gradient-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .pk-gradient-badge__clip,
+  .pk-gradient-badge__glow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .pk-gradient-badge__blob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 9999px;
+    will-change: transform;
+    transition-property: transform;
+    transition-timing-function: ease-in-out;
+  }
+
+  .pk-gradient-badge__band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    will-change: transform;
+  }
+
+  .pk-gradient-badge__text {
+    position: relative;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-gradient-badge__blob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 9999px;
+    will-change: transform;
+    transition-property: transform;
+    transition-timing-function: ease-in-out;
+  }
+
+  .pk-gradient-badge__band {
+      animation: none !important;
+    }
+  }
+}

@@ -1,0 +1,46 @@
+@layer components {
+  .pk-pin-stack__item {
+    position:relative;
+    box-sizing:border-box;
+    height:300px;
+    width:100%;
+    overflow:hidden;
+    border-radius:28px;
+    background:var(--card);
+    padding:2rem;
+    color:var(--card-foreground);
+    box-shadow:0 0 0 1px var(--border), 0 18px 40px -18px rgb(0 0 0 / 0.4);
+  }
+
+  .pk-pin-stack {
+    position:relative;
+    width:100%;
+  }
+
+  .pk-pin-stack__inner {
+    position:relative;
+    padding-left:6%;
+    padding-right:6%;
+  }
+
+  .pk-pin-stack__pin {
+    position:sticky;
+  }
+
+  .pk-pin-stack__face {
+    transform-origin:top;
+    will-change:transform;
+  }
+
+  .pk-pin-stack__hold {
+    pointer-events:none;
+  }
+
+  .pk-pin-stack--contained {
+    height: 500px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    outline: none;
+    scrollbar-width: none;
+  }
+}

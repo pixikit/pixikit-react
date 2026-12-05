@@ -1,0 +1,31 @@
+import type { ItemMeta } from '../../types';
+
+export default {
+  name: 'edge-glow',
+  title: "Edge Glow",
+  description: "A card whose border lights up with a colored mesh gradient and an outer glow in the direction of the pointer as it nears the edge.",
+  kind: 'component',
+  category: 'interaction',
+  categories: ['interaction'],
+  access: 'free',
+  order: 106,
+  prompt: "Use <EdgeGlow> around feature or pricing card content. The glow follows the direction of the pointer and appears as it nears the border: edgeSensitivity sets how close, coneSpread how wide, glowRadius and glowIntensity how far and strong the outer light is. colors takes three hex colors for the border gradient, glowColor an \"H S L\" triple, and animated plays one sweep on mount.",
+  thumb: {"script":[{"type":"move","from":[20,22],"to":[88,30],"ms":800},{"type":"move","from":[88,30],"to":[80,85],"ms":600},{"type":"wait","ms":400}]},
+  dependencies: [],
+  registryDependencies: [],
+  files: [{ source: 'edge-glow.tsx', target: 'components/pixikit/edge-glow.tsx' }],
+  component: 'EdgeGlow',
+  props: [
+    {"name":"children","type":"ReactNode","optional":true,"description":"Content rendered inside the card.","control":null},
+    {"name":"className","type":"string","optional":true,"default":"","description":"Additional CSS classes for the outer wrapper.","control":null},
+    {"name":"edgeSensitivity","type":"number","optional":true,"default":30,"description":"How close the pointer must be to the edge for the glow to appear (0-100).","control":{"type":"slider","min":0,"max":80,"step":1}},
+    {"name":"glowColor","type":"string","optional":true,"default":"40 80 80","description":"HSL values for the glow color, as \"H S L\" (e.g. \"40 80 80\").","control":{"type":"text"}},
+    {"name":"backgroundColor","type":"string","optional":true,"default":"#120F17","description":"Background color of the card.","control":{"type":"color"}},
+    {"name":"borderRadius","type":"number","optional":true,"default":28,"description":"Corner radius of the card in pixels.","control":{"type":"slider","min":0,"max":50,"step":1,"unit":"px"}},
+    {"name":"glowRadius","type":"number","optional":true,"default":40,"description":"How far the outer glow extends beyond the card in pixels.","control":{"type":"slider","min":10,"max":80,"step":1,"unit":"px"}},
+    {"name":"glowIntensity","type":"number","optional":true,"default":1,"description":"Multiplier for glow opacity (0.1-3.0).","control":{"type":"slider","min":0.1,"max":3,"step":0.1}},
+    {"name":"coneSpread","type":"number","optional":true,"default":25,"description":"Width of the directional cone mask as a percentage (5-45).","control":{"type":"slider","min":5,"max":45,"step":1}},
+    {"name":"animated","type":"boolean","optional":true,"default":false,"description":"Play an intro sweep animation on mount.","control":{"type":"switch"}},
+    {"name":"colors","type":"string[]","optional":true,"default":["#c084fc","#f472b6","#38bdf8"],"description":"Array of 3 hex colors for the mesh gradient border, distributed across positions.","control":{"type":"colors"}},
+  ],
+} satisfies ItemMeta;

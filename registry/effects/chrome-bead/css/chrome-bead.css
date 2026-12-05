@@ -1,0 +1,9 @@
+@layer components {
+  .pk-chrome-bead {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+  }
+}

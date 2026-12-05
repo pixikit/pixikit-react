@@ -1,0 +1,5 @@
+@layer components {
+  .pk-soft-reveal {
+    display: block;
+  }
+}

@@ -1,0 +1,17 @@
+@layer components {
+  .pk-lift-field {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 20rem;
+    pointer-events: none;
+  }
+
+  .pk-lift-field__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

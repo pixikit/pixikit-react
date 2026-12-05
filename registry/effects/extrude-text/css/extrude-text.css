@@ -1,0 +1,27 @@
+@layer components {
+  .pk-extrude-text {
+    display:inline-block;
+    user-select:none;
+    white-space:nowrap;
+    line-height:1;
+    letter-spacing:-0.025em;
+  }
+
+  .pk-extrude-text__stage {
+    position:relative;
+    display:inline-block;
+    will-change:transform;
+    transform-style:preserve-3d;
+  }
+
+  .pk-extrude-text__layer {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+
+  .pk-extrude-text__face {
+    position:relative;
+    display:inline-block;
+  }
+}

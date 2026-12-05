@@ -1,0 +1,11 @@
+@layer components {
+  .pk-blur-ramp {
+    pointer-events: none;
+    isolation: isolate;
+  }
+
+  .pk-blur-ramp__layer {
+    position: absolute;
+    inset: 0;
+  }
+}

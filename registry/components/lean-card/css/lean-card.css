@@ -1,0 +1,41 @@
+@layer components {
+  .pk-lean-card__root {
+    position: relative;
+    margin: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .pk-lean-card__card {
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    transform-style: preserve-3d;
+  }
+
+  .pk-lean-card__face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+
+  .pk-lean-card__fill {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .pk-lean-card__tip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 10;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .pk-lean-card__card:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+}
