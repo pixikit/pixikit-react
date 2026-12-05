@@ -32,13 +32,15 @@ export type DocScanProps = {
   speed?: number;
   /** The height of the scene in px. */
   height?: number;
+  /** The widest the scene grows, in px. */
+  width?: number;
   /** What screen readers call the replay button. */
   replayLabel?: string;
   className?: string;
 };
 
 const S = {
-  root: 'block w-full @container',
+  root: 'mx-auto block w-full @container',
   card: 'relative grid w-full grid-rows-[minmax(0,1.3fr)_minmax(0,1fr)] overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] text-[color:var(--foreground)] shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_6%,transparent),0_14px_32px_-14px_color-mix(in_oklab,var(--foreground)_16%,transparent)] @min-[420px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] @min-[420px]:grid-rows-[minmax(0,1fr)]',
   scene: 'relative flex min-h-0 items-center justify-center overflow-hidden border-0 border-b border-solid border-[var(--border)] bg-[color-mix(in_oklab,var(--muted)_45%,transparent)] [container-type:size] @min-[420px]:border-b-0 @min-[420px]:border-r',
   sheet: 'relative shrink-0 aspect-[100/128] w-[min(92cqw,70cqh)] overflow-hidden rounded-[0.5em] border border-solid border-[var(--border)] bg-[var(--background)] text-[length:calc(min(92cqw,70cqh)/19)] shadow-[0_0.2em_0.8em_-0.3em_color-mix(in_oklab,var(--foreground)_24%,transparent)]',
@@ -256,6 +258,7 @@ export function DocScan({
   loop = true,
   speed = 1,
   height = 360,
+  width = 560,
   replayLabel = 'Replay',
   className,
 }: DocScanProps) {
@@ -399,7 +402,7 @@ export function DocScan({
       data-slot="illustrations-doc-scan"
       data-phase={phase}
       className={[S.root, className].filter(Boolean).join(' ')}
-      style={{ ['--pk-ds-ok' as string]: 'var(--success, oklch(0.6 0.15 155))' }}
+      style={{ maxWidth: width, ['--pk-ds-ok' as string]: 'var(--success, oklch(0.6 0.15 155))' }}
     >
       <div
         className={S.card}
