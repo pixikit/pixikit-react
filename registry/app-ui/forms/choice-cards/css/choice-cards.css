@@ -1,0 +1,176 @@
+@layer components {
+  .pk-choice-cards {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pk-choice-cards__legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--foreground);
+  }
+
+  .pk-choice-cards__grid {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .pk-choice-cards__mark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    border-radius: 0.75rem;
+    background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+    box-shadow: inset 0 0 0 2px var(--foreground);
+    pointer-events: none;
+  }
+
+  .pk-choice-cards__card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--card);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      border-color 200ms,
+      transform 200ms;
+  }
+
+  .pk-choice-cards__card:hover {
+    border-color: color-mix(in oklab, var(--foreground) 30%, var(--border));
+  }
+
+  .pk-choice-cards__card:active {
+    transform: scale(0.99);
+  }
+
+  .pk-choice-cards__card:has(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .pk-choice-cards__card[data-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.5;
+    border-color: var(--border);
+    transform: none;
+  }
+
+  .pk-choice-cards__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pk-choice-cards__text {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .pk-choice-cards__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--foreground);
+  }
+
+  .pk-choice-cards__description {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-choice-cards__note {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+  }
+
+  .pk-choice-cards__sign {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 1px;
+    border: 1px solid var(--border);
+    border-radius: calc(infinity * 1px);
+    color: var(--background);
+    transition:
+      background-color 200ms,
+      border-color 200ms;
+  }
+
+  .pk-choice-cards__sign[data-checked='true'] {
+    border-color: var(--foreground);
+    background-color: var(--foreground);
+  }
+
+  .pk-choice-cards__check {
+    width: 0.75rem;
+    height: 0.75rem;
+    stroke-dasharray: 12;
+    stroke-dashoffset: 12;
+    transition: stroke-dashoffset 300ms;
+  }
+
+  .pk-choice-cards__check[data-checked='true'] {
+    stroke-dashoffset: 0;
+    transition-delay: 100ms;
+  }
+
+  .pk-choice-cards__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: calc(infinity * 1px);
+    background-color: currentColor;
+    transform: scale(0);
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .pk-choice-cards__dot[data-checked='true'] {
+    transform: scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-choice-cards__mark {
+      transition: none !important;
+    }
+
+    .pk-choice-cards__card,
+    .pk-choice-cards__sign,
+    .pk-choice-cards__check,
+    .pk-choice-cards__dot {
+      transition: none;
+    }
+
+    .pk-choice-cards__card:active {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,207 @@
+@layer components {
+  .pk-checkbox {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .pk-checkbox[data-side='end'] {
+    flex-direction: row-reverse;
+  }
+
+  .pk-checkbox__control {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .pk-checkbox__control[data-size='md'] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .pk-checkbox__control[data-size='sm'] {
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.125rem;
+  }
+
+  .pk-checkbox__input {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .pk-checkbox__input:disabled {
+    cursor: not-allowed;
+  }
+
+  .pk-checkbox__box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--border);
+    border-radius: 0.3rem;
+    background-color: var(--background);
+    color: var(--primary-foreground);
+    pointer-events: none;
+    transition:
+      background-color 200ms cubic-bezier(0.34, 1.4, 0.5, 1),
+      border-color 200ms cubic-bezier(0.34, 1.4, 0.5, 1),
+      transform 200ms cubic-bezier(0.34, 1.4, 0.5, 1);
+  }
+
+  .pk-checkbox__box[data-state='checked'],
+  .pk-checkbox__box[data-state='indeterminate'] {
+    border-color: var(--primary);
+    background-color: var(--primary);
+  }
+
+  .pk-checkbox__box[data-invalid='true'] {
+    border-color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-checkbox__input:focus-visible + .pk-checkbox__box {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .pk-checkbox__input:active + .pk-checkbox__box {
+    transform: scale(0.9);
+  }
+
+  .pk-checkbox__input:disabled + .pk-checkbox__box {
+    opacity: 0.5;
+  }
+
+  .pk-checkbox__mark {
+    width: 75%;
+    height: 75%;
+    overflow: visible;
+  }
+
+  .pk-checkbox__draw {
+    fill: none;
+    stroke: currentColor;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-checkbox__draw[data-on='true'] {
+    stroke-dashoffset: 0;
+    transition-delay: 75ms;
+  }
+
+  .pk-checkbox__text {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .pk-checkbox__text[data-disabled='true'] {
+    opacity: 0.5;
+  }
+
+  .pk-checkbox__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .pk-checkbox__head[data-inline='true'] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5rem;
+  }
+
+  .pk-checkbox__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--foreground);
+    cursor: pointer;
+  }
+
+  .pk-checkbox__description {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+
+  .pk-checkbox__label[data-disabled='true'],
+  .pk-checkbox__description[data-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  .pk-checkbox__error {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-checkbox__group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pk-checkbox__legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .pk-checkbox__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pk-checkbox__list[data-divided='false'] {
+    gap: 0.75rem;
+  }
+
+  .pk-checkbox__item[data-divided='true'] {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pk-checkbox__item[data-divided='true']:first-child {
+    padding-top: 0;
+  }
+
+  .pk-checkbox__item[data-divided='true']:last-child {
+    padding-bottom: 0;
+    border-bottom-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-checkbox__box,
+    .pk-checkbox__draw {
+      transition: none;
+    }
+
+    .pk-checkbox__input:active + .pk-checkbox__box {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,74 @@
+'use client';
+
+import { useState } from 'react';
+import { StackList, type StackItem } from '@/components/blocks/stack-list';
+
+const MENU = [
+  { id: 'message', label: 'Send message' },
+  { id: 'copy', label: 'Copy handle' },
+  { id: 'remove', label: 'Remove', tone: 'danger' as const },
+];
+
+const TEAM: StackItem[] = [
+  { id: 'mara', title: 'Mara Lindqvist', subtitle: 'Design lead', group: 'Design', status: 'online', meta: 'Today', metaDetail: '10:42', badge: { label: 'Lead', tone: 'info' }, actions: MENU },
+  { id: 'jonas', title: 'Jonas Okafor', subtitle: 'Product designer', group: 'Design', status: 'away', meta: 'Today', metaDetail: '09:15', actions: MENU },
+  { id: 'iris', title: 'Iris Vandenberg', subtitle: 'Design systems', group: 'Design', status: 'offline', meta: 'Mon', metaDetail: '17:30', unread: true, actions: MENU },
+  { id: 'teo', title: 'Teo Marchetti', subtitle: 'Staff engineer, platform', group: 'Engineering', status: 'online', meta: 'Today', metaDetail: '10:58', badge: { label: 'On call', tone: 'warning' }, people: [{ id: 'a', name: 'Mara Lindqvist' }, { id: 'b', name: 'Jonas Okafor' }, { id: 'c', name: 'Iris Vandenberg' }, { id: 'd', name: 'Nika Aalto' }], actions: MENU },
+  { id: 'nika', title: 'Nika Aalto', subtitle: 'Frontend engineer', group: 'Engineering', status: 'online', meta: 'Today', metaDetail: '10:20', actions: MENU },
+  { id: 'bram', title: 'Bram Castellanos', subtitle: 'Backend engineer', group: 'Engineering', status: 'away', meta: 'Yesterday', metaDetail: '18:02', actions: MENU },
+  { id: 'sofia', title: 'Sofia Brandt', subtitle: 'Head of operations', group: 'Operations', status: 'online', meta: 'Today', metaDetail: '08:47', badge: { label: 'New', tone: 'success' }, actions: MENU },
+  { id: 'kenji', title: 'Kenji Volkov', subtitle: 'Support specialist', group: 'Operations', status: 'offline', meta: 'Fri', metaDetail: '16:11', actions: MENU },
+];
+
+const NEWCOMERS: StackItem[] = [
+  { id: 'lena', title: 'Lena Hartmann', subtitle: 'Data analyst', group: 'Operations', status: 'online', meta: 'Just now', badge: { label: 'New', tone: 'success' }, actions: MENU },
+  { id: 'omar', title: 'Omar Delgado', subtitle: 'QA engineer', group: 'Engineering', status: 'away', meta: 'Just now', badge: { label: 'New', tone: 'success' }, actions: MENU },
+  { id: 'pia', title: 'Pia Novak', subtitle: 'Illustrator', group: 'Design', status: 'online', meta: 'Just now', badge: { label: 'New', tone: 'success' }, actions: MENU },
+];
+
+const BUTTON =
+  'h-9 cursor-pointer rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50';
+
+export default function Demo() {
+  const [items, setItems] = useState(TEAM);
+  const [added, setAdded] = useState(0);
+  const [note, setNote] = useState('');
+
+  const add = () => {
+    const next = NEWCOMERS[added];
+    if (!next) return;
+    const last = items.map((item, index) => (item.group === next.group ? index : -1)).reduce((a, b) => Math.max(a, b), -1);
+    setItems([...items.slice(0, last + 1), next, ...items.slice(last + 1)]);
+    setAdded(added + 1);
+  };
+
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-3 p-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" className={BUTTON} disabled={added >= NEWCOMERS.length} onClick={add}>
+          Add a person
+        </button>
+        <span aria-live="polite" className="text-sm text-muted-foreground">
+          {note}
+        </span>
+      </div>
+      <StackList
+        items={items}
+        surface="card"
+        density="comfortable"
+        divided
+        grouped
+        jumpRail
+        trailing="menu"
+        truncate
+        height={420}
+        ariaLabel="Team directory"
+        onSelect={(id) => setNote(`Opened ${items.find((item) => item.id === id)?.title ?? id}`)}
+        onAction={(id, action) => {
+          if (action === 'remove') setItems((list) => list.filter((item) => item.id !== id));
+          else setNote(action === 'copy' ? 'Handle copied' : 'Message started');
+        }}
+      />
+    </div>
+  );
+}

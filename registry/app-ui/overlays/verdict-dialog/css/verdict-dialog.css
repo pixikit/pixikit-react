@@ -1,0 +1,247 @@
+@layer components {
+  .pk-verdict-dialog:has([data-layout='centered']) > div:first-child {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.875rem;
+    text-align: center;
+  }
+
+  .pk-verdict-dialog__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--pk-vd-tone, var(--foreground)) 14%, var(--popover, var(--card)));
+    color: var(--pk-vd-tone, var(--foreground));
+    transition: background-color 300ms, color 300ms;
+  }
+
+  .pk-verdict-dialog__badge[data-tone='danger'] {
+    --pk-vd-tone: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-verdict-dialog__badge[data-tone='success'] {
+    --pk-vd-tone: var(--success, oklch(0.6 0.15 155));
+  }
+
+  .pk-verdict-dialog__badge[data-tone='warning'] {
+    --pk-vd-tone: var(--warning, oklch(0.72 0.16 70));
+  }
+
+  .pk-verdict-dialog__glyph {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .pk-verdict-dialog__glyph path,
+  .pk-verdict-dialog__tick path {
+    stroke-dasharray: 1;
+  }
+
+  .pk-verdict-dialog__body {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .pk-verdict-dialog__error {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-verdict-dialog__error[data-layout='centered'] {
+    text-align: center;
+  }
+
+  .pk-verdict-dialog__ask {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pk-verdict-dialog__ask[data-layout='centered'] {
+    justify-content: center;
+  }
+
+  .pk-verdict-dialog__check {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+    accent-color: var(--foreground);
+  }
+
+  .pk-verdict-dialog__actions {
+    display: flex;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .pk-verdict-dialog__actions[data-actions='end'] {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .pk-verdict-dialog__actions[data-actions='stacked'] {
+    flex-direction: column-reverse;
+  }
+
+  .pk-verdict-dialog__actions[data-actions='stacked'] > * {
+    width: 100%;
+  }
+
+  .pk-verdict-dialog__actions[data-actions='stretch'] > * {
+    flex: 1 1 0%;
+  }
+
+  .pk-verdict-dialog__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background-color: var(--background);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition: background-color 150ms;
+  }
+
+  .pk-verdict-dialog__button:hover {
+    background-color: var(--muted);
+  }
+
+  .pk-verdict-dialog__button:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px var(--ring);
+  }
+
+  .pk-verdict-dialog__button[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  .pk-verdict-dialog__button[data-kind='primary'] {
+    border-color: transparent;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .pk-verdict-dialog__button[data-kind='danger'] {
+    border-color: transparent;
+    background-color: var(--destructive, oklch(0.58 0.2 27));
+    color: var(--background);
+  }
+
+  .pk-verdict-dialog__button[data-kind='success'] {
+    border-color: transparent;
+    background-color: var(--success, oklch(0.6 0.15 155));
+    color: var(--background);
+  }
+
+  .pk-verdict-dialog__button[data-kind='warning'] {
+    border-color: transparent;
+    background-color: var(--warning, oklch(0.72 0.16 70));
+    color: color-mix(in oklab, var(--warning, oklch(0.72 0.16 70)) 20%, black);
+  }
+
+  .pk-verdict-dialog__button[data-kind='primary']:hover {
+    background-color: var(--primary);
+    opacity: 0.9;
+  }
+
+  .pk-verdict-dialog__button[data-kind='danger']:hover {
+    background-color: var(--destructive, oklch(0.58 0.2 27));
+    opacity: 0.9;
+  }
+
+  .pk-verdict-dialog__button[data-kind='success']:hover {
+    background-color: var(--success, oklch(0.6 0.15 155));
+    opacity: 0.9;
+  }
+
+  .pk-verdict-dialog__button[data-kind='warning']:hover {
+    background-color: var(--warning, oklch(0.72 0.16 70));
+    opacity: 0.9;
+  }
+
+  .pk-verdict-dialog__slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 0;
+    height: 18px;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      width 200ms,
+      margin 200ms,
+      opacity 200ms;
+  }
+
+  .pk-verdict-dialog__slot[data-shown='true'] {
+    width: 18px;
+    margin-right: 0.5rem;
+    opacity: 1;
+  }
+
+  .pk-verdict-dialog__spinner {
+    width: 1rem;
+    height: 1rem;
+    animation: pk-verdict-dialog-spin 1s linear infinite;
+  }
+
+  .pk-verdict-dialog__tick {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .pk-verdict-dialog__ring {
+    width: 18px;
+    height: 18px;
+    transform: rotate(-90deg);
+  }
+
+  .pk-verdict-dialog__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-verdict-dialog__badge,
+    .pk-verdict-dialog__button,
+    .pk-verdict-dialog__slot {
+      transition: none;
+    }
+  }
+}
+
+@keyframes pk-verdict-dialog-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -46,7 +46,7 @@ export default {
       optional: true,
       description: 'The image or video URL. Without one, a built-in gradient shows through.',
       default: '',
-      control: { type: 'text' }
+      control: { type: 'file' }
     },
     {
       name: 'poster',
@@ -54,7 +54,7 @@ export default {
       optional: true,
       description: 'A poster frame used while a video loads.',
       default: '',
-      control: { type: 'text' }
+      control: { type: 'file' }
     },
     {
       name: 'reveal',
