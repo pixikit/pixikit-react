@@ -1,0 +1,431 @@
+@layer components {
+  .pk-contact-place-cards {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+    color: var(--foreground);
+  }
+
+  .pk-contact-place-cards__inner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 3.5rem 1rem;
+  }
+
+  .pk-contact-place-cards__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 42rem;
+    margin-bottom: 2rem;
+  }
+
+  .pk-contact-place-cards__title {
+    margin: 0;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .pk-contact-place-cards__lead {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+
+  .pk-contact-place-cards__grid {
+    display: grid;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .pk-contact-place-cards__panel {
+    container-type: inline-size;
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--card);
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent), 0 14px 32px -14px color-mix(in oklab, var(--foreground) 16%, transparent);
+  }
+
+  .pk-contact-place-cards__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 504 / 300;
+    font-size: clamp(9px, 2.4cqw, 14px);
+  }
+
+  .pk-contact-place-cards__dots {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pk-contact-place-cards__base {
+    fill: color-mix(in oklab, var(--foreground) 16%, transparent);
+  }
+
+  .pk-contact-place-cards__mid {
+    fill: color-mix(in oklab, var(--foreground) 28%, transparent);
+  }
+
+  .pk-contact-place-cards__big {
+    fill: color-mix(in oklab, var(--foreground) 42%, transparent);
+  }
+
+  .pk-contact-place-cards__arcs {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .pk-contact-place-cards__reveal {
+    fill: none;
+    stroke: white;
+    stroke-width: 6;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .pk-contact-place-cards__dash {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 5 5;
+  }
+
+  .pk-contact-place-cards__pin {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.4em;
+    height: 2.4em;
+    transform: translate(-50%, -50%);
+    border-radius: calc(infinity * 1px);
+    cursor: pointer;
+  }
+
+  .pk-contact-place-cards__pin[data-hot='true'] {
+    z-index: 2;
+  }
+
+  .pk-contact-place-cards__pin[data-active='true'] {
+    z-index: 3;
+  }
+
+  .pk-contact-place-cards__wave {
+    position: absolute;
+    inset: 0;
+    width: 0.9em;
+    height: 0.9em;
+    margin: auto;
+    pointer-events: none;
+    border: 1px solid var(--primary);
+    border-radius: calc(infinity * 1px);
+    opacity: 0;
+  }
+
+  .pk-contact-place-cards__core {
+    position: relative;
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: calc(infinity * 1px);
+    background-color: var(--muted-foreground);
+    box-shadow: 0 0 0 0.22em color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+    transition-property: transform, background-color, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.34, 1.4, 0.5, 1);
+  }
+
+  .pk-contact-place-cards__core[data-hot='true'] {
+    transform: scale(1.35);
+  }
+
+  .pk-contact-place-cards__core[data-active='true'] {
+    transform: scale(1.2);
+    background-color: var(--primary);
+    box-shadow: 0 0 0 0.22em color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+
+  .pk-contact-place-cards__tag {
+    position: absolute;
+    padding: 0.25em 0.6em;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background-color: var(--popover);
+    font-size: 1em;
+    line-height: 1.25;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--foreground);
+    pointer-events: none;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 200ms;
+  }
+
+  .pk-contact-place-cards__tag[data-show='true'] {
+    opacity: 1;
+  }
+
+  .pk-contact-place-cards__tag[data-flip='false'] {
+    bottom: calc(50% + 1em);
+  }
+
+  .pk-contact-place-cards__tag[data-flip='true'] {
+    top: calc(50% + 1em);
+  }
+
+  .pk-contact-place-cards__tag[data-edge='mid'] {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .pk-contact-place-cards__tag[data-edge='start'] {
+    left: 0.2em;
+  }
+
+  .pk-contact-place-cards__tag[data-edge='end'] {
+    right: 0.2em;
+  }
+
+  .pk-contact-place-cards__cards {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    min-width: 0;
+    margin-inline: -1rem;
+    padding: 0 1rem 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .pk-contact-place-cards__slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: min(17rem, 78%);
+    overflow: hidden;
+    scroll-snap-align: start;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--card);
+    transition-property: border-color, background-color, box-shadow;
+    transition-duration: 200ms;
+  }
+
+  .pk-contact-place-cards__slot[data-hot='true'] {
+    border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+    background-color: color-mix(in oklab, var(--primary) 5%, var(--card));
+  }
+
+  .pk-contact-place-cards__slot[data-active='true'] {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+
+  .pk-contact-place-cards__bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0.25rem;
+    pointer-events: none;
+    background-color: var(--primary);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition-property: transform;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-contact-place-cards__bar[data-on='true'] {
+    transform: scaleY(1);
+  }
+
+  .pk-contact-place-cards__tab {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    gap: 0.25rem;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 1rem 1rem 0.75rem 1.25rem;
+    border: 0;
+    background-color: transparent;
+    font-family: inherit;
+    text-align: left;
+    color: var(--foreground);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .pk-contact-place-cards__tab:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--ring);
+  }
+
+  .pk-contact-place-cards__city {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+  }
+
+  .pk-contact-place-cards__region {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-contact-place-cards__line {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-contact-place-cards__time {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    min-height: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .pk-contact-place-cards__clock {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pk-contact-place-cards__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: calc(infinity * 1px);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  .pk-contact-place-cards__state {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: calc(infinity * 1px);
+    background-color: var(--muted-foreground);
+  }
+
+  .pk-contact-place-cards__state[data-open='true'] {
+    background-color: var(--success, oklch(0.6 0.15 155));
+  }
+
+  .pk-contact-place-cards__foot {
+    padding: 0 1.25rem 1rem;
+  }
+
+  .pk-contact-place-cards__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: fit-content;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--primary);
+    text-decoration: none;
+    outline: none;
+  }
+
+  .pk-contact-place-cards__link:focus-visible {
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+  }
+
+  .pk-contact-place-cards__arrow {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pk-contact-place-cards__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @container (min-width: 900px) {
+    .pk-contact-place-cards__inner {
+      padding: 5rem 2rem;
+    }
+
+    .pk-contact-place-cards__head {
+      margin-bottom: 2.5rem;
+    }
+
+    .pk-contact-place-cards__title {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+
+    .pk-contact-place-cards__grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .pk-contact-place-cards__cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .pk-contact-place-cards__slot {
+      width: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-contact-place-cards__core,
+    .pk-contact-place-cards__tag,
+    .pk-contact-place-cards__slot,
+    .pk-contact-place-cards__bar {
+      transition: none;
+    }
+  }
+}
