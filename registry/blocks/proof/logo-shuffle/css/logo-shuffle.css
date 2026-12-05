@@ -1,0 +1,145 @@
+@layer components {
+  .pk-proof-logo-shuffle {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+    color: var(--foreground);
+  }
+
+  .pk-proof-logo-shuffle__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 3.5rem 1rem;
+  }
+
+  .pk-proof-logo-shuffle__text {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--muted-foreground);
+  }
+
+  .pk-proof-logo-shuffle__box {
+    display: grid;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .pk-proof-logo-shuffle__box[data-dividers='true'] {
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--border);
+  }
+
+  .pk-proof-logo-shuffle__box[data-dividers='false'] {
+    gap: 0.5rem;
+  }
+
+  .pk-proof-logo-shuffle__cell {
+    position: relative;
+    height: 5rem;
+    min-width: 0;
+    perspective: 600px;
+    background-color: var(--background);
+    color: var(--muted-foreground);
+    transition: color 200ms;
+  }
+
+  .pk-proof-logo-shuffle__cell[data-dividers='false'] {
+    background-color: transparent;
+  }
+
+  .pk-proof-logo-shuffle__cell[data-tone='full'] {
+    color: var(--foreground);
+  }
+
+  .pk-proof-logo-shuffle__cell[data-tone='muted']:hover,
+  .pk-proof-logo-shuffle__cell[data-tone='muted']:focus-within {
+    color: var(--foreground);
+  }
+
+  .pk-proof-logo-shuffle__layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    padding-inline: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+
+  .pk-proof-logo-shuffle__layer:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--ring);
+  }
+
+  .pk-proof-logo-shuffle__mark {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .pk-proof-logo-shuffle__word {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pk-proof-logo-shuffle__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @container (min-width: 36rem) {
+    .pk-proof-logo-shuffle__inner {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @container (min-width: 48rem) {
+    .pk-proof-logo-shuffle__inner {
+      padding-block: 5rem;
+    }
+
+    .pk-proof-logo-shuffle__cell {
+      height: 6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-proof-logo-shuffle__cell {
+      transition: none;
+    }
+  }
+}
