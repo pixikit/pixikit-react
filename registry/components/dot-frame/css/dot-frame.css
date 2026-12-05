@@ -1,0 +1,34 @@
+@layer components {
+  .pk-dot-frame {
+    position: relative;
+    isolation: isolate;
+    display: block;
+  }
+
+  .pk-dot-frame__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .pk-dot-frame__panel {
+    position: relative;
+    background-color: var(--card);
+    color: var(--card-foreground);
+  }
+
+  .pk-dot-frame__tint {
+    background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+  }
+
+  .pk-dot-frame__solid {
+    background-color: var(--primary);
+  }
+
+  .pk-dot-frame__plain {
+    background-color: transparent;
+  }
+}
