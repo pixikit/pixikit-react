@@ -1,0 +1,394 @@
+@layer components {
+  .pk-bento-metric-bento {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    color: var(--foreground);
+  }
+
+  .pk-bento-metric-bento__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 3.5rem 1rem;
+  }
+
+  .pk-bento-metric-bento__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 42rem;
+  }
+
+  .pk-bento-metric-bento__title {
+    margin: 0;
+    font-size: 1.875rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .pk-bento-metric-bento__lead {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    text-wrap: pretty;
+    color: var(--muted-foreground);
+  }
+
+  .pk-bento-metric-bento__grid {
+    display: grid;
+    grid-auto-flow: row dense;
+    grid-auto-rows: minmax(11.5rem, auto);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pk-bento-metric-bento__tile {
+    position: relative;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-bento-metric-bento__tile[data-seen='true'] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .pk-bento-metric-bento__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--card);
+    outline: none;
+    transition:
+      border-color 300ms,
+      box-shadow 300ms;
+  }
+
+  .pk-bento-metric-bento__card[data-hot='true'] {
+    border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+    box-shadow: 0 10px 30px -16px color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+
+  .pk-bento-metric-bento__card:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .pk-bento-metric-bento__card[data-hot='true']:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--ring),
+      0 10px 30px -16px color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+
+  .pk-bento-metric-bento__top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .pk-bento-metric-bento__label {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  .pk-bento-metric-bento__num {
+    display: flex;
+    align-items: baseline;
+    margin: 0;
+    font-size: 2.25rem;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pk-bento-metric-bento__pre {
+    white-space: pre;
+  }
+
+  .pk-bento-metric-bento__unit {
+    white-space: pre;
+    font-size: 0.5em;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  .pk-bento-metric-bento__note {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-bento-metric-bento__chart {
+    position: relative;
+    flex: 1 1 0%;
+    min-height: 6rem;
+    margin-top: auto;
+    container-type: size;
+  }
+
+  .pk-bento-metric-bento__chart[data-tall='true'] {
+    min-height: 10rem;
+  }
+
+  .pk-bento-metric-bento__plot {
+    position: absolute;
+    top: 1.75rem;
+    right: 0.5rem;
+    bottom: 0.25rem;
+    left: 0.5rem;
+    touch-action: pan-y;
+  }
+
+  .pk-bento-metric-bento__reveal {
+    position: absolute;
+    inset: 0;
+  }
+
+  .pk-bento-metric-bento__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .pk-bento-metric-bento__area {
+    fill: color-mix(in oklab, var(--primary) 14%, transparent);
+    stroke: none;
+  }
+
+  .pk-bento-metric-bento__line {
+    fill: none;
+    stroke: var(--primary);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .pk-bento-metric-bento__guide {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--border);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity 150ms;
+  }
+
+  .pk-bento-metric-bento__probe {
+    position: absolute;
+    width: 0.625rem;
+    height: 0.625rem;
+    box-sizing: border-box;
+    border: 2px solid var(--primary);
+    border-radius: 9999px;
+    background-color: var(--card);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: opacity 150ms;
+  }
+
+  .pk-bento-metric-bento__guide[data-show='true'],
+  .pk-bento-metric-bento__probe[data-show='true'],
+  .pk-bento-metric-bento__chip[data-show='true'] {
+    opacity: 1;
+  }
+
+  .pk-bento-metric-bento__dot {
+    position: absolute;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    background-color: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 22%, transparent);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .pk-bento-metric-bento__chip {
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background-color: var(--popover);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--foreground);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -130%);
+    transition: opacity 150ms;
+  }
+
+  .pk-bento-metric-bento__bars {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 3%;
+    border: 0 solid var(--border);
+    border-bottom-width: 1px;
+  }
+
+  .pk-bento-metric-bento__bar {
+    flex: 1 1 0%;
+    min-width: 0;
+    height: var(--h);
+    border-radius: 3px 3px 0 0;
+    background-color: color-mix(in oklab, var(--primary) 26%, var(--card));
+    transform-origin: bottom;
+    transition: background-color 150ms;
+  }
+
+  .pk-bento-metric-bento__bar[data-on='true'] {
+    background-color: color-mix(in oklab, var(--primary) 62%, var(--card));
+  }
+
+  .pk-bento-metric-bento__bar[data-last='true'],
+  .pk-bento-metric-bento__bar[data-last='true'][data-on='true'] {
+    background-color: var(--primary);
+  }
+
+  .pk-bento-metric-bento__stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(9px, min(5cqw, 7.5cqh), 26px);
+    color: var(--foreground);
+  }
+
+  .pk-bento-metric-bento__ring {
+    width: 9em;
+    height: 9em;
+    transform: rotate(-90deg);
+  }
+
+  .pk-bento-metric-bento__groove {
+    fill: none;
+    stroke: var(--border);
+  }
+
+  .pk-bento-metric-bento__arc {
+    fill: none;
+    stroke: var(--primary);
+    stroke-dasharray: 1;
+  }
+
+  .pk-bento-metric-bento__matrix {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.7em;
+  }
+
+  .pk-bento-metric-bento__pip {
+    width: 1em;
+    height: 1em;
+    border-radius: 9999px;
+    background-color: var(--border);
+  }
+
+  .pk-bento-metric-bento__pip[data-lit='true'] {
+    background-color: var(--primary);
+  }
+
+  .pk-bento-metric-bento__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @container (min-width: 36rem) {
+    .pk-bento-metric-bento__inner {
+      padding-inline: 1.5rem;
+    }
+
+    .pk-bento-metric-bento__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pk-bento-metric-bento__tile[data-span='wide'] {
+      grid-column: span 2 / span 2;
+    }
+
+    .pk-bento-metric-bento__tile[data-span='tall'] {
+      grid-row: span 2 / span 2;
+    }
+  }
+
+  @container (min-width: 48rem) {
+    .pk-bento-metric-bento__inner {
+      gap: 2.5rem;
+      padding-block: 5rem;
+    }
+
+    .pk-bento-metric-bento__title {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+  }
+
+  @container (min-width: 56rem) {
+    .pk-bento-metric-bento__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-bento-metric-bento__tile {
+      transform: none;
+    }
+
+    .pk-bento-metric-bento__tile,
+    .pk-bento-metric-bento__card,
+    .pk-bento-metric-bento__guide,
+    .pk-bento-metric-bento__probe,
+    .pk-bento-metric-bento__chip,
+    .pk-bento-metric-bento__bar {
+      transition: none;
+    }
+  }
+}
