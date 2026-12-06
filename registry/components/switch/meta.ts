@@ -10,6 +10,7 @@ export default {
   access: 'free',
   order: 713,
   prompt: 'Use <Switch label="..." description="..." /> for a setting that is on or off and applies at once. Pass checked and onCheckedChange to hold the state, or defaultChecked. Set pending while the change is saving: the thumb shows a spinner and the switch ignores clicks. icons adds a check and a cross in the thumb, side="end" puts the switch after the text, and clicking the label also flips it.',
+  thumb: { demo: true },
   dependencies: [],
   registryDependencies: [],
   files: [

@@ -10,6 +10,7 @@ export default {
   access: 'free',
   order: 723,
   prompt: 'Use <Dialog trigger="Delete" title="..." description="..." footer={<>buttons</>} /> or hold the state with open and onOpenChange and omit trigger. tone="danger" uses role alertdialog and tints the icon; put Cancel first in the footer because the first tabbable element gets focus. size is sm, md or lg; showClose and closeOnBackdrop are booleans; initialFocus takes a ref. With sheetOnMobile (default true) it becomes a bottom sheet with stacked full-width buttons when its container is under 480px.',
+  thumb: { demo: true },
   dependencies: [],
   registryDependencies: ['layer'],
   files: [{ source: 'dialog.tsx', target: 'components/pixikit/dialog.tsx' }],

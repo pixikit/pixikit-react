@@ -10,6 +10,7 @@ export default {
   access: 'free',
   order: 721,
   prompt: 'Wrap one element: <Tooltip content="Bold" shortcut="Ctrl B"><button aria-label="Bold" /></Tooltip>. The child gets aria-describedby and the hover and focus handlers, so it must be a single element that accepts them; icon-only children still need their own aria-label. delay (default 400ms) is skipped when another tooltip was open in the last 300ms. placement is top, bottom, left or right with optional -start or -end; it flips when there is no room.',
+  thumb: { demo: true },
   dependencies: [],
   registryDependencies: ['layer'],
   files: [{ source: 'tooltip.tsx', target: 'components/pixikit/tooltip.tsx' }],

@@ -9,7 +9,7 @@ export default {
   categories: ['interaction'],
   access: 'free',
   order: 725,
-  thumb: { props: { trigger: 'always', panelClassName: 'h-28 w-44' } },
+  thumb: { demo: true, props: { trigger: 'always' } },
   prompt:
     'Wrap anything in <DotFrame>...</DotFrame>: the children sit on an inner bg-card panel and rows rings of dots run around it. tone is tint (primary at low opacity), solid (primary band, light dots) or plain (border-colour dots). trigger picks what starts the wave: hover, focus (anything inside has focus), both, always or none; pass active to drive it yourself. speed sets laps per second, tail how many dots stay lit behind the head. Size the frame with className, the panel with panelClassName; the frame adds its own padding.',
   dependencies: [],

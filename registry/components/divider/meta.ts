@@ -12,6 +12,7 @@ export default {
   "access": "free",
   "order": 704,
   "prompt": "Use <Divider /> between sections, or pass children (a word, icon or small button) to put it on the line and align sets where. variant fade softens the ends, vertical stands between inline items. spacing sets the margin around it in px.",
+  "thumb": { "demo": true },
   "dependencies": [],
   "registryDependencies": [],
   "files": [

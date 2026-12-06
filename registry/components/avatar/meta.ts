@@ -12,6 +12,7 @@ export default {
   "access": "free",
   "order": 702,
   "prompt": "Use <Avatar src name size /> for people. name is required in practice: it is the alt text and the source of the initials and tint shown when src is missing or fails. status adds a presence dot that scales with size; pulse makes the online dot breathe.",
+  "thumb": { "demo": true },
   "dependencies": [],
   "registryDependencies": [],
   "files": [

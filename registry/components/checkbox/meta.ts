@@ -10,6 +10,7 @@ export default {
   access: 'free',
   order: 711,
   prompt: 'Use <Checkbox label="..." description="..." /> for one yes or no choice; pass checked and onCheckedChange to hold the state, or defaultChecked. For a list of choices use <CheckboxGroup legend="..." options={[{ value, label, description?, disabled? }]} value onValueChange /> and set selectAllLabel to add a parent that is checked, clear or mixed from its children. side="end" puts the box after the text.',
+  thumb: { demo: true },
   dependencies: [],
   registryDependencies: [],
   files: [

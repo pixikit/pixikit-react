@@ -10,6 +10,7 @@ export default {
   access: 'free',
   order: 710,
   prompt: 'Use <Field label="Email" /> for any single-line text input. Pick labelStyle (above, floating, inset, hidden), variant (outline, filled) and size; add hint, cornerHint, prefix and suffix (addonStyle inline or attached), leading and trailing icons, clearable, revealable for type="password", showCount with maxLength. Pass error to mark it invalid and show the message; it works controlled (value, onChange) or uncontrolled (defaultValue), and every other prop goes to the input.',
+  thumb: { demo: true },
   dependencies: [],
   registryDependencies: [],
   files: [
