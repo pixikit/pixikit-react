@@ -12,6 +12,7 @@ export default {
   "access": "free",
   "order": 701,
   "prompt": "Use <Badge tone variant>Label</Badge> for statuses and tags. dot adds a leading dot and pulse makes it ping for live states. Pass onRemove to show a remove button: the badge shrinks away, then onRemove runs, so drop the item from your state there. Set removeLabel to say what is removed.",
+  "thumb": { "demo": true },
   "dependencies": [],
   "registryDependencies": [],
   "files": [

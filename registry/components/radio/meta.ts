@@ -10,6 +10,7 @@ export default {
   access: 'free',
   order: 712,
   prompt: 'Use <RadioGroup legend="..." name="notify" options={[{ value, label, description?, disabled? }]} /> for one choice out of a few. Pass value and onValueChange to hold the state, or defaultValue. orientation="horizontal" sets the options in a row, side="end" puts the dot after the text, and divided draws lines between rows. The options share a name, so the arrow keys move between them and the choice is sent with a form.',
+  thumb: { demo: true },
   dependencies: [],
   registryDependencies: [],
   files: [

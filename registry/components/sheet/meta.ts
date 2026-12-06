@@ -10,6 +10,7 @@ export default {
   access: 'free',
   order: 724,
   prompt: 'Use <Sheet trigger="Edit" side="right" size="md" title="..." footer={<>buttons</>}>body</Sheet>, or hold the state with open and onOpenChange and omit trigger. The body scrolls and the footer stays at the bottom with a shadow while there is more to scroll. onCloseRequest returns false to refuse a close (Escape, backdrop, close button or drag), for example with unsaved changes. backdrop={false} keeps the page usable; closePlacement is inside, outside or none; size is px, sm, md, lg or full.',
+  thumb: { demo: true },
   dependencies: [],
   registryDependencies: ['layer'],
   files: [{ source: 'sheet.tsx', target: 'components/pixikit/sheet.tsx' }],

@@ -12,6 +12,7 @@ export default {
   "access": "free",
   "order": 703,
   "prompt": "Use <Card header footer>content</Card> to group content. tone=\"muted\" gives a well, footerTone=\"muted\" tints the footer, padding=\"none\" lets media touch the edges. Set bleed for edge to edge on narrow containers and interactive when the whole card links somewhere.",
+  "thumb": { "demo": true },
   "dependencies": [],
   "registryDependencies": [],
   "files": [

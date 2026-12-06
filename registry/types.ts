@@ -52,6 +52,8 @@ export type ThumbStep =
 
 /** How a card shows the item small: prop overrides, and a demo played on hover with real pointer events. */
 export type Thumb = {
+  /** The card renders the item's demo, wrapper and children included, when the item alone shows too little. */
+  demo?: boolean;
   props?: Record<string, unknown>;
   script?: ThumbStep[];
 };

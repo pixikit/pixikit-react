@@ -12,6 +12,7 @@ export default {
   "access": "free",
   "order": 700,
   "prompt": "Use <Button variant size shape leading trailing loading>Label</Button> for every action. Pass loading while a request runs: it shows a spinner, keeps the width and ignores clicks. Use shape=\"square\" with a leading icon and an aria-label for icon-only buttons. It accepts every native button prop.",
+  "thumb": { "demo": true },
   "dependencies": [],
   "registryDependencies": [],
   "files": [
