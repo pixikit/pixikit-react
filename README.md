@@ -1,33 +1,94 @@
-# PixiKit
+<div align="center">
 
-The source of PixiKit's free items for [shadcn/ui](https://ui.shadcn.com) projects: components, animation effects and blocks, light and dark, each styled with Tailwind CSS or with plain CSS. See them at [pixikit.com](https://pixikit.com).
+<a href="https://pixikit.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/logo-light.png">
+    <img alt="PixiKit" src="assets/readme/logo-light.png" width="300">
+  </picture>
+</a>
 
-## Install
+### Components, effects and blocks for shadcn/ui.
 
-Items install with the shadcn CLI from pixikit.com, not from this repository:
+233 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+Install them with the shadcn CLI, or hand them to your agent.
 
-```bash
-npx shadcn@latest add https://pixikit.com/r/<item>.json
+[![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
+[![License: MIT](https://img.shields.io/badge/License-MIT-171717)](LICENSE)
+
+[Documentation](https://pixikit.com/docs) · [Installation](#installation) · [MCP](https://pixikit.com/docs/mcp-server) · [Tools](https://pixikit.com/tools) · [Pro](https://pixikit.com/pro)
+
+</div>
+
+<br>
+
+<a href="https://pixikit.com/docs">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/hero-light.webp">
+    <img alt="A grid of PixiKit items: Aurora, Rolling Number, Lightning Bolt, Card Stack, Arc Gallery, Gradient Text, Glass Pane, Split Flap, Word Rotator, Ion Ribbon, Arc Input and Orb Glow" src="assets/readme/hero-light.webp">
+  </picture>
+</a>
+
+## What's inside
+
+Every item has a live preview with controls at [pixikit.com](https://pixikit.com), and comes in four versions: TypeScript or JavaScript, styled with Tailwind or plain CSS.
+
+| Kind | Free | What you'll find |
+| :-- | --: | :-- |
+| [Effects](https://pixikit.com/docs/effects) | 115 | Text, numbers, light and motion that make one section stand out |
+| [Components](https://pixikit.com/docs/components) | 70 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
+| [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
+
+<a href="https://pixikit.com/docs/effects">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/effects-dark.gif">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/effects-light.gif">
+    <img alt="PixiKit effects in motion: Ion Ribbon, Split Flap, Orb Glow, Aurora, Gradient Text and Lightning Bolt" src="assets/readme/effects-light.gif">
+  </picture>
+</a>
+
+## Installation
+
+Add the registry to your `components.json` once:
+
+```json
+{
+  "registries": {
+    "@pixikit": "https://pixikit.com/r/{name}.json"
+  }
+}
 ```
 
-For the plain CSS version, add `-css` to the name (`https://pixikit.com/r/<item>-css.json`): the component installs at the same path, with its stylesheet beside it. In a JavaScript project the CLI writes JavaScript.
+Then add any item with the shadcn CLI:
 
-Each item brings the npm packages and other PixiKit items it needs.
+```bash
+npx shadcn@latest add @pixikit/split-flap
+```
 
-## How this repository is laid out
+For the plain CSS version, add `-css` to the name (`@pixikit/split-flap-css`): the component installs at the same path, with its stylesheet beside it. In a JavaScript project the CLI writes JavaScript. Each item brings the npm packages and other PixiKit items it needs.
 
-One folder per item under `registry/<kind>/`:
+Without the registry entry, the full address works too: `npx shadcn@latest add https://pixikit.com/r/split-flap.json`.
 
-- the source, as it installs into your project, styled with Tailwind
-- `css/`: the same source styled with plain CSS, and its stylesheet
-- `meta.ts`: what the item is, where its files install, and its props with their types, defaults and controls (the shape is `registry/types.ts`)
-- `demo.tsx`: the sample content its preview renders (components, effects and blocks)
+### Use it with your agent
 
-Each kind folder's README says what goes in it and where it installs.
+PixiKit's MCP server lets your coding agent find the right item, read its props and install it. In Claude Code:
 
-## What is here
+```bash
+claude mcp add --transport http pixikit https://pixikit.com/mcp
+```
 
-### Effects
+Cursor, VS Code, Codex and OpenCode are set up the same way: see the [MCP server guide](https://pixikit.com/docs/mcp-server).
+
+## PixiKit Pro
+
+Effects, components and themes are free for good. [PixiKit Pro](https://pixikit.com/pro) adds every page section, app block and template as source you own, for a lifetime or a year.
+
+## Every free item
+
+<details>
+<summary><strong>Effects</strong> (115)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -147,7 +208,10 @@ Each kind folder's README says what goes in it and where it installs.
 | [Haze Tube](https://pixikit.com/r/haze-tube.json) | A twisting tube of streaked haze, pinched in the middle, with dust drifting along it. | `haze-tube` |
 | [Dot Bands](https://pixikit.com/r/dot-bands.json) | Diagonal bands of dots, dense in the middle and loose at the rim, that twinkle between faint, ring and solid and light up near the pointer. | `dot-bands` |
 
-### Components
+</details>
+
+<details>
+<summary><strong>Components</strong> (70)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -222,7 +286,10 @@ Each kind folder's README says what goes in it and where it installs.
 | [Sheet](https://pixikit.com/r/sheet.json) | A panel that slides in from an edge with a scrolling body and a sticky footer. A drag toward the edge moves it and closes it past a third of its size or on a flick. | `sheet` |
 | [Dot Frame](https://pixikit.com/r/dot-frame.json) | A box whose border is rows of dots; on hover or focus a wave of solid dots runs around it. | `dot-frame` |
 
-### Application blocks
+</details>
+
+<details>
+<summary><strong>Application blocks</strong> (18)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -245,7 +312,10 @@ Each kind folder's README says what goes in it and where it installs.
 | [Trail Crumbs](https://pixikit.com/r/trail-crumbs.json) | Breadcrumbs that stay usable when the path is deep. The middle folds into a small list, and a narrow row turns into one back link. | `trail-crumbs` |
 | [Verdict Dialog](https://pixikit.com/r/verdict-dialog.json) | A confirmation dialog that waits for the result. The icon draws itself, the buttons lock while the action runs, success turns the icon into a check, and a failure shakes the dialog and offers Retry. It can hold the confirm button behind a countdown and remember a Do not ask again choice. | `verdict-dialog` |
 
-### Marketing blocks
+</details>
+
+<details>
+<summary><strong>Marketing blocks</strong> (30)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -280,16 +350,32 @@ Each kind folder's README says what goes in it and where it installs.
 | [Reach Form](https://pixikit.com/r/contact-reach-form.json) | A contact section: a pitch with route cards on one side and a form on the other, with topic chips that glide, validation, a busy button and a sent panel that folds in. | `contact-reach-form` |
 | [Place Cards](https://pixikit.com/r/contact-place-cards.json) | An offices section: an abstract dotted field with a pulsing marker and a dashed arc between places, beside a tablist of place cards with local time and an open or closed chip. | `contact-place-cards` |
 
-### Helpers
+</details>
+
+<details>
+<summary><strong>Helpers</strong> (2)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
 | [Shader Canvas](https://pixikit.com/r/shader-canvas.json) | Draws a fragment shader over a canvas with no library: resizing, pausing off screen, reduced motion and the pointer are handled. | `shader-canvas` |
 | [Layer](https://pixikit.com/r/layer.json) | Hooks for things that float above a page: dismissing on Escape and outside clicks, focus trapping, scroll locking, anchored positioning, exit presence and a portal. | `layer` |
 
+</details>
+
+## How this repository is laid out
+
+One folder per item under `registry/<kind>/`:
+
+- the source, as it installs into your project, styled with Tailwind
+- `css/`: the same source styled with plain CSS, and its stylesheet
+- `meta.ts`: what the item is, where its files install, and its props with their types, defaults and controls (the shape is `registry/types.ts`)
+- `demo.tsx`: the sample content its preview renders (components, effects and blocks)
+
+Each kind folder's README says what goes in it and where it installs.
+
 ## License
 
-MIT with the Commons Clause (see `LICENSE`). Use and change PixiKit in any number of websites and applications, your own and your clients', commercial or not. Do not sell it, or redistribute its components as a library, registry, theme, template or UI kit of your own, for a fee or free.
+MIT (see `LICENSE`).
 
 ## Issues
 
