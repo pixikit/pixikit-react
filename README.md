@@ -83,7 +83,7 @@ Cursor, VS Code, Codex and OpenCode are set up the same way: see the [MCP server
 
 ## PixiKit Pro
 
-Effects, components and themes are free for good. [PixiKit Pro](https://pixikit.com/pro) adds every page section, app block and template as source you own, for a lifetime or a year.
+Everything in this repository is free for good. [PixiKit Pro](https://pixikit.com/pro) adds the rest of the library and every template as source you own, for a lifetime or a year.
 
 ## Every free item
 
