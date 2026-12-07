@@ -64,12 +64,12 @@ Add the registry to your `components.json` once:
 Then add any item with the shadcn CLI:
 
 ```bash
-npx shadcn@latest add @pixikit/split-flap
+pnpm dlx shadcn@latest add @pixikit/split-flap
 ```
 
 For the plain CSS version, add `-css` to the name (`@pixikit/split-flap-css`): the component installs at the same path, with its stylesheet beside it. In a JavaScript project the CLI writes JavaScript. Each item brings the npm packages and other PixiKit items it needs.
 
-Without the registry entry, the full address works too: `npx shadcn@latest add https://pixikit.com/r/split-flap.json`.
+Without the registry entry, the full address works too: `pnpm dlx shadcn@latest add https://pixikit.com/r/split-flap.json`.
 
 ### Use it with your agent
 
