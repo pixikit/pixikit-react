@@ -11,7 +11,7 @@ This repository is generated. Every file in it is written by `scripts/build-free
 
 ## Installing
 
-Items are installed with the shadcn CLI from `https://pixikit.com/r/<name>.json` (Tailwind) or `https://pixikit.com/r/<name>-css.json` (plain CSS), not from this repository. The CLI writes JavaScript for a JavaScript project. Imports in the source use the paths a shadcn project has (`@/components/...`, `@/lib/...`).
+Items are installed with the shadcn CLI as `@pixikit/<name>` (Tailwind) or `@pixikit/<name>-css` (plain CSS), not from this repository. The CLI writes JavaScript for a JavaScript project. Imports in the source use the paths a shadcn project has (`@/components/...`, `@/lib/...`).
 
 ## Rules for the items
 
