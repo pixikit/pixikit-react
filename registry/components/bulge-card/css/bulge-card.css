@@ -1,0 +1,38 @@
+@layer components {
+  .pk-bulge-card {
+    position:relative;
+    display:grid;
+    min-height:320px;
+    place-items:center;
+  }
+
+  .pk-bulge-card__card {
+    position:relative;
+    max-width:100%;
+    touch-action:pan-y;
+    overflow:hidden;
+    box-shadow:0 18px 40px -18px rgb(0 0 0 / 0.45);
+  }
+
+  .pk-bulge-card__canvas {
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+  }
+
+  .pk-bulge-card__fallback {
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .pk-bulge-card__over {
+    position:absolute;
+    inset:0;
+  }
+}

@@ -1,0 +1,117 @@
+@layer components {
+  .pk-somersault-carousel {
+    position:relative;
+    width:100%;
+    touch-action:pan-y;
+    user-select:none;
+    overflow:hidden;
+    outline:none;
+    &:focus-visible {
+      box-shadow:inset 0 0 0 2px var(--ring);
+    }
+    &[data-dragging='true'] {
+      cursor:grabbing;
+    }
+  }
+
+  .pk-somersault-carousel__stage {
+    position:relative;
+    width:100%;
+    overflow:hidden;
+  }
+
+
+
+  .pk-somersault-carousel__card {
+    position:absolute;
+    left:50%;
+    top:50%;
+    overflow:hidden;
+    will-change:transform;
+  }
+
+  .pk-somersault-carousel__button {
+    position:relative;
+    display:block;
+    width:100%;
+    height:100%;
+    cursor:pointer;
+    appearance:none;
+    overflow:hidden;
+    border:0;
+    background:transparent;
+    padding:0;
+    outline:none;
+  }
+
+  .pk-somersault-carousel__image {
+    pointer-events:none;
+    display:block;
+    width:100%;
+    height:100%;
+    max-width:none;
+    object-fit:cover;
+  }
+
+  .pk-somersault-carousel__caption {
+    pointer-events:none;
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    display:flex;
+    background:linear-gradient(to top, rgb(0 0 0 / 0.6), transparent);
+    padding:2.5rem 0.75rem 0.75rem;
+    text-align:left;
+  }
+
+  .pk-somersault-carousel__title {
+    font-size:0.875rem;
+    font-weight:500;
+    color:#fff;
+    transition:filter 0.3s, opacity 0.3s;
+  }
+
+  .pk-somersault-carousel__controls {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.75rem;
+    padding-bottom:1rem;
+  }
+
+  .pk-somersault-carousel__arrow {
+    display:grid;
+    width:1.75rem;
+    height:1.75rem;
+    cursor:pointer;
+    place-items:center;
+    border-radius:9999px;
+    border:0;
+    background:transparent;
+    padding:0;
+    color:var(--muted-foreground);
+    transition:color 0.15s;
+    &:hover {
+      color:var(--foreground);
+    }
+    &:disabled {
+      cursor:default;
+      opacity:0.4;
+      color:var(--muted-foreground);
+    }
+  }
+
+  .pk-somersault-carousel__counter {
+    min-width:3.5rem;
+    text-align:center;
+    font-size:0.75rem;
+    font-variant-numeric:tabular-nums;
+    color:var(--muted-foreground);
+  }
+
+  .pk-somersault-carousel__current {
+    font-weight:500;
+    color:var(--foreground);
+  }
+}

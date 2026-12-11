@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-236 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+243 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -37,7 +37,7 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
 | [Effects](https://pixikit.com/docs/effects) | 118 | Text, numbers, light and motion that make one section stand out |
-| [Components](https://pixikit.com/docs/components) | 70 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Components](https://pixikit.com/docs/components) | 77 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
 
@@ -202,7 +202,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Components</strong> (70)</summary>
+<summary><strong>Components</strong> (77)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -276,6 +276,13 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Dialog](https://pixikit.com/r/dialog.json) | A centred modal with a fading backdrop. It traps focus, locks page scroll, returns focus on close, and docks to the bottom as a sheet when its container is narrow. | `dialog` |
 | [Sheet](https://pixikit.com/r/sheet.json) | A panel that slides in from an edge with a scrolling body and a sticky footer. A drag toward the edge moves it and closes it past a third of its size or on a flick. | `sheet` |
 | [Dot Frame](https://pixikit.com/r/dot-frame.json) | A box whose border is rows of dots; on hover or focus a wave of solid dots runs around it. | `dot-frame` |
+| [Shear Carousel](https://pixikit.com/r/shear-carousel.json) | A row of photo cards that shear sideways as they slide: the card in the middle faces you while the rest turn away in steps. | `shear-carousel` |
+| [Somersault Carousel](https://pixikit.com/r/somersault-carousel.json) | Square photo cards on a falling diagonal that tumble end over end as the carousel advances: each step turns the card and drops it a place. | `somersault-carousel` |
+| [Grow Cards](https://pixikit.com/r/grow-cards.json) | A row of photo cards where a click grows the card into a centred modal over a tinted backdrop, and closing shrinks it back into its place. | `grow-cards` |
+| [Layer Shift Cards](https://pixikit.com/r/layer-shift-cards.json) | A stack of photo cards that spreads into layers at different depths when the pointer enters and shifts with it, then gathers back into the stack when it leaves. | `layer-shift-cards` |
+| [Bobbing Tags](https://pixikit.com/r/bobbing-tags.json) | Labeled pills that drop in on springs, some swinging from a corner, then drift on springs toward the pointer at different depths. | `bobbing-tags` |
+| [Load Screens](https://pixikit.com/r/load-screens.json) | Loading screens in five styles: stairs, a percentage counter, a circle, a slide and a curtain, each running for a set time and then leaving to show the content beneath. | `load-screens` |
+| [Bulge Card](https://pixikit.com/r/bulge-card.json) | An image card, drawn in WebGL, that swells under the cursor like a lens: the bulge follows the pointer with a soft lag and eases in and out as you enter and leave. | `bulge-card` |
 
 </details>
 
@@ -344,12 +351,13 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Helpers</strong> (2)</summary>
+<summary><strong>Helpers</strong> (3)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
 | [Shader Canvas](https://pixikit.com/r/shader-canvas.json) | Draws a fragment shader over a canvas with no library: resizing, pausing off screen, reduced motion, the pointer and image textures are handled. | `shader-canvas` |
 | [Layer](https://pixikit.com/r/layer.json) | Hooks for things that float above a page: dismissing on Escape and outside clicks, focus trapping, scroll locking, anchored positioning, exit presence and a portal. | `layer` |
+| [Image Atlas](https://pixikit.com/r/image-atlas.json) | Packs a list of photos into one grid image, each cover-cropped into a tile, so a shader can sample them as a single texture. | `image-atlas` |
 
 </details>
 
