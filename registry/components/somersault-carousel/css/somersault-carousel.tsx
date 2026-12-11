@@ -1,0 +1,255 @@
+'use client';
+
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
+import './somersault-carousel.css';
+
+export type SomersaultCarouselItem = { src: string; alt: string; title?: string };
+
+export type SomersaultCarouselProps = {
+  /** The slides: a photo, its alt text and an optional title. */
+  items?: SomersaultCarouselItem[];
+  /** Slide shown first. */
+  initialIndex?: number;
+  /** Width of a slide in pixels. */
+  cardWidth?: number;
+  /** Shape of a slide as a CSS ratio, width / height. */
+  aspectRatio?: string;
+  /** Height of the frame in pixels; by default it fits the slides it shows. */
+  frameHeight?: number;
+  /** Degrees each step away from the middle tumbles a slide further. */
+  rotation?: number;
+  /** How far each step drops a slide below the one before, as a percent of its height. */
+  verticalOffset?: number;
+  /** Size of the slides beside the middle one, 1 for the same size. */
+  inactiveScale?: number;
+  /** How many steps from the middle a slide is still visible; it fades out at the edge. */
+  visibleRange?: number;
+  /** Corner radius of a slide in pixels. */
+  borderRadius?: number;
+  /** Blur in pixels on the title of slides that are not in the middle. */
+  titleBlur?: number;
+  /** Speed multiplier of the slide animation. */
+  speed?: number;
+  /** Shows the title on each slide. */
+  showTitles?: boolean;
+  /** Shows the previous and next buttons. */
+  showControls?: boolean;
+  /** Shows the position as a counter, like 04 / 10. */
+  showCounter?: boolean;
+  /** Wraps around at the ends. */
+  loop?: boolean;
+  /** Advances on its own. */
+  autoplay?: boolean;
+  /** Milliseconds between autoplay steps. */
+  autoplayDelay?: number;
+  /** Drag or swipe sideways to move between slides. */
+  enableDrag?: boolean;
+  /** Arrow keys move between slides while the carousel has focus. */
+  enableKeyboard?: boolean;
+  className?: string;
+  style?: CSSProperties;
+  /** Called when a different slide comes to the middle. */
+  onIndexChange?: (index: number) => void;
+};
+
+const scene = (i: number) => {
+  const sky = ['#cfe3f0', '#e8dcc8', '#d4dccf', '#dcd0e2', '#f0d9c8', '#c9dbe0'][i % 6];
+  const wall = ['#f3f1ec', '#e2e6ea', '#ece3d6', '#dfe7e2'][i % 4];
+  const shade = ['#b9c3cc', '#c8b9a6', '#a9b8ad', '#b7aec4'][(i * 3) % 4];
+  const k = 18 + ((i * 7) % 24);
+  return `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="${sky}"/><rect x="${k}" y="70" width="${250 - k}" height="330" fill="${wall}"/><rect x="${k + 70}" y="70" width="${180 - k}" height="330" fill="${shade}"/><rect x="${k + 20}" y="${110 + (i % 3) * 20}" width="46" height="60" fill="${sky}"/><rect x="${k + 20}" y="${230 + (i % 2) * 20}" width="46" height="60" fill="${sky}"/></svg>`,
+  )}`;
+};
+const NAMES = ['Tilted Roof', 'Blue Curve', 'Quiet Line', 'Glass Fold', 'Cut Sky', 'Cobalt Face', 'Concrete Court', 'City Motion', 'Water Wall', 'Vanishing Point'];
+const DEFAULT_ITEMS: SomersaultCarouselItem[] = NAMES.map((title, i) => ({ src: scene(i), alt: `${title}, a drawn building`, title }));
+
+const S = {
+  root: 'pk-somersault-carousel',
+  stage: 'pk-somersault-carousel__stage',
+  card: 'pk-somersault-carousel__card',
+  button: 'pk-somersault-carousel__button',
+  image: 'pk-somersault-carousel__image',
+  caption: 'pk-somersault-carousel__caption',
+  title: 'pk-somersault-carousel__title',
+  controls: 'pk-somersault-carousel__controls',
+  arrow: 'pk-somersault-carousel__arrow',
+  counter: 'pk-somersault-carousel__counter',
+  current: 'pk-somersault-carousel__current',
+};
+
+type View = { pos: number; ks: number[]; flips: boolean[] };
+
+const settle = (view: View, pos: number, n: number, loop: boolean): View => {
+  const next = loop ? pos : Math.min(Math.max(pos, 0), n - 1);
+  const ks = Array.from({ length: n }, (_, i) => (loop ? Math.round((next - i) / n) : 0));
+  return { pos: next, ks, flips: ks.map((k, i) => k !== view.ks[i]) };
+};
+
+export function SomersaultCarousel({
+  items = DEFAULT_ITEMS,
+  initialIndex = 3,
+  cardWidth = 200,
+  aspectRatio = '1 / 1',
+  frameHeight,
+  rotation = 30,
+  verticalOffset = 50,
+  inactiveScale = 0.6,
+  visibleRange = 2.4,
+  borderRadius = 16,
+  titleBlur = 2,
+  speed = 1,
+  showTitles = true,
+  showControls = true,
+  showCounter = true,
+  loop = false,
+  autoplay = false,
+  autoplayDelay = 3000,
+  enableDrag = true,
+  enableKeyboard = true,
+  className,
+  style,
+  onIndexChange,
+}: SomersaultCarouselProps) {
+  const n = items.length;
+  const [view, setView] = useState<View>(() => settle({ pos: 0, ks: [], flips: [] }, Math.min(initialIndex, Math.max(n - 1, 0)), n, false));
+  const [dragging, setDragging] = useState(false);
+  const gesture = useRef<{ x: number; pos: number; lx: number; lt: number; vx: number; moved: boolean } | null>(null);
+  const [a, b] = aspectRatio.split('/').map(Number);
+  const ratio = b ? a / b : a || 1;
+  const height = cardWidth / ratio;
+  const frame = frameHeight ?? height * (1 + (verticalOffset / 100) * visibleRange * 1.85);
+  const active = n ? ((Math.round(view.pos) % n) + n) % n : 0;
+
+  const go = (target: number) => setView((v) => settle(v, target, n, loop));
+  const step = (delta: number) => setView((v) => settle(v, Math.round(v.pos) + delta, n, loop));
+
+  useEffect(() => {
+    if (!autoplay || n < 2) return;
+    const id = window.setInterval(() => setView((v) => (!loop && Math.round(v.pos) >= n - 1 ? settle(v, 0, n, false) : settle(v, Math.round(v.pos) + 1, n, loop))), Math.max(autoplayDelay, 300));
+    return () => window.clearInterval(id);
+  }, [autoplay, autoplayDelay, loop, n]);
+
+  const lastActive = useRef(active);
+  useEffect(() => {
+    if (lastActive.current === active) return;
+    lastActive.current = active;
+    onIndexChange?.(active);
+  }, [active, onIndexChange]);
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (!enableDrag || e.button !== 0) return;
+    gesture.current = { x: e.clientX, pos: view.pos, lx: e.clientX, lt: e.timeStamp, vx: 0, moved: false };
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g) return;
+    const dx = e.clientX - g.x;
+    if (!g.moved && Math.abs(dx) < 5) return;
+    if (!g.moved) {
+      g.moved = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setDragging(true);
+    }
+    g.vx = g.vx * 0.6 + ((e.clientX - g.lx) / Math.max(e.timeStamp - g.lt, 1)) * 0.4;
+    g.lx = e.clientX;
+    g.lt = e.timeStamp;
+    setView((v) => settle(v, g.pos - dx / cardWidth, n, loop));
+  };
+  const onPointerEnd = () => {
+    const g = gesture.current;
+    gesture.current = null;
+    if (!g?.moved) return;
+    setDragging(false);
+    setView((v) => settle(v, Math.round(v.pos - (g.vx * 140) / cardWidth), n, loop));
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!enableKeyboard) return;
+    if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(n - 1);
+    else return;
+    e.preventDefault();
+  };
+
+  return (
+    <div
+      data-slot="somersault-carousel"
+      data-dragging={dragging}
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="Photo carousel"
+      tabIndex={enableKeyboard ? 0 : undefined}
+      className={[S.root, className].filter(Boolean).join(' ')}
+      style={style}
+      onKeyDown={onKeyDown}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerEnd}
+      onPointerCancel={onPointerEnd}
+      onClickCapture={(e) => {
+        if (gesture.current?.moved) e.stopPropagation();
+      }}
+    >
+      <div className={S.stage} style={{ height: frame }}>
+        {items.map((item, i) => {
+          const idx = i + view.ks[i] * n;
+          const d = idx - view.pos;
+          const ad = Math.abs(d);
+          const scale = 1 - (1 - inactiveScale) * Math.min(ad, 1);
+          const current = i === active;
+          const opacity = Math.min(Math.max((visibleRange - ad) / 0.7, 0), 1);
+          return (
+            <div
+              key={i}
+              className={S.card}
+              data-active={current}
+              aria-hidden={opacity === 0}
+              style={{
+                width: cardWidth,
+                height,
+                borderRadius,
+                opacity,
+                pointerEvents: opacity === 0 ? 'none' : 'auto',
+                zIndex: Math.round(100 - ad * 10),
+                transform: `translate(calc(-50% + ${d * 100}%), calc(-50% + ${d * verticalOffset}%)) scale(${scale}) rotate(${d * rotation}deg)`,
+                transition: dragging || view.flips[i] ? 'none' : `transform ${0.7 / Math.max(speed, 0.05)}s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s`,
+              }}
+            >
+              <button type="button" className={S.button} aria-label={item.title ?? item.alt} aria-current={current} tabIndex={-1} onClick={() => go(idx)}>
+                <img src={item.src} alt={item.alt} draggable={false} className={S.image} />
+                {showTitles && item.title ? (
+                  <span className={S.caption}>
+                    <span className={S.title} style={{ filter: current ? 'none' : `blur(${titleBlur}px)`, opacity: current ? 1 : 0.6 }}>
+                      {item.title}
+                    </span>
+                  </span>
+                ) : null}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      {showControls || showCounter ? (
+        <div className={S.controls}>
+          {showControls ? (
+            <button type="button" className={S.arrow} aria-label="Previous slide" disabled={!loop && active === 0} onClick={() => step(-1)}>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+            </button>
+          ) : null}
+          {showCounter ? (
+            <span className={S.counter} aria-live="polite">
+              <span className={S.current}>{String(active + 1).padStart(2, '0')}</span> / {String(n).padStart(2, '0')}
+            </span>
+          ) : null}
+          {showControls ? (
+            <button type="button" className={S.arrow} aria-label="Next slide" disabled={!loop && active === n - 1} onClick={() => step(1)}>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}

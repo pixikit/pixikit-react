@@ -1,0 +1,164 @@
+@layer components {
+  .pk-grow-cards {
+    display:grid;
+    width:100%;
+    grid-template-columns:1fr;
+    gap:16px;
+    padding:16px;
+    @media (min-width: 640px) {
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .pk-grow-cards__card {
+    position:relative;
+    display:block;
+    aspect-ratio:4 / 3;
+    width:100%;
+    cursor:pointer;
+    overflow:hidden;
+    border:0;
+    border-radius:16px;
+    background:var(--muted);
+    padding:0;
+    text-align:left;
+    outline:none;
+    &:focus-visible {
+      box-shadow:0 0 0 2px var(--ring);
+    }
+    &[data-open='true'] {
+      visibility:hidden;
+    }
+    &:hover .pk-grow-cards__card-image {
+      transform:scale(1.05);
+    }
+  }
+
+  .pk-grow-cards__card-image {
+    pointer-events:none;
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    max-width:none;
+    object-fit:cover;
+    transition:transform 500ms;
+  }
+
+  .pk-grow-cards__card-shade {
+    pointer-events:none;
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    display:block;
+    height:60%;
+    background:linear-gradient(to top, rgb(0 0 0 / 0.7), transparent);
+  }
+
+  .pk-grow-cards__card-title {
+    pointer-events:none;
+    position:absolute;
+    bottom:12px;
+    left:16px;
+    display:block;
+    font-size:16px;
+    font-weight:600;
+    color:#fff;
+  }
+
+  .pk-grow-cards__plus {
+    pointer-events:none;
+    position:absolute;
+    bottom:12px;
+    right:12px;
+    display:grid;
+    width:28px;
+    height:28px;
+    place-items:center;
+    border-radius:9999px;
+    background:rgb(255 255 255 / 0.25);
+    color:#fff;
+    backdrop-filter:blur(4px);
+  }
+
+  .pk-grow-cards__backdrop {
+    position:fixed;
+    inset:0;
+    z-index:50;
+    display:grid;
+    place-items:center;
+    overflow-y:auto;
+    padding:16px;
+  }
+
+  .pk-grow-cards__modal {
+    position:relative;
+    width:100%;
+    max-width:768px;
+    overflow:hidden;
+    border-radius:16px;
+    background:var(--card);
+    color:var(--foreground);
+    box-shadow:0 30px 80px -20px rgb(0 0 0 / 0.4);
+    outline:none;
+  }
+
+  .pk-grow-cards__hero {
+    position:relative;
+    display:block;
+    aspect-ratio:2 / 1;
+    width:100%;
+    overflow:hidden;
+    background:var(--muted);
+  }
+
+  .pk-grow-cards__hero-image {
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    max-width:none;
+    object-fit:cover;
+  }
+
+  .pk-grow-cards__hero-title {
+    position:absolute;
+    bottom:16px;
+    left:24px;
+    display:block;
+    font-size:24px;
+    font-weight:600;
+    color:#fff;
+  }
+
+  .pk-grow-cards__close {
+    position:absolute;
+    bottom:16px;
+    right:24px;
+    display:grid;
+    width:28px;
+    height:28px;
+    cursor:pointer;
+    place-items:center;
+    border:0;
+    border-radius:9999px;
+    background:rgb(255 255 255 / 0.25);
+    padding:0;
+    color:#fff;
+    outline:none;
+    backdrop-filter:blur(4px);
+    &:focus-visible {
+      box-shadow:0 0 0 2px #fff;
+    }
+  }
+
+  .pk-grow-cards__body {
+    display:block;
+    padding:24px;
+    font-size:15px;
+    line-height:1.6;
+  }
+}
