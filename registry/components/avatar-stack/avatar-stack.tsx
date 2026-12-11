@@ -50,7 +50,7 @@ const toItem = (item: string | AvatarStackItem, i: number): AvatarStackItem => {
 };
 
 const CIRCLE =
-  'group relative inline-flex aspect-square h-auto min-w-0 shrink items-center justify-center rounded-full font-semibold outline-none z-[var(--as-z)] transition-transform duration-200 hover:z-50 hover:-translate-y-1 data-[active]:z-50 data-[active]:-translate-y-1 focus-visible:z-50 focus-visible:-translate-y-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none';
+  'group/avatar relative inline-flex aspect-square h-auto min-w-0 shrink items-center justify-center rounded-full font-semibold outline-none z-[var(--as-z)] transition-transform duration-200 hover:z-50 hover:-translate-y-1 data-[active]:z-50 data-[active]:-translate-y-1 focus-visible:z-50 focus-visible:-translate-y-1 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none';
 
 const initials = (label: string) =>
   label
@@ -64,7 +64,7 @@ function Tip({ text }: { text: string }) {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 group-data-[active]:opacity-100"
+      className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-xs font-medium whitespace-nowrap text-background opacity-0 transition-opacity duration-150 group-hover/avatar:opacity-100 group-focus-visible/avatar:opacity-100 group-data-[active]/avatar:opacity-100"
     >
       {text}
     </span>
