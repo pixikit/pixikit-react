@@ -13,9 +13,27 @@ export type ShaderOptions = {
   maxDpr?: number | (() => number);
   /** Stop drawing while the canvas is off screen. On by default. */
   pauseOffscreen?: boolean;
+  /** Images the shader samples as `sampler2D` uniforms, with `<name>Size` (px) beside each. Read every frame; an image uploads once loaded, a canvas or video every frame. */
+  textures?: () => Record<string, TexImageSource | null | undefined>;
   /** Called when WebGL is not available. */
   onUnsupported?: () => void;
 };
+
+type Slot = { texture: WebGLTexture | null; unit: number; source: TexImageSource | null; ready: boolean };
+
+const sizeOf = (source: TexImageSource): [number, number] => {
+  if (source instanceof HTMLImageElement) return [source.naturalWidth, source.naturalHeight];
+  if (source instanceof HTMLVideoElement) return [source.videoWidth, source.videoHeight];
+  if ('displayWidth' in source) return [source.displayWidth, source.displayHeight];
+  return [source.width, source.height];
+};
+
+const loaded = (source: TexImageSource) =>
+  source instanceof HTMLImageElement
+    ? source.complete && source.naturalWidth > 0
+    : source instanceof HTMLVideoElement
+      ? source.readyState >= 2
+      : true;
 
 const VERTEX = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const HEADER =
@@ -91,6 +109,40 @@ export function mountShader(canvas: HTMLCanvasElement, options: ShaderOptions): 
     return locations.get(name) ?? null;
   };
 
+  const slots = new Map<string, Slot>();
+  const bindTextures = () => {
+    const sources = options.textures?.();
+    for (const name in sources) {
+      const source = sources[name] ?? null;
+      let slot = slots.get(name);
+      if (!slot) {
+        slot = { texture: gl.createTexture(), unit: slots.size, source: null, ready: false };
+        slots.set(name, slot);
+      }
+      if (slot.source !== source) {
+        slot.source = source;
+        slot.ready = false;
+        if (source instanceof HTMLImageElement && !loaded(source)) source.addEventListener('load', () => draw(), { once: true });
+      }
+      gl.activeTexture(gl.TEXTURE0 + slot.unit);
+      gl.bindTexture(gl.TEXTURE_2D, slot.texture);
+      const live = source instanceof HTMLCanvasElement || source instanceof HTMLVideoElement;
+      if (source && loaded(source) && (!slot.ready || live)) {
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        slot.ready = true;
+      }
+      gl.uniform1i(locate(name), slot.unit);
+      const size = slot.ready && source ? sizeOf(source) : [0, 0];
+      gl.uniform2f(locate(`${name}Size`), size[0], size[1]);
+    }
+  };
+
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const target = [0.5, 0.5];
   const eased = [0.5, 0.5];
@@ -128,6 +180,7 @@ export function mountShader(canvas: HTMLCanvasElement, options: ShaderOptions): 
       else if (value.length === 3) gl.uniform3f(loc, value[0], value[1], value[2]);
       else if (value.length === 4) gl.uniform4f(loc, value[0], value[1], value[2], value[3]);
     }
+    bindTextures();
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -186,5 +239,6 @@ export function mountShader(canvas: HTMLCanvasElement, options: ShaderOptions): 
     gl.deleteShader(vs);
     gl.deleteShader(fs);
     gl.deleteBuffer(buffer);
+    for (const slot of slots.values()) gl.deleteTexture(slot.texture);
   };
 }
