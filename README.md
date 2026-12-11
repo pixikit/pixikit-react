@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-233 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+236 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -36,7 +36,7 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
-| [Effects](https://pixikit.com/docs/effects) | 115 | Text, numbers, light and motion that make one section stand out |
+| [Effects](https://pixikit.com/docs/effects) | 118 | Text, numbers, light and motion that make one section stand out |
 | [Components](https://pixikit.com/docs/components) | 70 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
@@ -76,7 +76,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 ## Every free item
 
 <details>
-<summary><strong>Effects</strong> (115)</summary>
+<summary><strong>Effects</strong> (118)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -186,7 +186,10 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Guide Lines](https://pixikit.com/r/guide-lines.json) | Thin layout lines that frame a section, with a small dot at every crossing. Two rails run down the page and horizontal rules cross them. | `guide-lines` |
 | [Fling Letters](https://pixikit.com/r/fling-letters.json) | A line of text whose letters fly off when the pointer touches them, each with its own throw and spin, then drop back into place after a pause. | `fling-letters` |
 | [Flip Letters](https://pixikit.com/r/flip-letters.json) | Text whose letters roll over in 3D when hovered, one after another, each turning up a fresh copy of itself, with an optional blur while it turns. | `flip-letters` |
+| [Before After](https://pixikit.com/r/before-after.json) | Splits two photos with a draggable divider that slides on with inertia, follows the pointer on hover, sweeps gently while idle and works from the keyboard. | `before-after` |
+| [Word Peek](https://pixikit.com/r/word-peek.json) | Turns chosen words in a sentence into triggers that pop a tilting picture card beside them on hover, keyboard focus or tap. | `word-peek` |
 | [Tone Columns](https://pixikit.com/r/tone-columns.json) | Columns of a soft gradient that slide against each other in a mirrored wave. | `tone-columns` |
+| [Block Focus](https://pixikit.com/r/block-focus.json) | A photo drawn as square blocks that sharpen, or break up, in a soft area that trails the pointer, with an idle cursor that wanders over it on its own. | `block-focus` |
 | [Wash Bleed](https://pixikit.com/r/wash-bleed.json) | Two colors bleeding into each other like wet watercolor, with fine rippled edges that drift and warp. | `wash-bleed` |
 | [Dawn Lines](https://pixikit.com/r/dawn-lines.json) | Thin lines of light lift off a glowing horizon and fade as they climb, with fine sparks drifting between them. The column under the pointer rises faster and a click launches a volley. | `dawn-lines` |
 | [Tendril Pulse](https://pixikit.com/r/tendril-pulse.json) | A slow web of glowing tendrils: soft veins of haze wrap around large cells, and where veins meet they flare into thin hot filaments that keep shifting. | `tendril-pulse` |
@@ -345,7 +348,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 
 | Item | What | Name |
 | :-- | :-- | :-- |
-| [Shader Canvas](https://pixikit.com/r/shader-canvas.json) | Draws a fragment shader over a canvas with no library: resizing, pausing off screen, reduced motion and the pointer are handled. | `shader-canvas` |
+| [Shader Canvas](https://pixikit.com/r/shader-canvas.json) | Draws a fragment shader over a canvas with no library: resizing, pausing off screen, reduced motion, the pointer and image textures are handled. | `shader-canvas` |
 | [Layer](https://pixikit.com/r/layer.json) | Hooks for things that float above a page: dismissing on Escape and outside clicks, focus trapping, scroll locking, anchored positioning, exit presence and a portal. | `layer` |
 
 </details>

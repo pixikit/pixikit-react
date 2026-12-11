@@ -1,0 +1,25 @@
+@layer components {
+  .pk-block-focus {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 10rem;
+    touch-action: pan-y;
+    overflow: hidden;
+  }
+
+  .pk-block-focus__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pk-block-focus__fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
