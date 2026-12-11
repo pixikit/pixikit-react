@@ -142,7 +142,11 @@ export function useComparison(options: ComparisonOptions) {
   const onSliderPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const s = live.current;
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // the pointer is already gone
+    }
     e.currentTarget.focus({ preventScroll: true });
     s.drag = true;
     s.vel = 0;

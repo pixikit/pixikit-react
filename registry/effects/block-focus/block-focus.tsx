@@ -133,7 +133,10 @@ export function BlockFocus({
         const now = performance.now();
         const dt = still ? 0 : Math.min((now - last) / 1000, 0.1);
         last = now;
-        if (!still) {
+        if (still) {
+          x = tx;
+          y = ty;
+        } else {
           const auto = v.autoDemo && !inside && now - lastActive > v.autoResumeDelay;
           if (auto) {
             phase += dt * v.autoSpeed * 1.6;
