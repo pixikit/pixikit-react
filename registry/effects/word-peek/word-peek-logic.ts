@@ -83,7 +83,7 @@ export function usePeek(o: PeekOptions) {
   const touched = useRef(false);
   const armed = useRef(false);
   const still = usePrefersStill();
-  const [peek, setPeek] = useState({ index: 0, x: 0, y: 0, open: false });
+  const [peek, setPeek] = useState({ index: 0, x: 0, y: 0, open: false, slide: false });
 
   useEffect(() => {
     opts.current = o;
@@ -127,10 +127,10 @@ export function usePeek(o: PeekOptions) {
       const turn = still ? 0 : across * 2 * o2.maxRotation;
       tilt.style.transform = `translate(${sideways ? 0 : nudge}px, ${sideways ? nudge : 0}px) rotate(${turn}deg)`;
     }
-    setPeek((p) => (p.open && p.index === index && Math.abs(p.x - x) < 0.5 && Math.abs(p.y - y) < 0.5 ? p : { index, x, y, open: true }));
+    setPeek((p) => (p.open && p.index === index && Math.abs(p.x - x) < 0.5 && Math.abs(p.y - y) < 0.5 ? p : { index, x, y, open: true, slide: p.open }));
   }, [still]);
 
-  const close = useCallback(() => setPeek((p) => (p.open ? { ...p, open: false } : p)), []);
+  const close = useCallback(() => setPeek((p) => (p.open ? { ...p, open: false, slide: false } : p)), []);
 
   useEffect(() => {
     if (!peek.open) return;

@@ -58,7 +58,14 @@
 
   .pk-before-after__slider:focus-visible .pk-before-after__line,
   .pk-before-after__slider:focus-visible .pk-before-after__handle {
-    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-before-after__handle {
+      transition: none;
+    }
   }
 
   .pk-before-after__label,

@@ -72,9 +72,9 @@ const S = {
   image: 'pointer-events-none absolute inset-0 size-full object-cover',
   slider:
     'group/slider absolute z-10 cursor-ew-resize touch-none outline-none data-[orientation=vertical]:cursor-ns-resize',
-  line: 'absolute rounded-full group-focus-visible/slider:ring-2 group-focus-visible/slider:ring-ring',
+  line: 'absolute rounded-full group-focus-visible/slider:outline-2 group-focus-visible/slider:outline-offset-2 group-focus-visible/slider:outline-ring',
   handle:
-    'absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-black/70 shadow-md transition-transform group-focus-visible/slider:ring-2 group-focus-visible/slider:ring-ring group-data-[dragging=true]/slider:scale-95',
+    'absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-black/70 shadow-md transition-transform motion-reduce:transition-none group-focus-visible/slider:outline-2 group-focus-visible/slider:outline-offset-2 group-focus-visible/slider:outline-ring group-data-[dragging=true]/slider:scale-95',
   label:
     'pointer-events-none absolute z-20 rounded-full bg-foreground/70 px-3 py-1 text-xs font-medium text-background backdrop-blur-sm',
   corner: {

@@ -29,7 +29,7 @@
     pointer-events: none;
   }
 
-  .pk-word-peek__anchor[data-open='true'] {
+  .pk-word-peek__anchor[data-slide='true'] {
     transition: left 150ms, top 150ms;
   }
 

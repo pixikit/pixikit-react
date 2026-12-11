@@ -41,7 +41,7 @@ const S = {
   root: 'relative text-balance text-2xl leading-relaxed text-foreground',
   target:
     'cursor-default rounded-sm font-medium text-primary outline-none data-[clickable=true]:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring',
-  anchor: 'pointer-events-none absolute z-20 data-[open=true]:transition-[left,top] data-[open=true]:duration-150',
+  anchor: 'pointer-events-none absolute z-20 data-[slide=true]:transition-[left,top] data-[slide=true]:duration-150',
   pop: 'transition-[opacity,transform] ease-out data-[open=false]:opacity-0',
   popScale: 'data-[open=false]:scale-90',
   tilt: 'transition-transform duration-100 ease-out',
@@ -112,7 +112,7 @@ export function WordPeek({
   });
 
   const card = (
-    <div aria-hidden data-open={peek.open} className={S.anchor} style={{ left: peek.x, top: peek.y, transform: place.transform }}>
+    <div aria-hidden data-slide={peek.slide} className={S.anchor} style={{ left: peek.x, top: peek.y, transform: place.transform }}>
       <div className={cn(S.pop, !still && S.popScale)} data-open={peek.open} data-still={still} style={{ transformOrigin: place.origin, transitionDuration: `${peek.open ? enterSpeed : exitSpeed}s` }}>
         <div ref={tiltRef} className={S.tilt}>
           <div className={S.card} data-shadow={showImageShadow} style={{ width: imageWidth, height: imageHeight, borderRadius: imageBorderRadius }}>

@@ -102,7 +102,7 @@ export function WordPeek({
   });
 
   const card = (
-    <div aria-hidden data-open={peek.open} className="pk-word-peek__anchor" style={{ left: peek.x, top: peek.y, transform: place.transform }}>
+    <div aria-hidden data-slide={peek.slide} className="pk-word-peek__anchor" style={{ left: peek.x, top: peek.y, transform: place.transform }}>
       <div className="pk-word-peek__pop" data-open={peek.open} data-still={still} style={{ transformOrigin: place.origin, transitionDuration: `${peek.open ? enterSpeed : exitSpeed}s` }}>
         <div ref={tiltRef} className="pk-word-peek__tilt">
           <div className="pk-word-peek__card" data-shadow={showImageShadow} style={{ width: imageWidth, height: imageHeight, borderRadius: imageBorderRadius }}>
