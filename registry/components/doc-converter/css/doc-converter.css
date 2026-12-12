@@ -1,0 +1,113 @@
+@layer components {
+  .pk-doc-converter {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .pk-doc-converter__clip {
+    position: absolute;
+    left: 0;
+    overflow: hidden;
+  }
+
+  .pk-doc-converter__doc {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.25);
+    will-change: transform;
+  }
+
+  .pk-doc-converter__glow {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .pk-doc-converter__axis {
+    position: absolute;
+    width: 2px;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .pk-doc-converter__center {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--card);
+    color: var(--foreground);
+    transform: translate(-50%, -50%);
+  }
+
+  .pk-doc-converter__result {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 210px;
+    will-change: transform;
+  }
+
+  .pk-doc-converter__tag {
+    display: inline-block;
+    margin-bottom: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .pk-doc-converter__card {
+    padding: 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.3);
+  }
+
+  .pk-doc-converter__row {
+    display: flex;
+    gap: 0.375rem;
+    margin-bottom: 0.375rem;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .pk-doc-converter__cell {
+    display: block;
+    height: 0.5rem;
+    border-radius: 0.125rem;
+    background: var(--muted);
+  }
+
+  .pk-doc-converter__particle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 3px;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .pk-doc-converter__sketch {
+    display: block;
+    width: 100%;
+  }
+}

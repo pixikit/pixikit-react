@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-243 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+249 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -36,8 +36,8 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
-| [Effects](https://pixikit.com/docs/effects) | 118 | Text, numbers, light and motion that make one section stand out |
-| [Components](https://pixikit.com/docs/components) | 77 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Effects](https://pixikit.com/docs/effects) | 120 | Text, numbers, light and motion that make one section stand out |
+| [Components](https://pixikit.com/docs/components) | 81 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
 
@@ -76,7 +76,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 ## Every free item
 
 <details>
-<summary><strong>Effects</strong> (118)</summary>
+<summary><strong>Effects</strong> (120)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -198,11 +198,13 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Pole Trails](https://pixikit.com/r/pole-trails.json) | Star trails turning around a common center: one arc per ring, in three tones of one color. | `pole-trails` |
 | [Haze Tube](https://pixikit.com/r/haze-tube.json) | A twisting tube of streaked haze, pinched in the middle, with dust drifting along it. | `haze-tube` |
 | [Dot Bands](https://pixikit.com/r/dot-bands.json) | Diagonal bands of dots, dense in the middle and loose at the rim, that twinkle between faint, ring and solid and light up near the pointer. | `dot-bands` |
+| [Gloss Sphere](https://pixikit.com/r/gloss-sphere.json) | A glossy glass-like ball with a slow swirl turning inside it. | `gloss-sphere` |
+| [Spring Tail](https://pixikit.com/r/spring-tail.json) | A soft, springy tail follows the pointer, swings out when it turns and snaps back when it stops. | `spring-tail` |
 
 </details>
 
 <details>
-<summary><strong>Components</strong> (77)</summary>
+<summary><strong>Components</strong> (81)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -283,6 +285,10 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Bobbing Tags](https://pixikit.com/r/bobbing-tags.json) | Labeled pills that drop in on springs, some swinging from a corner, then drift on springs toward the pointer at different depths. | `bobbing-tags` |
 | [Load Screens](https://pixikit.com/r/load-screens.json) | Loading screens in five styles: stairs, a percentage counter, a circle, a slide and a curtain, each running for a set time and then leaving to show the content beneath. | `load-screens` |
 | [Bulge Card](https://pixikit.com/r/bulge-card.json) | An image card, drawn in WebGL, that swells under the cursor like a lens: the bulge follows the pointer with a soft lag and eases in and out as you enter and leave. | `bulge-card` |
+| [Trend Line](https://pixikit.com/r/trend-line.json) | A smooth animated line graph: it draws itself, with optional grid, dots, a soft fill and a tooltip that can show the change from the previous point. | `trend-line` |
+| [Hub Pulses](https://pixikit.com/r/hub-pulses.json) | A hub with lines out to evenly spaced nodes: a pulse of light runs down every line, the nodes flash as it lands and a glow breathes out of the hub. | `hub-pulses` |
+| [Doc Converter](https://pixikit.com/r/doc-converter.json) | Documents scroll toward a glowing axis and are cut by it; as each one crosses, a spray of colored particles flies out and a tagged result card fans out on the other side. | `doc-converter` |
+| [Book Turn](https://pixikit.com/r/book-turn.json) | A stack of leaves like a book: click, hover or drag a leaf to turn it through 180 degrees while the book slides to centre the open spread. | `book-turn` |
 
 </details>
 
@@ -351,13 +357,15 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Helpers</strong> (3)</summary>
+<summary><strong>Helpers</strong> (5)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
 | [Shader Canvas](https://pixikit.com/r/shader-canvas.json) | Draws a fragment shader over a canvas with no library: resizing, pausing off screen, reduced motion, the pointer and image textures are handled. | `shader-canvas` |
+| [Glyph Canvas](https://pixikit.com/r/glyph-canvas.json) | Draws a field of glyphs on a 2D canvas with no library: glyph atlases, colour ramps, bloom, noise, presets, resizing, pausing off screen, reduced motion and the pointer are handled. | `glyph-canvas` |
 | [Layer](https://pixikit.com/r/layer.json) | Hooks for things that float above a page: dismissing on Escape and outside clicks, focus trapping, scroll locking, anchored positioning, exit presence and a portal. | `layer` |
 | [Image Atlas](https://pixikit.com/r/image-atlas.json) | Packs a list of photos into one grid image, each cover-cropped into a tile, so a shader can sample them as a single texture. | `image-atlas` |
+| [World Land](https://pixikit.com/r/world-land.json) | A one-degree land mask of the world and a list of large cities, for dotted maps and globes. | `world-land` |
 
 </details>
 
