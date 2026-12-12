@@ -1,0 +1,52 @@
+@layer components {
+  .pk-book-turn {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--ring);
+    }
+  }
+
+  .pk-book-turn__book {
+    position: relative;
+    display: block;
+    transform-style: preserve-3d;
+  }
+
+  .pk-book-turn__leaf {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    cursor: pointer;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    outline: none;
+    transform-origin: 0 50%;
+    transform-style: preserve-3d;
+  }
+
+  .pk-book-turn__face {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+
+  .pk-book-turn__image {
+    pointer-events: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    user-select: none;
+    object-fit: cover;
+  }
+}

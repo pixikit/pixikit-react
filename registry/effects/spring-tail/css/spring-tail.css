@@ -1,0 +1,11 @@
+@layer components {
+  .pk-spring-tail {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+}
