@@ -11,6 +11,8 @@ export type ShaderOptions = {
   pointerEase?: number;
   /** The highest device pixel ratio drawn; a function is read on every resize and frame. */
   maxDpr?: number | (() => number);
+  /** Draw at most this many frames a second; a function is read every frame. 0 or unset draws on every display frame. */
+  maxFps?: number | (() => number);
   /** Stop drawing while the canvas is off screen. On by default. */
   pauseOffscreen?: boolean;
   /** Images the shader samples as `sampler2D` uniforms, with `<name>Size` (px) beside each. Read every frame; an image uploads once loaded, a canvas or video every frame. */
@@ -65,7 +67,7 @@ export function cssColor(value: string, el?: Element | null): [number, number, n
 
 /** Draws a fragment shader over a canvas; pauses off screen, holds one frame for reduced motion. Returns the cleanup. */
 export function mountShader(canvas: HTMLCanvasElement, options: ShaderOptions): () => void {
-  const { fragment, uniforms, pointer = false, pointerEase = 0.12, maxDpr = 2, pauseOffscreen = true } = options;
+  const { fragment, uniforms, pointer = false, pointerEase = 0.12, maxDpr = 2, pauseOffscreen = true, maxFps = 0 } = options;
   const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true });
   if (!gl) {
     options.onUnsupported?.();
@@ -151,6 +153,7 @@ export function mountShader(canvas: HTMLCanvasElement, options: ShaderOptions): 
   let lost = false;
   let elapsed = 0;
   let last = 0;
+  let drawn = 0;
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, typeof maxDpr === 'function' ? maxDpr() : maxDpr);
@@ -187,8 +190,12 @@ export function mountShader(canvas: HTMLCanvasElement, options: ShaderOptions): 
   const loop = (now: number) => {
     elapsed += Math.min(now - last, 100) / 1000;
     last = now;
-    if (typeof maxDpr === 'function') resize();
-    draw();
+    const cap = typeof maxFps === 'function' ? maxFps() : maxFps;
+    if (!cap || now - drawn >= 1000 / cap - 1) {
+      drawn = now;
+      if (typeof maxDpr === 'function') resize();
+      draw();
+    }
     frame = requestAnimationFrame(loop);
   };
 

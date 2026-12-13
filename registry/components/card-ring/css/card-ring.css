@@ -1,0 +1,8 @@
+@layer components {
+  .pk-card-ring{position:relative;height:500px;width:100%;touch-action:pan-y;user-select:none;overflow:hidden;
+    &[data-draggable='true']{cursor:grab;}
+    &[data-draggable='true']:active{cursor:grabbing;}}
+  .pk-card-ring__card{position:absolute;left:0;top:0;display:grid;appearance:none;place-items:center;overflow:hidden;border-radius:.75rem;border:1px solid rgba(255,255,255,.1);background:var(--muted);padding:0;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);backdrop-filter:blur(4px);will-change:transform;}
+  .pk-card-ring__image{pointer-events:none;position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;}
+  .pk-card-ring__content{position:relative;font-size:3.75rem;line-height:1;font-weight:600;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.35);}
+}

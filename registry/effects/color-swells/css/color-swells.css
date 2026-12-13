@@ -1,0 +1,26 @@
+@layer components {
+  .pk-color-swells {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+  }
+
+  .pk-color-swells__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .pk-color-swells__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+}

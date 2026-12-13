@@ -1,0 +1,78 @@
+@layer components {
+  .pk-copy-button__icon {
+    position: relative;
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .pk-copy-button__copy,
+  .pk-copy-button__check {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    transition: transform 300ms cubic-bezier(0.3, 1.6, 0.5, 1), opacity 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .pk-copy-button__copy[data-copied='true'] {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+
+  .pk-copy-button__check {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  .pk-copy-button__check[data-copied='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .pk-copy-button__tick {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 300ms ease-out;
+  }
+
+  .pk-copy-button__tick[data-copied='true'] {
+    stroke-dashoffset: 0;
+    transition-delay: 100ms;
+  }
+
+  .pk-copy-button__text {
+    display: inline-grid;
+  }
+
+  .pk-copy-button__word {
+    grid-area: 1 / 1;
+    transition: opacity 200ms;
+  }
+
+  .pk-copy-button__word[data-on='false'] {
+    opacity: 0;
+  }
+
+  .pk-copy-button__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-copy-button__copy,
+    .pk-copy-button__check,
+    .pk-copy-button__tick,
+    .pk-copy-button__word {
+      transition: none;
+    }
+  }
+}

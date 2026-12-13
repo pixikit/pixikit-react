@@ -1,0 +1,9 @@
+@layer components {
+  .pk-offset-carousel{position:relative;width:100%;cursor:grab;touch-action:pan-y;user-select:none;overflow:hidden;outline:none;
+    &:focus-visible{box-shadow:inset 0 0 0 2px var(--ring);}
+    &:active{cursor:grabbing;}}
+  .pk-offset-carousel__frame{position:absolute;left:0;overflow:hidden;will-change:transform;}
+  .pk-offset-carousel__image{pointer-events:none;position:absolute;display:block;max-width:none;object-fit:cover;will-change:transform;}
+  .pk-offset-carousel__track{pointer-events:none;position:absolute;bottom:1.5rem;left:50%;height:3px;width:10rem;translate:-50% 0;overflow:hidden;border-radius:9999px;background:var(--border);}
+  .pk-offset-carousel__bar{width:100%;height:100%;transform-origin:left;background:var(--foreground);}
+}

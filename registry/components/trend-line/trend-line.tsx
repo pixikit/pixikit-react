@@ -110,9 +110,15 @@ export function TrendLine({
     const el = rootRef.current;
     if (!el) return;
     if (!animateOnScroll) {
-      setDrawn(false);
-      const id = requestAnimationFrame(() => requestAnimationFrame(() => setDrawn(true)));
-      return () => cancelAnimationFrame(id);
+      let inner = 0;
+      const id = requestAnimationFrame(() => {
+        setDrawn(false);
+        inner = requestAnimationFrame(() => setDrawn(true));
+      });
+      return () => {
+        cancelAnimationFrame(id);
+        cancelAnimationFrame(inner);
+      };
     }
     const io = new IntersectionObserver(
       ([e]) => {
