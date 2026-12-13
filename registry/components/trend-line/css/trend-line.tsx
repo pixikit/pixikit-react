@@ -111,6 +111,7 @@ export function TrendLine({
     const el = rootRef.current;
     if (!el) return;
     if (!animateOnScroll) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restart the draw-in
       setDrawn(false);
       const id = requestAnimationFrame(() => requestAnimationFrame(() => setDrawn(true)));
       return () => cancelAnimationFrame(id);

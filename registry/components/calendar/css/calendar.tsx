@@ -102,9 +102,11 @@ export function Calendar({
   const seed = isRange(selected) ? selected.from : selected;
   const [inner, setInner] = useState<Date | DateRange | undefined>(selected);
   const selKey = isRange(selected) ? `${time(selected.from)}-${time(selected.to)}` : String(time(selected));
-  useEffect(() => {
+  const [seenKey, setSeenKey] = useState(selKey);
+  if (seenKey !== selKey) {
+    setSeenKey(selKey);
     setInner(selected);
-  }, [selKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
   const [innerMonth, setInnerMonth] = useState(() => startOfMonth(monthProp ?? defaultMonth ?? seed ?? today));
   const shown = monthProp ? startOfMonth(monthProp) : innerMonth;
   const [focus, setFocus] = useState<Date>(() => seed ?? today);
