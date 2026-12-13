@@ -1,0 +1,135 @@
+@layer components {
+  .pk-banner {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-banner[data-state='closed'] {
+    grid-template-rows: 0fr;
+  }
+
+  .pk-banner__clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .pk-banner__bar {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 0.75rem;
+    width: 100%;
+    padding: 0.625rem 1rem;
+    border: 0 solid var(--border);
+    border-bottom-width: 1px;
+    background-color: var(--muted);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .pk-banner[data-tone='info'] .pk-banner__bar {
+    border-color: color-mix(in oklab, var(--info, oklch(0.6 0.15 250)) 32%, var(--background));
+    background-color: color-mix(in oklab, var(--info, oklch(0.6 0.15 250)) 14%, var(--background));
+  }
+
+  .pk-banner[data-tone='warning'] .pk-banner__bar {
+    border-color: color-mix(in oklab, var(--warning, oklch(0.72 0.16 70)) 32%, var(--background));
+    background-color: color-mix(in oklab, var(--warning, oklch(0.72 0.16 70)) 14%, var(--background));
+  }
+
+  .pk-banner[data-tone='danger'] .pk-banner__bar {
+    border-color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 32%, var(--background));
+    background-color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 14%, var(--background));
+  }
+
+  .pk-banner[data-tone='brand'] .pk-banner__bar {
+    border-color: transparent;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .pk-banner__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pk-banner__icon > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .pk-banner[data-tone='info'] .pk-banner__icon {
+    color: var(--info, oklch(0.6 0.15 250));
+  }
+
+  .pk-banner[data-tone='warning'] .pk-banner__icon {
+    color: var(--warning, oklch(0.72 0.16 70));
+  }
+
+  .pk-banner[data-tone='danger'] .pk-banner__icon {
+    color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-banner__message {
+    flex: 1 1 0%;
+    min-width: 12rem;
+    overflow-wrap: anywhere;
+  }
+
+  .pk-banner__action {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+
+  .pk-banner__close {
+    display: inline-flex;
+    margin-left: auto;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.375rem;
+    background-color: transparent;
+    color: currentColor;
+    opacity: 0.7;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 150ms, opacity 150ms;
+  }
+
+  .pk-banner__close:hover {
+    background-color: color-mix(in oklab, currentColor 12%, transparent);
+    opacity: 1;
+  }
+
+  .pk-banner__close:focus-visible {
+    opacity: 1;
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .pk-banner__close > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-banner,
+    .pk-banner__close {
+      transition: none;
+    }
+  }
+}

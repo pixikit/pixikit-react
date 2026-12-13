@@ -1,0 +1,58 @@
+import type { ItemMeta } from '../../types';
+
+export default {
+  name: 'skeleton',
+  title: 'Skeleton',
+  description: 'A loading placeholder in three shapes whose shimmer is shared by every skeleton on the page.',
+  kind: 'component',
+  category: 'feedback',
+  categories: ['feedback'],
+  access: 'free',
+  order: 910,
+  prompt: 'Use <Skeleton shape="line|block|circle" width height lines animation /> while content loads. Size it with width and height or with a class such as className="h-3 w-2/5". lines renders that many text lines with a shorter last one. Every shimmer moves in step; pulse and none are the other animations. It is hidden from screen readers.',
+  thumb: { demo: true },
+  dependencies: [],
+  registryDependencies: [],
+  files: [{ source: 'skeleton.tsx', target: 'components/pixikit/skeleton.tsx' }],
+  component: 'Skeleton',
+  props: [
+    {
+      name: 'shape',
+      type: "'line' | 'block' | 'circle'",
+      optional: true,
+      description: 'The form of the placeholder.',
+      default: 'line',
+      control: { type: 'select', options: ['line', 'block', 'circle'] },
+    },
+    {
+      name: 'width',
+      type: 'string | number',
+      optional: true,
+      description: 'Any CSS length. Sizing with a class works too.',
+      control: { type: 'text' },
+    },
+    {
+      name: 'height',
+      type: 'string | number',
+      optional: true,
+      description: 'Any CSS length. Sizing with a class works too.',
+      control: { type: 'text' },
+    },
+    {
+      name: 'lines',
+      type: 'number',
+      optional: true,
+      description: 'Renders this many text lines; the last one is shorter.',
+      control: { type: 'slider', min: 1, max: 6, step: 1 },
+    },
+    {
+      name: 'animation',
+      type: "'shimmer' | 'pulse' | 'none'",
+      optional: true,
+      description: '`shimmer` sweeps a light band that every skeleton shares; `pulse` fades in and out.',
+      default: 'shimmer',
+      control: { type: 'select', options: ['shimmer', 'pulse', 'none'] },
+    },
+    { name: 'className', type: 'string', optional: true, control: null },
+  ],
+} satisfies ItemMeta;

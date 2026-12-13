@@ -1,0 +1,207 @@
+@layer components {
+  .pk-toaster {
+    position: fixed;
+    z-index: 100;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: calc(min(22rem, 100vw - 2 * var(--pk-toast-offset)) + 1.5rem);
+    pointer-events: none;
+  }
+
+  .pk-toaster[data-position^='bottom'] {
+    bottom: calc(var(--pk-toast-offset) - 0.25rem);
+  }
+
+  .pk-toaster[data-position^='top'] {
+    top: calc(var(--pk-toast-offset) - 0.25rem);
+  }
+
+  .pk-toaster[data-position$='left'] {
+    left: calc(var(--pk-toast-offset) - 0.75rem);
+  }
+
+  .pk-toaster[data-position$='right'] {
+    right: calc(var(--pk-toast-offset) - 0.75rem);
+  }
+
+  .pk-toaster[data-position$='center'] {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .pk-toast {
+    display: grid;
+    grid-template-rows: 1fr;
+    pointer-events: none;
+    transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-toast[data-state='closed'] {
+    grid-template-rows: 0fr;
+  }
+
+  .pk-toast__clip {
+    min-height: 0;
+    padding: 0.25rem 0.75rem;
+    overflow: hidden;
+  }
+
+  .pk-toast__card {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background-color: var(--popover, var(--card));
+    color: var(--popover-foreground, var(--foreground));
+    box-shadow: 0 12px 32px -10px rgb(0 0 0 / 0.28), 0 2px 8px -2px rgb(0 0 0 / 0.1);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    pointer-events: auto;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-toast__card[data-dragging='true'] {
+    cursor: grabbing;
+    transition: none;
+  }
+
+  .pk-toast__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 1px;
+  }
+
+  .pk-toast__icon > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .pk-toast__icon[data-kind='success'] {
+    color: var(--success, oklch(0.6 0.15 155));
+  }
+
+  .pk-toast__icon[data-kind='error'] {
+    color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-toast__icon[data-kind='info'] {
+    color: var(--info, oklch(0.6 0.15 250));
+  }
+
+  .pk-toast__icon[data-kind='loading'] {
+    color: var(--muted-foreground);
+  }
+
+  .pk-toast__icon[data-spin='true'] > svg {
+    animation: pk-toast-spin 1s linear infinite;
+  }
+
+  .pk-toast__text {
+    display: grid;
+    flex: 1 1 0%;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .pk-toast__title {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--foreground);
+  }
+
+  .pk-toast__description {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-toast__action {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 1.75rem;
+    padding: 0 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background-color: transparent;
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 150ms;
+  }
+
+  .pk-toast__action:hover {
+    background-color: var(--muted);
+  }
+
+  .pk-toast__action:focus-visible,
+  .pk-toast__close:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .pk-toast__close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.375rem;
+    background-color: transparent;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    outline: none;
+    transition: background-color 150ms, color 150ms;
+  }
+
+  .pk-toast__close:hover {
+    background-color: var(--muted);
+    color: var(--foreground);
+  }
+
+  .pk-toast__close > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-toast,
+    .pk-toast__card,
+    .pk-toast__action,
+    .pk-toast__close {
+      transition: none;
+    }
+
+    .pk-toast__icon[data-spin='true'] > svg {
+      animation-duration: 1.8s;
+    }
+  }
+}
+
+@keyframes pk-toast-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

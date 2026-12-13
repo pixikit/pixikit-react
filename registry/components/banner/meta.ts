@@ -1,0 +1,60 @@
+import type { ItemMeta } from '../../types';
+
+export default {
+  name: 'banner',
+  title: 'Banner',
+  description: 'A strip pinned to the top of the window for a notice or a warning. Banners stack and write their total height to --sticky-top.',
+  kind: 'component',
+  category: 'feedback',
+  categories: ['feedback'],
+  access: 'free',
+  order: 912,
+  prompt: 'Use <Banner tone icon action onDismiss>message</Banner> at the top of the page for a demo notice, a warning or a maintenance message. It sticks to the top; several banners stack in document order and the total height is written as --sticky-top on the root element so the rest of the page can start below it (for example top: var(--sticky-top)). Pass onDismiss to show a close button; it is called after the banner collapses.',
+  thumb: { demo: true },
+  dependencies: [],
+  registryDependencies: ['layer'],
+  files: [{ source: 'banner.tsx', target: 'components/pixikit/banner.tsx' }],
+  component: 'Banner',
+  props: [
+    {
+      name: 'tone',
+      type: "'neutral' | 'info' | 'warning' | 'danger' | 'brand'",
+      optional: true,
+      description: 'The colour of the strip.',
+      default: 'neutral',
+      control: {
+        type: 'select',
+        options: ['neutral', 'info', 'warning', 'danger', 'brand'],
+      },
+    },
+    {
+      name: 'icon',
+      type: 'ReactNode',
+      optional: true,
+      description: 'An icon before the message.',
+      control: null,
+    },
+    {
+      name: 'children',
+      type: 'ReactNode',
+      optional: true,
+      description: 'The message.',
+      control: null,
+    },
+    {
+      name: 'action',
+      type: 'ReactNode',
+      optional: true,
+      description: 'A link or button after the message.',
+      control: null,
+    },
+    {
+      name: 'onDismiss',
+      type: '() => void',
+      optional: true,
+      description: 'Shows a close button; called after the banner has collapsed.',
+      control: null,
+    },
+    { name: 'className', type: 'string', optional: true, control: null },
+  ],
+} satisfies ItemMeta;

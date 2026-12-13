@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-249 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+263 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -37,7 +37,7 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
 | [Effects](https://pixikit.com/docs/effects) | 120 | Text, numbers, light and motion that make one section stand out |
-| [Components](https://pixikit.com/docs/components) | 81 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Components](https://pixikit.com/docs/components) | 95 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
 
@@ -204,7 +204,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Components</strong> (81)</summary>
+<summary><strong>Components</strong> (95)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -276,8 +276,13 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Tooltip](https://pixikit.com/r/tooltip.json) | A short label for an element. It opens on hover and keyboard focus, waits a beat the first time and not between neighbours, and closes on Escape, leave and blur. | `tooltip` |
 | [Menu](https://pixikit.com/r/menu.json) | An action menu on a trigger button. Arrow keys, Home, End and typing move a soft highlight that slides between rows; Escape closes and returns focus to the trigger. | `menu` |
 | [Dialog](https://pixikit.com/r/dialog.json) | A centred modal with a fading backdrop. It traps focus, locks page scroll, returns focus on close, and docks to the bottom as a sheet when its container is narrow. | `dialog` |
+| [Command](https://pixikit.com/r/command.json) | A searchable list of commands in groups, alone or in a dialog: typing filters and highlights the match, a highlight slides between rows, shortcuts show as keycaps, and a hotkey opens it from anywhere. | `command` |
 | [Sheet](https://pixikit.com/r/sheet.json) | A panel that slides in from an edge with a scrolling body and a sticky footer. A drag toward the edge moves it and closes it past a third of its size or on a flick. | `sheet` |
 | [Dot Frame](https://pixikit.com/r/dot-frame.json) | A box whose border is rows of dots; on hover or focus a wave of solid dots runs around it. | `dot-frame` |
+| [Spinner](https://pixikit.com/r/spinner.json) | A loading indicator for buttons, rows and inline busy states: a spinning arc with a fading tail that draws in the current text colour. | `spinner` |
+| [Kbd](https://pixikit.com/r/kbd.json) | A keyboard key or shortcut drawn as a small keycap that fits inline in text, tooltips and menu rows. Mod becomes Command on Apple systems and Ctrl elsewhere. | `kbd` |
+| [Textarea](https://pixikit.com/r/textarea.json) | A multi-line text input in the Field family: label styles, hint, error, success, a character count and optional growth from a minimum to a maximum number of rows. | `textarea` |
+| [Select](https://pixikit.com/r/select.json) | Picks one option from a list as a form field: a custom list with icons, descriptions and groups and a sliding highlight, or a styled native select with the same look. | `select` |
 | [Shear Carousel](https://pixikit.com/r/shear-carousel.json) | A row of photo cards that shear sideways as they slide: the card in the middle faces you while the rest turn away in steps. | `shear-carousel` |
 | [Somersault Carousel](https://pixikit.com/r/somersault-carousel.json) | Square photo cards on a falling diagonal that tumble end over end as the carousel advances: each step turns the card and drops it a place. | `somersault-carousel` |
 | [Grow Cards](https://pixikit.com/r/grow-cards.json) | A row of photo cards where a click grows the card into a centred modal over a tinted backdrop, and closing shrinks it back into its place. | `grow-cards` |
@@ -289,6 +294,15 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Hub Pulses](https://pixikit.com/r/hub-pulses.json) | A hub with lines out to evenly spaced nodes: a pulse of light runs down every line, the nodes flash as it lands and a glow breathes out of the hub. | `hub-pulses` |
 | [Doc Converter](https://pixikit.com/r/doc-converter.json) | Documents scroll toward a glowing axis and are cut by it; as each one crosses, a spray of colored particles flies out and a tagged result card fans out on the other side. | `doc-converter` |
 | [Book Turn](https://pixikit.com/r/book-turn.json) | A stack of leaves like a book: click, hover or drag a leaf to turn it through 180 degrees while the book slides to centre the open spread. | `book-turn` |
+| [Table](https://pixikit.com/r/table.json) | A semantic data table: columns and rows, two densities, a header that stays in view, clickable rows with keyboard focus and sideways scrolling with faded edges on narrow screens. | `table` |
+| [Pagination](https://pixikit.com/r/pagination.json) | Page links for a list: a window of page numbers around the current one, ellipses for what is skipped, previous and next buttons, and a compact form that takes over on a narrow container. | `pagination` |
+| [Calendar](https://pixikit.com/r/calendar.json) | A month grid for picking a date or a date range: one or two months, today marked, disabled dates, a range with a hover preview, keyboard movement and a slide between months. | `calendar` |
+| [Chart](https://pixikit.com/r/chart.json) | Bar, line and area charts drawn as plain SVG: grid, ticks, a legend for several series, stacking, smooth curves and a tooltip that follows the pointer or the arrow keys. | `chart` |
+| [Skeleton](https://pixikit.com/r/skeleton.json) | A loading placeholder in three shapes whose shimmer is shared by every skeleton on the page. | `skeleton` |
+| [Toast](https://pixikit.com/r/toast.json) | Short messages from anywhere with toast(): success, error, info, promise and action, stacked at one edge. | `toast` |
+| [Banner](https://pixikit.com/r/banner.json) | A strip pinned to the top of the window for a notice or a warning. Banners stack and write their total height to --sticky-top. | `banner` |
+| [Copy Button](https://pixikit.com/r/copy-button.json) | A button that copies a value and confirms it: the copy icon turns into a check and back, icon only or with a label. | `copy-button` |
+| [Collapsible](https://pixikit.com/r/collapsible.json) | One section that opens and closes, with a height that animates without a jump and a chevron that turns. | `collapsible` |
 
 </details>
 
