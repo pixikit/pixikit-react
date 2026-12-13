@@ -1,0 +1,267 @@
+import type { ItemMeta } from '../../types';
+
+export default {
+  name: "card-ring",
+  title: "Card Ring",
+  description: "A ring of cards that turns in the plane of the page, each card leaning outward along the circle; it drifts on its own and can be dragged or wheeled with a little inertia.",
+  kind: "component",
+  category: "media",
+  categories: [
+    "media",
+  ],
+  access: "free",
+  order: 861,
+  thumb: {
+    props: {
+      cards: [
+        {
+          id: 0,
+          image: "/media/photos/bust.webp",
+          alt: "Marble bust of a woman against black",
+          content: 1,
+        },
+        {
+          id: 1,
+          image: "/media/photos/market.webp",
+          alt: "Aerial view of a busy colourful market",
+          content: 2,
+        },
+        {
+          id: 2,
+          image: "/media/photos/peony.webp",
+          alt: "Pink peony on a dark background",
+          content: 3,
+        },
+        {
+          id: 3,
+          image: "/media/photos/persimmon.webp",
+          alt: "A ripe persimmon on white",
+          content: 4,
+        },
+        {
+          id: 4,
+          image: "/media/photos/pond.webp",
+          alt: "Koi among lily pads in a pond",
+          content: 5,
+        },
+        {
+          id: 5,
+          image: "/media/photos/portrait-marble.webp",
+          alt: "Man in a white sweater, marble-toned portrait",
+          content: 6,
+        },
+        {
+          id: 6,
+          image: "/media/photos/portrait.webp",
+          alt: "Smiling man in a white sweater",
+          content: 7,
+        },
+        {
+          id: 7,
+          image: "/media/photos/temple-winter.webp",
+          alt: "Wooden pavilion beside a snowy pond",
+          content: 8,
+        },
+      ],
+      count: 8,
+      radius: 200,
+      cardWidth: 100,
+      cardHeight: 120,
+      duration: 14,
+      draggable: true,
+      className: "!h-72",
+    },
+    script: [
+      {
+        type: "move",
+        from: [
+          30,
+          60,
+        ],
+        to: [
+          75,
+          60,
+        ],
+        ms: 900,
+      },
+      {
+        type: "wait",
+        ms: 500,
+      },
+    ],
+  },
+  prompt: "Use <CardRing cards={[{ id, image, alt, content }]} /> for a rotating ring of cards; it fills its container width and is 500px tall unless className sets a height. count sets how many cards sit on the ring (the cards repeat or are cut), radius, cardWidth and cardHeight size it. autoPlay turns it once per duration seconds, reverse flips the direction and pauseOnHover stops it under the pointer; draggable and mouseWheel add manual turning. onCardClick reports a clicked card; initialRotation sets the starting angle.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    {
+      source: "card-ring.tsx",
+      target: "components/pixikit/card-ring.tsx",
+    },
+  ],
+  component: "CardRing",
+  props: [
+    {
+      name: "cards",
+      type: "CardRingCard[]",
+      optional: true,
+      description: "The cards; they repeat or are cut so the ring holds count cards.",
+      defaultCode: "DEFAULT_CARDS",
+      control: {
+        type: "file",
+      },
+    },
+    {
+      name: "count",
+      type: "number",
+      optional: true,
+      description: "How many cards sit on the ring.",
+      default: 10,
+      control: {
+        type: "slider",
+        min: 3,
+        max: 10,
+        step: 1,
+      },
+    },
+    {
+      name: "radius",
+      type: "number",
+      optional: true,
+      description: "Radius of the ring in pixels.",
+      default: 360,
+      control: {
+        type: "slider",
+        min: 100,
+        max: 400,
+        step: 1,
+      },
+    },
+    {
+      name: "duration",
+      type: "number",
+      optional: true,
+      description: "Seconds one full turn takes.",
+      default: 20,
+      control: {
+        type: "slider",
+        min: 5,
+        max: 60,
+        step: 1,
+        unit: "s",
+      },
+    },
+    {
+      name: "cardWidth",
+      type: "number",
+      optional: true,
+      description: "Card width in pixels.",
+      default: 160,
+      control: {
+        type: "slider",
+        min: 100,
+        max: 300,
+        step: 1,
+      },
+    },
+    {
+      name: "cardHeight",
+      type: "number",
+      optional: true,
+      description: "Card height in pixels.",
+      default: 190,
+      control: {
+        type: "slider",
+        min: 150,
+        max: 400,
+        step: 1,
+      },
+    },
+    {
+      name: "pauseOnHover",
+      type: "boolean",
+      optional: true,
+      description: "Pause rotation when hovering over the component",
+      default: true,
+      control: {
+        type: "switch",
+      },
+    },
+    {
+      name: "reverse",
+      type: "boolean",
+      optional: true,
+      description: "Turn the other way.",
+      default: false,
+      control: {
+        type: "switch",
+      },
+    },
+    {
+      name: "draggable",
+      type: "boolean",
+      optional: true,
+      description: "Enable drag to rotate the circle",
+      default: false,
+      control: {
+        type: "switch",
+      },
+    },
+    {
+      name: "autoPlay",
+      type: "boolean",
+      optional: true,
+      description: "Turn on its own.",
+      default: true,
+      control: {
+        type: "switch",
+      },
+    },
+    {
+      name: "onCardClick",
+      type: "(card: CardRingCard, index: number) => void",
+      optional: true,
+      description: "Callback when a card is clicked",
+      control: null,
+    },
+    {
+      name: "mouseWheel",
+      type: "boolean",
+      optional: true,
+      description: "Enable mouse wheel to control rotation",
+      default: false,
+      control: {
+        type: "switch",
+      },
+    },
+    {
+      name: "className",
+      type: "string",
+      optional: true,
+      control: null,
+    },
+    {
+      name: "cardClassName",
+      type: "string",
+      optional: true,
+      description: "Class for every card.",
+      control: {
+        type: "text",
+      },
+    },
+    {
+      name: "initialRotation",
+      type: "number",
+      optional: true,
+      description: "Angle in degrees the ring starts at.",
+      default: 0,
+      control: {
+        type: "slider",
+        min: 0,
+        max: 360,
+        step: 1,
+        unit: "°",
+      },
+    },
+  ],
+} satisfies ItemMeta;

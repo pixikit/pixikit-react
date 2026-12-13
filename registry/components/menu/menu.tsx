@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import {
   originFor,
   useControlledOpen,
@@ -26,6 +26,8 @@ export type MenuItem = {
   checked?: boolean;
   /** Called when the row is chosen. */
   onSelect?: () => void;
+  /** Makes the row open a submenu of these entries beside it, on hover and with ArrowRight or Enter. The row shows a chevron and takes no shortcut or check. */
+  items?: MenuEntry[];
 };
 
 export type MenuSeparator = { type: 'separator' };
@@ -80,6 +82,7 @@ const S = {
   icon: 'inline-flex size-4 shrink-0 items-center justify-center opacity-70 [&_svg]:size-4',
   text: 'min-w-0 flex-1 truncate',
   shortcut: 'ml-4 shrink-0 font-[inherit] text-xs tabular-nums tracking-wide text-[color:var(--muted-foreground)]',
+  chevron: 'size-4 shrink-0 text-[color:var(--muted-foreground)] rtl:-scale-x-100',
   check: 'size-4 shrink-0',
   tick: '[stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[on=true]:[stroke-dashoffset:0] motion-reduce:transition-none',
   group: 'px-2 pb-1 pt-2 text-xs font-medium text-[color:var(--muted-foreground)]',
@@ -88,36 +91,50 @@ const S = {
 
 const isItem = (entry: MenuEntry): entry is MenuItem => !('type' in entry);
 
-/** An action menu on a trigger button. Arrow keys, Home, End and typing move the highlight, which slides between rows; Escape closes and returns focus to the trigger. */
-export function Menu({
-  trigger = 'Menu',
-  items,
-  open: openProp,
-  defaultOpen,
-  onOpenChange,
-  placement = 'bottom-start',
-  offset = 6,
-  header,
-  width = 224,
-  closeOnSelect = true,
-  portal = true,
-  className,
-  triggerClassName,
-}: MenuProps) {
-  const uid = useId();
-  const [open, setOpen] = useControlledOpen(openProp, defaultOpen, onOpenChange);
-  const anchor = useRef<HTMLButtonElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
+type Start = { current: 'first' | 'last' | 'none' };
+
+type Tree = {
+  width: number;
+  className?: string;
+  /** Runs a chosen row and closes the whole menu when `closeOnSelect` is on. */
+  choose: (item: MenuItem) => void;
+  /** Closes the whole menu. */
+  dismiss: () => void;
+  rootPanel: RefObject<HTMLElement | null>;
+  rootAnchor: RefObject<HTMLElement | null>;
+};
+
+type Sub = { id: string; open: boolean; placement: Placement; kick: number };
+
+type MenuListProps = {
+  items: MenuEntry[];
+  id: string;
+  labelledBy: string;
+  /** Whether the list is open; it focuses its first or last row when it opens, as `start` says. */
+  open: boolean;
+  start: Start;
+  /** Changes to ask an open list to move focus to its first row again. */
+  kick?: number;
+  tree: Tree;
+  /** Set on a submenu: called for ArrowLeft, which closes it. */
+  onBack?: () => void;
+};
+
+/** The rows of one menu level: highlight, keys, typeahead and the submenu a row may open. */
+function MenuList({ items, id, labelledBy, open, start, kick = 0, tree, onBack }: MenuListProps) {
   const list = useRef<HTMLDivElement>(null);
   const rows = useRef<(HTMLButtonElement | null)[]>([]);
-  const start = useRef<'first' | 'last' | 'none'>('none');
   const typed = useRef({ text: '', at: 0 });
   const [active, setActive] = useState(-1);
   const [mark, setMark] = useState({ y: 0, h: 0, danger: false, on: false, glide: false });
-  const { mounted, state } = usePresence(open, 130);
-  const place = usePortal(portal);
-  const pos = usePosition(anchor, panel, { open: mounted, placement, offset });
+  const [sub, setSub] = useState<Sub | null>(null);
+  const subStart = useRef<Start['current']>('none') as Start;
+  const subAnchor = useRef<HTMLElement | null>(null);
+  const timer = useRef(0);
+  const pending = useRef(-1);
   const hasIcons = items.some((entry) => isItem(entry) && entry.icon);
+  const subIndex = sub ? items.findIndex((entry) => isItem(entry) && entry.id === sub.id) : -1;
+  const subItem = subIndex >= 0 ? (items[subIndex] as MenuItem) : undefined;
 
   const enabled = useCallback(
     () => rows.current.flatMap((el, i) => (el && el.getAttribute('aria-disabled') !== 'true' ? [i] : [])),
@@ -144,13 +161,6 @@ export function Menu({
     setMark((prev) => ({ ...prev, on: false, glide: false }));
   }, []);
 
-  const close = () => {
-    const current = document.activeElement;
-    if (!current || current === document.body || panel.current?.contains(current)) anchor.current?.focus();
-    setOpen(false);
-  };
-  useDismiss(open, close, [panel, anchor]);
-
   useEffect(() => {
     if (!open) return;
     const frame = requestAnimationFrame(() => {
@@ -164,7 +174,300 @@ export function Menu({
       start.current = 'none';
     });
     return () => cancelAnimationFrame(frame);
-  }, [open, enabled, activate, clear]);
+  }, [open, kick, start, enabled, activate, clear]);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const stop = () => {
+    window.clearTimeout(timer.current);
+    timer.current = 0;
+  };
+
+  const openSub = (i: number, mode: 'first' | 'none') => {
+    const entry = items[i];
+    const el = rows.current[i];
+    if (!entry || !isItem(entry) || !entry.items || entry.disabled || !el) return;
+    subAnchor.current = el;
+    subStart.current = mode;
+    const rtl = list.current ? getComputedStyle(list.current).direction === 'rtl' : false;
+    setSub((prev) =>
+      prev && prev.id === entry.id && prev.open
+        ? { ...prev, kick: mode === 'first' ? prev.kick + 1 : prev.kick }
+        : { id: entry.id, open: true, placement: rtl ? 'left-start' : 'right-start', kick: 0 },
+    );
+  };
+
+  const closeSub = (focusRow: boolean) => {
+    stop();
+    setSub((prev) => (prev?.open ? { ...prev, open: false } : prev));
+    if (focusRow && subIndex >= 0) rows.current[subIndex]?.focus({ preventScroll: true });
+  };
+
+  const settle = () => {
+    timer.current = 0;
+    const i = pending.current;
+    closeSub(false);
+    if (i < 0) return;
+    activate(i, false);
+    openSub(i, 'none');
+  };
+
+  const hover = (i: number, entry: MenuItem) => {
+    if (entry.disabled) return;
+    if (sub?.open && sub.id !== entry.id) {
+      pending.current = i;
+      if (!timer.current) timer.current = window.setTimeout(settle, 150);
+      return;
+    }
+    stop();
+    if (active !== i) activate(i);
+    if (entry.items && !(sub?.open && sub.id === entry.id)) {
+      pending.current = i;
+      timer.current = window.setTimeout(settle, 100);
+    }
+  };
+
+  const choose = (item: MenuItem, event: MouseEvent<HTMLButtonElement>, i: number) => {
+    if (item.disabled) return;
+    if (item.items) {
+      openSub(i, event.detail === 0 ? 'first' : 'none');
+      return;
+    }
+    tree.choose(item);
+  };
+
+  const typeahead = (key: string) => {
+    const now = Date.now();
+    const buffer = typed.current;
+    buffer.text = now - buffer.at > 700 ? key : buffer.text + key;
+    buffer.at = now;
+    const found = enabled();
+    const at = found.indexOf(active);
+    const from = buffer.text.length === 1 ? at + 1 : Math.max(at, 0);
+    const order = [...found.slice(from), ...found.slice(0, from)];
+    const hit = order.find((i) => {
+      const entry = items[i];
+      return entry && isItem(entry) && entry.label.toLowerCase().startsWith(buffer.text.toLowerCase());
+    });
+    if (hit !== undefined) activate(hit);
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('[role="menu"]') !== list.current) return;
+    const found = enabled();
+    const at = found.indexOf(active);
+    const rtl = list.current ? getComputedStyle(list.current).direction === 'rtl' : false;
+    let next: number | undefined;
+    if (event.key === 'ArrowDown') next = found[(at + 1) % found.length];
+    else if (event.key === 'ArrowUp') next = found[at <= 0 ? found.length - 1 : at - 1];
+    else if (event.key === 'Home') next = found[0];
+    else if (event.key === 'End') next = found[found.length - 1];
+    else if (event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) {
+      const entry = items[active];
+      if (entry && isItem(entry) && entry.items && !entry.disabled) {
+        event.preventDefault();
+        openSub(active, 'first');
+      }
+      return;
+    } else if (event.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) {
+      if (!onBack) return;
+      event.preventDefault();
+      onBack();
+      return;
+    } else if (event.key === 'Tab') {
+      tree.dismiss();
+      return;
+    } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && (event.key !== ' ' || typed.current.text)) {
+      event.preventDefault();
+      typeahead(event.key);
+      return;
+    } else return;
+    event.preventDefault();
+    if (next === undefined) return;
+    if (sub?.open && next !== subIndex) closeSub(false);
+    activate(next);
+  };
+
+  return (
+    <div
+      ref={list}
+      id={id}
+      role="menu"
+      aria-labelledby={labelledBy}
+      tabIndex={-1}
+      onKeyDown={onKeyDown}
+      onPointerLeave={() => {
+        if (sub?.open) return;
+        clear();
+        list.current?.focus({ preventScroll: true });
+      }}
+      className={S.list}
+    >
+      <span
+        aria-hidden="true"
+        data-on={mark.on}
+        data-glide={mark.glide}
+        data-tone={mark.danger ? 'danger' : 'default'}
+        className={S.mark}
+        style={{ height: mark.h, transform: `translateY(${mark.y}px)` }}
+      />
+      {items.map((entry, i) => {
+        if (!isItem(entry)) {
+          return entry.type === 'separator' ? (
+            <div key={`separator-${i}`} role="separator" className={S.line} />
+          ) : (
+            <div key={`label-${i}`} role="presentation" className={S.group}>
+              {entry.label}
+            </div>
+          );
+        }
+        const checkable = entry.items === undefined && entry.checked !== undefined;
+        const nested = entry.items !== undefined;
+        const expanded = nested && !!sub?.open && sub.id === entry.id;
+        return (
+          <button
+            key={entry.id}
+            ref={(node) => {
+              rows.current[i] = node;
+            }}
+            id={`${id}-item-${i}`}
+            type="button"
+            role={checkable ? 'menuitemcheckbox' : 'menuitem'}
+            aria-checked={checkable ? entry.checked : undefined}
+            aria-haspopup={nested ? 'menu' : undefined}
+            aria-expanded={nested ? expanded : undefined}
+            aria-controls={expanded ? `${id}-sub-${i}` : undefined}
+            aria-disabled={entry.disabled || undefined}
+            tabIndex={-1}
+            data-tone={entry.tone ?? 'default'}
+            data-active={active === i}
+            onClick={(event) => choose(entry, event, i)}
+            onPointerMove={() => hover(i, entry)}
+            onFocus={() => active !== i && activate(i, false)}
+            className={S.item}
+          >
+            {hasIcons && (
+              <span aria-hidden="true" className={S.icon}>
+                {entry.icon}
+              </span>
+            )}
+            <span className={S.text}>{entry.label}</span>
+            {!nested && entry.shortcut && <kbd className={S.shortcut}>{entry.shortcut}</kbd>}
+            {nested && (
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={S.chevron}>
+                <path d="M6 3.5l4.5 4.5L6 12.5" />
+              </svg>
+            )}
+            {checkable && (
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={S.check}>
+                <path d="M3.5 8.5l3 3 6-7" pathLength={1} data-on={entry.checked} className={S.tick} />
+              </svg>
+            )}
+          </button>
+        );
+      })}
+      {sub && subItem?.items && (
+        <Submenu
+          key={sub.id}
+          id={`${id}-sub-${subIndex}`}
+          labelledBy={`${id}-item-${subIndex}`}
+          items={subItem.items}
+          open={sub.open}
+          placement={sub.placement}
+          kick={sub.kick}
+          anchor={subAnchor}
+          start={subStart}
+          tree={tree}
+          onEnter={stop}
+          onBack={() => closeSub(true)}
+        />
+      )}
+    </div>
+  );
+}
+
+type SubmenuProps = {
+  items: MenuEntry[];
+  id: string;
+  labelledBy: string;
+  open: boolean;
+  placement: Placement;
+  kick: number;
+  anchor: RefObject<HTMLElement | null>;
+  start: Start;
+  tree: Tree;
+  onEnter: () => void;
+  onBack: () => void;
+};
+
+/** A menu level opened from a row, beside it, with the same highlight and motion as its parent. */
+function Submenu({ items, id, labelledBy, open, placement, kick, anchor, start, tree, onEnter, onBack }: SubmenuProps) {
+  const panel = useRef<HTMLDivElement>(null);
+  const { mounted, state } = usePresence(open, 130);
+  const pos = usePosition(anchor, panel, { open: mounted, placement, offset: 2 });
+  // Escape closes this level only; a press outside closes the whole menu.
+  useDismiss(open, onBack, [panel], { outside: false });
+  const latest = useRef(tree);
+  useEffect(() => {
+    latest.current = tree;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      const { rootPanel, rootAnchor, dismiss } = latest.current;
+      if (target && (rootPanel.current?.contains(target) || rootAnchor.current?.contains(target))) return;
+      dismiss();
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [open]);
+  if (!mounted) return null;
+  return (
+    <div
+      ref={panel}
+      data-slot="menu-panel"
+      data-state={state}
+      onPointerEnter={onEnter}
+      className={[S.panel, tree.className].filter(Boolean).join(' ')}
+      style={{ ...pos.style, width: tree.width, transformOrigin: originFor(pos.placement) }}
+    >
+      <MenuList items={items} id={id} labelledBy={labelledBy} open={open} start={start} kick={kick} tree={tree} onBack={onBack} />
+    </div>
+  );
+}
+
+/** An action menu on a trigger button. Arrow keys, Home, End and typing move the highlight, which slides between rows; Escape closes and returns focus to the trigger. A row with `items` opens a submenu. */
+export function Menu({
+  trigger = 'Menu',
+  items,
+  open: openProp,
+  defaultOpen,
+  onOpenChange,
+  placement = 'bottom-start',
+  offset = 6,
+  header,
+  width = 224,
+  closeOnSelect = true,
+  portal = true,
+  className,
+  triggerClassName,
+}: MenuProps) {
+  const uid = useId();
+  const [open, setOpen] = useControlledOpen(openProp, defaultOpen, onOpenChange);
+  const anchor = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const start = useRef<'first' | 'last' | 'none'>('none');
+  const { mounted, state } = usePresence(open, 130);
+  const place = usePortal(portal);
+  const pos = usePosition(anchor, panel, { open: mounted, placement, offset });
+
+  const close = () => {
+    const current = document.activeElement;
+    if (!current || current === document.body || panel.current?.contains(current)) anchor.current?.focus();
+    setOpen(false);
+  };
+  useDismiss(open, close, [panel, anchor]);
 
   const select = (item: MenuItem) => {
     if (item.disabled) return;
@@ -187,41 +490,7 @@ export function Menu({
     if (!open) setOpen(true);
   };
 
-  const typeahead = (key: string) => {
-    const now = Date.now();
-    const buffer = typed.current;
-    buffer.text = now - buffer.at > 700 ? key : buffer.text + key;
-    buffer.at = now;
-    const found = enabled();
-    const at = found.indexOf(active);
-    const from = buffer.text.length === 1 ? at + 1 : Math.max(at, 0);
-    const order = [...found.slice(from), ...found.slice(0, from)];
-    const hit = order.find((i) => {
-      const entry = items[i];
-      return entry && isItem(entry) && entry.label.toLowerCase().startsWith(buffer.text.toLowerCase());
-    });
-    if (hit !== undefined) activate(hit);
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const found = enabled();
-    const at = found.indexOf(active);
-    let next: number | undefined;
-    if (event.key === 'ArrowDown') next = found[(at + 1) % found.length];
-    else if (event.key === 'ArrowUp') next = found[at <= 0 ? found.length - 1 : at - 1];
-    else if (event.key === 'Home') next = found[0];
-    else if (event.key === 'End') next = found[found.length - 1];
-    else if (event.key === 'Tab') {
-      close();
-      return;
-    } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && (event.key !== ' ' || typed.current.text)) {
-      event.preventDefault();
-      typeahead(event.key);
-      return;
-    } else return;
-    event.preventDefault();
-    if (next !== undefined) activate(next);
-  };
+  const tree: Tree = { width, className, choose: select, dismiss: close, rootPanel: panel, rootAnchor: anchor };
 
   return (
     <span data-slot="menu" className={S.root}>
@@ -249,72 +518,7 @@ export function Menu({
             style={{ ...pos.style, width, transformOrigin: originFor(pos.placement) }}
           >
             {header && <div className={S.header}>{header}</div>}
-            <div
-              ref={list}
-              id={`${uid}-menu`}
-              role="menu"
-              aria-labelledby={`${uid}-trigger`}
-              tabIndex={-1}
-              onKeyDown={onKeyDown}
-              onPointerLeave={() => {
-                clear();
-                list.current?.focus({ preventScroll: true });
-              }}
-              className={S.list}
-            >
-              <span
-                aria-hidden="true"
-                data-on={mark.on}
-                data-glide={mark.glide}
-                data-tone={mark.danger ? 'danger' : 'default'}
-                className={S.mark}
-                style={{ height: mark.h, transform: `translateY(${mark.y}px)` }}
-              />
-              {items.map((entry, i) => {
-                if (!isItem(entry)) {
-                  return entry.type === 'separator' ? (
-                    <div key={`separator-${i}`} role="separator" className={S.line} />
-                  ) : (
-                    <div key={`label-${i}`} role="presentation" className={S.group}>
-                      {entry.label}
-                    </div>
-                  );
-                }
-                const checkable = entry.checked !== undefined;
-                return (
-                  <button
-                    key={entry.id}
-                    ref={(node) => {
-                      rows.current[i] = node;
-                    }}
-                    type="button"
-                    role={checkable ? 'menuitemcheckbox' : 'menuitem'}
-                    aria-checked={checkable ? entry.checked : undefined}
-                    aria-disabled={entry.disabled || undefined}
-                    tabIndex={-1}
-                    data-tone={entry.tone ?? 'default'}
-                    data-active={active === i}
-                    onClick={() => select(entry)}
-                    onPointerMove={() => active !== i && !entry.disabled && activate(i)}
-                    onFocus={() => active !== i && activate(i, false)}
-                    className={S.item}
-                  >
-                    {hasIcons && (
-                      <span aria-hidden="true" className={S.icon}>
-                        {entry.icon}
-                      </span>
-                    )}
-                    <span className={S.text}>{entry.label}</span>
-                    {entry.shortcut && <kbd className={S.shortcut}>{entry.shortcut}</kbd>}
-                    {checkable && (
-                      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={S.check}>
-                        <path d="M3.5 8.5l3 3 6-7" pathLength={1} data-on={entry.checked} className={S.tick} />
-                      </svg>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+            <MenuList items={items} id={`${uid}-menu`} labelledBy={`${uid}-trigger`} open={open} start={start} tree={tree} />
           </div>
         ),
       )}

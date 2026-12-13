@@ -1,0 +1,25 @@
+@layer components {
+  .pk-star-fountain {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 15rem;
+    overflow: hidden;
+  }
+
+  .pk-star-fountain__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .pk-star-fountain__content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+}
