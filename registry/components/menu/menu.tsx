@@ -236,7 +236,8 @@ function MenuList({ items, id, labelledBy, open, start, kick = 0, tree, onBack }
     tree.choose(item);
   };
 
-  const typeahead = (key: string, now: number) => {
+  const typeahead = (key: string) => {
+    const now = Date.now();
     const buffer = typed.current;
     buffer.text = now - buffer.at > 700 ? key : buffer.text + key;
     buffer.at = now;
@@ -278,7 +279,7 @@ function MenuList({ items, id, labelledBy, open, start, kick = 0, tree, onBack }
       return;
     } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && (event.key !== ' ' || typed.current.text)) {
       event.preventDefault();
-      typeahead(event.key, event.timeStamp);
+      typeahead(event.key);
       return;
     } else return;
     event.preventDefault();

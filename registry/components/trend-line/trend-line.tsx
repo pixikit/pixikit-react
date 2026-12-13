@@ -110,10 +110,15 @@ export function TrendLine({
     const el = rootRef.current;
     if (!el) return;
     if (!animateOnScroll) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- restart the draw-in
-      setDrawn(false);
-      const id = requestAnimationFrame(() => requestAnimationFrame(() => setDrawn(true)));
-      return () => cancelAnimationFrame(id);
+      let inner = 0;
+      const id = requestAnimationFrame(() => {
+        setDrawn(false);
+        inner = requestAnimationFrame(() => setDrawn(true));
+      });
+      return () => {
+        cancelAnimationFrame(id);
+        cancelAnimationFrame(inner);
+      };
     }
     const io = new IntersectionObserver(
       ([e]) => {

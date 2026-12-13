@@ -176,7 +176,6 @@ export function Select({
 
   useEffect(() => {
     if (!open) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- reset when the list closes
       setActive(-1);
       setMark((prev) => (prev.on ? { y: 0, h: 0, on: false, glide: false } : prev));
       return;

@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-263 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+289 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -36,8 +36,8 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
-| [Effects](https://pixikit.com/docs/effects) | 120 | Text, numbers, light and motion that make one section stand out |
-| [Components](https://pixikit.com/docs/components) | 95 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Effects](https://pixikit.com/docs/effects) | 140 | Text, numbers, light and motion that make one section stand out |
+| [Components](https://pixikit.com/docs/components) | 101 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
 
@@ -76,7 +76,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 ## Every free item
 
 <details>
-<summary><strong>Effects</strong> (120)</summary>
+<summary><strong>Effects</strong> (140)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -200,11 +200,31 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Dot Bands](https://pixikit.com/r/dot-bands.json) | Diagonal bands of dots, dense in the middle and loose at the rim, that twinkle between faint, ring and solid and light up near the pointer. | `dot-bands` |
 | [Gloss Sphere](https://pixikit.com/r/gloss-sphere.json) | A glossy glass-like ball with a slow swirl turning inside it. | `gloss-sphere` |
 | [Spring Tail](https://pixikit.com/r/spring-tail.json) | A soft, springy tail follows the pointer, swings out when it turns and snaps back when it stops. | `spring-tail` |
+| [Route Text](https://pixikit.com/r/route-text.json) | Text that flows along a curved SVG path in a loop. Pick a ready-made ellipse, circle or wave, or pass your own path data. | `route-text` |
+| [Quiet Rings](https://pixikit.com/r/quiet-rings.json) | Thin concentric rings that spread out from a centre point, fading as they travel and following the pointer when you let them. | `quiet-rings` |
+| [Color Swells](https://pixikit.com/r/color-swells.json) | Smooth, flowing swells of colour: two hues folded into liquid bands that drift and curl. | `color-swells` |
+| [Fan Pulses](https://pixikit.com/r/fan-pulses.json) | Pulses of light fall down a fan of thin rays that bend outward as they drop, each with a fading trail. | `fan-pulses` |
+| [Shade Columns](https://pixikit.com/r/shade-columns.json) | Vertical columns of shifting light and shadow with a fine stippled edge. Each column swells and fades on its own noise. | `shade-columns` |
+| [Dusk Strands](https://pixikit.com/r/dusk-strands.json) | Soft glowing strands sweeping across the frame in a twilight haze, with a warm pulse of light running along each one. | `dusk-strands` |
+| [Twinkle Tiles](https://pixikit.com/r/twinkle-tiles.json) | A grid of small squares that quietly twinkle, thickest on one side and thinning out toward the other. | `twinkle-tiles` |
+| [Nudge Grid](https://pixikit.com/r/nudge-grid.json) | A grid of tiny coloured shapes that swell and turn under the pointer, with a ring of swelling that rolls out from every click. | `nudge-grid` |
+| [Bead Shift](https://pixikit.com/r/bead-shift.json) | A field of glowing, grainy beads that swell, thin out and shift across a warped grid. | `bead-shift` |
+| [Tile Screen](https://pixikit.com/r/tile-screen.json) | A tiled mosaic seen over a moving wave of colour or over a video of your own. | `tile-screen` |
+| [Star Fountain](https://pixikit.com/r/star-fountain.json) | A fountain of stars streaming up and out from a point at the bottom of the frame, over a soft flower of light, in two layers with a slow wobble. | `star-fountain` |
+| [Sparkle Tunnel](https://pixikit.com/r/sparkle-tunnel.json) | A glittering starfield warp tunnel: sparkles streak out from a vanishing point, with turbulence that swirls the tunnel. | `sparkle-tunnel` |
+| [Jump Streaks](https://pixikit.com/r/jump-streaks.json) | A hyperspace jump: glowing streaks of stars rush out from the centre in three colours. Holding a click or touch compresses the tunnel. | `jump-streaks` |
+| [Floor Grid](https://pixikit.com/r/floor-grid.json) | An endless grid floor that scrolls toward a hazy horizon, with a bendable curve and a tilt of the view. | `floor-grid` |
+| [Streak Sweep](https://pixikit.com/r/streak-sweep.json) | Soft, grainy streaks of colour sweeping across the frame and twisting into a warp around the centre, which the pointer can bend. | `streak-sweep` |
+| [Mote Whirlpool](https://pixikit.com/r/mote-whirlpool.json) | A funnel of concentric rings and fine motes spinning down into a whirlpool, with a pointer that tips the tunnel. | `mote-whirlpool` |
+| [Char Swells](https://pixikit.com/r/char-swells.json) | Rolling waves drawn in ASCII characters: a flowing noise field mapped onto a ramp of characters that swells under the pointer. It can also render a video as ASCII. | `char-swells` |
+| [Stained Tiles](https://pixikit.com/r/stained-tiles.json) | A shimmering wall of glass tiles, each bending a field of drifting colour bands so no two tiles show the same swirl. | `stained-tiles` |
+| [Ring Dot Cursor](https://pixikit.com/r/ring-dot-cursor.json) | A ring and dot cursor on springs; the ring stretches around hovered targets and can show an image inside. | `ring-dot-cursor` |
+| [Hatch Tail](https://pixikit.com/r/hatch-tail.json) | A pointer trail drawn as a fading field of ordered-dither cells. | `hatch-tail` |
 
 </details>
 
 <details>
-<summary><strong>Components</strong> (95)</summary>
+<summary><strong>Components</strong> (101)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -298,6 +318,12 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Pagination](https://pixikit.com/r/pagination.json) | Page links for a list: a window of page numbers around the current one, ellipses for what is skipped, previous and next buttons, and a compact form that takes over on a narrow container. | `pagination` |
 | [Calendar](https://pixikit.com/r/calendar.json) | A month grid for picking a date or a date range: one or two months, today marked, disabled dates, a range with a hover preview, keyboard movement and a slide between months. | `calendar` |
 | [Chart](https://pixikit.com/r/chart.json) | Bar, line and area charts drawn as plain SVG: grid, ticks, a legend for several series, stacking, smooth curves and a tooltip that follows the pointer or the arrow keys. | `chart` |
+| [Glide Grid](https://pixikit.com/r/glide-grid.json) | A large grid of images you drag around with momentum, a soft resistance at the edges and a wheel that glides it, with tiles that pop in from the middle. | `glide-grid` |
+| [Ambient Carousel](https://pixikit.com/r/ambient-carousel.json) | A coverflow-style 3D carousel of cards that tilt and shrink away from the middle, with a soft glow behind it that takes its color from the card in front. | `ambient-carousel` |
+| [Offset Carousel](https://pixikit.com/r/offset-carousel.json) | A draggable row of tall photos whose pictures slide against their frames as they cross the view, with wheel, drag, drift and a progress bar. | `offset-carousel` |
+| [Card Ring](https://pixikit.com/r/card-ring.json) | A ring of cards that turns in the plane of the page, each card leaning outward along the circle; it drifts on its own and can be dragged or wheeled with a little inertia. | `card-ring` |
+| [Deck Fan](https://pixikit.com/r/deck-fan.json) | A fan of photo cards hung from an invisible circle: hover or focus lifts one card along its own axis and pushes its neighbours aside on a spring. | `deck-fan` |
+| [Bank Card](https://pixikit.com/r/bank-card.json) | A bank card that tilts in 3D toward the pointer with a moving shine and floating print, flips to its back on click, and can hide its details behind a button. | `bank-card` |
 | [Skeleton](https://pixikit.com/r/skeleton.json) | A loading placeholder in three shapes whose shimmer is shared by every skeleton on the page. | `skeleton` |
 | [Toast](https://pixikit.com/r/toast.json) | Short messages from anywhere with toast(): success, error, info, promise and action, stacked at one edge. | `toast` |
 | [Banner](https://pixikit.com/r/banner.json) | A strip pinned to the top of the window for a notice or a warning. Banners stack and write their total height to --sticky-top. | `banner` |
@@ -371,7 +397,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Helpers</strong> (5)</summary>
+<summary><strong>Helpers</strong> (6)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -379,6 +405,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Glyph Canvas](https://pixikit.com/r/glyph-canvas.json) | Draws a field of glyphs on a 2D canvas with no library: glyph atlases, colour ramps, bloom, noise, presets, resizing, pausing off screen, reduced motion and the pointer are handled. | `glyph-canvas` |
 | [Layer](https://pixikit.com/r/layer.json) | Hooks for things that float above a page: dismissing on Escape and outside clicks, focus trapping, scroll locking, anchored positioning, exit presence and a portal. | `layer` |
 | [Image Atlas](https://pixikit.com/r/image-atlas.json) | Packs a list of photos into one grid image, each cover-cropped into a tile, so a shader can sample them as a single texture. | `image-atlas` |
+| [Pointer Field](https://pixikit.com/r/pointer-field.json) | Helpers for cursor effects: pointer tracking in a container or the page, canvas fitting, an idle ghost pointer, an animation loop that sleeps, colour parsing and dark-backdrop detection. | `pointer-field` |
 | [World Land](https://pixikit.com/r/world-land.json) | A one-degree land mask of the world and a list of large cities, for dotted maps and globes. | `world-land` |
 
 </details>

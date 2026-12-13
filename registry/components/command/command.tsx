@@ -171,7 +171,7 @@ export function Command({
     if (next !== undefined) move(next);
   };
 
-  const starts = shown.map((_, gi) => shown.slice(0, gi).reduce((n, g) => n + g.items.length, 0));
+  let index = -1;
   return (
     <div data-slot="command" className={[S.root, className].filter(Boolean).join(' ')}>
       <div className={S.bar}>
@@ -201,8 +201,9 @@ export function Command({
         <span aria-hidden="true" data-on={mark.on} data-glide={mark.glide} className={S.mark} style={{ height: mark.h, transform: `translateY(${mark.y}px)` }} />
         {shown.map((group, gi) => {
           const headingId = `${uid}-group-${gi}`;
-          const options = group.items.map((item, ii) => {
-            const i = starts[gi] + ii;
+          const options = group.items.map((item) => {
+            index += 1;
+            const i = index;
             return (
               <div
                 key={item.id}
