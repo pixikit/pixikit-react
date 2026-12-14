@@ -1,0 +1,120 @@
+@layer components {
+  .pk-share-ring {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    gap: 20px;
+    color: var(--foreground);
+  }
+
+  .pk-share-ring__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    overflow: visible;
+    border-radius: 9999px;
+    outline: none;
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 4px;
+    }
+  }
+
+  .pk-share-ring__slice {
+    cursor: default;
+    transition: opacity 0.2s;
+    &[data-dim='true'] {
+      opacity: 0.4;
+    }
+  }
+
+  .pk-share-ring__slice-label {
+    pointer-events: none;
+    fill: #fff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pk-share-ring__total {
+    pointer-events: none;
+    fill: var(--foreground);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pk-share-ring__total-label {
+    pointer-events: none;
+    fill: var(--muted-foreground);
+    font-weight: 500;
+  }
+
+  .pk-share-ring__legend {
+    margin: 0;
+    display: flex;
+    list-style: none;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .pk-share-ring__row {
+    display: flex;
+    cursor: default;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    border-top: 1px solid var(--border);
+    padding: 10px 4px;
+    font-size: 14px;
+    line-height: 20px;
+    transition: opacity 0.2s;
+    &:first-child {
+      border-top: 0;
+    }
+    &[data-dim='true'] {
+      opacity: 0.45;
+    }
+  }
+
+  .pk-share-ring__dot {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 4px;
+  }
+
+  .pk-share-ring__name {
+    min-width: 0;
+    flex: 1 1 0%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .pk-share-ring__share {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+  }
+
+  .pk-share-ring__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-share-ring__slice,
+    .pk-share-ring__row {
+      transition: none;
+    }
+  }
+}

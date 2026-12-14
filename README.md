@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-307 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+308 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -37,7 +37,7 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
 | [Effects](https://pixikit.com/docs/effects) | 157 | Text, numbers, light and motion that make one section stand out |
-| [Components](https://pixikit.com/docs/components) | 102 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Components](https://pixikit.com/docs/components) | 103 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
 
@@ -241,7 +241,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Components</strong> (102)</summary>
+<summary><strong>Components</strong> (103)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -347,6 +347,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Copy Button](https://pixikit.com/r/copy-button.json) | A button that copies a value and confirms it: the copy icon turns into a check and back, icon only or with a label. | `copy-button` |
 | [Collapsible](https://pixikit.com/r/collapsible.json) | One section that opens and closes, with a height that animates without a jump and a chevron that turns. | `collapsible` |
 | [Wheel Gallery](https://pixikit.com/r/wheel-gallery.json) | Pictures set evenly on a full circle that you drag and throw: it coasts to a stop, can turn on its own, and a click brings one picture forward while the rest blur. | `wheel-gallery` |
+| [Share Ring](https://pixikit.com/r/share-ring.json) | A ring or pie chart: slices sweep in one after another as it scrolls into view, the total counts up in the hole, and hovering a slice or a legend row brings it forward with its value. | `share-ring` |
 
 </details>
 
