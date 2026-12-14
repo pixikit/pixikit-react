@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-289 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+303 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -36,7 +36,7 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
-| [Effects](https://pixikit.com/docs/effects) | 140 | Text, numbers, light and motion that make one section stand out |
+| [Effects](https://pixikit.com/docs/effects) | 154 | Text, numbers, light and motion that make one section stand out |
 | [Components](https://pixikit.com/docs/components) | 101 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
@@ -76,7 +76,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 ## Every free item
 
 <details>
-<summary><strong>Effects</strong> (140)</summary>
+<summary><strong>Effects</strong> (154)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -218,8 +218,22 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Mote Whirlpool](https://pixikit.com/r/mote-whirlpool.json) | A funnel of concentric rings and fine motes spinning down into a whirlpool, with a pointer that tips the tunnel. | `mote-whirlpool` |
 | [Char Swells](https://pixikit.com/r/char-swells.json) | Rolling waves drawn in ASCII characters: a flowing noise field mapped onto a ramp of characters that swells under the pointer. It can also render a video as ASCII. | `char-swells` |
 | [Stained Tiles](https://pixikit.com/r/stained-tiles.json) | A shimmering wall of glass tiles, each bending a field of drifting colour bands so no two tiles show the same swirl. | `stained-tiles` |
+| [Cell Swarm](https://pixikit.com/r/cell-swarm.json) | A grid of small cells that flicker on and off like machines starting and stopping. Content can sit in the middle, the cells stepping aside around it, and a click sends a bright wave rolling across the grid. | `cell-swarm` |
 | [Ring Dot Cursor](https://pixikit.com/r/ring-dot-cursor.json) | A ring and dot cursor on springs; the ring stretches around hovered targets and can show an image inside. | `ring-dot-cursor` |
+| [Dot Turbine](https://pixikit.com/r/dot-turbine.json) | A wind turbine drawn in glowing dots. Its rotor turns all the time, spins faster under the pointer, and a click sends a gust that whips it round before it coasts back to its own pace. | `dot-turbine` |
+| [Dot Panel](https://pixikit.com/r/dot-panel.json) | A solar panel on a post, drawn in glowing dots. It turns through the day on its own, follows the pointer as if the pointer were the sun, and a click sends a glint sweeping across its cells. | `dot-panel` |
+| [Dot Battery](https://pixikit.com/r/dot-battery.json) | A battery cell drawn in glowing dots, split into bands. Its charge glows from the bottom up to its level, fills to full under the pointer, and a click drains it and lets it charge back up band by band. | `dot-battery` |
+| [Dot House](https://pixikit.com/r/dot-house.json) | A small house drawn in glowing dots. Its windows switch on and off like a home people live in, all light up under the pointer, and a click puts the lights out and brings them back one window at a time. | `dot-house` |
 | [Hatch Tail](https://pixikit.com/r/hatch-tail.json) | A pointer trail drawn as a fading field of ordered-dither cells. | `hatch-tail` |
+| [Wire Fold](https://pixikit.com/r/wire-fold.json) | A flat net of six squares drawn in lines that folds up into a cube, side by side and the lid last, then opens flat again. Back faces turn dotted once it closes and the base corners carry accent markers. | `wire-fold` |
+| [Wire Crate](https://pixikit.com/r/wire-crate.json) | A crate drawn in lines. Its lid swings open on a back hinge and a small cube rises out, turning as it climbs, then sinks back and the lid shuts. Faces turned away are dotted and the cube carries accent markers on its outline. | `wire-crate` |
+| [Wire Gimbal](https://pixikit.com/r/wire-gimbal.json) | A gimbal drawn in lines: nested rings, each turning on the axis its parent holds it by, with accent markers at the pivots and a small core in the middle. The rings speed up under the pointer, and a click swings them all back into one plane before they drift apart again. | `wire-gimbal` |
+| [Float Ring](https://pixikit.com/r/float-ring.json) | Small nodes drift around an ellipse with a chip in the middle. Left-hand nodes are circles and right-hand nodes hexagons, each with an icon. Labels pop up now and then, a click on the chip makes every node pulse outward, and on first view the nodes fly in along the ring. | `float-ring` |
+| [Pulse Pipeline](https://pixikit.com/r/pulse-pipeline.json) | Three panels of small cells joined by right-angle wires. A glowing pulse travels from panel to panel, and when it arrives that panel lights its cells one by one in reading order, until the last one is full and the loop starts again. Under a narrow box the panels stack and the wires turn down. | `pulse-pipeline` |
+| [Glyph Map](https://pixikit.com/r/glyph-map.json) | A world map made of small mixed glyphs (dots, squares, diamonds, hexagons, forks and rings) on a grid, grey and slowly twinkling. Region labels pop in one after another with a burst of same-coloured glyphs around the spot, and an optional set of routes draws from spot to spot with rings pulsing at the nodes. | `glyph-map` |
+| [Rack Fill](https://pixikit.com/r/rack-fill.json) | Lanes of racks fed by dotted lines. Small items stream in from the left and light a slot each as they arrive; a full row glows, empties to the right in a bright streak and starts over, while a counter, a queued count and a progress bar keep score underneath. | `rack-fill` |
+| [Glyph Scatter](https://pixikit.com/r/glyph-scatter.json) | A loose field of small line glyphs (cube, hexagon, diamond, square, asterisk, fork, reticle), mostly grey with a few in an accent colour, around content in the middle. A new seed blurs the old glyphs away and scatters new ones in with a stagger in the current accent. | `glyph-scatter` |
+| [Live Sparkline](https://pixikit.com/r/live-sparkline.json) | A small live chart for a dark card: a step line that scrolls left as new points arrive, a pill with the latest value and a pulsing live dot. Smooth line and soft fill are options, and it stays still for people who prefer reduced motion. | `live-sparkline` |
 
 </details>
 
@@ -397,7 +411,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Helpers</strong> (6)</summary>
+<summary><strong>Helpers</strong> (8)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -407,6 +421,8 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Image Atlas](https://pixikit.com/r/image-atlas.json) | Packs a list of photos into one grid image, each cover-cropped into a tile, so a shader can sample them as a single texture. | `image-atlas` |
 | [Pointer Field](https://pixikit.com/r/pointer-field.json) | Helpers for cursor effects: pointer tracking in a container or the page, canvas fitting, an idle ghost pointer, an animation loop that sleeps, colour parsing and dark-backdrop detection. | `pointer-field` |
 | [World Land](https://pixikit.com/r/world-land.json) | A one-degree land mask of the world and a list of large cities, for dotted maps and globes. | `world-land` |
+| [Hex Dots](https://pixikit.com/r/hex-dots.json) | Draws a 3D scene as glowing dots on a hexagonal grid, each dot taking the light of the surface behind it, with sway, pointer lean, focus and dimming handled. The dot objects build on it. | `hex-dots` |
+| [Wire 3D](https://pixikit.com/r/wire-3d.json) | Draws a 3D line scene on a canvas in orthographic view: back edges dotted, corner markers in an accent colour, lines brightening on hover or when active, paused offscreen and while still. The wire effects build on it. | `wire-3d` |
 
 </details>
 
