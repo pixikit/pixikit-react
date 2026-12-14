@@ -33,6 +33,14 @@ export type TooltipProps = {
   className?: string;
   /** Turns the tooltip off; the element stays mounted and nothing shows. */
   disabled?: boolean;
+  /** A bold first line above the content, for a short note. */
+  title?: string;
+  /** solid is the dark label; card is a bordered panel in the popover colours, for a longer note. */
+  variant?: 'solid' | 'card';
+  /** Whether the tooltip is open, when you hold the state. */
+  open?: boolean;
+  /** Called with the next open state on hover, focus, leave, blur and Escape. */
+  onOpenChange?: (open: boolean) => void;
 };
 
 type Target = {
@@ -47,6 +55,8 @@ type Target = {
 const S = {
   root: 'pk-tooltip',
   keys: 'pk-tooltip__keys',
+  title: 'pk-tooltip__title',
+  body: 'pk-tooltip__body',
 };
 
 let showing = 0;
@@ -63,10 +73,18 @@ export function Tooltip({
   portal = true,
   className,
   disabled = false,
+  title,
+  variant = 'solid',
+  open: openProp,
+  onOpenChange,
 }: TooltipProps) {
   const id = useId();
-  const [openState, setOpen] = useState(false);
-  const open = openState && !disabled;
+  const [openState, setOpenState] = useState(false);
+  const open = (openProp ?? openState) && !disabled;
+  const setOpen = (next: boolean) => {
+    if (openProp === undefined) setOpenState(next);
+    onOpenChange?.(next);
+  };
   const anchor = useRef<HTMLElement | null>(null);
   const tip = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
@@ -142,10 +160,13 @@ export function Tooltip({
             role="tooltip"
             data-slot="tooltip"
             data-state={state}
+            data-variant={variant}
+            data-titled={title ? '' : undefined}
             className={[S.root, className].filter(Boolean).join(' ')}
             style={{ ...pos.style, transformOrigin: originFor(pos.placement) }}
           >
-            {content}
+            {title && <span className={S.title}>{title}</span>}
+            {title ? <span className={S.body}>{content}</span> : content}
             {shortcut && <kbd className={S.keys}>{shortcut}</kbd>}
           </div>
         ),
