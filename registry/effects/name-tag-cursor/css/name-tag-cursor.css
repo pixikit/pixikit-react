@@ -1,0 +1,58 @@
+@layer components {
+  .pk-name-tag-cursor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .pk-name-tag-cursor[data-full='true'] {
+    position: fixed;
+  }
+
+  .pk-name-tag-cursor__cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 150ms;
+  }
+
+  .pk-name-tag-cursor__cursor[data-visible='true'] {
+    opacity: 1;
+  }
+
+  .pk-name-tag-cursor__arrow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    transform-origin: top left;
+    will-change: transform;
+  }
+
+  .pk-name-tag-cursor__label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    transform-origin: top left;
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 150ms;
+  }
+
+  .pk-name-tag-cursor__label[data-visible='true'] {
+    opacity: 1;
+  }
+
+  .pk-name-tag-cursor__label-text {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+}

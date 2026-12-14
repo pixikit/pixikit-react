@@ -1,0 +1,17 @@
+@layer components {
+  .pk-char-tail {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .pk-char-tail__canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+}

@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-303 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+307 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -36,8 +36,8 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
-| [Effects](https://pixikit.com/docs/effects) | 154 | Text, numbers, light and motion that make one section stand out |
-| [Components](https://pixikit.com/docs/components) | 101 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Effects](https://pixikit.com/docs/effects) | 157 | Text, numbers, light and motion that make one section stand out |
+| [Components](https://pixikit.com/docs/components) | 102 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
 
@@ -76,7 +76,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 ## Every free item
 
 <details>
-<summary><strong>Effects</strong> (154)</summary>
+<summary><strong>Effects</strong> (157)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -234,11 +234,14 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Rack Fill](https://pixikit.com/r/rack-fill.json) | Lanes of racks fed by dotted lines. Small items stream in from the left and light a slot each as they arrive; a full row glows, empties to the right in a bright streak and starts over, while a counter, a queued count and a progress bar keep score underneath. | `rack-fill` |
 | [Glyph Scatter](https://pixikit.com/r/glyph-scatter.json) | A loose field of small line glyphs (cube, hexagon, diamond, square, asterisk, fork, reticle), mostly grey with a few in an accent colour, around content in the middle. A new seed blurs the old glyphs away and scatters new ones in with a stagger in the current accent. | `glyph-scatter` |
 | [Live Sparkline](https://pixikit.com/r/live-sparkline.json) | A small live chart for a dark card: a step line that scrolls left as new points arrive, a pill with the latest value and a pulsing live dot. Smooth line and soft fill are options, and it stays still for people who prefer reduced motion. | `live-sparkline` |
+| [Print Swell](https://pixikit.com/r/print-swell.json) | A grid of halftone dots whose size follows a drifting noise field, so soft swells ripple across it. | `print-swell` |
+| [Name Tag Cursor](https://pixikit.com/r/name-tag-cursor.json) | A pointer that replaces the real one: an arrow that follows on springs, turns toward where it is heading and carries a name tag that trails a little behind, like a live collaborator. | `name-tag-cursor` |
+| [Char Tail](https://pixikit.com/r/char-tail.json) | A trail of characters painted on a grid behind the pointer: cells light up under it, each showing one of your characters, and vanish after a moment, with optional glow and colour splitting. | `char-tail` |
 
 </details>
 
 <details>
-<summary><strong>Components</strong> (101)</summary>
+<summary><strong>Components</strong> (102)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -343,6 +346,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Banner](https://pixikit.com/r/banner.json) | A strip pinned to the top of the window for a notice or a warning. Banners stack and write their total height to --sticky-top. | `banner` |
 | [Copy Button](https://pixikit.com/r/copy-button.json) | A button that copies a value and confirms it: the copy icon turns into a check and back, icon only or with a label. | `copy-button` |
 | [Collapsible](https://pixikit.com/r/collapsible.json) | One section that opens and closes, with a height that animates without a jump and a chevron that turns. | `collapsible` |
+| [Wheel Gallery](https://pixikit.com/r/wheel-gallery.json) | Pictures set evenly on a full circle that you drag and throw: it coasts to a stop, can turn on its own, and a click brings one picture forward while the rest blur. | `wheel-gallery` |
 
 </details>
 

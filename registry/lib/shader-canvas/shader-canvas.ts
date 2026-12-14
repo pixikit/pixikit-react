@@ -65,8 +65,8 @@ export function cssColor(value: string, el?: Element | null): [number, number, n
   return [r / 255, g / 255, b / 255];
 }
 
-/** Draws a fragment shader over a canvas; pauses off screen, holds one frame for reduced motion. Returns the cleanup. */
-export function mountShader(canvas: HTMLCanvasElement, options: ShaderOptions): () => void {
+/** Draws a fragment shader over a canvas; pauses off screen, holds one frame for reduced motion. Returns the cleanup; its `redraw` draws one frame on demand. */
+export function mountShader(canvas: HTMLCanvasElement, options: ShaderOptions): (() => void) & { redraw?: () => void } {
   const { fragment, uniforms, pointer = false, pointerEase = 0.12, maxDpr = 2, pauseOffscreen = true, maxFps = 0 } = options;
   const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true });
   if (!gl) {
@@ -236,7 +236,7 @@ export function mountShader(canvas: HTMLCanvasElement, options: ShaderOptions): 
   if (pointer) window.addEventListener('pointermove', onMove, { passive: true });
   canvas.addEventListener('webglcontextlost', onLost);
 
-  return () => {
+  const stop = () => {
     cancelAnimationFrame(frame);
     ro.disconnect();
     io.disconnect();
@@ -248,4 +248,5 @@ export function mountShader(canvas: HTMLCanvasElement, options: ShaderOptions): 
     gl.deleteBuffer(buffer);
     for (const slot of slots.values()) gl.deleteTexture(slot.texture);
   };
+  return Object.assign(stop, { redraw: draw });
 }
