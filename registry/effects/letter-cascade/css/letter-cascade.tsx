@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties, type RefObject } from 'react';
+import { Fragment, useEffect, useRef, type CSSProperties, type RefObject } from 'react';
 import './letter-cascade.css';
 
 export type LetterCascadeProps = {
@@ -47,6 +47,18 @@ export type LetterCascadeProps = {
   /** Called when the first reveal completes. */
   onLetterAnimationComplete?: () => void;
   className?: string;
+  /** Split the text at this string instead of at spaces; each part is one piece. Empty splits at spaces. */
+  separator?: string;
+  /** The side pieces slide in from; auto uses the effect's own motion. */
+  direction?: 'auto' | 'top' | 'bottom' | 'left' | 'right';
+  /** Pieces also pull into focus from a blur, on top of the effect. */
+  blur?: boolean;
+  /** Show the text at once when the visitor prefers reduced motion. */
+  respectReducedMotion?: boolean;
+  /** Animate the pieces out when the text scrolls out of view, and back in when it returns. */
+  exitOnScrollOut?: boolean;
+  /** Called each time the exit animation completes. */
+  onExitComplete?: () => void;
 };
 
 const cn = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
@@ -124,11 +136,19 @@ export function LetterCascade({
   textAlign = 'center',
   onLetterAnimationComplete,
   className,
+  separator = '',
+  direction = 'auto',
+  blur = false,
+  respectReducedMotion = true,
+  exitOnScrollOut = false,
+  onExitComplete,
 }: LetterCascadeProps) {
   const root = useRef<HTMLElement>(null);
   const done = useRef(onLetterAnimationComplete);
+  const exited = useRef(onExitComplete);
   useEffect(() => {
     done.current = onLetterAnimationComplete;
+    exited.current = onExitComplete;
   });
   const byChar = splitType === 'chars' || splitType === 'words, chars';
 
@@ -138,7 +158,7 @@ export function LetterCascade({
     const pieces = Array.from(box.querySelectorAll<HTMLElement>('[data-piece]'));
     if (!pieces.length) return;
     const show = (value: string) => pieces.forEach((piece) => (piece.style.opacity = value));
-    if (window.matchMedia(QUERY).matches) {
+    if (respectReducedMotion && window.matchMedia(QUERY).matches) {
       show('1');
       return () => show('');
     }
@@ -155,7 +175,9 @@ export function LetterCascade({
     const rank = ranks(groups.length, staggerFrom);
     const longest = Math.max(...rank) * delay + duration * 1000;
     const preset = EFFECTS[effect] ?? EFFECTS.rise;
-    const start: Keyframe = from ?? preset.from;
+    const shift = { top: 'translateY(-40px)', bottom: 'translateY(40px)', left: 'translateX(-40px)', right: 'translateX(40px)' }[direction as string];
+    const steered: Keyframe = shift && !['flip', 'pop', 'skew'].includes(effect) ? { ...preset.from, transform: shift } : preset.from;
+    const start: Keyframe = from ?? (blur && !('filter' in steered) ? { ...steered, filter: 'blur(12px)' } : steered);
     const end: Keyframe = to ?? {
       ...('opacity' in start ? { opacity: 1 } : {}),
       ...('transform' in start ? { transform: 'none' } : {}),
@@ -182,8 +204,10 @@ export function LetterCascade({
     let busy = false;
     let shown = false;
     let first = true;
+    let returning = false;
+    const exit = exitOnScrollOut && trigger !== 'load';
 
-    const play = (reverse: boolean) => {
+    const play = (reverse: boolean, again = true) => {
       anims.forEach((anim) => anim.cancel());
       anims = [];
       busy = true;
@@ -210,7 +234,13 @@ export function LetterCascade({
           first = false;
           done.current?.();
         }
-        if (reverse) play(false);
+        if (reverse && !again) {
+          exited.current?.();
+          if (returning) {
+            returning = false;
+            play(false);
+          }
+        } else if (reverse) play(false);
         else if (loop) later(() => play(true), loopDelay * 1000);
       }, longest + 30);
     };
@@ -220,9 +250,13 @@ export function LetterCascade({
     else {
       io = new IntersectionObserver(
         ([entry]) => {
-          if (!entry.isIntersecting) return;
-          io?.disconnect();
-          play(false);
+          if (!entry.isIntersecting) {
+            if (exit && shown && !busy) play(true, false);
+            return;
+          }
+          if (!exit) io?.disconnect();
+          if (busy) returning = exit && !shown;
+          else if (!shown) play(false);
         },
         { threshold, rootMargin },
       );
@@ -304,7 +338,7 @@ export function LetterCascade({
       box.removeEventListener('pointerleave', onLeave);
       box.removeEventListener('click', onClick);
     };
-  }, [text, effect, splitType, trigger, loop, loopDelay, hoverEffect, accentColor, delay, duration, ease, staggerFrom, mask, from, to, threshold, rootMargin, color]);
+  }, [text, effect, splitType, trigger, loop, loopDelay, hoverEffect, accentColor, delay, duration, ease, staggerFrom, mask, from, to, threshold, rootMargin, color, separator, direction, blur, respectReducedMotion, exitOnScrollOut]);
 
   const Tag = tag as 'p';
   const wrap = (key: string, content: string) => {
@@ -331,17 +365,18 @@ export function LetterCascade({
     >
       <span className={cls.sr}>{text}</span>
       <span aria-hidden="true">
-        {text.split(/(\s+)/).map((token, i) =>
-          /^\s*$/.test(token) ? (
-            token && ' '
-          ) : byChar ? (
-            <span key={i} className={cls.word}>
-              {graphemes(token).map((char, j) => wrap(`${i}:${j}`, char))}
-            </span>
-          ) : (
-            wrap(String(i), token)
-          ),
-        )}
+        {(separator ? text.split(separator) : text.split(/(\s+)/)).map((token, i) => (
+          <Fragment key={i}>
+            {separator && i > 0 ? separator : null}
+            {!separator && /^\s*$/.test(token) ? (
+              token && ' '
+            ) : byChar ? (
+              <span className={cls.word}>{graphemes(token).map((char, j) => wrap(`${i}:${j}`, char))}</span>
+            ) : (
+              wrap(String(i), token)
+            )}
+          </Fragment>
+        ))}
       </span>
     </Tag>
   );

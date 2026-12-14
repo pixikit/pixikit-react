@@ -42,8 +42,32 @@ export type CardStackProps = {
   sensitivity?: number;
   /** Gives every card a small random turn on top of the layout. */
   randomRotation?: boolean;
+  /** Width of the stack, and of every card in it, in pixels. */
+  cardWidth?: number;
+  /** Height of the stack, and of every card in it, in pixels. */
+  cardHeight?: number;
+  /** Extra horizontal offset in pixels for each card behind, added to the layout. Negative moves left. */
+  spreadX?: number;
+  /** Extra vertical offset in pixels for each card behind, added to the layout. Negative moves up. */
+  spreadY?: number;
+  /** CSS timing function of the card moves, such as ease-out or cubic-bezier(0.3, 1.25, 0.5, 1). */
+  ease?: string;
+  /** Blur of the card shadow in pixels. Needs shadow. */
+  shadowBlur?: number;
+  /** Strength of the card shadow, from 0 for none to 1 for the full shadow. Needs shadow. */
+  shadowOpacity?: number;
+  /** Background of a card, seen behind transparent content. */
+  cardColor?: string;
+  /** Opacity of the cards, from 0 to 1. */
+  opacity?: number;
+  /** Extra scale lost by each card behind, on top of depth. */
+  depthScale?: number;
+  /** Opacity lost by each card behind, from 0 to 1. */
+  depthOpacity?: number;
   /** Extra class names for the root element. */
   className?: string;
+  /** Extra class names for every card. */
+  cardClassName?: string;
   /** Inline styles for the root element. */
   style?: CSSProperties;
 };
@@ -87,7 +111,19 @@ export function CardStack({
   onChange,
   sensitivity,
   randomRotation = false,
+  cardWidth = 230,
+  cardHeight = 230,
+  spreadX = 0,
+  spreadY = 0,
+  ease = 'cubic-bezier(0.3, 1.25, 0.5, 1)',
+  shadowBlur = 30,
+  shadowOpacity = 1,
+  cardColor = '#18181b',
+  opacity = 1,
+  depthScale = 0,
+  depthOpacity = 0,
   className = '',
+  cardClassName = '',
   style,
 }: CardStackProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -166,7 +202,7 @@ export function CardStack({
   const pose = (slot: number, id: number): CSSProperties => {
     const j = Math.min(slot, Math.max(0, visible - 1));
     const extra = randomRotation ? SCATTER[id % SCATTER.length] * 5 : 0;
-    const scale = 1 - j * depth * (layout === 'deck' ? 0.1 : layout === 'fan' ? 0.03 : 0.07);
+    const scale = 1 - j * (depth * (layout === 'deck' ? 0.1 : layout === 'fan' ? 0.03 : 0.07) + depthScale);
     let t = '';
     let origin = '50% 50%';
     if (layout === 'fan') {
@@ -182,10 +218,10 @@ export function CardStack({
       t = `translate3d(${(px * k).toFixed(1)}px, ${(py * k).toFixed(1)}px, 0) rotate(${(pr * k + extra).toFixed(2)}deg)`;
     }
     return {
-      transform: `${t} scale(${scale.toFixed(3)})`,
+      transform: `translate3d(${(j * spreadX).toFixed(1)}px, ${(j * spreadY).toFixed(1)}px, 0) ${t} scale(${scale.toFixed(3)})`,
       transformOrigin: origin,
       filter: j ? `brightness(${(1 - j * depth * 0.2).toFixed(3)})` : undefined,
-      opacity: slot < visible ? 1 : 0,
+      opacity: slot < visible ? opacity * Math.max(0, 1 - j * depthOpacity) : 0,
       zIndex: leaving === id ? count + 1 : count - slot,
       pointerEvents: slot === 0 ? 'auto' : 'none',
     };
@@ -198,7 +234,7 @@ export function CardStack({
       role="group"
       aria-roledescription="card stack"
       className={cn(S.root, className)}
-      style={{ width: 230, height: 230, maxWidth: '100%', ...style }}
+      style={{ width: cardWidth, height: cardHeight, maxWidth: '100%', ...style }}
       onPointerEnter={() => {
         paused.current = true;
       }}
@@ -217,7 +253,7 @@ export function CardStack({
             role={top ? 'button' : undefined}
             aria-label={top ? 'Top card, press Enter to send it to the back' : undefined}
             aria-hidden={!top}
-            className={S.card}
+            className={cn(S.card, cardClassName)}
             onPointerDown={top ? down : undefined}
             onPointerMove={top ? move : undefined}
             onPointerUp={top ? up : undefined}
@@ -230,10 +266,10 @@ export function CardStack({
             style={{
               borderRadius: radius,
               border: frame ? `${frame}px solid ${frameColor}` : undefined,
-              background: '#18181b',
-              boxShadow: shadow ? '0 14px 30px -10px rgba(0,0,0,0.45), 0 3px 8px rgba(0,0,0,0.2)' : undefined,
+              background: cardColor,
+              boxShadow: shadow ? `0 14px ${shadowBlur}px -10px rgba(0,0,0,${(0.45 * shadowOpacity).toFixed(3)}), 0 3px 8px rgba(0,0,0,${(0.2 * shadowOpacity).toFixed(3)})` : undefined,
               cursor: top ? 'grab' : 'default',
-              transition: `transform ${dur}s cubic-bezier(0.3, 1.25, 0.5, 1), opacity ${dur * 0.6}s ease, filter ${dur}s ease`,
+              transition: `transform ${dur}s ${ease}, opacity ${dur * 0.6}s ease, filter ${dur}s ease`,
               willChange: 'transform',
               ...pose(slot, id),
             }}

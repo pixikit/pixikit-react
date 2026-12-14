@@ -9,7 +9,7 @@ export default {
   categories: ['interaction'],
   access: 'free',
   order: 227,
-  prompt: 'Drop <PhotoTrail items={[...]} /> inside a relative section (scope "container") or set scope "page". items are the image addresses, shown in order and repeat; with none it uses gradient cards. size is the image width in pixels and aspectRatio its width over height; threshold is how far the pointer travels between images and lifetime how many seconds each stays. appearScale, zoom and flash shape the entrance; exitScale and drift the exit; rotation and sizeVariance add randomness; alignToMotion turns each image along the path; tilt leans images in 3D toward the nearest edge. stack keeps that many of the newest images in a pile instead of fading each on its own. Nothing shows at rest, it renders nothing under reduced motion and never takes clicks.',
+  prompt: 'Drop <PhotoTrail items={[...]} /> inside a relative section (scope "container") or set scope "page". items are the image addresses, shown in order and repeat; with none it uses gradient cards. size is the image width in pixels and aspectRatio its width over height; threshold is how far the pointer travels between images and lifetime how many seconds each stays. appearScale, zoom and flash shape the entrance; exitScale and drift the exit; rotation and sizeVariance add randomness; alignToMotion turns each image along the path; tilt leans images in 3D toward the nearest edge. stack keeps that many of the newest images in a pile instead of fading each on its own. Nothing shows at rest, it renders nothing under reduced motion and never takes clicks. frame (border or polaroid) with frameWidth, frameColor and shadow dresses the images; fit and position crop them; toss, friction, gravity, spin, depth, bounce, blur, motionBlur and desaturate shape the motion and look; maxCount, stacking and order control the pile; autoplay draws on its own, burst pops a ring on click, layer puts it behind content, paused stops it, and ref gives burst() and clear().',
   thumb: {
     props: { className: 'relative h-80 w-full rounded-xl bg-[#0f0e14]' },
     script: [
@@ -197,5 +197,343 @@ export default {
       },
     },
     { name: 'className', type: 'string', optional: true, control: null },
+    {
+      "name": "fit",
+      "type": "'cover' | 'contain'",
+      "optional": true,
+      "default": "cover",
+      "description": "How the picture fills its frame.",
+      "control": {
+        "type": "select",
+        "options": [
+          "cover",
+          "contain"
+        ]
+      }
+    },
+    {
+      "name": "position",
+      "type": "'center' | 'top' | 'bottom' | 'left' | 'right'",
+      "optional": true,
+      "default": "center",
+      "description": "Which part of the picture stays in view when it is cropped.",
+      "control": {
+        "type": "select",
+        "options": [
+          "center",
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "frame",
+      "type": "'none' | 'border' | 'polaroid'",
+      "optional": true,
+      "default": "none",
+      "description": "A print frame around each image: a plain border or a polaroid with a wider bottom.",
+      "control": {
+        "type": "select",
+        "options": [
+          "none",
+          "border",
+          "polaroid"
+        ]
+      }
+    },
+    {
+      "name": "frameWidth",
+      "type": "number",
+      "optional": true,
+      "default": 8,
+      "description": "Width of the frame, in pixels.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px"
+      }
+    },
+    {
+      "name": "frameColor",
+      "type": "string",
+      "optional": true,
+      "default": "#faf8f4",
+      "description": "Colour of the frame.",
+      "control": {
+        "type": "color"
+      }
+    },
+    {
+      "name": "shadow",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Strength of the drop shadow under each image, 0 to 1.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "maxCount",
+      "type": "number",
+      "optional": true,
+      "default": 40,
+      "description": "The most images on screen at once.",
+      "control": {
+        "type": "slider",
+        "min": 1,
+        "max": 64,
+        "step": 1
+      }
+    },
+    {
+      "name": "lean",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "How much images lean into the direction the pointer is moving, 0 to 1.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "toss",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "How much of the pointer's speed an image keeps, so it slides on after it is dropped.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1.2,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "friction",
+      "type": "number",
+      "optional": true,
+      "default": 0.4,
+      "description": "How quickly a tossed image slows down, 0 (glides) to 1 (stops at once).",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "gravity",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Pixels per second squared an image falls by; negative values float up.",
+      "control": {
+        "type": "slider",
+        "min": -1500,
+        "max": 3000,
+        "step": 50
+      }
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "How far images are scattered in depth, so some sit nearer than others.",
+      "control": {
+        "type": "slider",
+        "min": -1,
+        "max": 3,
+        "step": 0.05
+      }
+    },
+    {
+      "name": "spin",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "How far images spin while they last, in half turns.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 3,
+        "step": 0.05
+      }
+    },
+    {
+      "name": "bounce",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "How much an image overshoots as it lands, 0 to 1.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "blur",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Blur an image starts with as it appears, 0 to 1.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "motionBlur",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Blur added as an image leaves, 0 to 1.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "desaturate",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "How far the colour drains from the images, 0 to 1.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "stacking",
+      "type": "'newest' | 'oldest'",
+      "optional": true,
+      "default": "newest",
+      "description": "Which image sits on top: the newest or the oldest.",
+      "control": {
+        "type": "select",
+        "options": [
+          "newest",
+          "oldest"
+        ]
+      }
+    },
+    {
+      "name": "order",
+      "type": "'sequence' | 'random'",
+      "optional": true,
+      "default": "sequence",
+      "description": "The order images appear in.",
+      "control": {
+        "type": "select",
+        "options": [
+          "sequence",
+          "random"
+        ]
+      }
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "optional": true,
+      "default": false,
+      "description": "Draw trails on its own with natural strokes while the pointer is away, and three seconds after it stops moving.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "autoplaySpeed",
+      "type": "number",
+      "optional": true,
+      "default": 1,
+      "description": "How fast the automatic strokes move.",
+      "control": {
+        "type": "slider",
+        "min": 0.2,
+        "max": 3,
+        "step": 0.1
+      }
+    },
+    {
+      "name": "burst",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Images that pop out in a ring when you click or tap; 0 turns it off.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 64,
+        "step": 1
+      }
+    },
+    {
+      "name": "layer",
+      "type": "'front' | 'back'",
+      "optional": true,
+      "default": "front",
+      "description": "Whether the trail sits over the content or behind it.",
+      "control": {
+        "type": "select",
+        "options": [
+          "front",
+          "back"
+        ]
+      }
+    },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "optional": true,
+      "default": "transparent",
+      "description": "A fill behind the images.",
+      "control": {
+        "type": "color"
+      }
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "optional": true,
+      "default": false,
+      "description": "Stops new images from appearing.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "optional": true,
+      "description": "Content shown in the same area.",
+      "control": null
+    },
+    {
+      "name": "ref",
+      "type": "Ref<PhotoTrailHandle>",
+      "optional": true,
+      "description": "Imperative controls: burst(x, y) throws a ring of images and clear() removes them all.",
+      "control": null
+    },
   ],
 } satisfies ItemMeta;

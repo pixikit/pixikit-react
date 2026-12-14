@@ -2,10 +2,10 @@
   .pk-pin-stack__item {
     position:relative;
     box-sizing:border-box;
-    height:300px;
+    height:var(--ps-height, 300px);
     width:100%;
     overflow:hidden;
-    border-radius:28px;
+    border-radius:var(--ps-radius, 28px);
     background:var(--card);
     padding:2rem;
     color:var(--card-foreground);
@@ -42,5 +42,79 @@
     overscroll-behavior: contain;
     outline: none;
     scrollbar-width: none;
+  }
+
+  .pk-pin-stack__cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pk-pin-stack__caption {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-radius: inherit;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent);
+    padding: 1.5rem;
+    color: #fff;
+  }
+
+  .pk-pin-stack__heading {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .pk-pin-stack__text {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    opacity: 0.8;
+  }
+
+  .pk-pin-stack__hud {
+    pointer-events: none;
+    position: sticky;
+    top: calc(100% - 1.75rem);
+    z-index: 100;
+    height: 0;
+  }
+
+  .pk-pin-stack__hud-box {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .pk-pin-stack__count {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+  }
+
+  .pk-pin-stack__track {
+    display: block;
+    width: 6rem;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--border);
+  }
+
+  .pk-pin-stack__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: left;
+    background: var(--foreground);
   }
 }

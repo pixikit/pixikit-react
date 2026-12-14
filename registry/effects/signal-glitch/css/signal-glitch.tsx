@@ -24,7 +24,7 @@ export type SignalGlitchProps = {
   skew?: number;
   /** Show the glitch colours; without them every mode stays in the text colour. */
   enableShadows?: boolean;
-  /** The two glitch colours. */
+  /** The glitch colours; the first two shift the slices and channels, a third joins the swapped glyphs and the scan. */
   shadowColors?: string[];
   /** The text colour; follows the surrounding text by default. */
   color?: string;
@@ -35,6 +35,18 @@ export type SignalGlitchProps = {
   /** Same as trigger hover: the glitch only runs while the text is hovered. */
   enableOnHover?: boolean;
   className?: string;
+  /** With hover: the glitch runs while the pointer is within this many pixels of the text, and swapped glyphs only appear in letters in reach. 0 keeps it to hovering the text itself. */
+  radius?: number;
+  /** Space between letters, in pixels. */
+  letterSpacing?: number;
+  /** Line height as a multiple of the size. */
+  lineHeight?: number;
+  /** Text alignment when the text has several lines. */
+  textAlign?: 'left' | 'center' | 'right';
+  /** The text fades in when it first appears. */
+  fadeIn?: boolean;
+  /** Shrink the text to fit the width of its container. */
+  autoFit?: boolean;
 };
 
 const cn = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
@@ -67,6 +79,12 @@ export function SignalGlitch({
   fontWeight = 900,
   enableOnHover = false,
   className,
+  radius = 0,
+  letterSpacing = 0,
+  lineHeight = 1,
+  textAlign = 'left',
+  fadeIn = false,
+  autoFit = false,
 }: SignalGlitchProps) {
   const root = useRef<HTMLSpanElement>(null);
   const base = useRef<HTMLSpanElement>(null);
@@ -75,6 +93,33 @@ export function SignalGlitch({
   const when = enableOnHover ? 'hover' : trigger;
   const first = shadowColors[0] ?? '#ff0000';
   const second = shadowColors[1] ?? first;
+  const third = shadowColors[2] ?? '';
+
+  useEffect(() => {
+    const box = root.current;
+    if (!fadeIn || !box || window.matchMedia(QUERY).matches) return;
+    const fade = box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' });
+    return () => fade.cancel();
+  }, [fadeIn]);
+
+  useEffect(() => {
+    const box = root.current;
+    const host = box?.parentElement;
+    if (!autoFit || !box || !host) return;
+    const fit = () => {
+      box.style.setProperty('--pk-signal-glitch-fit', '1');
+      const natural = box.scrollWidth;
+      const room = host.clientWidth;
+      box.style.setProperty('--pk-signal-glitch-fit', (natural > room && natural > 0 ? room / natural : 1).toFixed(4));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(host);
+    return () => {
+      ro.disconnect();
+      box.style.removeProperty('--pk-signal-glitch-fit');
+    };
+  }, [autoFit, children, fontSize, fontWeight, letterSpacing]);
 
   useEffect(() => {
     const box = root.current;
@@ -93,6 +138,9 @@ export function SignalGlitch({
     let timer = 0;
     let swapped: number[] = [];
     let sweep = 0;
+    let pointer = { x: -1e9, y: -1e9 };
+    const palette = [first, second, ...(third ? [third] : [])];
+    const reachPx = Math.max(0, radius);
 
     // Hard-edged vertical masks: `only` keeps the ranges, `except` cuts them out.
     const gradient = (ranges: [number, number][], keep: boolean) => {
@@ -183,15 +231,23 @@ export function SignalGlitch({
         const hi = Math.min(100, bottom);
         if (hi <= lo) return;
         hide([[lo, hi]]);
-        band(a, [[lo, hi]], (Math.random() < 0.5 ? -1 : 1) * reach * (0.5 + Math.random() * 0.5), jolt ? first : second);
+        band(a, [[lo, hi]], (Math.random() < 0.5 ? -1 : 1) * reach * (0.5 + Math.random() * 0.5), jolt ? first : (third && Math.random() < 0.5 ? third : second));
       } else if (jolt) {
-        const letters = spans.map((_, i) => i).filter((i) => real[i].trim() !== '');
+        const letters = spans
+          .map((_, i) => i)
+          .filter((i) => {
+            if (real[i].trim() === '') return false;
+            if (!reachPx || when !== 'hover') return true;
+            const r = spans[i].getBoundingClientRect();
+            return Math.hypot(pointer.x - (r.left + r.width / 2), pointer.y - (r.top + r.height / 2)) <= reachPx;
+          });
+        if (!letters.length) return;
         const count = Math.max(1, Math.round(letters.length * (0.1 + 0.4 * level) * Math.random()));
         for (let n = 0; n < count; n++) {
           const i = letters[Math.floor(Math.random() * letters.length)];
           if (i === undefined || swapped.includes(i)) continue;
           if (spans[i].firstChild) spans[i].firstChild.nodeValue = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-          spans[i].style.color = tint(Math.random() < 0.5 ? first : second);
+          spans[i].style.color = tint(palette[Math.floor(Math.random() * palette.length)]);
           swapped.push(i);
         }
       }
@@ -203,11 +259,19 @@ export function SignalGlitch({
     });
     io.observe(box);
     const onEnter = () => {
-      hovered = true;
+      if (!reachPx) hovered = true;
     };
     const onLeave = () => {
-      hovered = false;
+      if (!reachPx) hovered = false;
     };
+    const onMove = (event: PointerEvent) => {
+      pointer = { x: event.clientX, y: event.clientY };
+      const r = box.getBoundingClientRect();
+      const dx = Math.max(r.left - pointer.x, 0, pointer.x - r.right);
+      const dy = Math.max(r.top - pointer.y, 0, pointer.y - r.bottom);
+      hovered = Math.hypot(dx, dy) <= reachPx;
+    };
+    if (reachPx) window.addEventListener('pointermove', onMove);
     const onClick = () => {
       burstUntil = performance.now() + burstDuration * 1000;
     };
@@ -218,11 +282,12 @@ export function SignalGlitch({
       window.clearInterval(timer);
       io.disconnect();
       calm();
+      window.removeEventListener('pointermove', onMove);
       box.removeEventListener('pointerenter', onEnter);
       box.removeEventListener('pointerleave', onLeave);
       box.removeEventListener('click', onClick);
     };
-  }, [children, mode, when, speed, intensity, burstDuration, flicker, offset, skew, enableShadows, first, second]);
+  }, [children, mode, when, speed, intensity, burstDuration, flicker, offset, skew, enableShadows, first, second, third, radius]);
 
   return (
     <span
@@ -231,8 +296,12 @@ export function SignalGlitch({
       className={cn(cls.root, className)}
       style={{
         color,
-        fontSize: typeof fontSize === 'number' ? (fontSize > 0 ? `${fontSize}px` : 'clamp(2rem, 10vw, 8rem)') : fontSize,
+        fontSize: `calc(${typeof fontSize === 'number' ? (fontSize > 0 ? `${fontSize}px` : 'clamp(2rem, 10vw, 8rem)') : fontSize} * var(--pk-signal-glitch-fit, 1))`,
         fontWeight,
+        letterSpacing: letterSpacing ? `${letterSpacing}px` : undefined,
+        lineHeight,
+        textAlign,
+        whiteSpace: children.includes('\n') ? 'pre' : undefined,
         cursor: when === 'always' ? undefined : 'pointer',
       }}
     >

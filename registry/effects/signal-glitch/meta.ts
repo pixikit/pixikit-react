@@ -10,7 +10,7 @@ export default {
   access: 'free',
   order: 147,
   thumb: { props: { children: 'Glitch', fontSize: 110 } },
-  prompt: 'Render <SignalGlitch>Word</SignalGlitch> for a hero word, an error state or a logo. mode is slices, rgb, scan or noise. trigger is always, hover or click (a burst of burstDuration seconds); enableOnHover is the same as trigger hover. intensity (0 to 1) sets how often and how far it glitches and speed slows the refresh. offset is the sideways shift in pixels, skew shears the text during a jolt, flicker adds dips in opacity. shadowColors are the two glitch colours and enableShadows turns them off. color, fontSize and fontWeight style the text; color follows the surrounding text. The text stays readable to screen readers; reduced motion shows it still.',
+  prompt: 'Render <SignalGlitch>Word</SignalGlitch> for a hero word, an error state or a logo. mode is slices, rgb, scan or noise. trigger is always, hover or click (a burst of burstDuration seconds); enableOnHover is the same as trigger hover. intensity (0 to 1) sets how often and how far it glitches and speed slows the refresh. offset is the sideways shift in pixels, skew shears the text during a jolt, flicker adds dips in opacity. shadowColors are the glitch colours (a third is used by noise and scan) and enableShadows turns them off. radius makes hover work by distance from the text; letterSpacing, lineHeight and textAlign shape it, fadeIn fades it in and autoFit shrinks it to its container. color, fontSize and fontWeight style the text; color follows the surrounding text. The text stays readable to screen readers; reduced motion shows it still.',
   dependencies: [],
   registryDependencies: [],
   files: [
@@ -120,7 +120,7 @@ export default {
       name: 'shadowColors',
       type: 'string[]',
       optional: true,
-      description: 'The two glitch colours.',
+      description: 'The glitch colours; the first two shift the slices and channels, a third joins the swapped glyphs and the scan.',
       default: ['#ff0000', '#00ffff'],
       control: { type: 'colors' },
     },
@@ -163,5 +163,81 @@ export default {
       control: { type: 'switch' },
     },
     { name: 'className', type: 'string', optional: true, control: null },
+    {
+      "name": "radius",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "With hover: the glitch runs while the pointer is within this many pixels of the text, and swapped glyphs only appear in letters in reach. 0 keeps it to hovering the text itself.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 400,
+        "step": 10,
+        "unit": "px"
+      }
+    },
+    {
+      "name": "letterSpacing",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Space between letters, in pixels.",
+      "control": {
+        "type": "slider",
+        "min": -10,
+        "max": 50,
+        "step": 1,
+        "unit": "px"
+      }
+    },
+    {
+      "name": "lineHeight",
+      "type": "number",
+      "optional": true,
+      "default": 1,
+      "description": "Line height as a multiple of the size.",
+      "control": {
+        "type": "slider",
+        "min": 0.5,
+        "max": 3,
+        "step": 0.05
+      }
+    },
+    {
+      "name": "textAlign",
+      "type": "'left' | 'center' | 'right'",
+      "optional": true,
+      "default": "left",
+      "description": "Text alignment when the text has several lines.",
+      "control": {
+        "type": "select",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "fadeIn",
+      "type": "boolean",
+      "optional": true,
+      "default": false,
+      "description": "The text fades in when it first appears.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "autoFit",
+      "type": "boolean",
+      "optional": true,
+      "default": false,
+      "description": "Shrink the text to fit the width of its container.",
+      "control": {
+        "type": "switch"
+      }
+    },
   ],
 } satisfies ItemMeta;

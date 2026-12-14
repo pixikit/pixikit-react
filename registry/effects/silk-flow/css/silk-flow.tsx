@@ -48,6 +48,30 @@ export type SilkFlowProps = {
   paused?: boolean;
   /** Upper limit for the device pixel ratio, never above 2. Left unset, the screen ratio is used. */
   dpr?: number;
+  /** Two to four colours the silk blends between; replaces color. */
+  colors?: string[];
+  /** How strongly the folds are warped; 1 is normal. */
+  distortion?: number;
+  /** How much the folds bend; 1 is normal. */
+  curve?: number;
+  /** Contrast of the light and dark folds. */
+  contrast?: number;
+  /** Brightness of the silk. */
+  brightness?: number;
+  /** Opacity of the whole effect, from 0 to 1. */
+  opacity?: number;
+  /** Moves the pattern sideways. */
+  offsetX?: number;
+  /** Moves the pattern up and down. */
+  offsetY?: number;
+  /** How closely the folds are packed; higher gives more, thinner folds. */
+  frequency?: number;
+  /** How much fine detail the folds carry. */
+  complexity?: number;
+  /** Width as a number of pixels or any CSS length. Left out, it fills its container. */
+  width?: number | string;
+  /** Height as a number of pixels or any CSS length. Left out, it fills its container. */
+  height?: number | string;
   className?: string;
   style?: CSSProperties;
 };
@@ -117,7 +141,7 @@ uniform float uWave;
 uniform float uVar;
 uniform float uOn;
 uniform float uFade;
-uniform float uLight;
+uniform float uLight;uniform float uDist;uniform float uCurve;uniform float uContrast;uniform float uBright;uniform float uOpac;uniform vec2 uOff;uniform float uFreq;uniform float uCpx;uniform vec3 uPal0;uniform vec3 uPal1;uniform vec3 uPal2;uniform vec3 uPal3;uniform float uPalN;
 void main(){
   vec2 uv=gl_FragCoord.xy/uResolution;
   float asp=uResolution.x/uResolution.y;
@@ -130,15 +154,15 @@ void main(){
   float dc=length(p-c);
   float age=uClick.z;
   float ring=sin(dc*20.0-age*8.0)*exp(-age*1.4)*(1.0-smoothstep(age*1.1-0.25,age*1.1+0.15,dc))*smoothstep(0.0,0.2,age)*exp(-dc*4.0);
-  q=rot(uRot)*q*uScale;
+  q=rot(uRot)*(q+uOff)*uScale;
   float t=uT;
   float sway=uWave*(0.1*sin(q.x*2.1+t*0.9+uVar*1.7)+0.035*sin(q.x*3.9-t*0.6+uVar*2.9));
-  float band=(q.x*0.5+q.y+sway)*12.5+uVar*3.0;
-  float fine=sin((q.x*0.62+q.y+sway*0.8)*27.0+t*1.3+uVar*2.0+1.4*sin(q.x*1.7-t*0.4));
+  float band=(q.x*0.5*uCurve+q.y+sway)*12.5*uFreq+uVar*3.0;
+  float fine=sin((q.x*0.62+q.y+sway*0.8)*27.0*uCpx+t*1.3+uVar*2.0+1.4*sin(q.x*1.7-t*0.4));
   band+=uRipple*0.55*fine*(0.35+0.65*smoothstep(1.0,3.0,uRipple)+0.3*sin(q.x*2.6-q.y*1.9+t*1.1+uVar));
   float lo=vnoise(q*vec2(1.5,2.3)+vec2(t*0.07,-t*0.05)+uVar*5.0);
   float lo2=vnoise(rot(0.5)*q*vec2(0.8,3.4)-vec2(t*0.05,t*0.06)+uVar*9.0+7.0);
-  band=band*0.95+(lo-0.5)*1.5*min(uWave+uRipple*0.5,1.0);
+  band=band*0.95+(lo-0.5)*1.5*uDist*min(uWave+uRipple*0.5,1.0);
   band+=ring*0.7;
   float rise=uIntro*uIntro*(3.0-2.0*uIntro);
   float h=sin(band+0.75*sin(band))*0.5+0.5;
@@ -147,17 +171,23 @@ void main(){
   float turn=(uPtr.x-0.5)*1.6*uOn;
   float spec=pow(max(sin(band+0.75*sin(band)+0.55+turn),0.0),9.0)*(0.35+0.65*lo2);
   float near=exp(-dm*dm*5.0)*uOn*0.35;
-  vec3 col=mix(uColor,vec3(1.0),0.16*lit)*lit*(0.95+0.5*near)+uColor*0.035;
-  col+=mix(uColor,uSheenC,0.6)*spec*uSheen*(0.55+0.7*near);
-  col+=uColor*pow(h,2.0)*uGlow*0.7;
-  vec3 pale=mix(uColor*(0.82+0.18*lit),vec3(1.0),smoothstep(0.42,0.95,lit+spec*uSheen*0.5+uGlow*0.1));
+  vec3 base=uColor;
+  if(uPalN>1.5){float pf=clamp(lo2*0.7+0.3*h,0.0,1.0)*(uPalN-1.0);base=mix(mix(mix(uPal0,uPal1,clamp(pf,0.0,1.0)),uPal2,clamp(pf-1.0,0.0,1.0)),uPal3,clamp(pf-2.0,0.0,1.0));}
+  vec3 col=mix(base,vec3(1.0),0.16*lit)*lit*(0.95+0.5*near)+base*0.035;
+  col+=mix(base,uSheenC,0.6)*spec*uSheen*(0.55+0.7*near);
+  col+=base*pow(h,2.0)*uGlow*0.7;
+  vec3 pale=mix(base*(0.82+0.18*lit),vec3(1.0),smoothstep(0.42,0.95,lit+spec*uSheen*0.5+uGlow*0.1));
   col=mix(col,pale,uLight);
   col=mix(mix(vec3(0.0),vec3(1.0),uLight),col,rise);
   float g=hash(gl_FragCoord.xy+fract(uT)*61.0)-0.5;
   col+=g*0.09*uGrain*(0.4+lit);
-  float a=edge(uv,uFade);
+  col=(col-0.18)*uContrast+0.18;
+  col*=uBright;
+  float a=edge(uv,uFade)*uOpac;
   gl_FragColor=vec4(clamp(col,0.0,1.0)*a,a);
 }`;
+
+const px = (v?: number | string) => (typeof v === 'string' && /^\d+(\.\d+)?$/.test(v.trim()) ? Number(v) : v);
 
 /** Flowing silk with glossy folds that sway across the area, follow the pointer with their light and ripple on click. */
 export function SilkFlow({
@@ -182,14 +212,26 @@ export function SilkFlow({
   lightMode = false,
   paused = false,
   dpr,
+  colors,
+  distortion = 1,
+  curve = 1,
+  contrast = 1,
+  brightness = 1,
+  opacity = 1,
+  offsetX = 0,
+  offsetY = 0,
+  frequency = 1,
+  complexity = 1,
+  width,
+  height,
   className,
   style,
 }: SilkFlowProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const latest = useRef(withPreset({ preset, color, sheenColor, speed, scale, rotation, noiseIntensity, sheen, depth, glow, ripple, wave, variation, mouseInteraction, interactionStrength, clickRipple, intro, fade, lightMode, paused, dpr }));
+  const latest = useRef(withPreset({ preset, color, sheenColor, speed, scale, rotation, noiseIntensity, sheen, depth, glow, ripple, wave, variation, mouseInteraction, interactionStrength, clickRipple, intro, fade, lightMode, paused, dpr, colors, distortion, curve, contrast, brightness, opacity, offsetX, offsetY, frequency, complexity }));
 
   useEffect(() => {
-    latest.current = withPreset({ preset, color, sheenColor, speed, scale, rotation, noiseIntensity, sheen, depth, glow, ripple, wave, variation, mouseInteraction, interactionStrength, clickRipple, intro, fade, lightMode, paused, dpr });
+    latest.current = withPreset({ preset, color, sheenColor, speed, scale, rotation, noiseIntensity, sheen, depth, glow, ripple, wave, variation, mouseInteraction, interactionStrength, clickRipple, intro, fade, lightMode, paused, dpr, colors, distortion, curve, contrast, brightness, opacity, offsetX, offsetY, frequency, complexity });
   });
 
   useEffect(() => {
@@ -255,6 +297,12 @@ export function SilkFlow({
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
     document.documentElement.addEventListener('pointerleave', onOut);
+    const palette = (list?: string[]): Record<string, ShaderValue> => {
+      const rgbs = (list ?? []).slice(0, 4).map(rgb);
+      const n = rgbs.length;
+      while (rgbs.length < 4) rgbs.push(rgbs[n - 1] ?? [0, 0, 0]);
+      return { uPalN: n, uPal0: rgbs[0], uPal1: rgbs[1], uPal2: rgbs[2], uPal3: rgbs[3] };
+    };
     const stop = mountShader(el, {
       fragment: FRAGMENT,
       maxDpr: Math.min(window.devicePixelRatio || 1, dpr ?? 2, 2),
@@ -287,6 +335,8 @@ export function SilkFlow({
         uColor: rgb(v.color), uSheenC: rgb(v.sheenColor), uScale: v.scale, uRot: v.rotation, uGrain: v.noiseIntensity,
         uSheen: v.sheen, uDepth: v.depth, uGlow: v.glow, uRipple: v.ripple, uWave: v.wave, uVar: v.variation,
         uOn: on, uFade: v.fade, uLight: v.lightMode ? 1 : 0,
+        uDist: v.distortion, uCurve: v.curve, uContrast: v.contrast, uBright: v.brightness, uOpac: v.opacity, uOff: [v.offsetX, v.offsetY], uFreq: v.frequency, uCpx: v.complexity,
+        ...palette(v.colors),
         };
       },
     });
@@ -304,7 +354,7 @@ export function SilkFlow({
       aria-hidden
       data-slot="silk-flow"
       className={['pk-silk-flow', className].filter(Boolean).join(' ')}
-      style={style}
+      style={{ width: px(width), height: px(height), ...style }}
     />
   );
 }

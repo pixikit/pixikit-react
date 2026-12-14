@@ -61,6 +61,26 @@ export type StreakRainProps = {
   paused?: boolean;
   /** Highest device pixel ratio drawn. */
   dpr?: number;
+  /** Lanes the streaks fall in on the first layer; more lanes mean thinner, closer columns. */
+  columnCount?: number;
+  /** Angle the whole tunnel is turned by, in degrees. */
+  rotation?: number;
+  /** Turns the tunnel round continuously. */
+  enableRotation?: boolean;
+  /** How fast the tunnel turns when rotation is on. */
+  rotationSpeed?: number;
+  /** Draws the dark look over a transparent canvas; off fills the gaps with black. */
+  transparent?: boolean;
+  /** Render resolution: low is the coarsest and fastest. */
+  quality?: 'low' | 'medium' | 'high';
+  /** Highest frame rate in frames per second; 0 leaves it uncapped. */
+  maxFPS?: number;
+  /** Stops drawing while the effect is scrolled out of view. */
+  pauseWhenOffscreen?: boolean;
+  /** Width as a number of pixels or any CSS length. Left out, it fills its container. */
+  width?: number | string;
+  /** Height as a number of pixels or any CSS length. Left out, it fills its container. */
+  height?: number | string;
   /** Extra class names for the canvas. */
   className?: string;
   /** Inline styles for the canvas. */
@@ -70,6 +90,8 @@ export type StreakRainProps = {
 const cls = {
   root: 'pointer-events-none block h-full min-h-60 w-full',
 };
+
+const QUALITY = { low: 0.5, medium: 0.75, high: 1 };
 
 const OPTIONS = {
   preset: ['snow', 'starfall', 'classic', 'aurora', 'ember', 'hyperspace'],
@@ -123,7 +145,7 @@ uniform float uLens;
 uniform float uHoldToWarp;
 uniform float uIntro;
 uniform float uFade;
-uniform float uLightMode;
+uniform float uLightMode;uniform float uLanes;uniform float uRot;uniform float uSolid;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}
 float fbm(vec2 p){float a=0.5;float s=0.0;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+vec2(17.1,9.2);a*=0.5;}return s;}
@@ -144,6 +166,7 @@ void main(){
   float rad=max(uMouseRadius*0.6,0.02);
   float near=uHover*exp(-md2/(rad*rad));
   p+=dm*uLens*0.45*near;
+  p=rot(uRot)*p;
   float z=3.0/uZoom;
   // d runs from the top of the tunnel down; the lanes fan out as they fall
   float d=clamp(0.5-p.y,-0.2,1.4);
@@ -159,7 +182,7 @@ void main(){
   for(int i=0;i<16;i++){
     float fi=float(i);
     if(fi>=count)break;
-    float lanes=22.0+fi*2.3;
+    float lanes=uLanes+fi*2.3;
     float lu=u*lanes+fi*0.37+17.0;
     float lane=floor(lu);
     float h1=hash(vec2(lane,fi*7.3+1.0));
@@ -197,9 +220,11 @@ void main(){
   }else{
     vec3 col=acc+uBackgroundColor*uBackgroundGlow*2.6*top;
     float a=clamp(max(col.r,max(col.g,col.b)),0.0,1.0);
-    gl_FragColor=vec4(min(col,vec3(1.0)),a)*uOpacity*ef;
+    gl_FragColor=vec4(min(col,vec3(1.0)),mix(a,1.0,uSolid))*uOpacity*ef;
   }
 }`;
+
+const px = (v?: number | string) => (typeof v === 'string' && /^\d+(\.\d+)?$/.test(v.trim()) ? Number(v) : v);
 
 /** Streaks of light falling down a tunnel with bright tips and fading tails; the cursor bends and brightens them and holding the pointer warps them. */
 export function StreakRain({
@@ -231,14 +256,24 @@ export function StreakRain({
   mixBlendMode,
   paused = false,
   dpr = 2,
+  columnCount = 22,
+  rotation = 0,
+  enableRotation = false,
+  rotationSpeed = 1,
+  transparent = true,
+  quality = 'high',
+  maxFPS = 0,
+  pauseWhenOffscreen = true,
+  width,
+  height,
   className,
   style,
 }: StreakRainProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const latest = useRef({ preset, colors, backgroundColor, speed, streakCount, streakWidth, streakLength, density, twinkle, glow, backgroundGlow, headGlow, depth, bloom, zoom, opacity, mouseInteraction, mouseStrength, mouseRadius, mouseDampening, lens, holdToWarp, intro, fade, lightMode, paused, dpr });
+  const latest = useRef({ preset, colors, backgroundColor, speed, streakCount, streakWidth, streakLength, density, twinkle, glow, backgroundGlow, headGlow, depth, bloom, zoom, opacity, mouseInteraction, mouseStrength, mouseRadius, mouseDampening, lens, holdToWarp, intro, fade, lightMode, paused, dpr, columnCount, rotation, enableRotation, rotationSpeed, transparent, quality, maxFPS });
 
   useEffect(() => {
-    latest.current = { preset, colors, backgroundColor, speed, streakCount, streakWidth, streakLength, density, twinkle, glow, backgroundGlow, headGlow, depth, bloom, zoom, opacity, mouseInteraction, mouseStrength, mouseRadius, mouseDampening, lens, holdToWarp, intro, fade, lightMode, paused, dpr };
+    latest.current = { preset, colors, backgroundColor, speed, streakCount, streakWidth, streakLength, density, twinkle, glow, backgroundGlow, headGlow, depth, bloom, zoom, opacity, mouseInteraction, mouseStrength, mouseRadius, mouseDampening, lens, holdToWarp, intro, fade, lightMode, paused, dpr, columnCount, rotation, enableRotation, rotationSpeed, transparent, quality, maxFPS };
   });
 
   useEffect(() => {
@@ -275,6 +310,7 @@ export function StreakRain({
     let my = 0.5;
     let inside = false;
     let hover = 0;
+    let spin = 0;
 
     const local = (event: PointerEvent) => {
       const rect = el.getBoundingClientRect();
@@ -338,7 +374,9 @@ export function StreakRain({
 
     const stop = mountShader(el, {
       fragment: FRAGMENT,
-      maxDpr: dpr,
+      maxDpr: () => dpr * QUALITY[latest.current.quality ?? 'high'],
+      maxFps: () => latest.current.maxFPS ?? 0,
+      pauseOffscreen: pauseWhenOffscreen,
       uniforms: (): Record<string, ShaderValue> => {
         const v = read();
         const now = performance.now();
@@ -347,6 +385,7 @@ export function StreakRain({
         if (!v.paused) {
           time += dt * (v.speed);
           age += dt;
+          if (v.enableRotation) spin += dt * v.rotationSpeed * 0.35;
         }
         const follow = 1 - Math.exp(-dt * (v.mouseDampening > 0 ? 1 / v.mouseDampening : 1000));
         mx += (px - mx) * follow;
@@ -357,7 +396,10 @@ export function StreakRain({
           clicks[i] ? [clicks[i][0], clicks[i][1], age - clicks[i][2]] : [0, 0, 99];
         return {
           uT: time,
-          uDpr: Math.min(window.devicePixelRatio || 1, dpr),
+          uDpr: Math.min(window.devicePixelRatio || 1, dpr * QUALITY[v.quality ?? 'high']),
+          uLanes: v.columnCount,
+          uRot: (v.rotation * Math.PI) / 180 + spin,
+          uSolid: v.transparent ? 0 : 1,
           uMouse: [mx, my],
           uHover: hover,
           uIntroT: v.intro ? age : 99,
@@ -404,7 +446,7 @@ export function StreakRain({
       window.removeEventListener('pointerdown', onDown);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };
-  }, [dpr]);
+  }, [dpr, pauseWhenOffscreen]);
 
-  return <canvas ref={canvas} aria-hidden data-slot="streak-rain" className={cn(cls.root, className)} style={{ mixBlendMode, ...style }} />;
+  return <canvas ref={canvas} aria-hidden data-slot="streak-rain" className={cn(cls.root, className)} style={{ mixBlendMode, width: px(width), height: px(height), ...style }} />;
 }

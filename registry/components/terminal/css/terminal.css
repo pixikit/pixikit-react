@@ -4,13 +4,76 @@
     max-width: var(--tm-width);
     overflow: hidden;
     border: 1px solid var(--tm-border);
-    border-radius: 0.75rem;
+    border-radius: var(--tm-radius);
     background-color: var(--tm-bg);
     color: var(--tm-text);
     font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
     font-size: var(--tm-size);
-    line-height: 1.8;
+    line-height: var(--tm-lh);
     text-shadow: var(--tm-glow);
+    outline: none;
+  }
+
+  .pk-terminal:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+
+  .pk-terminal[data-frame='inset'] {
+    background-color: var(--tm-bar);
+    padding: 0.4em;
+  }
+
+  .pk-terminal[data-interactive='true'] {
+    cursor: pointer;
+  }
+
+  .pk-terminal__panel {
+    overflow: hidden;
+  }
+
+  .pk-terminal__panel[data-frame='inset'] {
+    border: 1px solid var(--tm-border);
+    border-radius: max(0px, calc(var(--tm-radius) - 0.4em));
+    background-color: var(--tm-bg);
+  }
+
+  .pk-terminal__bar[data-frame='inset'] {
+    background-color: var(--tm-bg);
+  }
+
+  .pk-terminal__title[data-dots='true'] {
+    margin-inline-start: 0.6em;
+  }
+
+  .pk-terminal__body[data-fixed='true'] {
+    overflow: hidden;
+    height: var(--tm-height);
+    mask-image: linear-gradient(to bottom, transparent, #000 2.4em);
+  }
+
+  .pk-terminal__dir {
+    color: var(--tm-muted);
+  }
+
+  .pk-terminal__copy {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: normal;
+    opacity: 0;
+    transition: opacity 150ms;
+  }
+
+  .pk-terminal__line:hover .pk-terminal__copy,
+  .pk-terminal__copy:focus-within {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .pk-terminal__copy {
+      opacity: 1;
+    }
   }
 
   .pk-terminal__bar {
@@ -34,7 +97,6 @@
   }
 
   .pk-terminal__title {
-    margin-inline-start: 0.6em;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -46,6 +108,7 @@
   }
 
   .pk-terminal__line {
+    position: relative;
     white-space: pre;
     transition-property: opacity, transform;
     transition-duration: 300ms;
@@ -70,9 +133,6 @@
 
   .pk-terminal__caret {
     display: inline-block;
-    width: 0.14em;
-    height: 1.15em;
-    vertical-align: -0.2em;
     background-color: var(--tm-cursor);
   }
 
