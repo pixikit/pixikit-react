@@ -47,6 +47,20 @@ export type DitherWavesProps = {
   disableAnimation?: boolean;
   /** Maximum device pixel ratio, capped at 2. */
   dpr?: number;
+  /** Second wave color: the waves blend from it to the wave color as they brighten. Left out, the waves use one color. */
+  secondaryColor?: string | [number, number, number];
+  /** Opacity of the whole effect, from 0 to 1. */
+  opacity?: number;
+  /** Render resolution: low is the coarsest and fastest. */
+  quality?: 'low' | 'medium' | 'high';
+  /** Highest frame rate in frames per second; 0 leaves it uncapped. */
+  maxFPS?: number;
+  /** Stops drawing while the effect is scrolled out of view. */
+  pauseWhenOffscreen?: boolean;
+  /** Width as a number of pixels or any CSS length. Left out, it fills its container. */
+  width?: number | string;
+  /** Height as a number of pixels or any CSS length. Left out, it fills its container. */
+  height?: number | string;
   className?: string;
   style?: CSSProperties;
 };
@@ -61,7 +75,7 @@ mat2 rot(float a){float c=cos(a);float s=sin(a);return mat2(c,-s,s,c);}
 vec3 sat3(vec3 c,float s){float l=dot(c,vec3(0.299,0.587,0.114));return max(mix(vec3(l),c,s),0.0);}
 vec4 lit(vec3 c,float o){c=clamp(c,0.0,1.0);float a=max(c.r,max(c.g,c.b));return vec4(c,a)*o;}
 vec4 ink(vec3 c,float k,float o){k=clamp(k,0.0,1.0)*o;return vec4(c*k,k);}
-uniform float uT;uniform vec3 uWave;uniform vec3 uBg;uniform float uBgA;uniform float uMode;uniform float uPalN;uniform vec3 uP0;uniform vec3 uP1;uniform vec3 uP2;uniform vec3 uP3;uniform vec3 uP4;uniform vec3 uP5;uniform vec3 uP6;uniform vec3 uP7;uniform float uNum;uniform float uPixel;uniform float uScale;uniform float uFreq;uniform float uAmp;uniform float uContrast;uniform float uBright;uniform vec3 uMouse;uniform float uFx;uniform float uRad;uniform float uStr;uniform float uTrail;uniform vec3 uClick;
+uniform float uT;uniform vec3 uWave;uniform vec3 uWave2;uniform vec3 uBg;uniform float uBgA;uniform float uMode;uniform float uPalN;uniform vec3 uP0;uniform vec3 uP1;uniform vec3 uP2;uniform vec3 uP3;uniform vec3 uP4;uniform vec3 uP5;uniform vec3 uP6;uniform vec3 uP7;uniform float uNum;uniform float uPixel;uniform float uScale;uniform float uFreq;uniform float uAmp;uniform float uContrast;uniform float uBright;uniform vec3 uMouse;uniform float uFx;uniform float uRad;uniform float uStr;uniform float uTrail;uniform vec3 uClick;
 uniform vec3 uT0;uniform vec3 uT1;uniform vec3 uT2;uniform vec3 uT3;uniform vec3 uT4;uniform vec3 uT5;
 float b2(vec2 a){a=floor(a);return fract(a.x/2.0+a.y*a.y*0.75);}
 float b4(vec2 a){return b2(0.5*a)*0.25+b2(a);}
@@ -122,10 +136,10 @@ void main(){
   q=clamp(q,0.0,n-1.0);
   if(uPalN>1.5){gl_FragColor=vec4(pal(q),1.0);return;}
   float k=q/(n-1.0);
-  vec3 c=mix(uBg*uBgA,uWave,k);
+  vec3 c=mix(uBg*uBgA,mix(uWave2,uWave,k),k);
   float a=mix(uBgA,1.0,k);
   gl_FragColor=vec4(c,a);
-  if(uBgA<0.5){gl_FragColor=vec4(uWave*k,k);}
+  if(uBgA<0.5){gl_FragColor=vec4(mix(uWave2,uWave,k)*k,k);}
 }`;
 
 const GRAY: [number, number, number] = [0.5, 0.5, 0.5];
@@ -137,7 +151,10 @@ const PALETTES: Record<string, string[]> = {
   ice: ['#06121f', '#173d5c', '#5f9ec7', '#e4f3ff'],
   blueprint: ['#0d2a57', '#24508f', '#8fb5ea', '#e8f1ff'],
 };
+const QUALITY = { low: 0.5, medium: 0.75, high: 1 };
 const MODE_NAMES = ['bayer', 'bayer4', 'bayer2', 'halftone', 'lines', 'crosshatch', 'noise', 'none'];
+
+const px = (v?: number | string) => (typeof v === 'string' && /^\d+(\.\d+)?$/.test(v.trim()) ? Number(v) : v);
 
 /** Slow folding waves drawn in a few dithered shades, like an old one bit screen. The cursor erases, reveals or bends them and a click sends a ring through. */
 export function DitherWaves({
@@ -162,14 +179,21 @@ export function DitherWaves({
   intro = true,
   disableAnimation = false,
   dpr,
+  secondaryColor,
+  opacity = 1,
+  quality = 'high',
+  maxFPS = 0,
+  pauseWhenOffscreen = true,
+  width,
+  height,
   className,
   style,
 }: DitherWavesProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const latest = useRef({ waveColor, backgroundColor, ditherMode, palette, colorNum, pixelSize, scale, waveSpeed, waveFrequency, waveAmplitude, contrast, brightness, enableMouseInteraction, mouseEffect, mouseRadius, mouseStrength, trail, clickRipple, intro, disableAnimation, dpr });
+  const latest = useRef({ waveColor, backgroundColor, ditherMode, palette, colorNum, pixelSize, scale, waveSpeed, waveFrequency, waveAmplitude, contrast, brightness, enableMouseInteraction, mouseEffect, mouseRadius, mouseStrength, trail, clickRipple, intro, disableAnimation, dpr, secondaryColor, quality, maxFPS });
 
   useEffect(() => {
-    latest.current = { waveColor, backgroundColor, ditherMode, palette, colorNum, pixelSize, scale, waveSpeed, waveFrequency, waveAmplitude, contrast, brightness, enableMouseInteraction, mouseEffect, mouseRadius, mouseStrength, trail, clickRipple, intro, disableAnimation, dpr };
+    latest.current = { waveColor, backgroundColor, ditherMode, palette, colorNum, pixelSize, scale, waveSpeed, waveFrequency, waveAmplitude, contrast, brightness, enableMouseInteraction, mouseEffect, mouseRadius, mouseStrength, trail, clickRipple, intro, disableAnimation, dpr, secondaryColor, quality, maxFPS };
   });
 
   useEffect(() => {
@@ -245,7 +269,9 @@ export function DitherWaves({
 
     const stop = mountShader(el, {
       fragment: FRAGMENT,
-      maxDpr: Math.max(0.5, Math.min(dpr ?? 2, 2)),
+      maxDpr: () => Math.max(0.5, Math.min(latest.current.dpr ?? 2, 2)) * QUALITY[latest.current.quality ?? 'high'],
+      maxFps: () => latest.current.maxFPS ?? 0,
+      pauseOffscreen: pauseWhenOffscreen,
       uniforms: (): Record<string, ShaderValue> => {
         const v = latest.current;
         const now = performance.now();
@@ -278,6 +304,7 @@ export function DitherWaves({
         return {
           uT: s.t,
           uWave: rgb(v.waveColor),
+          uWave2: rgb(v.secondaryColor ?? v.waveColor),
           uBg: rgb(v.backgroundColor),
           uBgA: v.backgroundColor === 'transparent' ? 0 : 1,
           uMode: Math.max(0, MODE_NAMES.indexOf(v.ditherMode)),
@@ -318,7 +345,7 @@ export function DitherWaves({
       window.removeEventListener('pointerdown', onDown);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };
-  }, [dpr]);
+  }, [pauseWhenOffscreen]);
 
-  return <canvas ref={canvas} aria-hidden="true" className={cn(ROOT, className)} style={style} />;
+  return <canvas ref={canvas} aria-hidden="true" className={cn(ROOT, className)} style={{ opacity, width: px(width), height: px(height), ...style }} />;
 }

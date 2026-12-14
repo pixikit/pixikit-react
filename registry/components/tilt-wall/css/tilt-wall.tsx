@@ -50,6 +50,36 @@ export type TiltWallProps = {
   grayscale?: boolean;
   /** Tint laid over resting tiles, cleared on hover. */
   overlayColor?: string;
+  /** Space between rows of tiles, in pixels; unset follows gap. */
+  rowGap?: number;
+  /** Space between columns, in pixels; unset follows gap. */
+  columnGap?: number;
+  /** Tiles in each column before it repeats; 0 picks the number from the items. */
+  tilesPerColumn?: number;
+  /** Moves the wall sideways in its frame, in pixels. */
+  offsetX?: number;
+  /** Moves the wall up or down in its frame, in pixels. */
+  offsetY?: number;
+  /** Moves the wall toward or away from the viewer, in pixels. */
+  offsetZ?: number;
+  /** Seconds a column takes to travel its full length; 0 uses speed instead. */
+  duration?: number;
+  /** Shifts each column's starting position by this many pixels more than the one before. */
+  stagger?: number;
+  /** Runs neighbouring columns in opposite directions; off, they all drift the same way. */
+  alternate?: boolean;
+  /** Height of the dissolve at the top edge, as a percent of the wall. */
+  fadeTop?: number;
+  /** Height of the dissolve at the bottom edge, as a percent of the wall. */
+  fadeBottom?: number;
+  /** Most degrees the pointer can add to the tilt, on top of parallax. */
+  parallaxStrength?: number;
+  /** Color strength of the tiles, from 0 for grey to 2 for vivid. */
+  saturation?: number;
+  /** Width of the wall; unset fills the container. */
+  width?: number | string;
+  /** Height of the wall; unset is 600px unless className sets one. */
+  height?: number | string;
   className?: string;
 };
 
@@ -89,15 +119,32 @@ export function TiltWall({
   dim = 0.55,
   grayscale = false,
   overlayColor = '#060010',
+  rowGap,
+  columnGap,
+  tilesPerColumn = 0,
+  offsetX = 0,
+  offsetY = 0,
+  offsetZ = 0,
+  duration = 0,
+  stagger = 0,
+  alternate = true,
+  fadeTop = 0,
+  fadeBottom = 0,
+  parallaxStrength = 0,
+  saturation = 1,
+  width,
+  height,
   className,
 }: TiltWallProps) {
   const root = useRef<HTMLDivElement>(null);
   const wall = useRef<HTMLDivElement>(null);
   const tracks = useRef<(HTMLDivElement | null)[]>([]);
-  const cfg = useRef({ speed, direction, variance, parallax, pauseOnHover, tilt, turn, roll, depth });
+  const rows = rowGap ?? gap;
+  const cells = columnGap ?? gap;
+  const cfg = useRef({ speed, direction, variance, parallax, pauseOnHover, tilt, turn, roll, depth, offsetX, offsetY, offsetZ, duration, alternate, parallaxStrength });
   const cols = Math.max(1, Math.round(columns));
-  const perSet = Math.max(6, Math.ceil(items.length / cols) + 4, items.length ? 0 : 0);
-  const setHeight = perSet * (tileHeight + gap);
+  const perSet = tilesPerColumn > 0 ? Math.round(tilesPerColumn) : Math.max(6, Math.ceil(items.length / cols) + 4);
+  const setHeight = perSet * (tileHeight + rows);
 
   const sets = useMemo(
     () =>
@@ -108,7 +155,7 @@ export function TiltWall({
   );
 
   useEffect(() => {
-    cfg.current = { speed, direction, variance, parallax, pauseOnHover, tilt, turn, roll, depth };
+    cfg.current = { speed, direction, variance, parallax, pauseOnHover, tilt, turn, roll, depth, offsetX, offsetY, offsetZ, duration, alternate, parallaxStrength };
   });
 
   useEffect(() => {
@@ -116,7 +163,7 @@ export function TiltWall({
     const w = wall.current;
     if (!el || !w) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const offsets = Array.from({ length: cols }, (_, i) => seeded(i + 3) * setHeight);
+    const offsets = Array.from({ length: cols }, (_, i) => seeded(i + 3) * setHeight + i * stagger);
     const s = { raf: 0, last: 0, visible: false, hover: false, px: 0, py: 0, tx: 0, ty: 0 };
 
     const draw = (dt: number) => {
@@ -124,12 +171,13 @@ export function TiltWall({
       const k = 1 - Math.exp(-dt * 6);
       s.px += (s.tx - s.px) * k;
       s.py += (s.ty - s.py) * k;
-      w.style.transform = `translateZ(${-c.depth}px) rotateX(${(c.tilt - s.py * c.parallax * 7).toFixed(3)}deg) rotateY(${(c.turn + s.px * c.parallax * 9).toFixed(3)}deg) rotateZ(${c.roll}deg)`;
+      w.style.transform = `translate3d(${c.offsetX}px, ${c.offsetY}px, ${c.offsetZ - c.depth}px) rotateX(${(c.tilt - s.py * (c.parallax * 7 + c.parallaxStrength)).toFixed(3)}deg) rotateY(${(c.turn + s.px * (c.parallax * 9 + c.parallaxStrength)).toFixed(3)}deg) rotateZ(${c.roll}deg)`;
       const main = c.direction === 'down' ? -1 : 1;
       for (let i = 0; i < cols; i++) {
         const track = tracks.current[i];
         if (!track) continue;
-        const rate = c.speed * (1 + (seeded(i + 11) * 2 - 1) * c.variance) * (i % 2 ? -main : main);
+        const base = c.duration > 0 ? setHeight / c.duration : c.speed;
+        const rate = base * (1 + (seeded(i + 11) * 2 - 1) * c.variance) * (c.alternate && i % 2 ? -main : main);
         if (!(c.pauseOnHover && s.hover)) offsets[i] = (((offsets[i] + rate * dt) % setHeight) + setHeight) % setHeight;
         track.style.transform = `translate3d(0, ${(-offsets[i]).toFixed(2)}px, 0)`;
       }
@@ -165,10 +213,14 @@ export function TiltWall({
       io.disconnect();
       window.removeEventListener('pointermove', onMove);
     };
-  }, [cols, setHeight]);
+  }, [cols, setHeight, stagger]);
 
   const f = Math.min(1, Math.max(0, fade));
-  const mask = f > 0 ? `radial-gradient(ellipse at center, #000 ${Math.round(72 - f * 42)}%, transparent ${Math.round(128 - f * 34)}%)` : undefined;
+  const layers = [
+    f > 0 ? `radial-gradient(ellipse at center, #000 ${Math.round(72 - f * 42)}%, transparent ${Math.round(128 - f * 34)}%)` : '',
+    fadeTop > 0 || fadeBottom > 0 ? `linear-gradient(to bottom, ${fadeTop > 0 ? `transparent, #000 ${fadeTop}%` : '#000 0%'}, ${fadeBottom > 0 ? `#000 ${100 - fadeBottom}%, transparent` : '#000 100%'})` : '',
+  ].filter(Boolean);
+  const mask = layers.length ? layers.join(', ') : undefined;
 
   return (
     <div
@@ -182,6 +234,11 @@ export function TiltWall({
           perspective,
           maskImage: mask,
           WebkitMaskImage: mask,
+          maskComposite: layers.length > 1 ? 'intersect' : undefined,
+          WebkitMaskComposite: layers.length > 1 ? 'source-in' : undefined,
+          width,
+          height,
+          '--dw-sat': saturation,
           '--dw-lift': `${lift}px`,
           '--dw-dim': dim,
           '--dw-overlay': overlayColor,
@@ -192,7 +249,7 @@ export function TiltWall({
       <div
         ref={wall}
         className={'pk-tilt-wall__wall'}
-        style={{ gap, marginLeft: -(cols * tileWidth + (cols - 1) * gap) / 2, marginTop: -setHeight }}
+        style={{ gap: cells, marginLeft: -(cols * tileWidth + (cols - 1) * cells) / 2, marginTop: -setHeight }}
       >
         {sets.map((set, c) => (
           <div
@@ -201,7 +258,7 @@ export function TiltWall({
               tracks.current[c] = node;
             }}
             className={'pk-tilt-wall__column'}
-            style={{ gap, width: tileWidth, paddingTop: setHeight / 2 }}
+            style={{ gap: rows, width: tileWidth, paddingTop: setHeight / 2 }}
           >
             {[0, 1].map((copy) =>
               set.map((item, r) => {

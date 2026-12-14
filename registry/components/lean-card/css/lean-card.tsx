@@ -72,8 +72,36 @@ export type LeanCardProps = {
   intro?: boolean;
   /** Wait before the intro, in ms. Stagger it across a row of cards. */
   introDelay?: number;
+  /** Heading on the face of the card, bottom left. */
+  title?: string;
+  /** Line under the heading that fades in on hover. */
+  description?: string;
+  /** Floating photo layers drawn over the photo; depth is how far each follows the tilt, from 0 to 1. */
+  layers?: { image: string; depth: number }[];
+  /** How far a layer with depth 1 shifts with the tilt, in px. */
+  maxTranslation?: number;
+  /** How the layers and the text come in when the card first scrolls into view. */
+  revealAnimation?: 'slide' | 'fade' | 'scale' | 'none';
+  /** Wait between one reveal step and the next, in ms. */
+  staggerDelay?: number;
+  /** Shines a soft light on the card where the cursor is. */
+  spotlight?: boolean;
+  /** Color of the spotlight. */
+  spotlightColor?: string;
+  /** Opens this address when the card is clicked. */
+  href?: string;
+  /** Where the address opens. */
+  target?: '_blank' | '_self' | '_parent' | '_top';
+  /** Label announced for the card; replaces the default. */
+  ariaLabel?: string;
+  /** Turns the tilt off on touch screens. */
+  disableOnMobile?: boolean;
+  /** Stops the motion when the visitor asks for reduced motion. */
+  respectReducedMotion?: boolean;
   /** Extra class names for the card. */
   className?: string;
+  /** Extra class names for the title and description block. */
+  contentClassName?: string;
   /** Inline styles for the card. */
   style?: CSSProperties;
 };
@@ -83,6 +111,7 @@ const S = {
   card: 'pk-lean-card__card',
   face: 'pk-lean-card__face',
   fill: 'pk-lean-card__fill',
+  content: 'pk-lean-card__content',
   tip: 'pk-lean-card__tip',
 };
 
@@ -192,15 +221,30 @@ export function LeanCard({
   gyroscope = true,
   intro = true,
   introDelay = 0,
+  title = '',
+  description = '',
+  layers,
+  maxTranslation = 20,
+  revealAnimation = 'slide',
+  staggerDelay = 100,
+  spotlight = false,
+  spotlightColor = 'rgba(255, 255, 255, 0.5)',
+  href,
+  target = '_self',
+  ariaLabel,
+  disableOnMobile = false,
+  respectReducedMotion = true,
   className = '',
+  contentClassName = '',
   style,
 }: LeanCardProps) {
   const area = useRef<HTMLElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const tip = useRef<HTMLElement>(null);
   const [own, setOwn] = useState(false);
+  const [shown, setShown] = useState(false);
   const sample = !imageSrc && !children && !backContent;
-  const front = sample ? SAMPLE_FRONT : children;
+  const front = sample ? (title || description ? null : SAMPLE_FRONT) : children;
   const back = sample ? SAMPLE_BACK : backContent;
   const photo = sample ? SKY : imageSrc;
   const side = flipped ?? own;
@@ -213,7 +257,7 @@ export function LeanCard({
     const host = area.current;
     const el = card.current;
     if (!host || !el) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = (respectReducedMotion && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || (disableOnMobile && window.matchMedia('(pointer: coarse)').matches);
     const k = still || smoothness <= 0 ? 0 : 60 + (1 - smoothness) ** 2 * 560;
     const c = 2 * (1 - smoothness * 0.42) * Math.sqrt(k || 1);
     // value, velocity, target for: tilt x, tilt y, hover, flip, intro
@@ -229,6 +273,8 @@ export function LeanCard({
     let tx = 0;
     let ty = 0;
     let lx = 0;
+    let px0 = 50;
+    let py0 = 50;
     let swing = 0;
     let timer = 0;
     const t0 = performance.now();
@@ -246,6 +292,11 @@ export function LeanCard({
       const fx = v[3] > 0.5 ? -1 : 1;
       el.style.setProperty('--pk-sx', (Math.sin(v[1] * rad) * parallax * fx).toFixed(4));
       el.style.setProperty('--pk-sy', (-Math.sin(v[0] * rad) * parallax).toFixed(4));
+      el.style.setProperty('--pk-nx', ((v[1] / (rotateAmplitude || 1)) * fx).toFixed(4));
+      el.style.setProperty('--pk-ny', ((-v[0] / (rotateAmplitude || 1))).toFixed(4));
+      el.style.setProperty('--pk-sp', String(Math.max(0, Math.min(1, lift))));
+      el.style.setProperty('--pk-px', `${px0.toFixed(1)}%`);
+      el.style.setProperty('--pk-py', `${py0.toFixed(1)}%`);
       const amp = rotateAmplitude || 1;
       el.style.setProperty('--pk-gx', `${(50 + (v[1] / amp) * 42 * sign).toFixed(1)}%`);
       el.style.setProperty('--pk-gy', `${(50 - (v[0] / amp) * 42 * sign).toFixed(1)}%`);
@@ -312,6 +363,8 @@ export function LeanCard({
       if (over || trackWindow) {
         const cb = el.getBoundingClientRect();
         onCard = over && event.clientX >= cb.left && event.clientX <= cb.right && event.clientY >= cb.top && event.clientY <= cb.bottom;
+        px0 = ((event.clientX - cb.left) / (cb.width || 1)) * 100;
+        py0 = ((event.clientY - cb.top) / (cb.height || 1)) * 100;
         const span = trackWindow && !over ? [window.innerWidth / 2, window.innerHeight / 2] : [cb.width / 2, cb.height / 2];
         const nx = Math.max(-1, Math.min(1, (event.clientX - (cb.left + cb.width / 2)) / (span[0] || 1)));
         const ny = Math.max(-1, Math.min(1, (event.clientY - (cb.top + cb.height / 2)) / (span[1] || 1)));
@@ -371,14 +424,31 @@ export function LeanCard({
       host.removeEventListener('pointerdown', ask);
       host.removeEventListener('pk-flip', wake);
     };
-  }, [rotateAmplitude, scaleOnHover, smoothness, glare, shadow, parallax, axis, reverse, trackWindow, floating, gyroscope, intro, introDelay, showTooltip]);
+  }, [rotateAmplitude, scaleOnHover, smoothness, glare, shadow, parallax, axis, reverse, trackWindow, floating, gyroscope, intro, introDelay, showTooltip, respectReducedMotion, disableOnMobile]);
 
   useEffect(() => {
     area.current?.dispatchEvent(new Event('pk-flip'));
   }, [side]);
 
+  useEffect(() => {
+    const host = area.current;
+    if (!host) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setShown(true);
+      io.disconnect();
+    });
+    io.observe(host);
+    return () => io.disconnect();
+  }, []);
+
   const activate = (event: MouseEvent<HTMLDivElement> | KeyboardEvent<HTMLDivElement>) => {
     onClick?.(event);
+    if (href) {
+      if (target === '_self') window.location.assign(href);
+      else window.open(href, target, 'noopener');
+      return;
+    }
     if (!back || !flipOnClick) return;
     const next = !side;
     if (flipped === undefined) setOwn(next);
@@ -386,15 +456,21 @@ export function LeanCard({
   };
   const round = px(radius);
   const faceStyle: CSSProperties = { borderRadius: round };
+  const hidden = revealAnimation === 'none' ? 'none' : revealAnimation === 'scale' ? 'scale(0.9)' : revealAnimation === 'fade' ? 'none' : 'translateY(18px)';
+  const reveal = (step: number): CSSProperties =>
+    revealAnimation === 'none'
+      ? {}
+      : { opacity: shown ? 1 : 0, transform: shown ? 'none' : hidden, transition: `opacity 600ms ease ${step * staggerDelay}ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1) ${step * staggerDelay}ms` };
+  const clickable = Boolean(href) || (back && flipOnClick);
 
   return (
     <figure ref={area} data-slot="lean-card" className={S.root} style={{ width: px(containerWidth), height: px(containerHeight), perspective: px(perspective) }}>
       <div
         ref={card}
-        role={back && flipOnClick ? 'button' : undefined}
-        tabIndex={back && flipOnClick ? 0 : undefined}
-        aria-pressed={back && flipOnClick ? side : undefined}
-        aria-label={back && flipOnClick ? `${altText}, flip card` : undefined}
+        role={clickable ? (href ? 'link' : 'button') : undefined}
+        tabIndex={clickable ? 0 : undefined}
+        aria-pressed={back && flipOnClick && !href ? side : undefined}
+        aria-label={ariaLabel ?? (back && flipOnClick && !href ? `${altText}, flip card` : undefined)}
         onClick={activate}
         onKeyDown={(event) => {
           if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -419,7 +495,27 @@ export function LeanCard({
               style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'translate3d(calc(var(--pk-sx, 0) * -14px), calc(var(--pk-sy, 0) * -14px), 0) scale(1.08)' }}
             />
           )}
+          {layers?.map((layer, i) => (
+            <div key={i} className={S.fill} style={reveal(i)}>
+              <img
+                src={layer.image}
+                alt=""
+                draggable={false}
+                className={S.fill}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `translate3d(calc(var(--pk-nx, 0) * ${layer.depth * maxTranslation}px * ${parallax}), calc(var(--pk-ny, 0) * ${layer.depth * maxTranslation}px * ${parallax}), 0) scale(1.1)` }}
+              />
+            </div>
+          ))}
           {front}
+          {(title || description) && (
+            <div className={cn(S.content, contentClassName)} style={{ padding: 16, color: '#fff', background: 'linear-gradient(to top, rgba(0,0,0,0.65), transparent 55%)' }}>
+              <div style={reveal((layers?.length ?? 0) + 1)}>
+                <div style={{ fontSize: 18, fontWeight: 600, lineHeight: 1.2, transform: 'translateY(calc(var(--pk-sp, 0) * -4px))' }}>{title}</div>
+                {description && <div style={{ marginTop: 4, fontSize: 12, opacity: 'calc(var(--pk-sp, 0) * 0.85)' }}>{description}</div>}
+              </div>
+            </div>
+          )}
+          {spotlight && <div aria-hidden className={S.fill} style={{ borderRadius: 'inherit', opacity: 'var(--pk-sp, 0)', background: `radial-gradient(circle at var(--pk-px, 50%) var(--pk-py, 50%), ${spotlightColor}, transparent 55%)`, mixBlendMode: 'soft-light' }} />}
           <div
             aria-hidden
             className={S.fill}

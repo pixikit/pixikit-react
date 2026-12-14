@@ -10,7 +10,7 @@ export default {
   access: 'free',
   order: 140,
   thumb: { props: { text: 'Hello, you!', trigger: 'load', loop: true, className: 'text-6xl font-bold tracking-tight' } },
-  prompt: 'Render <LetterCascade text="A headline" tag="h1" /> for a hero line or section title. effect picks the reveal (rise, fade, blur, flip, pop, skew, wave); splitType animates chars, words or lines; delay is the milliseconds between pieces, duration the seconds each takes, staggerFrom where the stagger starts, mask clips each piece so it slides out from behind an edge. trigger is view (default), load, hover or click; loop replays it with loopDelay between. hoverEffect lift raises the pieces near the cursor, wave ripples from where it enters. color sets the text colour and accentColor a colour each piece passes through. from and to replace the effect with custom keyframes. The full text stays readable to screen readers; reduced motion shows it at once.',
+  prompt: 'Render <LetterCascade text="A headline" tag="h1" /> for a hero line or section title. effect picks the reveal (rise, fade, blur, flip, pop, skew, wave); splitType animates chars, words or lines; delay is the milliseconds between pieces, duration the seconds each takes, staggerFrom where the stagger starts, mask clips each piece so it slides out from behind an edge. trigger is view (default), load, hover or click; loop replays it with loopDelay between. hoverEffect lift raises the pieces near the cursor, wave ripples from where it enters. color sets the text colour and accentColor a colour each piece passes through. from and to replace the effect with custom keyframes. separator splits at a custom string, direction picks the side pieces slide in from, blur adds a focus pull, respectReducedMotion false plays the motion anyway, and exitOnScrollOut animates out when scrolled away (onExitComplete fires after). The full text stays readable to screen readers; reduced motion shows it at once.',
   dependencies: [],
   registryDependencies: [],
   files: [
@@ -218,5 +218,69 @@ export default {
       control: null,
     },
     { name: 'className', type: 'string', optional: true, control: null },
+    {
+      "name": "separator",
+      "type": "string",
+      "optional": true,
+      "default": "",
+      "description": "Split the text at this string instead of at spaces; each part is one piece. Empty splits at spaces.",
+      "control": {
+        "type": "text"
+      }
+    },
+    {
+      "name": "direction",
+      "type": "'auto' | 'top' | 'bottom' | 'left' | 'right'",
+      "optional": true,
+      "default": "auto",
+      "description": "The side pieces slide in from; auto uses the effect's own motion.",
+      "control": {
+        "type": "select",
+        "options": [
+          "auto",
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "blur",
+      "type": "boolean",
+      "optional": true,
+      "default": false,
+      "description": "Pieces also pull into focus from a blur, on top of the effect.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "respectReducedMotion",
+      "type": "boolean",
+      "optional": true,
+      "default": true,
+      "description": "Show the text at once when the visitor prefers reduced motion.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "exitOnScrollOut",
+      "type": "boolean",
+      "optional": true,
+      "default": false,
+      "description": "Animate the pieces out when the text scrolls out of view, and back in when it returns.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "onExitComplete",
+      "type": "() => void",
+      "optional": true,
+      "description": "Called each time the exit animation completes.",
+      "control": null
+    },
   ],
 } satisfies ItemMeta;

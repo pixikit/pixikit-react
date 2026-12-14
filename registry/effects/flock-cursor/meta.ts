@@ -9,7 +9,7 @@ export default {
   categories: ['interaction'],
   access: 'free',
   order: 224,
-  prompt: 'Use <FlockCursor className="h-96 bg-neutral-950">hero content</FlockCursor>: it is a box that draws the swarm behind its children. The defaults are white on dark; set lightMode on light pages or pass color. count goes up to 2000, size is the particle size in pixels and shape picks dot, streak or square. spread is the swarm radius; speed, swirl and wander shape how it churns at rest; tail is how far it streams behind a fast pointer and trail the motion blur; depth makes near particles bigger and far ones fainter. targets is a selector for the elements the swarm pours around while they are hovered (empty turns it off). idle chooses what it does when the pointer is away: roam, gather in the middle or hide. clickEffect is burst, pulse or none; accentColor tints rushing particles and the click. hideCursor swaps the system cursor for a dot, intro swirls the swarm in on mount and enabled shows or hides it.',
+  prompt: 'Use <FlockCursor className="h-96 bg-neutral-950">hero content</FlockCursor>: it is a box that draws the swarm behind its children. The defaults are white on dark; set lightMode on light pages or pass color. count goes up to 2000, size is the particle size in pixels and shape picks dot, streak or square. spread is the swarm radius; speed, swirl and wander shape how it churns at rest; tail is how far it streams behind a fast pointer and trail the motion blur; depth makes near particles bigger and far ones fainter. targets is a selector for the elements the swarm pours around while they are hovered (empty turns it off). idle chooses what it does when the pointer is away: roam, gather in the middle or hide. clickEffect is burst, pulse or none; accentColor tints rushing particles and the click. hideCursor swaps the system cursor for a dot, intro swirls the swarm in on mount and enabled shows or hides it. backgroundColor, opacity and blendMode style the canvas; follow smooths how the swarm chases the pointer, and velocityActivation (with velocityScale, idleStrength, decay) makes pointer speed drive its strength; cursorInteraction off ignores the pointer; seed fixes the layout, resolution snaps particles to a pixel grid, flow expand keeps a ring, and sizeSpread, falloff and falloffCurve shape particle sizes.',
   thumb: {
     props: { className: 'h-80 rounded-xl bg-[#0f0e14]', count: 400 },
     script: [
@@ -216,5 +216,194 @@ export default {
     },
     { name: 'className', type: 'string', optional: true, control: null },
     { name: 'style', type: 'CSSProperties', optional: true, control: null },
+    {
+      "name": "backgroundColor",
+      "type": "string",
+      "optional": true,
+      "default": "transparent",
+      "description": "A fill behind the swarm.",
+      "control": {
+        "type": "color"
+      }
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "optional": true,
+      "default": 1,
+      "description": "Overall opacity of the swarm, 0 to 1.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "blendMode",
+      "type": "'auto' | 'normal' | 'additive'",
+      "optional": true,
+      "default": "auto",
+      "description": "How particles blend: auto adds light on dark backgrounds and paints plainly in light mode.",
+      "control": {
+        "type": "select",
+        "options": [
+          "auto",
+          "normal",
+          "additive"
+        ]
+      }
+    },
+    {
+      "name": "cursorInteraction",
+      "type": "boolean",
+      "optional": true,
+      "default": true,
+      "description": "Let the swarm follow the pointer; off, it keeps to its idle behaviour.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "follow",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "How quickly the swarm catches up with the pointer; 0 follows at once.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 20,
+        "step": 0.5
+      }
+    },
+    {
+      "name": "velocityActivation",
+      "type": "boolean",
+      "optional": true,
+      "default": false,
+      "description": "Drive the swarm with pointer speed: it fades in as the pointer moves and out as it stops.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "velocityScale",
+      "type": "number",
+      "optional": true,
+      "default": 1.6,
+      "description": "Pointer speed, in thousands of pixels per second, needed to reach full strength.",
+      "control": {
+        "type": "slider",
+        "min": 0.2,
+        "max": 5,
+        "step": 0.1
+      }
+    },
+    {
+      "name": "idleStrength",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Strength the swarm holds while the pointer rests, with velocityActivation.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "decay",
+      "type": "number",
+      "optional": true,
+      "default": 1.2,
+      "description": "How quickly the swarm fades once the pointer stops, with velocityActivation. Lower values linger.",
+      "control": {
+        "type": "slider",
+        "min": 0.2,
+        "max": 6,
+        "step": 0.1
+      }
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Seed for the particles' layout; 0 is random every time.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 5,
+        "step": 0.1
+      }
+    },
+    {
+      "name": "resolution",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Snap particles to a pixel grid this many cells wide; 0 draws them freely.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 160,
+        "step": 4
+      }
+    },
+    {
+      "name": "flow",
+      "type": "'contract' | 'expand'",
+      "optional": true,
+      "default": "contract",
+      "description": "contract gathers particles around the pointer; expand keeps them in a ring around it.",
+      "control": {
+        "type": "select",
+        "options": [
+          "contract",
+          "expand"
+        ]
+      }
+    },
+    {
+      "name": "sizeSpread",
+      "type": "number",
+      "optional": true,
+      "default": 1,
+      "description": "How much particle size varies, 0 (all alike) and up.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 5,
+        "step": 0.1
+      }
+    },
+    {
+      "name": "falloff",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "How much particles shrink towards the swarm's edge, 0 (not at all) and up.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 2,
+        "step": 0.05
+      }
+    },
+    {
+      "name": "falloffCurve",
+      "type": "number",
+      "optional": true,
+      "default": 1,
+      "description": "Shape of the falloff: low values keep the middle large, high values shrink only near the edge.",
+      "control": {
+        "type": "slider",
+        "min": 0.2,
+        "max": 4,
+        "step": 0.1
+      }
+    },
   ],
 } satisfies ItemMeta;

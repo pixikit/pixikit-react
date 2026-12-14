@@ -60,12 +60,40 @@ export type ParticleFieldProps = {
   paused?: boolean;
   /** The highest device pixel ratio drawn; the screen's by default, capped at 2. */
   pixelRatio?: number;
+  /** How far the particles sway sideways as they float. */
+  sway?: number;
+  /** How fast the sway moves; 1 is the normal rate. */
+  swayRate?: number;
+  /** Size of each particle's bright core; 1 is the normal size. */
+  coreSize?: number;
+  /** How quickly the glow around a particle fades out; higher keeps it tighter. */
+  glowFalloff?: number;
+  /** Colour of the far particles; the near ones keep the particle colours. Empty uses one colour for all. */
+  farColor?: string;
+  /** Fades the particles out towards the top and bottom edges, from 0 to 1. */
+  fade?: number;
+  /** Brightness multiplier for every particle. */
+  gain?: number;
+  /** Soft glow over the whole field; 0 is off. */
+  bloom?: number;
+  /** Fine film grain over the field, from 0 to 1. */
+  grain?: number;
+  /** Darkens the edges, from 0 to 1. */
+  vignette?: number;
+  /** Colour filled behind the particles. */
+  backgroundColor?: string;
+  /** Highest frame rate in frames per second; 0 leaves it uncapped. */
+  targetFps?: number;
+  /** Width as a number of pixels or any CSS length. Left out, it fills its container. */
+  width?: number | string;
+  /** Height as a number of pixels or any CSS length. Left out, it is 20rem tall. */
+  height?: number | string;
   className?: string;
   /** Inline styles for the container. */
   style?: CSSProperties;
 };
 
-type Cfg = Required<Omit<ParticleFieldProps, 'className' | 'style' | 'pixelRatio'>> & { dpr?: number };
+type Cfg = Required<Omit<ParticleFieldProps, 'className' | 'style' | 'pixelRatio' | 'width' | 'height'>> & { dpr?: number };
 
 type Pointer = { x: number; y: number; vx: number; vy: number; inside: boolean; down: boolean };
 
@@ -113,7 +141,7 @@ function mountCanvas(
   box: HTMLElement,
   cv: HTMLCanvasElement,
   make: (ctx: CanvasRenderingContext2D, pointer: Pointer) => Scene,
-  state: () => { paused: boolean; dpr?: number },
+  state: () => { paused: boolean; dpr?: number; targetFps?: number },
 ): () => void {
   const ctx = cv.getContext('2d');
   if (!ctx) return () => {};
@@ -148,6 +176,10 @@ function mountCanvas(
   const loop = (now: number) => {
     const now_ = state();
     if (Math.min(window.devicePixelRatio || 1, Math.max(now_.dpr || 2, 0.5), 2) !== ratio) measure();
+    if (now_.targetFps && now - last < 1000 / now_.targetFps - 1) {
+      frame = requestAnimationFrame(loop);
+      return;
+    }
     const dt = now_.paused ? 0 : Math.min((now - last) / 1000, 0.05);
     last = now;
     elapsed += dt;
@@ -236,6 +268,8 @@ function mountCanvas(
 
 const SPRITE = 96;
 
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
+
 function makeParticleField(
   ctx: CanvasRenderingContext2D,
   pointer: Pointer,
@@ -243,25 +277,26 @@ function makeParticleField(
   read: () => Cfg,
 ): Scene {
   const first = read();
+  const farRgb = first.farColor ? rgbOf(first.farColor, host) : null;
   const colours = (first.particleColors.length ? first.particleColors : ['#ffffff']).slice(0, 12).map((value) => {
     const rgb = rgbOf(value, host);
     return first.lightMode && rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11 > 170 ? ([24, 24, 27] as [number, number, number]) : rgb;
   });
 
   // One sprite per colour: a core with its halo around it. The core fills 30% of the sprite.
-  const sprites = colours.map(([r, g, b]) => {
+  const toSprite = ([r, g, b]: [number, number, number]) => {
     const sprite = document.createElement('canvas');
     sprite.width = SPRITE;
     sprite.height = SPRITE;
     const s = sprite.getContext('2d');
     if (!s) return sprite;
     const mid = SPRITE / 2;
-    const core = SPRITE * 0.15;
+    const core = SPRITE * 0.15 * Math.max(first.coreSize, 0.1);
     const tone = (a: number) => `rgba(${r},${g},${b},${a})`;
     if (first.glow > 0 && !first.lightMode) {
       const halo = s.createRadialGradient(mid, mid, core * 0.6, mid, mid, mid);
       halo.addColorStop(0, tone(Math.min(1, first.glow * 0.55)));
-      halo.addColorStop(0.35, tone(Math.min(1, first.glow * 0.16)));
+      halo.addColorStop(Math.min(0.9, 0.35 / Math.max(first.glowFalloff, 0.2)), tone(Math.min(1, first.glow * 0.16)));
       halo.addColorStop(1, tone(0));
       s.fillStyle = halo;
       s.fillRect(0, 0, SPRITE, SPRITE);
@@ -288,7 +323,9 @@ function makeParticleField(
       s.stroke();
     } else s.fill();
     return sprite;
-  });
+  };
+  const sprites = colours.map(toSprite);
+  const farSprite = farRgb ? toSprite(farRgb) : null;
 
   const n = Math.max(0, Math.min(4000, Math.round(first.particleCount)));
   const hx = new Float32Array(n);
@@ -363,10 +400,10 @@ function makeParticleField(
         if (c.drift === 'up') uy = wrap(uy - travel * (0.6 + seed[i]));
         else if (c.drift === 'down') uy = wrap(uy + travel * (0.6 + seed[i]));
         else if (c.drift === 'forward') uz = wrap(uz + travel * (0.6 + seed[i]));
-        const bob = t * c.speed * 3 + seed[i] * 40;
-        let x = (ux + Math.sin(bob) * 0.02) * spread;
-        let y = (uy + Math.cos(bob * 0.8) * 0.02) * spread;
-        let z = (uz + Math.sin(bob * 0.6) * 0.02) * spread;
+        const bob = t * c.speed * 3 * c.swayRate + seed[i] * 40;
+        let x = (ux + Math.sin(bob) * c.sway) * spread;
+        let y = (uy + Math.cos(bob * 0.8) * c.sway) * spread;
+        let z = (uz + Math.sin(bob * 0.6) * c.sway) * spread;
         // Turn the whole field: y, then x, then z.
         const x1 = x * cy + z * syn;
         const z1 = -x * syn + z * cy;
@@ -409,13 +446,26 @@ function makeParticleField(
             size *= 1 + flash * 0.2;
           }
         }
+        if (c.fade > 0) {
+          const edge = Math.max(c.fade, 0.01) * h * 0.5;
+          alpha *= clamp01(Math.min(py, h - py) / edge);
+        }
         sx[i] = px;
         sy[i] = py;
         sa[i] = alpha;
         if (px < -40 || py < -40 || px > w + 40 || py > h + 40) continue;
         const side = Math.max(size, 0.5) / 0.3;
-        ctx.globalAlpha = Math.min(1, alpha * whole * (size < 0.5 ? size * 2 : 1));
-        ctx.drawImage(sprites[tone[i]], px - side / 2, py - side / 2, side, side);
+        const lum = Math.min(1, alpha * c.gain * whole * (size < 0.5 ? size * 2 : 1));
+        if (farSprite) {
+          const near = clamp01(0.5 + z / (2 * spread));
+          ctx.globalAlpha = lum * near;
+          ctx.drawImage(sprites[tone[i]], px - side / 2, py - side / 2, side, side);
+          ctx.globalAlpha = lum * (1 - near);
+          ctx.drawImage(farSprite, px - side / 2, py - side / 2, side, side);
+        } else {
+          ctx.globalAlpha = lum;
+          ctx.drawImage(sprites[tone[i]], px - side / 2, py - side / 2, side, side);
+        }
       }
 
       if (c.connections) {
@@ -448,6 +498,8 @@ function makeParticleField(
 
 const hypotFar = (w: number, h: number) => Math.hypot(w, h) * 1.05;
 
+const px = (v?: number | string) => (typeof v === 'string' && /^\d+(\.\d+)?$/.test(v.trim()) ? Number(v) : v);
+
 /** A slowly turning cloud of particles in depth that twinkles, shifts with the pointer and ripples with light on a click. */
 export function ParticleField({
   particleCount = 200,
@@ -478,6 +530,20 @@ export function ParticleField({
   lightMode = false,
   paused = false,
   pixelRatio,
+  sway = 0.02,
+  swayRate = 1,
+  coreSize = 1,
+  glowFalloff = 1,
+  farColor = '',
+  fade = 0,
+  gain = 1,
+  bloom = 0,
+  grain = 0,
+  vignette = 0,
+  backgroundColor = 'transparent',
+  targetFps = 0,
+  width,
+  height,
   className,
   style,
 }: ParticleFieldProps) {
@@ -487,6 +553,7 @@ export function ParticleField({
     particleCount, particleSpread, speed, particleColors, particleBaseSize, sizeRandomness, shape, glow, twinkle, depthOfField,
     connections, connectionDistance, drift, driftSpeed, moveParticlesOnHover, hoverEffect, particleHoverFactor, hoverRadius,
     clickBurst, alphaParticles, cameraDistance, disableRotation, variation, intro, opacity, lightMode, paused, dpr: pixelRatio,
+    sway, swayRate, coreSize, glowFalloff, farColor, fade, gain, bloom, grain, vignette, backgroundColor, targetFps,
   };
   const live = useRef(cfg);
   const palette = particleColors.join('|');
@@ -500,11 +567,25 @@ export function ParticleField({
     const cv = canvas.current;
     if (!el || !cv) return;
     return mountCanvas(el, cv, (ctx, pointer) => makeParticleField(ctx, pointer, el, () => live.current), () => live.current);
-  }, [palette, particleCount, shape, glow, alphaParticles, variation, lightMode]);
+  }, [palette, particleCount, shape, glow, alphaParticles, variation, lightMode, coreSize, glowFalloff, farColor]);
 
   return (
-    <div ref={box} aria-hidden data-slot="particle-field" className={cn('pointer-events-none relative block h-80 w-full', className)} style={style}>
-      <canvas ref={canvas} className="absolute inset-0 block size-full" />
+    <div ref={box} aria-hidden data-slot="particle-field" className={cn('pointer-events-none relative block h-80 w-full', className)} style={{ width: px(width), height: px(height), backgroundColor: backgroundColor === 'transparent' ? undefined : backgroundColor, ...style }}>
+      <canvas
+        ref={canvas}
+        className="absolute inset-0 block size-full"
+        style={bloom > 0 ? { filter: `brightness(${1 + bloom * 0.25}) drop-shadow(0 0 ${bloom * 10}px rgb(255 255 255 / 0.35))` } : undefined}
+      />
+      {vignette > 0 ? (
+        <div
+          style={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse at center, transparent 45%, rgb(0 0 0 / ${vignette * 0.7}) 100%)` }}
+        />
+      ) : null}
+      {grain > 0 ? (
+        <div
+          style={{ position: 'absolute', inset: 0, opacity: Math.min(grain * 3, 1), mixBlendMode: 'overlay', backgroundImage: GRAIN }}
+        />
+      ) : null}
     </div>
   );
 }

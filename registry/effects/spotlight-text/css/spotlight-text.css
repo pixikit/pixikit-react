@@ -32,7 +32,7 @@
   }
 
   @media (hover: none) {
-    .pk-spotlight-text__ink {
+    .pk-spotlight-text__ink[data-static] {
       display: none;
     }
   }

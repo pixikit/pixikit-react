@@ -26,6 +26,15 @@
     pointer-events: none;
   }
 
+  .pk-lean-card__content {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
   .pk-lean-card__tip {
     position: absolute;
     left: 0;

@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useImperativeHandle, useRef, type CSSProperties, type ReactNode, type Ref } from 'react';
 import './pixel-swap.css';
+
+export type PixelSwapHandle = { reveal: () => void; trigger: () => void; play: () => void; reset: () => void; replay: () => void };
 
 export type PixelSwapProps = {
   /** Shown at rest: any node, or an image address. */
@@ -36,6 +38,34 @@ export type PixelSwapProps = {
   once?: boolean;
   /** Called when hover, focus or a click asks for the other content. */
   onActiveChange?: (active: boolean) => void;
+  /** An image address shown after the swap; shorthand for secondContent. */
+  imageSrc?: string;
+  /** Content drawn above the pixels; it ignores the pointer. */
+  children?: ReactNode;
+  /** The side the wipe pattern starts from: auto picks the edge the pointer crossed, down sweeps from the top. */
+  direction?: 'auto' | 'up' | 'down' | 'left' | 'right';
+  /** Thickness of the ragged front of the ripple and wipe patterns, from 0.05 to 0.6; 0 follows randomness. */
+  edgeHeight?: number;
+  /** How the pixels speed up and slow down across the swap. */
+  easing?: 'linear' | 'easeIn' | 'easeOut' | 'easeInOut';
+  /** Plays the swap by itself when the card scrolls into view. */
+  autoTrigger?: boolean;
+  /** With autoTrigger, plays only the first time the card comes into view. */
+  triggerOnce?: boolean;
+  /** How much of the card has to be in view before autoTrigger plays, from 0 to 1. */
+  triggerThreshold?: number;
+  /** Holds the swap where it is. */
+  paused?: boolean;
+  /** Corner radius of the card; unset is 15px. */
+  borderRadius?: number | string;
+  /** Width of the card; unset fills the container. */
+  width?: number | string;
+  /** Height of the card; unset follows aspectRatio. */
+  height?: number | string;
+  /** Called when the second content has been revealed. */
+  onRevealComplete?: () => void;
+  /** Handle with reveal, trigger, play, reset and replay. */
+  ref?: Ref<PixelSwapHandle>;
   /** The card's height: a percent works like padding-top ("125%"), anything else is a CSS ratio ("4 / 5"). */
   aspectRatio?: string;
   className?: string;
@@ -69,6 +99,20 @@ export function PixelSwap({
   once = false,
   onActiveChange,
   aspectRatio = '100%',
+  imageSrc,
+  children,
+  direction = 'auto',
+  edgeHeight = 0,
+  easing = 'linear',
+  autoTrigger = false,
+  triggerOnce = false,
+  triggerThreshold = 0,
+  paused = false,
+  borderRadius,
+  width,
+  height,
+  onRevealComplete,
+  ref,
   className,
   style,
 }: PixelSwapProps) {
@@ -76,11 +120,25 @@ export function PixelSwap({
   const canvas = useRef<HTMLCanvasElement>(null);
   const first = useRef<HTMLDivElement>(null);
   const second = useRef<HTMLDivElement>(null);
-  const latest = useRef({ gridSize, pixelColor, mosaic, animationStepDuration, pattern, randomness, pixelAnimation, pixelShape, gap, fps, once, onActiveChange, active });
-  const api = useRef<{ ask: (want: boolean, x?: number, y?: number) => void; want: boolean } | null>(null);
+  const latest = useRef({ gridSize, pixelColor, mosaic, animationStepDuration, pattern, randomness, pixelAnimation, pixelShape, gap, fps, once, onActiveChange, active, direction, edgeHeight, easing, paused, onRevealComplete });
+  const api = useRef<{ ask: (want: boolean, x?: number, y?: number) => void; want: boolean; reset: () => void } | null>(null);
+  useImperativeHandle(
+    ref,
+    () => ({
+      reveal: () => api.current?.ask(true),
+      trigger: () => api.current?.ask(true),
+      play: () => api.current?.ask(true),
+      reset: () => api.current?.reset(),
+      replay: () => {
+        api.current?.reset();
+        api.current?.ask(true);
+      },
+    }),
+    [],
+  );
 
   useEffect(() => {
-    latest.current = { gridSize, pixelColor, mosaic, animationStepDuration, pattern, randomness, pixelAnimation, pixelShape, gap, fps, once, onActiveChange, active };
+    latest.current = { gridSize, pixelColor, mosaic, animationStepDuration, pattern, randomness, pixelAnimation, pixelShape, gap, fps, once, onActiveChange, active, direction, edgeHeight, easing, paused, onRevealComplete };
   });
 
   useEffect(() => {
@@ -122,7 +180,8 @@ export function PixelSwap({
       order = new Float32Array(cols * rows);
       tone = new Float32Array(cols * rows);
       const edges = [origin.x, 1 - origin.x, origin.y, 1 - origin.y];
-      const edge = edges.indexOf(Math.min(...edges));
+      const edge = { auto: edges.indexOf(Math.min(...edges)), right: 0, left: 1, down: 2, up: 3 }[o.direction];
+      const band = (o.edgeHeight > 0 ? o.edgeHeight : o.randomness * 0.6);
       let max = 0.0001;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
@@ -133,8 +192,8 @@ export function PixelSwap({
           tone[i] = Math.random();
           let t = noise;
           if (o.pattern === 'dither') t = (BAYER[(r % 4) * 4 + (c % 4)] + noise * 0.9) / 16;
-          else if (o.pattern === 'ripple') t = Math.hypot(x - origin.x, (y - origin.y) * (rows / cols)) + noise * o.randomness * 0.6;
-          else if (o.pattern === 'wipe') t = [x, 1 - x, y, 1 - y][edge] + noise * o.randomness * 0.6;
+          else if (o.pattern === 'ripple') t = Math.hypot(x - origin.x, (y - origin.y) * (rows / cols)) + noise * band;
+          else if (o.pattern === 'wipe') t = [x, 1 - x, y, 1 - y][edge] + noise * band;
           order[i] = t;
           max = Math.max(max, t);
         }
@@ -156,11 +215,13 @@ export function PixelSwap({
       const closing = p > 0.95 ? 1 : 0;
       const g = o.gap * dpr * (1 - closing);
       const soft = o.pixelAnimation === 'pop' ? 0 : 0.3;
+      const t = p;
+      const pe = o.easing === 'easeIn' ? t * t : o.easing === 'easeOut' ? 1 - (1 - t) * (1 - t) : o.easing === 'easeInOut' ? (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t)) : t;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const i = r * cols + c;
           const start = order[i] * (1 - soft);
-          const k = closing ? 1 : soft ? Math.min(1, Math.max(0, (p - start) / soft)) : p >= start && p > 0 ? 1 : 0;
+          const k = closing ? 1 : soft ? Math.min(1, Math.max(0, (pe - start) / soft)) : pe >= start && pe > 0 ? 1 : 0;
           if (k <= 0) continue;
           const grow = o.pixelAnimation === 'grow' ? k : 1;
           const bw = (cw - g) * grow + 1;
@@ -190,7 +251,7 @@ export function PixelSwap({
       const o = latest.current;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      const step = dt / Math.max(0.05, o.animationStepDuration);
+      const step = o.paused ? 0 : dt / Math.max(0.05, o.animationStepDuration);
       if (phase === 'cover') {
         p += step;
         if (p >= 1) {
@@ -198,6 +259,7 @@ export function PixelSwap({
           shown = want;
           apply();
           phase = 'clear';
+          if (shown) o.onRevealComplete?.();
         }
       } else if (phase === 'clear') {
         p -= step;
@@ -231,6 +293,16 @@ export function PixelSwap({
 
     const handle = {
       want,
+      reset() {
+        cancelAnimationFrame(frame);
+        phase = 'idle';
+        p = 0;
+        shown = false;
+        want = false;
+        handle.want = false;
+        apply();
+        draw();
+      },
       ask(next: boolean, x?: number, y?: number) {
         if (latest.current.once && shown && !next) return;
         if (x !== undefined && y !== undefined) origin = { x, y };
@@ -260,6 +332,22 @@ export function PixelSwap({
     if (active !== undefined) api.current?.ask(active);
   }, [active]);
 
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !autoTrigger) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          api.current?.ask(true);
+          if (triggerOnce) io.disconnect();
+        } else if (!triggerOnce) api.current?.ask(false);
+      },
+      { threshold: triggerThreshold },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [autoTrigger, triggerOnce, triggerThreshold]);
+
   const request = (next: boolean, event?: { clientX: number; clientY: number }) => {
     onActiveChange?.(next);
     if (active !== undefined) return;
@@ -278,7 +366,7 @@ export function PixelSwap({
       role="button"
       tabIndex={0}
       className={['pk-pixel-swap', className].filter(Boolean).join(' ')}
-      style={{ ...(percent ? null : { aspectRatio }), ...style }}
+      style={{ ...(percent ? null : { aspectRatio }), ...(width !== undefined ? { width } : null), ...(height !== undefined ? { height } : null), ...(borderRadius !== undefined ? { borderRadius } : null), ...style }}
       onPointerEnter={(event) => trigger === 'hover' && event.pointerType !== 'touch' && request(true, event)}
       onPointerLeave={(event) => trigger === 'hover' && event.pointerType !== 'touch' && request(false, event)}
       onFocus={(event) => trigger === 'hover' && event.target.matches(':focus-visible') && request(true)}
@@ -298,9 +386,10 @@ export function PixelSwap({
         {side(firstContent, 'pk-pixel-swap__image')}
       </div>
       <div ref={second} className="pk-pixel-swap__side" style={{ visibility: 'hidden' }}>
-        {side(secondContent, 'pk-pixel-swap__image')}
+        {side(imageSrc ?? secondContent, 'pk-pixel-swap__image')}
       </div>
       <canvas ref={canvas} aria-hidden className="pk-pixel-swap__canvas" />
+      {children && <div className="pk-pixel-swap__over">{children}</div>}
     </div>
   );
 }

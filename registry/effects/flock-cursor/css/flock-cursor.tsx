@@ -50,6 +50,36 @@ export type FlockCursorProps = {
   dpr?: number;
   className?: string;
   style?: CSSProperties;
+  /** A fill behind the swarm. */
+  backgroundColor?: string;
+  /** Overall opacity of the swarm, 0 to 1. */
+  opacity?: number;
+  /** How particles blend: auto adds light on dark backgrounds and paints plainly in light mode. */
+  blendMode?: 'auto' | 'normal' | 'additive';
+  /** Let the swarm follow the pointer; off, it keeps to its idle behaviour. */
+  cursorInteraction?: boolean;
+  /** How quickly the swarm catches up with the pointer; 0 follows at once. */
+  follow?: number;
+  /** Drive the swarm with pointer speed: it fades in as the pointer moves and out as it stops. */
+  velocityActivation?: boolean;
+  /** Pointer speed, in thousands of pixels per second, needed to reach full strength. */
+  velocityScale?: number;
+  /** Strength the swarm holds while the pointer rests, with velocityActivation. */
+  idleStrength?: number;
+  /** How quickly the swarm fades once the pointer stops, with velocityActivation. Lower values linger. */
+  decay?: number;
+  /** Seed for the particles' layout; 0 is random every time. */
+  seed?: number;
+  /** Snap particles to a pixel grid this many cells wide; 0 draws them freely. */
+  resolution?: number;
+  /** contract gathers particles around the pointer; expand keeps them in a ring around it. */
+  flow?: 'contract' | 'expand';
+  /** How much particle size varies, 0 (all alike) and up. */
+  sizeSpread?: number;
+  /** How much particles shrink towards the swarm's edge, 0 (not at all) and up. */
+  falloff?: number;
+  /** Shape of the falloff: low values keep the middle large, high values shrink only near the edge. */
+  falloffCurve?: number;
 };
 
 const MAX = 2000;
@@ -81,14 +111,29 @@ export function FlockCursor({
   dpr: maxDpr = 2,
   className,
   style,
+  backgroundColor = 'transparent',
+  opacity = 1,
+  blendMode = 'auto',
+  cursorInteraction = true,
+  follow = 0,
+  velocityActivation = false,
+  velocityScale = 1.6,
+  idleStrength = 0,
+  decay = 1.2,
+  seed = 0,
+  resolution = 0,
+  flow = 'contract',
+  sizeSpread = 1,
+  falloff = 0,
+  falloffCurve = 1,
 }: FlockCursorProps) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const ink = lightMode && color === '#ffffff' ? '#0a0a0a' : color;
   const wake = useRef(() => {});
-  const latest = useRef({ ink, accent: accentColor ?? ink, size, shape, spread, speed, swirl, tail, trail, wander, depth, targets, idle, clickEffect, hideCursor, enabled, lightMode });
+  const latest = useRef({ ink, accent: accentColor ?? ink, size, shape, spread, speed, swirl, tail, trail, wander, depth, targets, idle, clickEffect, hideCursor, enabled, lightMode, opacity, blendMode, cursorInteraction, follow, velocityActivation, velocityScale, idleStrength, decay, resolution, flow, sizeSpread, falloff, falloffCurve });
   useEffect(() => {
-    latest.current = { ink, accent: accentColor ?? ink, size, shape, spread, speed, swirl, tail, trail, wander, depth, targets, idle, clickEffect, hideCursor, enabled, lightMode };
+    latest.current = { ink, accent: accentColor ?? ink, size, shape, spread, speed, swirl, tail, trail, wander, depth, targets, idle, clickEffect, hideCursor, enabled, lightMode, opacity, blendMode, cursorInteraction, follow, velocityActivation, velocityScale, idleStrength, decay, resolution, flow, sizeSpread, falloff, falloffCurve };
     wake.current();
   });
   const total = Math.max(1, Math.min(MAX, Math.round(count)));
@@ -127,6 +172,17 @@ export function FlockCursor({
     let last = 0;
     let clock = 0;
     let visible = true;
+    let power = 1;
+    let aimSpeed = 0;
+    let movedT = 0;
+    const rand = seed
+      ? ((a: number) => () => {
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        })(Math.round(seed * 1e4))
+      : Math.random;
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, Math.min(2, Math.max(0.5, maxDpr)));
@@ -139,13 +195,13 @@ export function FlockCursor({
     centre.x = w * 0.5;
     centre.y = h * 0.5;
     for (let i = 0; i < total; i++) {
-      rad[i] = Math.random();
-      ang[i] = Math.random() * Math.PI * 2;
-      deep[i] = Math.random();
-      s1[i] = Math.random();
-      s2[i] = Math.random();
-      ax[i] = intro && !still ? Math.random() * w : centre.x;
-      ay[i] = intro && !still ? Math.random() * h : centre.y;
+      rad[i] = rand();
+      ang[i] = rand() * Math.PI * 2;
+      deep[i] = rand();
+      s1[i] = rand();
+      s2[i] = rand();
+      ax[i] = intro && !still ? rand() * w : centre.x;
+      ay[i] = intro && !still ? rand() * h : centre.y;
       px[i] = ax[i];
       py[i] = ay[i];
     }
@@ -159,11 +215,16 @@ export function FlockCursor({
       const active = p.enabled && (inside || p.idle !== 'hide');
       shown += ((active ? 1 : 0) - shown) * (1 - Math.exp(-dt * 5));
       // a pointer that rests is idle too, so the flock sets off on its own
-      const led = inside && (clock - movedAt < 1.2 || p.idle !== 'roam' || ring !== null);
+      const near = inside && p.cursorInteraction;
+      const led = near && (clock - movedAt < 1.2 || p.idle !== 'roam' || ring !== null);
       hollow += ((led ? 0 : 1) - hollow) * (1 - Math.exp(-dt * (led ? 6 : 1.6)));
+      aimSpeed *= Math.exp(-dt * 6);
+      const goal = p.velocityActivation ? (near ? Math.max(p.idleStrength, Math.min(1, aimSpeed / (Math.max(0.1, p.velocityScale) * 1000))) : p.idleStrength) : 1;
+      power += (goal - power) * (1 - Math.exp(-dt * (goal > power ? 12 : Math.max(0.1, p.decay) * 2)));
       if (led) {
-        centre.x = aim.x;
-        centre.y = aim.y;
+        const catchUp = p.follow > 0 ? 1 - Math.exp(-dt * p.follow) : 1;
+        centre.x += (aim.x - centre.x) * catchUp;
+        centre.y += (aim.y - centre.y) * catchUp;
       } else if (p.idle === 'roam' && !still) {
         const t = clock * 0.6 * Math.max(0.2, p.speed);
         centre.x += (w * (0.5 + 0.3 * Math.sin(t) * (0.55 + 0.45 * Math.sin(t * 0.23))) - centre.x) * (1 - Math.exp(-dt * 1.6));
@@ -176,7 +237,7 @@ export function FlockCursor({
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = p.lightMode ? 'source-over' : 'lighter';
+      ctx.globalCompositeOperation = p.blendMode === 'auto' ? (p.lightMode ? 'source-over' : 'lighter') : p.blendMode === 'additive' ? 'lighter' : 'source-over';
       ctx.lineCap = 'round';
       const churn = Math.max(0, p.speed) * (still ? 0 : 1);
       const drag = Math.exp(-dt * (4.2 - 3 * Math.min(1, p.swirl)));
@@ -186,7 +247,7 @@ export function FlockCursor({
         const band = layer % LAYERS;
         const z = (band + 0.5) / LAYERS;
         const grow = 1 + p.depth * (z - 0.5) * 1.5;
-        ctx.globalAlpha = shown * (1 - p.depth * (1 - z) * 0.65) * (p.lightMode ? 0.9 : 0.8);
+        ctx.globalAlpha = shown * power * Math.min(1, Math.max(0, p.opacity)) * (1 - p.depth * (1 - z) * 0.65) * (p.lightMode ? 0.9 : 0.8);
         ctx.fillStyle = ctx.strokeStyle = rushing ? p.accent : p.ink;
         ctx.beginPath();
         const strokes = new Path2D();
@@ -195,9 +256,11 @@ export function FlockCursor({
         for (let i = band; i < total; i += LAYERS) {
           if (hot[i] > 0.5 !== rushing) continue;
           any = true;
-          const x = px[i];
-          const y = py[i];
-          const s = Math.max(0.4, p.size * grow * (0.6 + 0.8 * s2[i]));
+          const cell = p.resolution > 0 ? w / p.resolution : 0;
+          const x = cell ? Math.round(px[i] / cell) * cell : px[i];
+          const y = cell ? Math.round(py[i] / cell) * cell : py[i];
+          const edge = p.falloff > 0 ? Math.max(0.2, 1 - p.falloff * Math.pow(Math.min(1, Math.sqrt(rad[i])), Math.max(0.1, p.falloffCurve))) : 1;
+          const s = Math.max(0.4, p.size * grow * edge * Math.max(0.1, 1 + (s2[i] - 0.5) * 0.8 * p.sizeSpread));
           const tx = px[i] - prevX[i];
           const ty = py[i] - prevY[i];
           const streak = Math.hypot(tx, ty);
@@ -237,7 +300,7 @@ export function FlockCursor({
         const cy = ring ? ring.y : centre.y;
         ax[i] += (cx - ax[i]) * lag;
         ay[i] += (cy - ay[i]) * lag;
-        const r = Math.sqrt(rad[i]) * (1 - hollow) + (0.55 + 0.45 * rad[i]) * hollow;
+        const r = (p.flow === 'expand' ? 0.5 + 0.5 * Math.sqrt(rad[i]) : Math.sqrt(rad[i])) * (1 - hollow) + (0.55 + 0.45 * rad[i]) * hollow;
         ang[i] += dt * churn * (0.6 + 3.4 * p.swirl) * (0.6 + 0.6 * s2[i]) * (1.6 - 0.7 * r);
         const breathe = 1 + p.wander * 0.45 * Math.sin(clock * (0.6 + s1[i]) * churn + s2[i] * 6.28);
         let ox: number;
@@ -281,6 +344,9 @@ export function FlockCursor({
       inside = x >= 0 && y >= 0 && x <= w && y <= h;
       if (!inside) return (ring = null);
       if (Math.hypot(x - aim.x, y - aim.y) > 0.5) movedAt = clock;
+      const gap = (event.timeStamp - movedT) / 1000;
+      if (gap > 0 && gap < 0.5) aimSpeed += (Math.hypot(x - aim.x, y - aim.y) / gap - aimSpeed) * 0.4;
+      movedT = event.timeStamp;
       aim.x = x;
       aim.y = y;
       const selector = latest.current.targets;
@@ -299,7 +365,7 @@ export function FlockCursor({
     const onDown = (event: PointerEvent) => {
       const p = latest.current;
       const { x, y } = local(event);
-      if (still || p.clickEffect === 'none' || x < 0 || y < 0 || x > w || y > h) return;
+      if (still || !p.cursorInteraction || p.clickEffect === 'none' || x < 0 || y < 0 || x > w || y > h) return;
       if (p.clickEffect === 'pulse') {
         wave = 0;
         pulseAt.x = x;
@@ -348,14 +414,14 @@ export function FlockCursor({
       window.removeEventListener('blur', out);
       html.removeEventListener('pointerleave', out);
     };
-  }, [total, intro, maxDpr]);
+  }, [total, intro, maxDpr, seed]);
 
   return (
     <div
       ref={root}
       data-slot="flock-cursor"
       className={['pk-flock-cursor', className].filter(Boolean).join(' ')}
-      style={{ ...style, ...(hideCursor ? { cursor: 'none' } : null), ...(scope === 'page' ? { position: 'fixed', inset: 0, zIndex: -1 } : null) }}
+      style={{ ...(backgroundColor !== 'transparent' ? { backgroundColor } : null), ...style, ...(hideCursor ? { cursor: 'none' } : null), ...(scope === 'page' ? { position: 'fixed', inset: 0, zIndex: -1 } : null) }}
     >
       <canvas ref={canvas} aria-hidden style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block', pointerEvents: 'none' }} />
       {children !== undefined && children !== null ? <div style={{ position: 'relative' }}>{children}</div> : null}

@@ -42,6 +42,30 @@ export type MoltenChromeProps = {
   lightMode?: boolean;
   /** Upper limit for the device pixel ratio. */
   maxDevicePixelRatio?: number;
+  /** Zoom into the surface; above 1 the folds get larger. */
+  zoom?: number;
+  /** Overall brightness of the metal. */
+  brightness?: number;
+  /** Opacity of the whole effect, from 0 to 1. */
+  opacity?: number;
+  /** Colour shown behind the metal when opacity is below 1. Left out, the canvas is transparent. */
+  backgroundColor?: string;
+  /** Distance between the samples that give the surface its slope; larger is smoother. */
+  sampleGap?: number;
+  /** How strongly the reflections take on the colour phases, from 0 (off) to 1. */
+  colorRange?: number;
+  /** Shifts the colours along the reflections, from 0 to 1. */
+  colorBias?: number;
+  /** Red phase of the reflection colours, in radians. */
+  colorPhaseR?: number;
+  /** Green phase of the reflection colours, in radians. */
+  colorPhaseG?: number;
+  /** Blue phase of the reflection colours, in radians. */
+  colorPhaseB?: number;
+  /** Width as a number of pixels or any CSS length. Left out, it fills its container. */
+  width?: number | string;
+  /** Height as a number of pixels or any CSS length. Left out, it fills its container. */
+  height?: number | string;
   className?: string;
   style?: CSSProperties;
 };
@@ -137,7 +161,7 @@ uniform float uRs;
 uniform float uRz;
 uniform float uTilt;
 uniform float uLight;
-uniform float uWake;
+uniform float uWake;uniform float uZoom;uniform float uBright;uniform float uOpac;uniform vec4 uBg;uniform float uGap;uniform float uRange;uniform float uBias;uniform vec3 uPh;
 float asp;
 float field(vec2 p){
   vec2 m=(uPtr-0.5)*vec2(asp,1.0);
@@ -165,8 +189,8 @@ void main(){
   vec2 uv=gl_FragCoord.xy/uResolution;
   asp=uResolution.x/uResolution.y;
   vec2 p=(uv-0.5)*vec2(asp,1.0);
-  float e=0.004;
-  vec2 pz=p*0.82;
+  float e=uGap;
+  vec2 pz=p*0.82/uZoom;
   float h=field(pz);
   float hx=(field(pz+vec2(e,0.0))-h)/e;
   float hy=(field(pz+vec2(0.0,e))-h)/e;
@@ -192,13 +216,17 @@ void main(){
   c=0.02+0.98*c;
   c*=mix(0.82,1.3,clamp((uDepth-0.3)/1.7,0.0,1.0));
   c+=pow(max(r.z,0.0),40.0)*0.15*(1.0-uRough);
-  vec3 dark=uColor*c*uExp;
+  vec3 tintc=mix(vec3(1.0),0.5+0.5*cos(uPh+lat*2.0+lon*1.3+uBias*6.2832+uT*0.3),uRange);
+  vec3 dark=uColor*c*uExp*tintc;
   float ink=pow(clamp(1.0-c*mix(1.0,uExp,0.6),0.0,1.0),4.0)*1.5+rim*0.35*(1.0-uRough*0.6);
   vec3 pale=mix(vec3(0.985),vec3(0.07)*mix(vec3(1.0),uColor,0.5),clamp(ink*0.95,0.0,1.0));
   vec3 col=mix(dark,pale,uLight);
   col+=(hash(gl_FragCoord.xy)-0.5)/255.0;
-  gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);
+  col=clamp(col*uBright,0.0,1.0);
+  gl_FragColor=uBg.a>0.5?vec4(mix(uBg.rgb,col,uOpac),1.0):vec4(col*uOpac,uOpac);
 }`;
+
+const px = (v?: number | string) => (typeof v === 'string' && /^\d+(\.\d+)?$/.test(v.trim()) ? Number(v) : v);
 
 /** Molten chrome that swirls and folds like mirrored metal, leaves a wake behind the pointer and ripples on click. */
 export function MoltenChrome({
@@ -220,14 +248,26 @@ export function MoltenChrome({
   intro = true,
   lightMode = false,
   maxDevicePixelRatio = 2,
+  zoom = 1,
+  brightness = 1,
+  opacity = 1,
+  backgroundColor,
+  sampleGap = 0.004,
+  colorRange = 0,
+  colorBias = 0.5,
+  colorPhaseR = 3.11,
+  colorPhaseG = 3.11,
+  colorPhaseB = 3.11,
+  width,
+  height,
   className,
   style,
 }: MoltenChromeProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const latest = useRef(withPreset({ preset, color, speed, amplitude, frequencyX, frequencyY, detail, thickness, depth, roughness, exposure, interactive, rippleStrength, rippleSize, tilt, intro, lightMode, maxDevicePixelRatio }));
+  const latest = useRef(withPreset({ preset, color, speed, amplitude, frequencyX, frequencyY, detail, thickness, depth, roughness, exposure, interactive, rippleStrength, rippleSize, tilt, intro, lightMode, maxDevicePixelRatio, zoom, brightness, opacity, backgroundColor, sampleGap, colorRange, colorBias, colorPhaseR, colorPhaseG, colorPhaseB }));
 
   useEffect(() => {
-    latest.current = withPreset({ preset, color, speed, amplitude, frequencyX, frequencyY, detail, thickness, depth, roughness, exposure, interactive, rippleStrength, rippleSize, tilt, intro, lightMode, maxDevicePixelRatio });
+    latest.current = withPreset({ preset, color, speed, amplitude, frequencyX, frequencyY, detail, thickness, depth, roughness, exposure, interactive, rippleStrength, rippleSize, tilt, intro, lightMode, maxDevicePixelRatio, zoom, brightness, opacity, backgroundColor, sampleGap, colorRange, colorBias, colorPhaseR, colorPhaseG, colorPhaseB });
   });
 
   useEffect(() => {
@@ -339,6 +379,7 @@ export function MoltenChrome({
         ...trail, uT: s.t, uPtr: [s.x, s.y], uLag: [s.lx, s.ly], uVel: [s.vx, s.vy], uHover: s.hover * on, uClick: [s.cx, s.cy, on ? s.click : 99], uIntro: intro,
         uColor: rgb(v.color), uAmp: v.amplitude, uFx: v.frequencyX, uFy: v.frequencyY, uDetail: v.detail, uThick: v.thickness,
         uDepth: v.depth, uRough: v.roughness, uExp: v.exposure, uRs: v.rippleStrength, uRz: v.rippleSize, uTilt: v.tilt, uLight: v.lightMode ? 1 : 0, uWake: on,
+        uZoom: Math.max(v.zoom, 0.1), uBright: v.brightness, uOpac: v.opacity, uBg: v.backgroundColor ? [...rgb(v.backgroundColor), 1] : [0, 0, 0, 0], uGap: Math.max(v.sampleGap, 0.0005), uRange: v.colorRange, uBias: v.colorBias, uPh: [v.colorPhaseR, v.colorPhaseG, v.colorPhaseB],
         };
       },
     });
@@ -356,7 +397,7 @@ export function MoltenChrome({
       aria-hidden
       data-slot="molten-chrome"
       className={cn('pointer-events-none block h-full min-h-60 w-full', className)}
-      style={style}
+      style={{ width: px(width), height: px(height), ...style }}
     />
   );
 }

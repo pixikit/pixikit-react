@@ -1,8 +1,16 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useImperativeHandle, useRef, type CSSProperties, type Ref } from 'react';
 import './paint-swirl.css';
 import { cssColor, mountShader, type ShaderValue } from '@/lib/pixikit/shader-canvas';
+
+/** What the ref gives. */
+export type PaintSwirlHandle = {
+  /** Starts a whirlpool at a point, x and y from 0 to 1 across the canvas; the centre by default. */
+  drop: (x?: number, y?: number) => void;
+  /** Plays the intro again. */
+  replay: () => void;
+};
 
 export type PaintSwirlProps = {
   /** Main paint color. */
@@ -45,6 +53,22 @@ export type PaintSwirlProps = {
   opacity?: number;
   /** Highest pixel ratio the canvas renders at. */
   maxDevicePixelRatio?: number;
+  /** Colour saturation; 1 is as is, 0 is grey. */
+  saturation?: number;
+  /** Film grain over the paint, from 0 to 1. */
+  grain?: number;
+  /** How big the whirlpool a click or drop() starts is. */
+  dropSize?: number;
+  /** Colour filled behind the paint; shows when opacity is below 1. Left out, the canvas is transparent. */
+  backgroundColor?: string;
+  /** Freezes the animation. */
+  paused?: boolean;
+  /** Width as a number of pixels or any CSS length. Left out, it fills its container. */
+  width?: number | string;
+  /** Height as a number of pixels or any CSS length. Left out, it fills its container. */
+  height?: number | string;
+  /** Gives drop() and replay(). */
+  ref?: Ref<PaintSwirlHandle>;
   className?: string;
   style?: CSSProperties;
 };
@@ -61,7 +85,7 @@ mat2 rot(float a){float c=cos(a);float s=sin(a);return mat2(c,-s,s,c);}
 vec3 sat3(vec3 c,float s){float l=dot(c,vec3(0.299,0.587,0.114));return max(mix(vec3(l),c,s),0.0);}
 vec4 lit(vec3 c,float o){c=clamp(c,0.0,1.0);float a=max(c.r,max(c.g,c.b));return vec4(c,a)*o;}
 vec4 ink(vec3 c,float k,float o){k=clamp(k,0.0,1.0)*o;return vec4(c*k,k);}
-uniform float uT;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform float uContrast;uniform float uGloss;uniform float uSwirl;uniform float uSpin;uniform float uScale;uniform float uDetail;uniform vec2 uOff;uniform float uPix;uniform float uCrt;uniform vec3 uMouse;uniform float uStir;uniform float uLm;uniform float uOpacity;
+uniform float uT;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform float uContrast;uniform float uGloss;uniform float uSwirl;uniform float uSpin;uniform float uScale;uniform float uDetail;uniform vec2 uOff;uniform float uPix;uniform float uCrt;uniform vec3 uMouse;uniform float uStir;uniform float uLm;uniform float uOpacity;uniform float uSat;uniform float uGrain;uniform vec4 uBgc;
 vec2 fold(vec2 uv,float t){
   float r=length(uv);
   float a=atan(uv.y,uv.x)+uSpin+uSwirl*10.0*(0.55-r)-t*0.12;
@@ -116,11 +140,16 @@ void main(){
     vec2 e2=st*(1.0-st);
     c*=mix(1.0,clamp(pow(e2.x*e2.y*16.0,0.1),0.0,1.0),uCrt);
   }
+  c=mix(vec3(dot(c,vec3(0.299,0.587,0.114))),c,uSat);
+  c+=(h21(gl_FragCoord.xy+fract(uT)*61.0)-0.5)*uGrain*0.3;
   c+=(h21(gl_FragCoord.xy)-0.5)/255.0;
-  gl_FragColor=vec4(clamp(c,0.0,1.0),1.0)*uOpacity;
+  c=clamp(c,0.0,1.0);
+  gl_FragColor=uBgc.a>0.5?vec4(mix(uBgc.rgb,c,uOpacity),1.0):vec4(c,1.0)*uOpacity;
 }`;
 
 const OFFSET: [number, number] = [0, 0];
+
+const px = (v?: number | string) => (typeof v === 'string' && /^\d+(\.\d+)?$/.test(v.trim()) ? Number(v) : v);
 
 /** Two paints swirled into each other around a center, with glossy highlights, chunky pixels and an optional CRT finish; the cursor stirs it and a click spins a whirlpool. */
 export function PaintSwirl({
@@ -144,14 +173,24 @@ export function PaintSwirl({
   lightMode = false,
   opacity = 1,
   maxDevicePixelRatio = 2,
+  saturation = 1,
+  grain = 0,
+  dropSize = 1,
+  backgroundColor,
+  paused = false,
+  width,
+  height,
+  ref,
   className,
   style,
 }: PaintSwirlProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const latest = useRef({ color1, color2, color3, contrast, lighting, swirl, speed, rotationSpeed, scale, detail, offset, pixelSize, crt, mouseInteraction, mouseStrength, clickSwirl, intro, lightMode, opacity, maxDevicePixelRatio });
+  const api = useRef<PaintSwirlHandle>({ drop: () => {}, replay: () => {} });
+  useImperativeHandle(ref, () => ({ drop: (px, py) => api.current.drop(px, py), replay: () => api.current.replay() }), []);
+  const latest = useRef({ color1, color2, color3, contrast, lighting, swirl, speed, rotationSpeed, scale, detail, offset, pixelSize, crt, mouseInteraction, mouseStrength, clickSwirl, intro, lightMode, opacity, maxDevicePixelRatio, saturation, grain, dropSize, backgroundColor, paused });
 
   useEffect(() => {
-    latest.current = { color1, color2, color3, contrast, lighting, swirl, speed, rotationSpeed, scale, detail, offset, pixelSize, crt, mouseInteraction, mouseStrength, clickSwirl, intro, lightMode, opacity, maxDevicePixelRatio };
+    latest.current = { color1, color2, color3, contrast, lighting, swirl, speed, rotationSpeed, scale, detail, offset, pixelSize, crt, mouseInteraction, mouseStrength, clickSwirl, intro, lightMode, opacity, maxDevicePixelRatio, saturation, grain, dropSize, backgroundColor, paused };
   });
 
   useEffect(() => {
@@ -218,7 +257,17 @@ export function PaintSwirl({
       s.clicks[s.ci] = [px, py, s.real];
       s.ci = (s.ci + 1) % 4;
       const v = latest.current;
-      if (v.clickSwirl) x.whirl = 1;
+      if (v.clickSwirl) x.whirl = v.dropSize;
+    };
+    api.current = {
+      drop: (px = 0.5, py = 0.5) => {
+        s.clicks[s.ci] = [px, 1 - py, s.real];
+        s.ci = (s.ci + 1) % 4;
+        x.whirl = latest.current.dropSize;
+      },
+      replay: () => {
+        s.intro = 0;
+      },
     };
     const onLeave = () => {
       s.aim = 0;
@@ -246,13 +295,13 @@ export function PaintSwirl({
         s.hover += (s.aim - s.hover) * (1 - Math.exp(-dt * 5));
         const sp = dt > 0 ? Math.hypot(s.mx - ox, s.my - oy) / dt : 0;
         s.vel += (sp - s.vel) * (1 - Math.exp(-dt * 8));
-        s.t += dt * (false ? 0 : v.speed);
+        s.t += dt * (v.paused ? 0 : v.speed);
         s.intro = v.intro ? Math.min(1, s.intro + dt / 2.2) : 1;
         if (reduced) {
           s.t = 4;
           s.intro = 1;
         }
-        x.spin += dt * v.rotationSpeed * 0.12;
+        if (!v.paused) x.spin += dt * v.rotationSpeed * 0.12;
         x.whirl *= Math.exp(-dt * 0.9);
         const on = v.mouseInteraction ? s.hover * v.mouseStrength : 0;
         x.stir += (Math.min(s.vel * 2, 1.5) * on - x.stir) * (1 - Math.exp(-dt * 3));
@@ -277,6 +326,9 @@ export function PaintSwirl({
           uStir: x.stir,
           uLm: v.lightMode ? 1 : 0,
           uOpacity: v.opacity * (0.2 + 0.8 * Math.min(1, s.intro * 3)),
+          uSat: v.saturation,
+          uGrain: v.grain,
+          uBgc: v.backgroundColor ? [...col(v.backgroundColor), 1] : [0, 0, 0, 0],
         };
       },
     });
@@ -288,5 +340,5 @@ export function PaintSwirl({
     };
   }, [maxDevicePixelRatio]);
 
-  return <canvas ref={canvas} aria-hidden="true" className={cn(ROOT, className)} style={style} />;
+  return <canvas ref={canvas} aria-hidden="true" className={cn(ROOT, className)} style={{ width: px(width), height: px(height), ...style }} />;
 }

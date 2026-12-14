@@ -9,7 +9,7 @@ export default {
   categories: ['interaction'],
   access: 'free',
   order: 228,
-  prompt: 'Drop <SilkTrail /> inside a relative section (scope "container") or set scope "page" for the whole viewport. colors draws one ribbon per colour, back to front. shape picks the width profile: lens swells in the middle, comet is widest at the pointer, even stays level. thickness and spread are pixels; length makes the trail longer and lazier; stiffness is how tightly it chases and bounce how far it overshoots when the pointer stops. wave rolls a ripple along each ribbon, softness blurs the edges into light trails, fade thins the tail out. The ribbons collapse to nothing when the pointer rests and it never takes clicks.',
+  prompt: 'Drop <SilkTrail /> inside a relative section (scope "container") or set scope "page" for the whole viewport. colors draws one ribbon per colour, back to front. shape picks the width profile: lens swells in the middle, comet is widest at the pointer, even stays level. thickness and spread are pixels; length makes the trail longer and lazier; stiffness is how tightly it chases and bounce how far it overshoots when the pointer stops. wave rolls a ripple along each ribbon, softness blurs the edges into light trails, fade thins the tail out. The ribbons collapse to nothing when the pointer rests and it never takes clicks. taper narrows the tail; twist, spin, shade and backColors turn the ribbons over like silk; follow smooths the head; flick twirls on click; autoplay keeps an invisible hand moving (autoplaySpeed, idleDelay); interactive and paused switch the pointer and the motion; ref gives flick() and reset().',
   thumb: {
     props: { className: 'relative h-80 w-full rounded-xl' },
     script: [
@@ -153,5 +153,164 @@ export default {
     },
     { name: 'className', type: 'string', optional: true, control: null },
     { name: 'style', type: 'CSSProperties', optional: true, control: null },
+    {
+      "name": "taper",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "How much each ribbon narrows towards its tail, 0 to 1.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "twist",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Degrees the ribbons twist along their length; where they turn edge-on they narrow to a line.",
+      "control": {
+        "type": "slider",
+        "min": -360,
+        "max": 360,
+        "step": 5,
+        "unit": "°"
+      }
+    },
+    {
+      "name": "spin",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Degrees per second the twist keeps turning.",
+      "control": {
+        "type": "slider",
+        "min": -120,
+        "max": 120,
+        "step": 5,
+        "unit": "°/s"
+      }
+    },
+    {
+      "name": "shade",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Darkens the ribbons where they twist away from view, 0 to 1.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "backColors",
+      "type": "string[]",
+      "optional": true,
+      "default": [],
+      "description": "The colour each ribbon shows on its back where it twists over; empty darkens the front colour.",
+      "control": {
+        "type": "colors"
+      }
+    },
+    {
+      "name": "follow",
+      "type": "number",
+      "optional": true,
+      "default": 0,
+      "description": "Seconds the head of the ribbons takes to catch up with the pointer; 0 follows at once.",
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 0.3,
+        "step": 0.01,
+        "unit": "s"
+      }
+    },
+    {
+      "name": "flick",
+      "type": "boolean",
+      "optional": true,
+      "default": false,
+      "description": "Clicking twirls the head in a small loop, throwing a curl down the ribbons. The direction alternates with each click.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "optional": true,
+      "default": false,
+      "description": "Until the pointer arrives, and again after it rests, an invisible hand keeps the ribbons flowing.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "autoplaySpeed",
+      "type": "number",
+      "optional": true,
+      "default": 1,
+      "description": "How fast the invisible hand moves.",
+      "control": {
+        "type": "slider",
+        "min": 0.1,
+        "max": 3,
+        "step": 0.1
+      }
+    },
+    {
+      "name": "idleDelay",
+      "type": "number",
+      "optional": true,
+      "default": 1.5,
+      "description": "Seconds the pointer rests before the invisible hand takes over.",
+      "control": {
+        "type": "slider",
+        "min": 0.1,
+        "max": 3,
+        "step": 0.1,
+        "unit": "s"
+      }
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "optional": true,
+      "default": true,
+      "description": "Let the pointer and touch lead the ribbons.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "optional": true,
+      "default": false,
+      "description": "Freezes the ribbons.",
+      "control": {
+        "type": "switch"
+      }
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "optional": true,
+      "description": "Content shown in the same area, under the ribbons.",
+      "control": null
+    },
+    {
+      "name": "ref",
+      "type": "Ref<SilkTrailHandle>",
+      "optional": true,
+      "description": "Imperative controls: flick() twirls the ribbons and reset() gathers them into the pointer.",
+      "control": null
+    },
   ],
 } satisfies ItemMeta;

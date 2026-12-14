@@ -41,4 +41,10 @@
     width: 100%;
     height: 100%;
   }
+
+  .pk-pixel-swap__over {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+  }
 }

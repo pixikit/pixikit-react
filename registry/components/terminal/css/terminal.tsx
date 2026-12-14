@@ -1,7 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type Ref } from 'react';
+import { CopyButton } from '@/components/pixikit/copy-button';
 import './terminal.css';
+
+const cn = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
 
 /** One line: a command is typed after the prompt, the others appear whole. */
 export type TerminalLine = { text: string; type: 'command' | 'output' | 'success' | 'muted' };
@@ -16,6 +19,8 @@ export type TerminalTheme =
   | 'dracula'
   | 'gruvbox'
   | 'nord';
+
+export type TerminalHandle = { play: () => void; pause: () => void; restart: () => void; skip: () => void };
 
 export type TerminalProps = {
   /** The words in the title bar, usually a folder. */
@@ -42,7 +47,44 @@ export type TerminalProps = {
   width?: number;
   /** The text size in pixels; the bar, padding and caret scale with it. */
   fontSize?: number;
+  /** How the title bar looks: with window dots, only the title, or no bar at all. */
+  chrome?: 'window' | 'minimal' | 'none';
+  /** A solid window, or one set inside a thicker frame. */
+  frame?: 'solid' | 'inset';
+  /** Window dots in one muted colour or in traffic-light colours. */
+  dots?: 'mono' | 'color';
+  /** Background of the window; empty keeps the theme's own. */
+  windowColor?: string;
+  /** Text colour; empty keeps the theme's own. */
+  textColor?: string;
+  /** CSS font family; empty uses the monospace font. */
+  fontFamily?: string;
+  /** Line height as a multiple of the text size. */
+  lineHeight?: number;
+  /** Fixed height of the window in pixels; older lines scroll up and fade out at the top. 0 grows with the content. */
+  height?: number;
+  /** Corner radius of the window, in pixels. */
+  radius?: number;
+  /** Folder shown before the prompt of each command. */
+  directory?: string;
+  /** How much the typing speed varies from key to key, from 0 for steady to 1 for very uneven. */
+  variance?: number;
+  /** The pause before the first line, in milliseconds. */
+  startDelay?: number;
+  /** Plays on its own when the window is on screen; off, it waits for play() or a click. */
+  autoplay?: boolean;
+  /** Shape of the caret. */
+  cursor?: 'block' | 'bar' | 'underline';
+  /** Shows a copy button beside each finished command on hover, and always on touch screens. */
+  copyable?: boolean;
+  /** Clicking or pressing Enter finishes the current step, and starts the session over once it has ended. */
+  interactive?: boolean;
+  /** Called each time the session reaches its last line. */
+  onComplete?: () => void;
+  /** Handle with play, pause, restart and skip. */
+  ref?: Ref<TerminalHandle>;
   className?: string;
+  style?: CSSProperties;
 };
 
 type Palette = { bg: string; bar: string; border: string; dot: string; text: string; command: string; muted: string; prompt: string; success: string; cursor: string; glow?: string };
@@ -71,6 +113,37 @@ const toLine = (line: string | TerminalLine): TerminalLine => {
   const text = line.trim();
   for (const [sign, type] of KINDS) if (text.startsWith(sign)) return { text: text.slice(sign.length), type };
   return { text, type: 'output' };
+};
+
+const S = {
+  root: 'pk-terminal',
+  panel: 'pk-terminal__panel',
+  bar: 'pk-terminal__bar',
+  dot: 'pk-terminal__dot',
+  title: 'pk-terminal__title',
+  body: 'pk-terminal__body',
+  line: 'pk-terminal__line',
+  muted: 'pk-terminal__line--muted',
+  command: 'pk-terminal__line--command',
+  dir: 'pk-terminal__dir',
+  prompt: 'pk-terminal__prompt',
+  check: 'pk-terminal__check',
+  caret: 'pk-terminal__caret',
+  rest: 'pk-terminal__rest',
+  copy: 'pk-terminal__copy',
+  sr: 'pk-terminal__sr',
+};
+
+const TONE: Record<TerminalLine['type'], string> = { command: S.command, muted: S.muted, output: '', success: '' };
+const DOTS = ['#ff5f57', '#febc2e', '#28c840'];
+const CARET = {
+  block: { width: '0.6em', height: '1.15em', verticalAlign: '-0.2em' },
+  bar: { width: '0.14em', height: '1.15em', verticalAlign: '-0.2em' },
+  underline: { width: '0.6em', height: '0.14em', verticalAlign: '-0.1em' },
+};
+const jitter = (line: number, char: number) => {
+  const x = Math.sin((line + 1) * 12.9898 + (char + 1) * 78.233) * 43758.5453;
+  return x - Math.floor(x);
 };
 
 const QUERY = '(prefers-reduced-motion: reduce)';
@@ -109,28 +182,80 @@ export function Terminal({
   accent = '',
   width = 600,
   fontSize = 15,
+  chrome = 'window',
+  frame = 'solid',
+  dots = 'mono',
+  windowColor = '',
+  textColor = '',
+  fontFamily = '',
+  lineHeight = 1.8,
+  height = 0,
+  radius = 12,
+  directory = '',
+  variance = 0,
+  startDelay = 0,
+  autoplay = true,
+  cursor = 'bar',
+  copyable = false,
+  interactive = false,
+  onComplete,
+  ref,
   className,
+  style,
 }: TerminalProps) {
   const reduce = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [seen, setSeen] = useState(false);
   const [play, setPlay] = useState({ time: 0, cycle: 0 });
+  const [go, setGo] = useState(false);
+  const [halted, setHalted] = useState(false);
+  const done = useRef(-1);
+  const finished = useRef(onComplete);
   const speed = Math.max(1, typingSpeed);
+  const spread = Math.min(1, Math.max(0, variance));
+
+  useEffect(() => {
+    finished.current = onComplete;
+  }, [onComplete]);
 
   const key = input.map((line) => (typeof line === 'string' ? line : `${line.type}:${line.text}`)).join('\n');
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const lines = useMemo(() => input.filter((line) => typeof line !== 'string' || line.trim()).map(toLine), [key]);
-  const { starts, end } = useMemo(() => {
+  const { starts, ends, cum, end } = useMemo(() => {
     const at: number[] = [];
-    let t = 0;
+    const stop: number[] = [];
+    const marks: number[][] = [];
+    let t = Math.max(0, startDelay);
     lines.forEach((line, i) => {
       at.push(t);
-      if (line.type === 'command') t += line.text.length * speed;
+      const steps: number[] = [];
+      if (line.type === 'command') {
+        let sum = 0;
+        for (let j = 0; j < line.text.length; j += 1) {
+          sum += Math.max(1, speed * (1 + spread * (2 * jitter(i, j) - 1)));
+          steps.push(sum);
+        }
+        t += sum;
+      }
+      marks.push(steps);
+      stop.push(t);
       if (i < lines.length - 1) t += lineDelay;
     });
-    return { starts: at, end: t };
-  }, [lines, speed, lineDelay]);
+    return { starts: at, ends: stop, cum: marks, end: t };
+  }, [lines, speed, spread, lineDelay, startDelay]);
+
+  const typedAt = useCallback(
+    (i: number, time: number) => {
+      const marks = cum[i] ?? [];
+      const dt = time - (starts[i] ?? 0);
+      let n = 0;
+      while (n < marks.length && marks[n]! <= dt) n += 1;
+      return n;
+    },
+    [cum, starts],
+  );
 
   useEffect(() => {
     const el = root.current;
@@ -147,7 +272,7 @@ export function Terminal({
   }, []);
 
   // Restart from the top when the script changes.
-  const script = `${speed}:${lineDelay}:${key}`;
+  const script = `${speed}:${spread}:${lineDelay}:${startDelay}:${key}`;
   const [lastScript, setLastScript] = useState(script);
   if (script !== lastScript) {
     setLastScript(script);
@@ -155,13 +280,18 @@ export function Terminal({
   }
 
   const started = startOnView ? seen : true;
+  const live = autoplay || go;
   // Off screen it holds still; only the first run of an autoplaying window goes on regardless.
-  const running = !reduce && started && (inView || (!startOnView && play.cycle === 0));
+  const running = !reduce && live && !halted && started && (inView || (!startOnView && play.cycle === 0));
 
   useEffect(() => {
     if (!running) return;
     const { time } = play;
     if (time >= end) {
+      if (done.current !== play.cycle) {
+        done.current = play.cycle;
+        finished.current?.();
+      }
       if (!loop) return;
       const timer = setTimeout(() => setPlay((p) => ({ time: 0, cycle: p.cycle + 1 })), loopDelay);
       return () => clearTimeout(timer);
@@ -171,23 +301,54 @@ export function Terminal({
       const start = starts[i]!;
       if (start > time) next = Math.min(next, start);
       else if (line.type === 'command') {
-        const typed = Math.floor((time - start) / speed) + 1;
-        if (typed <= line.text.length) next = Math.min(next, start + typed * speed);
+        const typed = typedAt(i, time);
+        if (typed < line.text.length) next = Math.min(next, start + cum[i]![typed]!);
       }
     });
     const timer = setTimeout(() => setPlay((p) => ({ ...p, time: next })), Math.max(0, next - time));
     return () => clearTimeout(timer);
-  }, [running, play, end, loop, loopDelay, starts, speed, lines]);
+  }, [running, play, end, loop, loopDelay, starts, cum, typedAt, lines]);
+
+  const skip = useCallback(() => {
+    setPlay((p) => {
+      const at = ends.findIndex((stop) => p.time < stop);
+      return { ...p, time: at < 0 ? end : ends[at]! };
+    });
+  }, [ends, end]);
+  const restart = useCallback(() => {
+    setGo(true);
+    setHalted(false);
+    setPlay((p) => ({ time: 0, cycle: p.cycle + 1 }));
+  }, []);
+  useImperativeHandle(
+    ref,
+    () => ({
+      play: () => {
+        setGo(true);
+        setHalted(false);
+      },
+      pause: () => setHalted(true),
+      restart,
+      skip: () => setPlay((p) => ({ ...p, time: end })),
+    }),
+    [restart, end],
+  );
 
   const time = reduce ? end : play.time;
+  const fixed = height > 0;
+  useEffect(() => {
+    const el = body.current;
+    if (el && fixed) el.scrollTop = el.scrollHeight;
+  }, [time, fixed]);
+
   const palette = THEMES[theme] ?? THEMES.dark;
   const vars = {
-    '--tm-bg': palette.bg,
+    '--tm-bg': windowColor || palette.bg,
     '--tm-bar': palette.bar,
     '--tm-border': palette.border,
     '--tm-dot': palette.dot,
-    '--tm-text': palette.text,
-    '--tm-command': palette.command,
+    '--tm-text': textColor || palette.text,
+    '--tm-command': textColor || palette.command,
     '--tm-muted': palette.muted,
     '--tm-prompt': accent || palette.prompt,
     '--tm-success': palette.success,
@@ -195,50 +356,92 @@ export function Terminal({
     '--tm-glow': palette.glow ?? 'none',
     '--tm-width': `${width}px`,
     '--tm-size': `${fontSize}px`,
+    '--tm-lh': lineHeight,
+    '--tm-radius': `${radius}px`,
+    '--tm-height': `${height}px`,
+    ...(fontFamily ? { fontFamily } : null),
   } as CSSProperties;
+
+  const activate = () => {
+    if (!interactive) return;
+    if (!live) {
+      setGo(true);
+      return;
+    }
+    if (time >= end) restart();
+    else skip();
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!interactive || event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    activate();
+  };
 
   return (
     <div
       ref={root}
       data-slot="terminal"
       data-theme={theme}
-      className={['pk-terminal', className].filter(Boolean).join(' ')}
-      style={vars}
+      data-frame={frame}
+      data-interactive={interactive}
+      tabIndex={interactive ? 0 : undefined}
+      className={cn(S.root, className)}
+      style={{ ...vars, ...style }}
+      onClick={activate}
+      onKeyDown={onKeyDown}
     >
-      <div aria-hidden className="pk-terminal__bar">
-        {[0, 1, 2].map((dot) => (
-          <span key={dot} className="pk-terminal__dot" />
-        ))}
-        {title && <span className="pk-terminal__title">{title}</span>}
+      <div data-frame={frame} className={S.panel}>
+        {chrome !== 'none' && (
+          <div aria-hidden data-frame={frame} className={S.bar}>
+            {chrome === 'window' &&
+              [0, 1, 2].map((dot) => <span key={dot} className={S.dot} style={dots === 'color' ? { backgroundColor: DOTS[dot] } : undefined} />)}
+            {title && (
+              <span data-dots={chrome === 'window'} className={S.title}>
+                {title}
+              </span>
+            )}
+          </div>
+        )}
+        <div ref={body} data-fixed={fixed} className={S.body}>
+          {lines.map((line, i) => {
+            const start = starts[i]!;
+            const shown = time >= start;
+            if (fixed && !shown) return null;
+            const command = line.type === 'command';
+            const typed = command ? typedAt(i, time) : line.text.length;
+            const typing = command && shown && typed < line.text.length && !reduce;
+            return (
+              <div
+                key={i}
+                className={cn(S.line, TONE[line.type])}
+                style={{
+                  opacity: shown ? 1 : 0,
+                  transform: shown || command ? 'none' : 'translateY(4px)',
+                }}
+              >
+                <span aria-hidden>
+                  {command && directory && <span className={S.dir}>{directory} </span>}
+                  {command && <span className={S.prompt}>{prompt} </span>}
+                  {line.type === 'success' && <span className={S.check}>{'✓ '}</span>}
+                  {line.text.slice(0, typed)}
+                  {typing && <span className={S.caret} style={CARET[cursor]} />}
+                  <span className={S.rest}>{line.text.slice(typed)}</span>
+                </span>
+                {copyable && command && typed >= line.text.length && (
+                  <span
+                    className={S.copy}
+                    onClick={(event) => event.stopPropagation()}
+                    onKeyDown={(event) => event.stopPropagation()}
+                  >
+                    <CopyButton value={line.text} label="Copy command" showLabel={false} size="xs" variant="ghost" />
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
-      <div aria-hidden className="pk-terminal__body">
-        {lines.map((line, i) => {
-          const start = starts[i]!;
-          const shown = time >= start;
-          const command = line.type === 'command';
-          const typed = command
-            ? Math.max(0, Math.min(line.text.length, Math.floor((time - start) / speed)))
-            : line.text.length;
-          const typing = command && shown && typed < line.text.length && !reduce;
-          return (
-            <div
-              key={i}
-              className={`pk-terminal__line pk-terminal__line--${line.type}`}
-              style={{
-                opacity: shown ? 1 : 0,
-                transform: shown || command ? 'none' : 'translateY(4px)',
-              }}
-            >
-              {command && <span className="pk-terminal__prompt">{prompt} </span>}
-              {line.type === 'success' && <span className="pk-terminal__check">{'✓ '}</span>}
-              {line.text.slice(0, typed)}
-              {typing && <span className="pk-terminal__caret" />}
-              <span className="pk-terminal__rest">{line.text.slice(typed)}</span>
-            </div>
-          );
-        })}
-      </div>
-      <div className="pk-terminal__sr">
+      <div className={S.sr}>
         {lines.map((line, i) => (
           <p key={i}>{line.type === 'command' ? `${prompt} ${line.text}` : line.text}</p>
         ))}

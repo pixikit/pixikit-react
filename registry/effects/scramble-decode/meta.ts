@@ -10,7 +10,7 @@ export default {
   access: 'free',
   order: 144,
   thumb: { props: { text: 'Decoding the signal', animateOn: 'view', loop: true, sequential: true, parentClassName: 'text-4xl font-medium' } },
-  prompt: 'Render <ScrambleDecode text="A short line" /> inside a heading or paragraph. animateOn is hover (default), view, inViewHover (once in view, then on every hover) or click (clickMode once or toggle). speed is the milliseconds per step and maxIterations the steps before letters settle; sequential reveals one letter per step from revealDirection. effect is scramble, flip or fade; scrambleColor tints scrambled letters. characters is the scramble pool, or set useOriginalCharsOnly. hoverRadius scrambles only the letters near the cursor. loop repeats with loopDelay between. className styles revealed letters, encryptedClassName scrambled ones, parentClassName the wrapper. The real text stays readable to screen readers; reduced motion shows it plain.',
+  prompt: 'Render <ScrambleDecode text="A short line" /> inside a heading or paragraph. animateOn is hover (default), view, inViewHover (once in view, then on every hover) or click (clickMode once or toggle). speed is the milliseconds per step and maxIterations the steps before letters settle; sequential reveals one letter per step from revealDirection. effect is scramble, flip or fade; scrambleColor tints scrambled letters. characters is the scramble pool, or set useOriginalCharsOnly. hoverRadius scrambles only the letters near the cursor. loop repeats with loopDelay between. className styles revealed letters, encryptedClassName scrambled ones, parentClassName the wrapper. as, fontSize, fontWeight, letterSpacing, lineHeight, align and color style the text. duration, scramble and rate time the reveal in seconds, from lays letters out blank, hover picks trail, replay or none, and ref.replay() decrypts again (animateOn mount or manual). The real text stays readable to screen readers; reduced motion shows it plain.',
   dependencies: [],
   registryDependencies: [],
   files: [
@@ -105,16 +105,17 @@ export default {
           '01',
           '█▓▒░',
           '!@#$%^&*()_+-=[]{}<>?/',
+          'auto',
         ],
       },
     },
     {
       name: 'animateOn',
-      type: "'view' | 'hover' | 'inViewHover' | 'click'",
+      type: "'view' | 'hover' | 'inViewHover' | 'click' | 'mount' | 'manual'",
       optional: true,
-      description: 'What starts the decryption; view and click start scrambled, so the real text never flashes first.',
+      description: 'What starts the decryption; everything but hover starts scrambled, so the real text never flashes first. mount decrypts as soon as it renders, manual only through the ref.',
       default: 'hover',
-      control: { type: 'select', options: ['view', 'hover', 'inViewHover', 'click'] },
+      control: { type: 'select', options: ['view', 'hover', 'inViewHover', 'click', 'mount', 'manual'] },
     },
     {
       name: 'clickMode',
@@ -180,6 +181,201 @@ export default {
       optional: true,
       description: 'Class names for letters that are still scrambled.',
       control: null,
+    },
+    {
+      "name": "as",
+      "type": "'span' | 'div' | 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'",
+      "optional": true,
+      "description": "The element the text renders in.",
+      "default": "span",
+      "control": {
+        "type": "select",
+        "options": [
+          "span",
+          "div",
+          "p",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6"
+        ]
+      }
+    },
+    {
+      "name": "fontSize",
+      "type": "number | string",
+      "optional": true,
+      "description": "Text size in pixels, or any CSS size; 0 inherits.",
+      "default": 0,
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 160,
+        "step": 1,
+        "unit": "px"
+      }
+    },
+    {
+      "name": "fontWeight",
+      "type": "number",
+      "optional": true,
+      "description": "Text weight; 0 inherits.",
+      "default": 0,
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 900,
+        "step": 100
+      }
+    },
+    {
+      "name": "letterSpacing",
+      "type": "string",
+      "optional": true,
+      "description": "Space between letters as a CSS length; empty inherits.",
+      "default": "",
+      "control": {
+        "type": "text"
+      }
+    },
+    {
+      "name": "lineHeight",
+      "type": "number",
+      "optional": true,
+      "description": "Line height as a multiple of the size; 0 inherits.",
+      "default": 0,
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 2,
+        "step": 0.05
+      }
+    },
+    {
+      "name": "align",
+      "type": "'inherit' | 'left' | 'center' | 'right'",
+      "optional": true,
+      "description": "Text alignment inside the element; inherit keeps the surrounding one.",
+      "default": "inherit",
+      "control": {
+        "type": "select",
+        "options": [
+          "inherit",
+          "left",
+          "center",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "optional": true,
+      "description": "The text colour; empty inherits.",
+      "default": "",
+      "control": {
+        "type": "color"
+      }
+    },
+    {
+      "name": "scrambleOpacity",
+      "type": "number",
+      "optional": true,
+      "description": "How visible letters are while scrambled, from 0 to 1.",
+      "default": 1,
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    {
+      "name": "from",
+      "type": "'scrambled' | 'blank'",
+      "optional": true,
+      "description": "Where letters start: scrambled glyphs, or blank until each one begins to scramble.",
+      "default": "scrambled",
+      "control": {
+        "type": "select",
+        "options": [
+          "scrambled",
+          "blank"
+        ]
+      }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "optional": true,
+      "description": "Seconds the whole reveal takes; 0 uses speed and maxIterations instead.",
+      "default": 0,
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 5,
+        "step": 0.1,
+        "unit": "s"
+      }
+    },
+    {
+      "name": "scramble",
+      "type": "number",
+      "optional": true,
+      "description": "With duration: seconds each letter scrambles before it settles.",
+      "default": 0.45,
+      "control": {
+        "type": "slider",
+        "min": 0,
+        "max": 2,
+        "step": 0.05,
+        "unit": "s"
+      }
+    },
+    {
+      "name": "rate",
+      "type": "number",
+      "optional": true,
+      "description": "With duration: glyph swaps per second.",
+      "default": 14,
+      "control": {
+        "type": "slider",
+        "min": 2,
+        "max": 60,
+        "step": 1
+      }
+    },
+    {
+      "name": "hover",
+      "type": "'auto' | 'trail' | 'replay' | 'none'",
+      "optional": true,
+      "description": "What the pointer does: auto follows hoverRadius, trail scrambles the letters it crosses, replay decrypts the whole text again on entering, none ignores it.",
+      "default": "auto",
+      "control": {
+        "type": "select",
+        "options": [
+          "auto",
+          "trail",
+          "replay",
+          "none"
+        ]
+      }
+    },
+    {
+      "name": "onComplete",
+      "type": "() => void",
+      "optional": true,
+      "description": "Called each time the text has fully decrypted.",
+      "control": null
+    },
+    {
+      "name": "ref",
+      "type": "Ref<ScrambleDecodeHandle>",
+      "optional": true,
+      "description": "Imperative control: replay() decrypts the text again.",
+      "control": null
     },
   ],
 } satisfies ItemMeta;

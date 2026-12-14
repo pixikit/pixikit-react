@@ -81,6 +81,34 @@ export type SpectralStrandsProps = {
   paused?: boolean;
   /** Highest device pixel ratio drawn. */
   dpr?: number;
+  /** Opacity of the whole effect, from 0 to 1. */
+  opacity?: number;
+  /** Colour filled behind the fibres. Left out, the canvas is transparent. */
+  backgroundColor?: string;
+  /** Gamma of the final colour; below 1 darkens, above 1 lifts the shadows. */
+  gamma?: number;
+  /** Reduces the colour to this many levels per channel; 0 leaves it smooth. */
+  posterize?: number;
+  /** Strength of the dither noise added before posterizing. */
+  dither?: number;
+  /** Size of the dither cells, in pixels. */
+  ditherScale?: number;
+  /** Distance from the centre where the fade to transparent begins. */
+  fadeStart?: number;
+  /** Distance from the centre where the fibres are fully faded. */
+  fadeEnd?: number;
+  /** How much slow noise bends the fibres. */
+  turbulence?: number;
+  /** Size of the noise that bends the fibres; higher is finer. */
+  turbulenceScale?: number;
+  /** How far the whole field drifts toward the cursor. */
+  cursorParallax?: number;
+  /** Highest frame rate in frames per second; 0 leaves it uncapped. */
+  targetFps?: number;
+  /** Width as a number of pixels or any CSS length. Left out, it fills its container. */
+  width?: number | string;
+  /** Height as a number of pixels or any CSS length. Left out, it fills its container. */
+  height?: number | string;
   /** Extra class names for the canvas. */
   className?: string;
 };
@@ -123,7 +151,7 @@ const FRAGMENT = `uniform float uT;uniform float uDpr;uniform vec2 uMouse;unifor
 uniform vec3 uClick0;uniform vec3 uClick1;uniform vec3 uClick2;uniform vec3 uClick3;
 uniform float uLineColorA;
 uniform float uSecondaryColorA;
-uniform float uPreset;
+uniform float uPreset;uniform float uOpac;uniform vec4 uBgc;uniform float uGamma;uniform float uPoster;uniform float uDither;uniform float uDScale;uniform float uFadeS;uniform float uFadeE;uniform float uTurb;uniform float uTScale;uniform float uPar;
 uniform vec3 uGlowColor;
 uniform vec3 uLineColor;
 uniform vec3 uSecondaryColor;
@@ -228,6 +256,8 @@ void main(){
   float near=uHover*uMouseStrength*exp(-dot(dm,dm)/0.07);
   float sharp=uHoverEffect<0.5?clamp(near,0.0,1.0):0.0;
   if(uHoverEffect>0.5&&uHoverEffect<1.5)p+=normalize(dm+vec2(1e-4))*0.07*min(near,1.5);
+  p-=(uMouse-0.5)*vec2(asp,1.0)*uPar*uHover;
+  p+=uTurb*(vec2(noise(p*uTScale+uT*0.2),noise(p*uTScale+vec2(7.3,3.1)-uT*0.2))-0.5);
   float unfold=uIntro>0.5?smoothstep(0.0,1.4,uIntroT):1.0;
   float hit=pulseAt(uClick0,p,asp)+pulseAt(uClick1,p,asp);
   vec3 line=uLineColorA>0.5?uLineColor:mix(uGlowColor,vec3(1.0),0.45);
@@ -263,14 +293,26 @@ void main(){
   float gr=1.0+(hash(fc+fract(uT)*43.1)-0.5)*uGrain*5.0;
   col*=vg*gr;
   inkv*=vg*gr;
+  float fd=1.0-smoothstep(uFadeS,max(uFadeE,uFadeS+0.001),length(s)*2.0);
+  col*=fd*uOpac;
+  inkv*=fd*uOpac;
+  col=pow(max(col,0.0),vec3(1.0/max(uGamma,0.05)));
+  float lit=step(0.002,max(col.r,max(col.g,col.b)));
+  col+=(hash(floor(fc/max(uDScale,1.0)))-0.5)*uDither*0.25*lit;
+  if(uPoster>1.5){float lv=uPoster-1.0;col=floor(col*lv+0.5)/lv;}
+  col=max(col,0.0);
   if(uLightMode>0.5){
     float al=clamp(inkv,0.0,1.0);
-    gl_FragColor=vec4(mix(second,uGlowColor,0.5)*0.55*al,al);
+    vec3 ink=mix(second,uGlowColor,0.5)*0.55*al;
+    gl_FragColor=uBgc.a>0.5?vec4(ink+uBgc.rgb*(1.0-al),1.0):vec4(ink,al);
   }else{
     float al=clamp(max(col.r,max(col.g,col.b)),0.0,1.0);
-    gl_FragColor=vec4(min(col,vec3(1.0)),al);
+    vec3 lit3=min(col,vec3(1.0));
+    gl_FragColor=uBgc.a>0.5?vec4(lit3+uBgc.rgb*(1.0-al),1.0):vec4(lit3,al);
   }
 }`;
+
+const px = (v?: number | string) => (typeof v === 'string' && /^\d+(\.\d+)?$/.test(v.trim()) ? Number(v) : v);
 
 /** Ribbons of fine glowing fibres that twist and fold in depth, with soft focus, drifting dust and a cursor that pulls them into focus or parts them. */
 export function SpectralStrands({
@@ -312,13 +354,27 @@ export function SpectralStrands({
   lightMode = false,
   paused = false,
   dpr = 2,
+  opacity = 1,
+  backgroundColor,
+  gamma = 1,
+  posterize = 0,
+  dither = 0,
+  ditherScale = 2,
+  fadeStart = 1.8,
+  fadeEnd = 2,
+  turbulence = 0,
+  turbulenceScale = 4,
+  cursorParallax = 0,
+  targetFps = 0,
+  width,
+  height,
   className,
 }: SpectralStrandsProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const latest = useRef({ preset, glowColor, lineColor, secondaryColor, gradient, layers, waves, twist, volume, spread, scale, rotation, perspective, threads, density, thickness, fiberStyle, tips, foldGlow, speed, flow, rollSpeed, depthOfField, focusDepth, particles, sparkle, glow, brightness, vignette, grain, mouseInteraction, hoverEffect, mouseStrength, pulseOnClick, intro, lightMode, paused, dpr });
+  const latest = useRef({ preset, glowColor, lineColor, secondaryColor, gradient, layers, waves, twist, volume, spread, scale, rotation, perspective, threads, density, thickness, fiberStyle, tips, foldGlow, speed, flow, rollSpeed, depthOfField, focusDepth, particles, sparkle, glow, brightness, vignette, grain, mouseInteraction, hoverEffect, mouseStrength, pulseOnClick, intro, lightMode, paused, dpr, opacity, backgroundColor, gamma, posterize, dither, ditherScale, fadeStart, fadeEnd, turbulence, turbulenceScale, cursorParallax, targetFps });
 
   useEffect(() => {
-    latest.current = { preset, glowColor, lineColor, secondaryColor, gradient, layers, waves, twist, volume, spread, scale, rotation, perspective, threads, density, thickness, fiberStyle, tips, foldGlow, speed, flow, rollSpeed, depthOfField, focusDepth, particles, sparkle, glow, brightness, vignette, grain, mouseInteraction, hoverEffect, mouseStrength, pulseOnClick, intro, lightMode, paused, dpr };
+    latest.current = { preset, glowColor, lineColor, secondaryColor, gradient, layers, waves, twist, volume, spread, scale, rotation, perspective, threads, density, thickness, fiberStyle, tips, foldGlow, speed, flow, rollSpeed, depthOfField, focusDepth, particles, sparkle, glow, brightness, vignette, grain, mouseInteraction, hoverEffect, mouseStrength, pulseOnClick, intro, lightMode, paused, dpr, opacity, backgroundColor, gamma, posterize, dither, ditherScale, fadeStart, fadeEnd, turbulence, turbulenceScale, cursorParallax, targetFps };
   });
 
   useEffect(() => {
@@ -390,6 +446,7 @@ export function SpectralStrands({
     const stop = mountShader(el, {
       fragment: FRAGMENT,
       maxDpr: dpr,
+      maxFps: () => latest.current.targetFps ?? 0,
       uniforms: (): Record<string, ShaderValue> => {
         const v = read();
         const now = performance.now();
@@ -455,6 +512,17 @@ export function SpectralStrands({
           uPulseOnClick: v.pulseOnClick ? 1 : 0,
           uIntro: v.intro ? 1 : 0,
           uLightMode: v.lightMode ? 1 : 0,
+          uOpac: v.opacity,
+          uBgc: v.backgroundColor ? [...color(v.backgroundColor), 1] : [0, 0, 0, 0],
+          uGamma: v.gamma,
+          uPoster: v.posterize,
+          uDither: v.dither,
+          uDScale: v.ditherScale * Math.min(window.devicePixelRatio || 1, dpr),
+          uFadeS: v.fadeStart,
+          uFadeE: v.fadeEnd,
+          uTurb: v.turbulence,
+          uTScale: v.turbulenceScale,
+          uPar: v.cursorParallax,
         };
       },
     });
@@ -470,5 +538,5 @@ export function SpectralStrands({
     };
   }, [dpr]);
 
-  return <canvas ref={canvas} aria-hidden data-slot="spectral-strands" className={cn(cls.root, className)} />;
+  return <canvas ref={canvas} aria-hidden data-slot="spectral-strands" className={cn(cls.root, className)} style={{ width: px(width), height: px(height) }} />;
 }
