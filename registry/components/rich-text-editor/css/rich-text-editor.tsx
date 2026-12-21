@@ -168,6 +168,7 @@ const S = {
   strike: 'pk-rich-text-editor__strike',
   both: 'pk-rich-text-editor__both',
   mark: 'pk-rich-text-editor__mark',
+  wrap: 'pk-rich-text-editor__wrap',
   table: 'pk-rich-text-editor__table',
   row: 'pk-rich-text-editor__row',
   cell: 'pk-rich-text-editor__cell',
@@ -199,6 +200,7 @@ const theme = {
   link: S.link,
   list: { ul: S.ul, ol: S.ol, listitem: S.li, nested: { listitem: S.nested }, listitemChecked: S.checked, listitemUnchecked: S.unchecked },
   table: S.table,
+  tableScrollableWrapper: S.wrap,
   tableRow: S.row,
   tableCell: S.cell,
   tableCellHeader: S.head,
@@ -742,7 +744,7 @@ function Surface({
       <CheckListPlugin />
       <LinkPlugin validateUrl={safeUrl} />
       <ClickableLinkPlugin newTab />
-      <TablePlugin />
+      <TablePlugin hasHorizontalScroll />
       <HorizontalRulePlugin />
       <TabIndentationPlugin />
       <MarkdownShortcutPlugin transformers={RICH_TEXT_TRANSFORMERS} />

@@ -170,9 +170,10 @@ const S = {
   strike: 'line-through',
   both: '[text-decoration-line:underline_line-through]',
   mark: 'rounded bg-[var(--muted)] px-1 py-0.5 font-mono text-[0.9em]',
-  table: 'my-3 w-full table-fixed border-collapse',
+  wrap: 'my-3 w-full overflow-x-auto',
+  table: 'm-0 w-max min-w-full border-collapse',
   row: '',
-  cell: 'relative min-w-[4.5rem] border border-solid border-[var(--border)] px-3 py-1.5 align-top [&>*]:m-0',
+  cell: 'relative min-w-[6.5rem] max-w-[22rem] border border-solid border-[var(--border)] px-3 py-1.5 align-top [&>*]:m-0',
   head: 'bg-[var(--muted)] font-semibold',
   picked: 'bg-[color-mix(in_srgb,var(--ring)_16%,transparent)]',
   rule: 'my-6 h-0 cursor-pointer border-0 border-t border-solid border-[var(--border)]',
@@ -202,6 +203,7 @@ const theme = {
   link: S.link,
   list: { ul: S.ul, ol: S.ol, listitem: S.li, nested: { listitem: S.nested }, listitemChecked: S.checked, listitemUnchecked: S.unchecked },
   table: S.table,
+  tableScrollableWrapper: S.wrap,
   tableRow: S.row,
   tableCell: S.cell,
   tableCellHeader: S.head,
@@ -745,7 +747,7 @@ function Surface({
       <CheckListPlugin />
       <LinkPlugin validateUrl={safeUrl} />
       <ClickableLinkPlugin newTab />
-      <TablePlugin />
+      <TablePlugin hasHorizontalScroll />
       <HorizontalRulePlugin />
       <TabIndentationPlugin />
       <MarkdownShortcutPlugin transformers={RICH_TEXT_TRANSFORMERS} />
