@@ -1,0 +1,285 @@
+@layer components {
+  .pk-date-input {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pk-date-input__label {
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--foreground);
+  }
+
+  .pk-date-input__label[data-disabled='true'] {
+    opacity: 0.6;
+  }
+
+  .pk-date-input__trigger {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg, 0.5rem);
+    background-color: var(--background);
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--foreground);
+    text-align: start;
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      border-color 200ms,
+      box-shadow 200ms,
+      background-color 200ms;
+  }
+
+  .pk-date-input__trigger[data-size='sm'] {
+    height: 2rem;
+  }
+
+  .pk-date-input__trigger[data-size='lg'] {
+    height: 3rem;
+  }
+
+  .pk-date-input__trigger:hover:not(:disabled) {
+    background-color: color-mix(in oklab, var(--muted) 50%, var(--background));
+  }
+
+  .pk-date-input__trigger[data-tone='error'] {
+    border-color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-date-input__trigger[data-tone='none']:focus-visible,
+  .pk-date-input__trigger[data-tone='none'][data-open='true'] {
+    border-color: var(--ring);
+  }
+
+  .pk-date-input__trigger:focus-visible,
+  .pk-date-input__trigger[data-open='true'] {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+  }
+
+  .pk-date-input__trigger[data-tone='error']:focus-visible,
+  .pk-date-input__trigger[data-tone='error'][data-open='true'] {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 30%, transparent);
+  }
+
+  .pk-date-input__trigger:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .pk-date-input__icon {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-date-input__text {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pk-date-input__text[data-empty='true'] {
+    color: var(--muted-foreground);
+  }
+
+  .pk-date-input__panel {
+    z-index: 60;
+    box-sizing: border-box;
+    max-width: calc(100vw - 1rem);
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl, 0.75rem);
+    background-color: var(--popover, var(--card));
+    color: var(--popover-foreground, var(--foreground));
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    box-shadow:
+      0 12px 32px -8px rgb(0 0 0 / 0.18),
+      0 2px 6px -2px rgb(0 0 0 / 0.08);
+    outline: none;
+    transition-property: opacity, transform;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-date-input__panel[data-state='open'] {
+    transition-duration: 200ms;
+  }
+
+  .pk-date-input__panel[data-state='closed'] {
+    opacity: 0;
+    transform: scale(0.95);
+    transition-duration: 130ms;
+    pointer-events: none;
+  }
+
+  .pk-date-input__body {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+
+  .pk-date-input__time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+  }
+
+  .pk-date-input__seg {
+    box-sizing: border-box;
+    width: 3rem;
+    height: 2.25rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 0.375rem);
+    background-color: var(--background);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+    text-align: center;
+    outline: none;
+  }
+
+  .pk-date-input__seg:focus {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+  }
+
+  .pk-date-input__colon {
+    color: var(--muted-foreground);
+    user-select: none;
+  }
+
+  .pk-date-input__period {
+    display: inline-flex;
+    margin-inline-start: 0.25rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 0.375rem);
+  }
+
+  .pk-date-input__period-btn {
+    height: 2.25rem;
+    padding: 0 0.625rem;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: var(--foreground);
+    outline: none;
+    cursor: pointer;
+    transition: background-color 150ms;
+  }
+
+  .pk-date-input__period-btn:hover {
+    background-color: var(--muted);
+  }
+
+  .pk-date-input__period-btn:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  .pk-date-input__period-btn[aria-pressed='true'] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .pk-date-input__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .pk-date-input__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    padding: 0 0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md, 0.375rem);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 150ms;
+  }
+
+  .pk-date-input__button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .pk-date-input__button--clear {
+    background: transparent;
+    color: var(--muted-foreground);
+  }
+
+  .pk-date-input__button--clear:hover {
+    background-color: var(--muted);
+    color: var(--foreground);
+  }
+
+  .pk-date-input__button--done {
+    margin-inline-start: auto;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .pk-date-input__button--done:hover {
+    background-color: color-mix(in oklab, var(--primary) 88%, var(--background));
+  }
+
+  .pk-date-input__message {
+    min-width: 0;
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-date-input__message[data-tone='error'] {
+    color: var(--destructive, oklch(0.58 0.2 27));
+  }
+
+  .pk-date-input__lock {
+    display: inline-flex;
+  }
+
+  .pk-date-input__lock[data-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-date-input__trigger,
+    .pk-date-input__panel,
+    .pk-date-input__period-btn,
+    .pk-date-input__button {
+      transition: none;
+    }
+  }
+}
