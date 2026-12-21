@@ -12,6 +12,7 @@
     border: 1px solid transparent;
     font-weight: 500;
     line-height: 1;
+    text-decoration: none;
     transition-property: background-color, border-color, color, transform;
     transition-duration: 150ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -26,9 +27,14 @@
     outline-offset: 2px;
   }
 
-  .pk-button:disabled {
+  .pk-button:disabled,
+  .pk-button[data-disabled='true'] {
     pointer-events: none;
     opacity: 0.5;
+  }
+
+  .pk-button[data-disabled='true']:focus-visible {
+    outline: none;
   }
 
   .pk-button[data-loading='true'] {

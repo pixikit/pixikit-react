@@ -48,6 +48,14 @@ export default function Demo() {
         </Button>
         <Button variant="outline" shape="square" aria-label="Add item" leading={PLUS} />
       </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button href="https://fopost.com/docs" target="_blank" rel="noreferrer" variant="outline" trailing={ARROW}>
+          Read the docs
+        </Button>
+        <Button href="https://fopost.com/dashboard" variant="ghost" disabled>
+          Disabled link
+        </Button>
+      </div>
       <Button variant="solid" size="lg" fullWidth loading={loading} onClick={save}>
         Start the trial
       </Button>

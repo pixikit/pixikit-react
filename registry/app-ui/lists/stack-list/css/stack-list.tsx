@@ -6,6 +6,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
@@ -29,6 +30,23 @@ export type StackPerson = {
   avatar?: string;
 };
 
+export type StackLabel = {
+  label: string;
+  /** Any CSS colour. */
+  color: string;
+};
+
+export type StackIndicator = {
+  /** A small icon. */
+  icon?: ReactNode;
+  /** Short text after the icon, such as a count. */
+  label?: string;
+  /** `danger` colours it red. */
+  tone?: 'default' | 'danger';
+  /** Names an icon-only indicator for screen readers. */
+  description?: string;
+};
+
 export type StackItem = {
   id: string;
   title: string;
@@ -46,6 +64,12 @@ export type StackItem = {
   /** A second, quieter line under the meta. */
   metaDetail?: string;
   badge?: { label: string; tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
+  /** Coloured labels on their own line under the text. */
+  labels?: StackLabel[];
+  /** Small icons and short texts after the title, such as a paperclip or a note count. */
+  indicators?: StackIndicator[];
+  /** A quieter line under the subtitle. With it the subtitle is a subject line and bolds with the title when the row is unread. */
+  preview?: string;
   /** A small overlapped group of avatars. */
   people?: StackPerson[];
   /** Bolds the title and shows a dot. */
@@ -63,6 +87,10 @@ export type StackListProps = {
   onAction?: (itemId: string, actionId: string) => void;
   /** Called when a row is clicked. */
   onSelect?: (itemId: string) => void;
+  /** The id of the open row; it is highlighted and marked as current. */
+  selectedId?: string;
+  /** Content under the rows, outside the scroll, such as a pager. */
+  footer?: ReactNode;
   /** `card` frames the list. */
   surface?: 'plain' | 'card';
   /** How much room a row takes. */
@@ -124,6 +152,10 @@ const S = {
   lines: 'pk-stack-list__lines',
   ghost: 'pk-stack-list__ghost',
   hidden: 'pk-stack-list__hidden',
+  indicator: 'pk-stack-list__indicator',
+  preview: 'pk-stack-list__preview',
+  tags: 'pk-stack-list__tags',
+  footer: 'pk-stack-list__footer',
 };
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -367,11 +399,12 @@ type RowProps = {
   trailing: 'chevron' | 'menu' | 'none';
   truncate: boolean;
   narrow: boolean;
+  selected: boolean;
   onSelect?: (itemId: string) => void;
   onAction?: (itemId: string, actionId: string) => void;
 };
 
-function Row({ item, leaving, index, first, settled, flip, density, divided, trailing, truncate, narrow, onSelect, onAction }: RowProps) {
+function Row({ item, leaving, index, first, settled, flip, density, divided, trailing, truncate, narrow, selected, onSelect, onAction }: RowProps) {
   const el = useRef<HTMLLIElement>(null);
   const { id } = item;
 
@@ -421,7 +454,7 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
     el.current?.querySelector<HTMLElement>('[data-row-focus]')?.click();
   };
 
-  const titleProps = { className: S.title, 'data-truncate': truncate, 'data-unread': !!item.unread, 'data-row-focus': '' };
+  const titleProps = { className: S.title, 'data-truncate': truncate, 'data-unread': !!item.unread, 'data-row-focus': '', 'aria-current': selected ? ('true' as const) : undefined };
   const title = item.href ? (
     <a href={item.href} {...titleProps} onClick={() => onSelect?.(id)}>
       {item.title}
@@ -438,7 +471,7 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
 
   return (
     <li ref={el} data-row="" data-leaving={leaving} aria-hidden={leaving || undefined} className={S.item}>
-      <div data-density={density} data-divided={divided} data-first={first} data-clickable={clickable} className={S.row} onClick={onRowClick}>
+      <div data-density={density} data-divided={divided} data-first={first} data-clickable={clickable} data-selected={selected} className={S.row} onClick={onRowClick}>
         <span data-density={density} className={S.avatar}>
           <Face src={item.avatar} label={label} className={S.face} imageClass={S.image} />
           {item.status && (
@@ -460,11 +493,32 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
                 {item.badge.label}
               </span>
             )}
+            {item.indicators?.map((indicator, at) => (
+              <span key={at} data-tone={indicator.tone ?? 'default'} title={indicator.description} className={S.indicator}>
+                {indicator.icon}
+                {indicator.label}
+                {indicator.description && !indicator.label && <span className={S.hidden}>{indicator.description}</span>}
+              </span>
+            ))}
           </div>
           {item.subtitle && (
-            <p data-truncate={truncate} data-density={density} className={S.subtitle}>
+            <p data-truncate={truncate} data-density={density} data-strong={!!(item.unread && item.preview)} className={S.subtitle}>
               {item.subtitle}
             </p>
+          )}
+          {item.preview && (
+            <p data-truncate={truncate} className={S.preview}>
+              {item.preview}
+            </p>
+          )}
+          {item.labels && item.labels.length > 0 && (
+            <div className={S.tags}>
+              {item.labels.map((tag) => (
+                <span key={tag.label} className={S.badge} style={{ '--pk-sl-tone': tag.color } as CSSProperties}>
+                  {tag.label}
+                </span>
+              ))}
+            </div>
           )}
           {narrow && tail.length > 0 && (
             <p className={S.narrow}>
@@ -504,6 +558,8 @@ export function StackList({
   items,
   onAction,
   onSelect,
+  selectedId,
+  footer,
   surface = 'card',
   density = 'comfortable',
   divided = true,
@@ -625,6 +681,7 @@ export function StackList({
           trailing={trailing}
           truncate={truncate}
           narrow={narrow}
+          selected={entry.item.id === selectedId}
           onSelect={onSelect}
           onAction={onAction}
         />
@@ -693,6 +750,7 @@ export function StackList({
       <div ref={scroller} data-rail={rail} className={S.scroll} style={height ? { maxHeight: height } : undefined} onScroll={onScroll}>
         {content}
       </div>
+      {footer && <div className={S.footer}>{footer}</div>}
       {rail && (
         <div
           className={S.rail}

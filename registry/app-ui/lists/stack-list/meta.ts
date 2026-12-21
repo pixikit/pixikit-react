@@ -43,6 +43,20 @@ export default {
       control: null,
     },
     {
+      name: 'selectedId',
+      type: 'string',
+      optional: true,
+      description: 'The id of the open row; it is highlighted and marked as current.',
+      control: null,
+    },
+    {
+      name: 'footer',
+      type: 'ReactNode',
+      optional: true,
+      description: 'Content under the rows, outside the scroll, such as a pager.',
+      control: null,
+    },
+    {
       name: 'surface',
       type: "'plain' | 'card'",
       optional: true,

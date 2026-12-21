@@ -1,6 +1,6 @@
 'use client';
 
-import type { ComponentProps, MouseEvent, ReactNode } from 'react';
+import type { ComponentProps, ElementType, MouseEvent, ReactNode } from 'react';
 import './button.css';
 
 export type ButtonProps = {
@@ -18,6 +18,16 @@ export type ButtonProps = {
   trailing?: ReactNode;
   /** Stretches the button to the width of its container. */
   fullWidth?: boolean;
+  /** Makes the button a link to this address; it keeps the look, sizes, loading and icon slots. */
+  href?: string;
+  /** Where a link opens, such as `_blank`. */
+  target?: string;
+  /** The relationship of a link, such as `noreferrer`. */
+  rel?: string;
+  /** Makes a link download its target; a string names the file. */
+  download?: string | boolean;
+  /** The component to render instead of the button or the plain link, such as a framework's `Link`, so navigation stays client-side. It receives `href` and the button's props. */
+  render?: ElementType;
   /** The label. */
   children?: ReactNode;
   className?: string;
@@ -53,21 +63,31 @@ export function Button({
   className,
   type = 'button',
   onClick,
+  href,
+  target,
+  rel,
+  download,
+  render,
+  disabled,
   ...rest
 }: ButtonProps) {
+  const link = href !== undefined || render !== undefined;
+  const Tag: ElementType = render ?? (href !== undefined ? 'a' : 'button');
   const swap = loading && leading != null;
   const overlay = loading && !swap;
   const block = (event: MouseEvent<HTMLButtonElement>) => {
-    if (loading) {
+    if (loading || (link && disabled)) {
       event.preventDefault();
       return;
     }
     onClick?.(event);
   };
+  const own = link ? { href, target, rel, download, 'aria-disabled': disabled || undefined, tabIndex: disabled ? -1 : rest.tabIndex } : { type, disabled };
   return (
-    <button
+    <Tag
       {...rest}
-      type={type}
+      {...own}
+      data-disabled={link && disabled ? true : undefined}
       data-slot="button"
       data-variant={variant}
       data-size={size}
@@ -84,6 +104,6 @@ export function Button({
         {children}
         {trailing != null && <span className={S.slot}>{trailing}</span>}
       </span>
-    </button>
+    </Tag>
   );
 }

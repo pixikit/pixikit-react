@@ -6,6 +6,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
@@ -28,6 +29,23 @@ export type StackPerson = {
   avatar?: string;
 };
 
+export type StackLabel = {
+  label: string;
+  /** Any CSS colour. */
+  color: string;
+};
+
+export type StackIndicator = {
+  /** A small icon. */
+  icon?: ReactNode;
+  /** Short text after the icon, such as a count. */
+  label?: string;
+  /** `danger` colours it red. */
+  tone?: 'default' | 'danger';
+  /** Names an icon-only indicator for screen readers. */
+  description?: string;
+};
+
 export type StackItem = {
   id: string;
   title: string;
@@ -45,6 +63,12 @@ export type StackItem = {
   /** A second, quieter line under the meta. */
   metaDetail?: string;
   badge?: { label: string; tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
+  /** Coloured labels on their own line under the text. */
+  labels?: StackLabel[];
+  /** Small icons and short texts after the title, such as a paperclip or a note count. */
+  indicators?: StackIndicator[];
+  /** A quieter line under the subtitle. With it the subtitle is a subject line and bolds with the title when the row is unread. */
+  preview?: string;
   /** A small overlapped group of avatars. */
   people?: StackPerson[];
   /** Bolds the title and shows a dot. */
@@ -62,6 +86,10 @@ export type StackListProps = {
   onAction?: (itemId: string, actionId: string) => void;
   /** Called when a row is clicked. */
   onSelect?: (itemId: string) => void;
+  /** The id of the open row; it is highlighted and marked as current. */
+  selectedId?: string;
+  /** Content under the rows, outside the scroll, such as a pager. */
+  footer?: ReactNode;
   /** `card` frames the list. */
   surface?: 'plain' | 'card';
   /** How much room a row takes. */
@@ -95,7 +123,7 @@ const S = {
     'sticky top-0 z-[2] m-0 border-b border-solid border-[var(--border)] bg-[color-mix(in_oklab,var(--muted)_70%,var(--pk-sl-bg))] px-4 py-1.5 text-xs font-medium uppercase tracking-wide text-[color:var(--muted-foreground)]',
   list: 'm-0 list-none p-0',
   item: 'relative m-0 list-none data-[leaving=true]:pointer-events-none data-[leaving=true]:overflow-hidden',
-  row: 'group/row relative flex items-center gap-3 px-4 py-3 data-[density=compact]:gap-2.5 data-[density=compact]:py-2 data-[divided=true]:border-t data-[divided=true]:border-solid data-[divided=true]:border-[var(--border)] data-[first=true]:border-t-0 data-[clickable=true]:cursor-pointer data-[clickable=true]:transition-colors data-[clickable=true]:hover:bg-[color-mix(in_oklab,var(--muted)_55%,transparent)] has-[[data-row-focus]:focus-visible]:shadow-[inset_0_0_0_2px_var(--ring)]',
+  row: 'group/row relative flex items-center gap-3 px-4 py-3 data-[density=compact]:gap-2.5 data-[density=compact]:py-2 data-[divided=true]:border-t data-[divided=true]:border-solid data-[divided=true]:border-[var(--border)] data-[first=true]:border-t-0 data-[clickable=true]:cursor-pointer data-[clickable=true]:transition-colors data-[clickable=true]:hover:bg-[color-mix(in_oklab,var(--muted)_55%,transparent)] data-[selected=true]:bg-[color-mix(in_oklab,var(--muted)_80%,transparent)] data-[selected=true]:data-[clickable=true]:hover:bg-[color-mix(in_oklab,var(--muted)_80%,transparent)] has-[[data-row-focus]:focus-visible]:shadow-[inset_0_0_0_2px_var(--ring)]',
   avatar: 'relative inline-flex size-9 shrink-0 data-[density=compact]:size-7',
   face: 'relative inline-flex size-full items-center justify-center overflow-hidden rounded-full bg-[var(--muted)] text-xs font-medium text-[color:var(--muted-foreground)]',
   image: 'absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 data-[loaded=true]:opacity-100 motion-reduce:transition-none',
@@ -104,7 +132,7 @@ const S = {
   line: 'flex min-w-0 items-center gap-2',
   title:
     'block min-w-0 max-w-full cursor-[inherit] border-0 bg-transparent p-0 text-start font-[inherit] text-sm font-medium leading-5 text-[color:var(--foreground)] no-underline outline-none data-[truncate=true]:truncate data-[unread=true]:font-semibold',
-  subtitle: 'm-0 text-sm leading-5 text-[color:var(--muted-foreground)] data-[density=compact]:text-xs data-[truncate=true]:truncate',
+  subtitle: 'm-0 text-sm leading-5 text-[color:var(--muted-foreground)] data-[density=compact]:text-xs data-[truncate=true]:truncate data-[strong=true]:font-semibold data-[strong=true]:text-[color:var(--foreground)]',
   badge:
     'inline-flex shrink-0 items-center rounded-full border border-solid border-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_28%,transparent)] bg-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_12%,transparent)] px-2 text-xs font-medium leading-5 text-[color:var(--pk-sl-tone,var(--foreground))] data-[tone=success]:[--pk-sl-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=warning]:[--pk-sl-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-sl-tone:var(--destructive,oklch(0.58_0.2_27))] data-[tone=info]:[--pk-sl-tone:var(--info,oklch(0.6_0.15_250))]',
   unread: 'size-2 shrink-0 rounded-full bg-[var(--primary)]',
@@ -130,6 +158,10 @@ const S = {
   lines: 'flex min-w-0 flex-1 flex-col gap-1.5',
   ghost: 'animate-pulse rounded-md bg-[var(--muted)] motion-reduce:animate-none',
   hidden: 'sr-only',
+  indicator: 'inline-flex shrink-0 items-center gap-0.5 text-xs leading-4 text-[color:var(--muted-foreground)] data-[tone=danger]:text-[color:var(--destructive,oklch(0.58_0.2_27))] [&_svg]:size-3.5',
+  preview: 'm-0 text-xs leading-4 text-[color:var(--muted-foreground)] data-[truncate=true]:truncate',
+  tags: 'mt-0.5 flex flex-wrap gap-1',
+  footer: 'shrink-0 border-0 border-t border-solid border-[var(--border)] px-4 py-2',
 };
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
@@ -373,11 +405,12 @@ type RowProps = {
   trailing: 'chevron' | 'menu' | 'none';
   truncate: boolean;
   narrow: boolean;
+  selected: boolean;
   onSelect?: (itemId: string) => void;
   onAction?: (itemId: string, actionId: string) => void;
 };
 
-function Row({ item, leaving, index, first, settled, flip, density, divided, trailing, truncate, narrow, onSelect, onAction }: RowProps) {
+function Row({ item, leaving, index, first, settled, flip, density, divided, trailing, truncate, narrow, selected, onSelect, onAction }: RowProps) {
   const el = useRef<HTMLLIElement>(null);
   const { id } = item;
 
@@ -427,7 +460,7 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
     el.current?.querySelector<HTMLElement>('[data-row-focus]')?.click();
   };
 
-  const titleProps = { className: S.title, 'data-truncate': truncate, 'data-unread': !!item.unread, 'data-row-focus': '' };
+  const titleProps = { className: S.title, 'data-truncate': truncate, 'data-unread': !!item.unread, 'data-row-focus': '', 'aria-current': selected ? ('true' as const) : undefined };
   const title = item.href ? (
     <a href={item.href} {...titleProps} onClick={() => onSelect?.(id)}>
       {item.title}
@@ -444,7 +477,7 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
 
   return (
     <li ref={el} data-row="" data-leaving={leaving} aria-hidden={leaving || undefined} className={S.item}>
-      <div data-density={density} data-divided={divided} data-first={first} data-clickable={clickable} className={S.row} onClick={onRowClick}>
+      <div data-density={density} data-divided={divided} data-first={first} data-clickable={clickable} data-selected={selected} className={S.row} onClick={onRowClick}>
         <span data-density={density} className={S.avatar}>
           <Face src={item.avatar} label={label} className={S.face} imageClass={S.image} />
           {item.status && (
@@ -466,11 +499,32 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
                 {item.badge.label}
               </span>
             )}
+            {item.indicators?.map((indicator, at) => (
+              <span key={at} data-tone={indicator.tone ?? 'default'} title={indicator.description} className={S.indicator}>
+                {indicator.icon}
+                {indicator.label}
+                {indicator.description && !indicator.label && <span className={S.hidden}>{indicator.description}</span>}
+              </span>
+            ))}
           </div>
           {item.subtitle && (
-            <p data-truncate={truncate} data-density={density} className={S.subtitle}>
+            <p data-truncate={truncate} data-density={density} data-strong={!!(item.unread && item.preview)} className={S.subtitle}>
               {item.subtitle}
             </p>
+          )}
+          {item.preview && (
+            <p data-truncate={truncate} className={S.preview}>
+              {item.preview}
+            </p>
+          )}
+          {item.labels && item.labels.length > 0 && (
+            <div className={S.tags}>
+              {item.labels.map((tag) => (
+                <span key={tag.label} className={S.badge} style={{ '--pk-sl-tone': tag.color } as CSSProperties}>
+                  {tag.label}
+                </span>
+              ))}
+            </div>
           )}
           {narrow && tail.length > 0 && (
             <p className={S.narrow}>
@@ -510,6 +564,8 @@ export function StackList({
   items,
   onAction,
   onSelect,
+  selectedId,
+  footer,
   surface = 'card',
   density = 'comfortable',
   divided = true,
@@ -631,6 +687,7 @@ export function StackList({
           trailing={trailing}
           truncate={truncate}
           narrow={narrow}
+          selected={entry.item.id === selectedId}
           onSelect={onSelect}
           onAction={onAction}
         />
@@ -699,6 +756,7 @@ export function StackList({
       <div ref={scroller} data-rail={rail} className={S.scroll} style={height ? { maxHeight: height } : undefined} onScroll={onScroll}>
         {content}
       </div>
+      {footer && <div className={S.footer}>{footer}</div>}
       {rail && (
         <div
           className={S.rail}

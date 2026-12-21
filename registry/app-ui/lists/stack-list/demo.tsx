@@ -26,6 +26,11 @@ const NEWCOMERS: StackItem[] = [
   { id: 'pia', title: 'Pia Novak', subtitle: 'Illustrator', group: 'Design', status: 'online', meta: 'Just now', badge: { label: 'New', tone: 'success' }, actions: MENU },
 ];
 
+const MAIL: StackItem[] = [
+  { id: 'm1', title: 'Teo Marchetti', subtitle: 'Seat count on the November invoice', preview: 'The invoice lists 14 seats, but we have 12.', meta: 'Dec 16', metaDetail: 'Support', unread: true, labels: [{ label: 'Billing', color: '#2563eb' }, { label: 'Urgent', color: '#dc2626' }], indicators: [{ icon: <span aria-hidden="true">&#9993;</span>, description: 'Has attachments' }, { label: '2', description: 'Notes' }] },
+  { id: 'm2', title: 'Nadia Rahman', subtitle: 'Connecting a second Instagram account', preview: 'Thanks, that worked.', meta: 'Dec 15', metaDetail: 'Support', indicators: [{ label: 'Draft', tone: 'danger' }] },
+];
+
 const BUTTON =
   'h-9 cursor-pointer rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50';
 
@@ -52,6 +57,14 @@ export default function Demo() {
           {note}
         </span>
       </div>
+      <StackList
+        items={MAIL}
+        surface="card"
+        trailing="none"
+        selectedId="m1"
+        ariaLabel="Inbox"
+        footer={<span className="text-sm text-muted-foreground">Page 1 of 1</span>}
+      />
       <StackList
         items={items}
         surface="card"
