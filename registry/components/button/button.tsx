@@ -1,6 +1,6 @@
 'use client';
 
-import type { ComponentProps, MouseEvent, ReactNode } from 'react';
+import type { ComponentProps, ElementType, MouseEvent, ReactNode } from 'react';
 
 export type ButtonProps = {
   /** The look of the button. */
@@ -17,13 +17,23 @@ export type ButtonProps = {
   trailing?: ReactNode;
   /** Stretches the button to the width of its container. */
   fullWidth?: boolean;
+  /** Makes the button a link to this address; it keeps the look, sizes, loading and icon slots. */
+  href?: string;
+  /** Where a link opens, such as `_blank`. */
+  target?: string;
+  /** The relationship of a link, such as `noreferrer`. */
+  rel?: string;
+  /** Makes a link download its target; a string names the file. */
+  download?: string | boolean;
+  /** The component to render instead of the button or the plain link, such as a framework's `Link`, so navigation stays client-side. It receives `href` and the button's props. */
+  render?: ElementType;
   /** The label. */
   children?: ReactNode;
   className?: string;
 } & ComponentProps<'button'>;
 
 const S = {
-  root: 'relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap border border-solid border-transparent font-medium leading-none transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:pointer-events-none disabled:opacity-50 data-[loading=true]:cursor-progress data-[full=true]:flex data-[full=true]:w-full data-[size=xs]:h-7 data-[size=xs]:gap-1.5 data-[size=xs]:px-2.5 data-[size=xs]:text-xs data-[size=sm]:h-8 data-[size=sm]:gap-1.5 data-[size=sm]:px-3 data-[size=sm]:text-sm data-[size=md]:h-9 data-[size=md]:gap-2 data-[size=md]:px-4 data-[size=md]:text-sm data-[size=lg]:h-11 data-[size=lg]:gap-2 data-[size=lg]:px-5 data-[size=lg]:text-base data-[shape=rounded]:rounded-lg data-[shape=pill]:rounded-full data-[shape=square]:aspect-square data-[shape=square]:rounded-lg data-[shape=square]:px-0! data-[variant=solid]:bg-[var(--primary)] data-[variant=solid]:text-[color:var(--primary-foreground)] data-[variant=solid]:hover:bg-[color-mix(in_oklab,var(--primary)_88%,var(--background))] data-[variant=outline]:border-[var(--border)] data-[variant=outline]:bg-transparent data-[variant=outline]:text-[color:var(--foreground)] data-[variant=outline]:hover:bg-[var(--muted)] data-[variant=soft]:bg-[var(--muted)] data-[variant=soft]:text-[color:var(--foreground)] data-[variant=soft]:hover:bg-[color-mix(in_oklab,var(--muted)_80%,var(--foreground))] data-[variant=ghost]:bg-transparent data-[variant=ghost]:text-[color:var(--foreground)] data-[variant=ghost]:hover:bg-[var(--muted)] data-[variant=danger]:bg-[var(--destructive,oklch(0.58_0.2_27))] data-[variant=danger]:text-[color:oklch(0.985_0_0)] data-[variant=danger]:hover:bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_88%,black)] motion-reduce:transition-none motion-reduce:active:scale-100',
+  root: 'relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap border border-solid border-transparent font-medium leading-none transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] no-underline disabled:pointer-events-none disabled:opacity-50 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[disabled=true]:focus-visible:outline-none data-[loading=true]:cursor-progress data-[full=true]:flex data-[full=true]:w-full data-[size=xs]:h-7 data-[size=xs]:gap-1.5 data-[size=xs]:px-2.5 data-[size=xs]:text-xs data-[size=sm]:h-8 data-[size=sm]:gap-1.5 data-[size=sm]:px-3 data-[size=sm]:text-sm data-[size=md]:h-9 data-[size=md]:gap-2 data-[size=md]:px-4 data-[size=md]:text-sm data-[size=lg]:h-11 data-[size=lg]:gap-2 data-[size=lg]:px-5 data-[size=lg]:text-base data-[shape=rounded]:rounded-lg data-[shape=pill]:rounded-full data-[shape=square]:aspect-square data-[shape=square]:rounded-lg data-[shape=square]:px-0! data-[variant=solid]:bg-[var(--primary)] data-[variant=solid]:text-[color:var(--primary-foreground)] data-[variant=solid]:hover:bg-[color-mix(in_oklab,var(--primary)_88%,var(--background))] data-[variant=outline]:border-[var(--border)] data-[variant=outline]:bg-transparent data-[variant=outline]:text-[color:var(--foreground)] data-[variant=outline]:hover:bg-[var(--muted)] data-[variant=soft]:bg-[var(--muted)] data-[variant=soft]:text-[color:var(--foreground)] data-[variant=soft]:hover:bg-[color-mix(in_oklab,var(--muted)_80%,var(--foreground))] data-[variant=ghost]:bg-transparent data-[variant=ghost]:text-[color:var(--foreground)] data-[variant=ghost]:hover:bg-[var(--muted)] data-[variant=danger]:bg-[var(--destructive,oklch(0.58_0.2_27))] data-[variant=danger]:text-[color:oklch(0.985_0_0)] data-[variant=danger]:hover:bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_88%,black)] motion-reduce:transition-none motion-reduce:active:scale-100',
   slot: 'inline-flex shrink-0 items-center justify-center [&>svg]:size-[1.1em]',
   label: 'inline-flex items-center gap-[inherit] data-[hidden=true]:invisible',
   wheel: 'animate-spin motion-reduce:[animation-duration:1.8s]',
@@ -52,21 +62,31 @@ export function Button({
   className,
   type = 'button',
   onClick,
+  href,
+  target,
+  rel,
+  download,
+  render,
+  disabled,
   ...rest
 }: ButtonProps) {
+  const link = href !== undefined || render !== undefined;
+  const Tag: ElementType = render ?? (href !== undefined ? 'a' : 'button');
   const swap = loading && leading != null;
   const overlay = loading && !swap;
   const block = (event: MouseEvent<HTMLButtonElement>) => {
-    if (loading) {
+    if (loading || (link && disabled)) {
       event.preventDefault();
       return;
     }
     onClick?.(event);
   };
+  const own = link ? { href, target, rel, download, 'aria-disabled': disabled || undefined, tabIndex: disabled ? -1 : rest.tabIndex } : { type, disabled };
   return (
-    <button
+    <Tag
       {...rest}
-      type={type}
+      {...own}
+      data-disabled={link && disabled ? true : undefined}
       data-slot="button"
       data-variant={variant}
       data-size={size}
@@ -83,6 +103,6 @@ export function Button({
         {children}
         {trailing != null && <span className={S.slot}>{trailing}</span>}
       </span>
-    </button>
+    </Tag>
   );
 }

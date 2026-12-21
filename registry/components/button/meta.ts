@@ -11,7 +11,7 @@ export default {
   ],
   "access": "free",
   "order": 700,
-  "prompt": "Use <Button variant size shape leading trailing loading>Label</Button> for every action. Pass loading while a request runs: it shows a spinner, keeps the width and ignores clicks. Use shape=\"square\" with a leading icon and an aria-label for icon-only buttons. It accepts every native button prop.",
+  "prompt": "Use <Button variant size shape leading trailing loading>Label</Button> for every action. Pass loading while a request runs: it shows a spinner, keeps the width and ignores clicks. Use shape=\"square\" with a leading icon and an aria-label for icon-only buttons. It accepts every native button prop. Pass href (and target, rel, download) to render a link with the same look, or render={Link} to use a framework link.",
   "thumb": { "demo": true },
   "dependencies": [],
   "registryDependencies": [],
@@ -107,6 +107,41 @@ export default {
       "control": {
         "type": "switch"
       }
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "description": "Makes the button a link to this address; it keeps the look, sizes, loading and icon slots.",
+      "optional": true,
+      "control": null
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "description": "Where a link opens, such as `_blank`.",
+      "optional": true,
+      "control": null
+    },
+    {
+      "name": "rel",
+      "type": "string",
+      "description": "The relationship of a link, such as `noreferrer`.",
+      "optional": true,
+      "control": null
+    },
+    {
+      "name": "download",
+      "type": "string | boolean",
+      "description": "Makes a link download its target; a string names the file.",
+      "optional": true,
+      "control": null
+    },
+    {
+      "name": "render",
+      "type": "ElementType",
+      "description": "The component to render instead of the button or the plain link, such as a framework's `Link`, so navigation stays client-side. It receives `href` and the button's props.",
+      "optional": true,
+      "control": null
     },
     {
       "name": "children",
