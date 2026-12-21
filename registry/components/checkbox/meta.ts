@@ -102,6 +102,13 @@ export default {
       control: { type: 'switch' },
     },
     {
+      name: 'ariaLabel',
+      type: 'string',
+      optional: true,
+      description: 'A name for the box when there is no `label`, read by screen readers.',
+      control: { type: 'text' },
+    },
+    {
       name: 'name',
       type: 'string',
       optional: true,

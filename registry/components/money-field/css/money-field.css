@@ -1,0 +1,92 @@
+@layer components {
+  .pk-money-field__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 1.5rem;
+    padding: 0 0.375rem;
+    border: 0;
+    border-radius: var(--radius-md, 0.375rem);
+    background-color: transparent;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--foreground);
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+    transition: color 150ms, background-color 150ms;
+  }
+
+  .pk-money-field__trigger:hover,
+  .pk-money-field__trigger[data-open='true'] {
+    background-color: var(--muted);
+  }
+
+  .pk-money-field__trigger:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+
+  .pk-money-field__trigger:disabled {
+    cursor: not-allowed;
+  }
+
+  .pk-money-field__chevron {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    color: var(--muted-foreground);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-money-field__chevron[data-open='true'] {
+    transform: rotate(180deg);
+  }
+
+  .pk-money-field__panel {
+    z-index: 60;
+    box-sizing: border-box;
+    width: 20rem;
+    max-width: calc(100vw - 1rem);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl, 0.75rem);
+    background-color: var(--popover, var(--card));
+    color: var(--popover-foreground, var(--foreground));
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    box-shadow:
+      0 12px 32px -8px rgb(0 0 0 / 0.18),
+      0 2px 6px -2px rgb(0 0 0 / 0.08);
+    outline: none;
+    transition-property: opacity, transform;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-money-field__panel[data-state='open'] {
+    transition-duration: 200ms;
+  }
+
+  .pk-money-field__panel[data-state='closed'] {
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.95);
+    transition-duration: 130ms;
+  }
+
+  .pk-money-field__panel > [data-slot='command'] {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-money-field__trigger,
+    .pk-money-field__chevron,
+    .pk-money-field__panel {
+      transition: none;
+    }
+  }
+}

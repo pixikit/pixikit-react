@@ -1,0 +1,313 @@
+'use client';
+
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import { originFor, usePortal, usePosition, usePresence, useDismiss } from '@/lib/pixikit/layer';
+import { Command } from '@/components/pixikit/command';
+import { Field } from '@/components/pixikit/field';
+import './money-field.css';
+
+export type MoneyValue = {
+  /** The amount, or null while the box is empty. */
+  amount: number | null;
+  /** An ISO 4217 code such as `EUR`. */
+  currency: string;
+};
+
+export type MoneyFieldProps = {
+  /** The amount and currency, when you hold the state. */
+  value?: MoneyValue;
+  /** The amount and currency at first, when the field holds the state. */
+  defaultValue?: MoneyValue;
+  /** Called with the new amount and currency as they change. */
+  onChange?: (value: MoneyValue) => void;
+  /** The smallest amount; a lower one is raised to it when the box loses focus or Enter is pressed. */
+  min?: number;
+  /** The largest amount; a higher one is lowered to it when the box loses focus or Enter is pressed. */
+  max?: number;
+  /** Lets the amount go below zero. */
+  allowNegative?: boolean;
+  /** A BCP 47 tag for the digits, the separators and the currency names, such as `de-DE`. Default: the browser's. */
+  locale?: string;
+  /** The text that names the field. */
+  label?: string;
+  /** Help text under the field. */
+  hint?: string;
+  /** An error message. It marks the field invalid and is linked to it. */
+  error?: string;
+  /** The height of the field. */
+  size?: 'sm' | 'md' | 'lg';
+  /** What shows while the amount is empty. */
+  placeholder?: string;
+  /** Stops the user from changing the value. */
+  disabled?: boolean;
+  className?: string;
+  id?: string;
+};
+
+const S = {
+  trigger: 'pk-money-field__trigger',
+  chevron: 'pk-money-field__chevron',
+  panel: 'pk-money-field__panel',
+};
+
+type Draft = { neg: boolean; int: string; frac: string; dec: boolean };
+
+const MAX_INT = 15;
+
+function usePieces(locale: string | undefined, currency: string) {
+  return useMemo(() => {
+    const plain = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, useGrouping: true }).formatToParts(1234567.5);
+    const part = (type: string) => plain.find((p) => p.type === type)?.value;
+    const digits = Array.from({ length: 10 }, (_, i) => new Intl.NumberFormat(locale, { useGrouping: false }).format(i));
+    const decimal = part('decimal') ?? '.';
+    const group = part('group') ?? '';
+    const alias = ['.', ','].filter((c) => c !== decimal && c !== group);
+    const maxFrac = new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 2;
+    return { digits, decimal, alias, maxFrac, whole: new Intl.NumberFormat(locale, { maximumFractionDigits: 0, useGrouping: true }) };
+  }, [locale, currency]);
+}
+
+type Pieces = ReturnType<typeof usePieces>;
+
+// Reads typed or pasted text into a draft; unknown characters are dropped.
+function scan(text: string, p: Pieces, allowNegative: boolean): Draft {
+  const d: Draft = { neg: false, int: '', frac: '', dec: false };
+  for (const ch of text) {
+    const digit = p.digits.indexOf(ch);
+    const ascii = digit >= 0 ? digit : /^[0-9]$/.test(ch) ? +ch : -1;
+    if (ascii >= 0) {
+      if (d.dec) d.frac += ascii;
+      else d.int += ascii;
+    } else if ((ch === p.decimal || p.alias.includes(ch)) && !d.dec && p.maxFrac > 0) d.dec = true;
+    else if ((ch === '-' || ch === '\u2212') && allowNegative && !d.int && !d.frac && !d.dec) d.neg = true;
+  }
+  d.int = d.int.replace(/^0+(?=\d)/, '').slice(0, MAX_INT);
+  d.frac = d.frac.slice(0, p.maxFrac);
+  return d;
+}
+
+const sameDraft = (a: Draft, b: Draft) => a.neg === b.neg && a.int === b.int && a.frac === b.frac && a.dec === b.dec;
+
+const amountOf = (d: Draft): number | null => (d.int || d.frac ? Number(`${d.neg ? '-' : ''}${d.int || '0'}.${d.frac || '0'}`) + 0 : null);
+
+function draftOf(amount: number | null, p: Pieces): Draft {
+  if (amount === null || !Number.isFinite(amount)) return { neg: false, int: '', frac: '', dec: false };
+  const [int, frac = ''] = Math.abs(amount).toFixed(p.maxFrac).split('.');
+  const trimmed = frac.replace(/0+$/, '');
+  return { neg: amount < 0, int: int.replace(/^0+(?=\d)/, ''), frac: trimmed, dec: trimmed.length > 0 };
+}
+
+function show(d: Draft, p: Pieces): string {
+  const whole = d.int || d.dec ? p.whole.format(BigInt(d.int || '0')) : '';
+  const frac = d.dec ? p.decimal + [...d.frac].map((c) => p.digits[+c]).join('') : '';
+  return d.neg || whole || frac ? `${d.neg ? '-' : ''}${whole}${frac}` : '';
+}
+
+const marks = (d: Draft) => (d.neg ? 1 : 0) + (d.int.length || (d.dec ? 1 : 0)) + (d.dec ? 1 : 0) + d.frac.length;
+
+const svg = { viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
+
+/** An amount input that formats as you type for the locale and keeps the cursor in place, with a searchable currency picker beside it. The value is `{ amount, currency }`. */
+export function MoneyField({
+  value: valueProp,
+  defaultValue = { amount: null, currency: 'USD' },
+  onChange,
+  min,
+  max,
+  allowNegative = false,
+  locale: localeProp,
+  label,
+  hint,
+  error,
+  size: boxSize = 'md',
+  placeholder,
+  disabled = false,
+  className,
+  id: idProp,
+}: MoneyFieldProps) {
+  const uid = useId();
+  const id = idProp ?? uid;
+  const panelId = `${id}-panel`;
+  const locale = localeProp || undefined;
+  const [inner, setInner] = useState(defaultValue);
+  const current = valueProp ?? inner;
+  const { amount, currency } = current;
+  const pieces = usePieces(locale, currency);
+  const [draft, setDraft] = useState(() => draftOf(amount, pieces));
+  const [open, setOpen] = useState(false);
+  const input = useRef<HTMLInputElement | null>(null);
+  const anchor = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const caret = useRef<number | null>(null);
+  const { mounted, state } = usePresence(open, 130);
+  const place = usePortal(true);
+  const pos = usePosition(anchor, panel, { open: mounted, placement: 'bottom-start', offset: 8 });
+
+  if (amountOf(draft) !== amount) setDraft(draftOf(amount, pieces));
+  const text = show(draft, pieces);
+
+  const names = useMemo(() => new Intl.DisplayNames(locale, { type: 'currency' }), [locale]);
+  const codes = useMemo(() => {
+    const all = Intl.supportedValuesOf('currency');
+    if (!all.includes(currency.toUpperCase())) all.push(currency.toUpperCase());
+    return all;
+  }, [currency]);
+
+  const emit = (next: MoneyValue) => {
+    if (valueProp === undefined) setInner(next);
+    if (next.amount !== amount || next.currency !== currency) onChange?.(next);
+  };
+
+  // Puts the cursor back after the same number of digits and separators it followed before the text was reformatted.
+  useLayoutEffect(() => {
+    const el = input.current;
+    const wanted = caret.current;
+    caret.current = null;
+    if (wanted === null || !el || document.activeElement !== el) return;
+    let count = 0;
+    let at = wanted === 0 ? 0 : el.value.length;
+    if (wanted > 0) {
+      for (let i = 0; i < el.value.length; i++) {
+        const ch = el.value[i];
+        if (ch === '-' || ch === pieces.decimal || pieces.digits.includes(ch)) count++;
+        if (count === wanted) {
+          at = i + 1;
+          break;
+        }
+      }
+    }
+    el.setSelectionRange(at, at);
+  });
+
+  const isMark = (ch: string) => ch === '-' || ch === pieces.decimal || pieces.digits.includes(ch);
+
+  const edit = (event: ChangeEvent<HTMLInputElement>) => {
+    const el = event.currentTarget;
+    let raw = el.value;
+    let at = el.selectionStart ?? raw.length;
+    const kind = (event.nativeEvent as InputEvent).inputType;
+    // Deleting a separator removes the digit next to it instead.
+    if ((kind === 'deleteContentBackward' || kind === 'deleteContentForward') && raw.length === text.length - 1 && !isMark(text[at] ?? '')) {
+      let j = -1;
+      if (kind === 'deleteContentBackward') {
+        for (let i = at - 1; i >= 0 && j < 0; i--) if (isMark(text[i])) j = i;
+      } else {
+        for (let i = at + 1; i < text.length && j < 0; i++) if (isMark(text[i])) j = i;
+      }
+      if (j >= 0) {
+        raw = text.slice(0, j) + text.slice(j + 1);
+        at = kind === 'deleteContentBackward' ? j : at;
+      }
+    }
+    const next = scan(raw, pieces, allowNegative);
+    caret.current = marks(scan(raw.slice(0, at), pieces, allowNegative));
+    setDraft(next);
+    emit({ amount: amountOf(next), currency });
+  };
+
+  const settle = () => {
+    const raw = amountOf(draft);
+    if (raw === null) {
+      setDraft(draftOf(null, pieces));
+      return;
+    }
+    let next = raw;
+    if (min !== undefined && next < min) next = min;
+    if (max !== undefined && next > max) next = max;
+    if (next === raw) setDraft({ ...draft, dec: draft.frac.length > 0 });
+    else setDraft(draftOf(next, pieces));
+    emit({ amount: next, currency });
+  };
+
+  const close = () => {
+    if (!document.activeElement || document.activeElement === document.body || panel.current?.contains(document.activeElement)) anchor.current?.focus();
+    setOpen(false);
+  };
+  useDismiss(open, close, [panel, anchor]);
+
+  useEffect(() => {
+    if (open) panel.current?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+  }, [open, mounted]);
+
+  const choose = (code: string) => {
+    const digits = new Intl.NumberFormat('en', { style: 'currency', currency: code }).resolvedOptions().maximumFractionDigits ?? 2;
+    const frac = draft.frac.slice(0, digits);
+    const next = { ...draft, frac, dec: draft.dec && digits > 0 };
+    setDraft(next);
+    emit({ amount: amountOf(next), currency: code });
+    close();
+  };
+
+  const picker = (
+    <button
+      ref={anchor}
+      type="button"
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      aria-controls={open ? panelId : undefined}
+      aria-label={`Currency ${currency}`}
+      disabled={disabled}
+      data-open={open}
+      onClick={() => (open ? close() : setOpen(true))}
+      className={S.trigger}
+    >
+      {currency.toUpperCase()}
+      <svg {...svg} data-open={open} className={S.chevron}>
+        <path d="M4 6.25l4 4 4-4" />
+      </svg>
+    </button>
+  );
+
+  return (
+    <>
+      <Field
+        ref={input}
+        id={id}
+        label={label}
+        hint={hint}
+        error={error}
+        size={boxSize}
+        disabled={disabled}
+        className={className}
+        leading={picker}
+        placeholder={placeholder}
+        inputMode="decimal"
+        autoComplete="off"
+        value={text}
+        onChange={edit}
+        onBlur={settle}
+        onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => event.key === 'Enter' && settle()}
+      />
+      {place(
+        mounted && (
+          <div
+            ref={panel}
+            id={panelId}
+            role="dialog"
+            aria-label="Currency"
+            data-slot="money-field-panel"
+            data-state={state}
+            onKeyDown={(event) => event.key === 'Tab' && close()}
+            className={S.panel}
+            style={{ ...pos.style, transformOrigin: originFor(pos.placement) }}
+          >
+            <Command
+              placeholder="Search currency"
+              groups={[
+                {
+                  items: codes.map((code) => ({
+                    id: code,
+                    label: code,
+                    description: names.of(code) ?? undefined,
+                    keywords: [names.of(code) ?? ''],
+                    onSelect: () => choose(code),
+                  })),
+                },
+              ]}
+            />
+          </div>
+        ),
+      )}
+    </>
+  );
+}
