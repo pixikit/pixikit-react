@@ -208,6 +208,14 @@ export default {
       control: { type: 'select', options: ['full', 'contained'] },
     },
     {
+      name: 'contentPadding',
+      type: "'default' | 'none'",
+      optional: true,
+      description: 'None removes the page padding and lets the page fill the area under the top bar, for a full-width page such as a split view. The area keeps its scroll for other pages.',
+      default: 'default',
+      control: { type: 'select', options: ['default', 'none'] },
+    },
+    {
       name: 'breakpoint',
       type: 'number',
       optional: true,

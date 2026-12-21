@@ -924,6 +924,11 @@
     padding: 1rem;
   }
 
+  .pk-rail-shell__page[data-padding='none'] {
+    height: 100%;
+    padding: 0;
+  }
+
   .pk-rail-shell__page[data-width='contained'] {
     max-width: 64rem;
     margin-left: auto;

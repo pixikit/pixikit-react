@@ -147,6 +147,7 @@ export default function Demo() {
       header={false}
       tone="plain"
       contentWidth="contained"
+      contentPadding="default"
       breakpoint={720}
     >
       <div className="grid gap-6">
