@@ -17,10 +17,10 @@ const NAV: RailNavItem[] = [
     label: 'Mail',
     icon: icon(<path d="M3 11.5l2-6A1.5 1.5 0 016.4 4.5h7.2A1.5 1.5 0 0115 5.5l2 6V15a1 1 0 01-1 1H4a1 1 0 01-1-1v-3.5zM3 11.5h4l1 2h4l1-2h4" />),
     children: [
-      { id: 'inbox', label: 'Inbox', href: '/mail/inbox', count: 12 },
-      { id: 'sent', label: 'Sent', href: '/mail/sent' },
-      { id: 'drafts', label: 'Drafts', href: '/mail/drafts', count: 3 },
-      { id: 'templates', label: 'Templates', href: '/mail/templates' },
+      { id: 'inbox', label: 'Inbox', href: '/mail/inbox', count: 12, icon: icon(<path d="M3 11.5l2-6A1.5 1.5 0 016.4 4.5h7.2A1.5 1.5 0 0115 5.5l2 6V15a1 1 0 01-1 1H4a1 1 0 01-1-1v-3.5zM3 11.5h4l1 2h4l1-2h4" />) },
+      { id: 'sent', label: 'Sent', href: '/mail/sent', icon: icon(<path d="M17 3L8.5 11.5M17 3l-5.5 14-3-5.5L3 8.5 17 3z" />) },
+      { id: 'drafts', label: 'Drafts', href: '/mail/drafts', count: 3, icon: icon(<path d="M4 16h3l8-8-3-3-8 8v3zM11 6l3 3" />) },
+      { id: 'templates', label: 'Templates', href: '/mail/templates', icon: icon(<path d="M4 4.5h12v4H4zM4 11.5h5V16H4zM12 11.5h4V16h-4z" />) },
     ],
   },
   {
