@@ -238,16 +238,23 @@
     font-size: 0.9em;
   }
 
-  .pk-rich-text-editor__table {
+  .pk-rich-text-editor__wrap {
     width: 100%;
     margin: 0.75rem 0;
-    table-layout: fixed;
+    overflow-x: auto;
+  }
+
+  .pk-rich-text-editor__table {
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
     border-collapse: collapse;
   }
 
   .pk-rich-text-editor__cell {
     position: relative;
-    min-width: 4.5rem;
+    min-width: 6.5rem;
+    max-width: 22rem;
     padding: 0.375rem 0.75rem;
     border: 1px solid var(--border);
     vertical-align: top;
