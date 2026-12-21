@@ -29,6 +29,7 @@ export default function Demo() {
         modal={false}
         arrow
         width={272}
+        openOn="click"
       >
         <form
           onSubmit={(event) => {

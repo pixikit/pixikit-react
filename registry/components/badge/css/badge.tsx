@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, type ReactNode } from 'react';
+import { useRef, type CSSProperties, type ReactNode } from 'react';
 import './badge.css';
 
 export type BadgeProps = {
@@ -12,6 +12,8 @@ export type BadgeProps = {
   size?: 'sm' | 'md';
   /** The corners. */
   shape?: 'rounded' | 'pill';
+  /** Any CSS colour for the badge; it replaces the tone's colour. */
+  color?: string;
   /** Shows a small dot before the label. */
   dot?: boolean;
   /** Makes the dot send out a soft ping; needs `dot`. */
@@ -43,6 +45,7 @@ export function Badge({
   variant = 'soft',
   size = 'md',
   shape = 'pill',
+  color,
   dot = false,
   pulse = false,
   onRemove,
@@ -90,6 +93,7 @@ export function Badge({
       data-size={size}
       data-shape={shape}
       data-removable={onRemove ? true : undefined}
+      style={color ? ({ '--pk-b': color, '--pk-bt': 'oklch(0.985 0 0)' } as CSSProperties) : undefined}
       className={[S.root, className].filter(Boolean).join(' ')}
     >
       {dot && (

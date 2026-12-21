@@ -9,7 +9,7 @@ export default {
   categories: ['interaction'],
   access: 'free',
   order: 720,
-  prompt: 'Use <Popover trigger="Filters" placement="bottom">...panel content...</Popover> for a small form or a few controls next to a button. The popover owns the trigger button (aria-expanded, aria-controls) and renders the panel in a portal; pass portal={false} to keep it inline. Hold the state with open and onOpenChange, or let it hold itself (defaultOpen). modal traps focus, arrow adds a pointer, width sets px, matchWidth copies the trigger width, and placement is top, bottom, left or right with optional -start or -end.',
+  prompt: 'Use <Popover trigger="Filters" placement="bottom">...panel content...</Popover> for a small form or a few controls next to a button. The popover owns the trigger button (aria-expanded, aria-controls) and renders the panel in a portal; pass portal={false} to keep it inline. Hold the state with open and onOpenChange, or let it hold itself (defaultOpen). modal traps focus, arrow adds a pointer, width sets px, matchWidth copies the trigger width, openOn="hover" also opens it on hover and focus (a flyout), and placement is top, bottom, left or right with optional -start or -end.',
   thumb: { demo: true },
   dependencies: [],
   registryDependencies: ['layer'],
@@ -134,6 +134,14 @@ export default {
       description: 'Renders the panel in a portal on the page body; turn off to keep it inline.',
       default: true,
       control: { type: 'switch' },
+    },
+    {
+      name: 'openOn',
+      type: "'click' | 'hover'",
+      optional: true,
+      description: '`click` toggles on a click. `hover` also opens on pointer hover and keyboard focus without moving focus in; the arrow key towards the panel, or a click, moves focus into it.',
+      default: 'click',
+      control: { type: 'select', options: ['click', 'hover'] },
     },
     {
       name: 'className',

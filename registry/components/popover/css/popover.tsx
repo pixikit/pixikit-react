@@ -39,6 +39,8 @@ export type PopoverProps = {
   width?: number;
   /** Renders the panel in a portal on the page body; turn off to keep it inline. */
   portal?: boolean;
+  /** `click` toggles on a click. `hover` also opens on pointer hover and keyboard focus without moving focus in; the arrow key towards the panel, or a click, moves focus into it. */
+  openOn?: 'click' | 'hover';
   /** Extra classes for the panel. */
   className?: string;
 };
@@ -64,6 +66,7 @@ export function Popover({
   arrow = false,
   width,
   portal = true,
+  openOn = 'click',
   className,
 }: PopoverProps) {
   const uid = useId();
@@ -75,6 +78,20 @@ export function Popover({
   const pos = usePosition(anchor, panel, { open: mounted, placement, offset, matchWidth });
   const side = pos.placement.split('-')[0];
   const vertical = side === 'top' || side === 'bottom';
+  const hover = openOn === 'hover';
+  const timer = useRef(0);
+
+  const later = (next: boolean, wait: number) => {
+    window.clearTimeout(timer.current);
+    if (wait <= 0) setOpen(next);
+    else timer.current = window.setTimeout(() => setOpen(next), wait);
+  };
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const enter = () => {
+    const el = panel.current;
+    if (el) (tabbables(el)[0] ?? el).focus({ preventScroll: true });
+  };
 
   const close = () => {
     const active = document.activeElement;
@@ -86,8 +103,15 @@ export function Popover({
 
   useEffect(() => {
     const el = panel.current;
-    if (open && !modal && el) (tabbables(el)[0] ?? el).focus({ preventScroll: true });
-  }, [open, modal, mounted]);
+    if (open && !modal && !hover && el) (tabbables(el)[0] ?? el).focus({ preventScroll: true });
+  }, [open, modal, hover, mounted]);
+
+  const toward = { top: 'ArrowUp', bottom: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' }[side as 'top'];
+  const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (!hover || !open || event.key !== toward) return;
+    event.preventDefault();
+    enter();
+  };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (modal || event.key !== 'Tab' || !panel.current) return;
@@ -109,7 +133,25 @@ export function Popover({
         aria-expanded={open}
         aria-controls={open ? `${uid}-panel` : undefined}
         data-state={open ? 'open' : 'closed'}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (!hover) setOpen(!open);
+          else if (open) enter();
+          else {
+            setOpen(true);
+            requestAnimationFrame(enter);
+          }
+        }}
+        onKeyDown={onTriggerKeyDown}
+        onPointerEnter={hover ? (event) => event.pointerType !== 'touch' && later(true, 80) : undefined}
+        onPointerLeave={hover ? () => later(false, 140) : undefined}
+        onFocus={hover ? (event) => event.currentTarget.matches(':focus-visible') && later(true, 0) : undefined}
+        onBlur={
+          hover
+            ? (event) => {
+                if (!panel.current?.contains(event.relatedTarget as Node | null)) later(false, 0);
+              }
+            : undefined
+        }
         className={S.trigger}
       >
         {trigger}
@@ -126,6 +168,16 @@ export function Popover({
             data-slot="popover-panel"
             data-state={state}
             onKeyDown={onKeyDown}
+            onPointerEnter={hover ? () => window.clearTimeout(timer.current) : undefined}
+            onPointerLeave={hover ? () => later(false, 140) : undefined}
+            onBlur={
+              hover
+                ? (event) => {
+                    const to = event.relatedTarget as Node | null;
+                    if (!panel.current?.contains(to) && to !== anchor.current) later(false, 0);
+                  }
+                : undefined
+            }
             className={[S.panel, className].filter(Boolean).join(' ')}
             style={{
               ...pos.style,
