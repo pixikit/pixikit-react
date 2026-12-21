@@ -32,6 +32,9 @@ export default function Demo() {
         <Badge tone="info" size="sm" shape="rounded">
           v2.4
         </Badge>
+        <Badge color="#8b5cf6" dot>
+          Violet
+        </Badge>
       </div>
       <div className="grid gap-3">
         <div className="flex min-h-7 flex-wrap items-center gap-2">

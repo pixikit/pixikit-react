@@ -421,7 +421,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Helpers</strong> (8)</summary>
+<summary><strong>Helpers</strong> (9)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -433,6 +433,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [World Land](https://pixikit.com/r/world-land.json) | A one-degree land mask of the world and a list of large cities, for dotted maps and globes. | `world-land` |
 | [Hex Dots](https://pixikit.com/r/hex-dots.json) | Draws a 3D scene as glowing dots on a hexagonal grid, each dot taking the light of the surface behind it, with sway, pointer lean, focus and dimming handled. The dot objects build on it. | `hex-dots` |
 | [Wire 3D](https://pixikit.com/r/wire-3d.json) | Draws a 3D line scene on a canvas in orthographic view: back edges dotted, corner markers in an accent colour, lines brightening on hover or when active, paused offscreen and while still. The wire effects build on it. | `wire-3d` |
+| [Nav Tree](https://pixikit.com/r/nav-tree.json) | Helpers for a nested navigation list: which item the current path names, the path down to it, and the counts and dots a closed section shows. The shells build on it. | `nav-tree` |
 
 </details>
 

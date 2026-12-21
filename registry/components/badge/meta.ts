@@ -84,6 +84,15 @@ export default {
       }
     },
     {
+      "name": "color",
+      "type": "string",
+      "description": "Any CSS colour for the badge; it replaces the tone's colour.",
+      "optional": true,
+      "control": {
+        "type": "color"
+      }
+    },
+    {
       "name": "dot",
       "type": "boolean",
       "description": "Shows a small dot before the label.",

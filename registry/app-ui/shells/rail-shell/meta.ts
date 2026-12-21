@@ -9,7 +9,7 @@ export default {
   categories: ['shells'],
   access: 'free',
   order: 1,
-  prompt: 'Use <RailShell nav={[{ id, label, href?, icon?, count? }]} groups={[{ title, items: [{ id, label, initial? }] }]} brand={<>mark and name</>} user={{ name, detail? }} userMenu={[...Menu items]} current onNavigate>page</RailShell> as the frame of a whole app. It fills a height you give it (default 640), never the window, so set height or give it a sized parent. header moves the search, actions and user menu into a top bar; tone is plain, muted or inverted; collapsed or defaultCollapsed narrows the sidebar (Cmd or Ctrl plus B), and persistKey remembers it. Below breakpoint px the sidebar becomes a drawer. Pass contained when the shell sits inside a frame so the drawer, menus and tooltips stay inside it.',
+  prompt: 'Use <RailShell nav={[{ id, label, href?, exact?, icon?, count?, badge?: dot, children?: [{ id, label, href?, exact?, count?, badge?, children? }] }]} groups={[{ title, items: [{ id, label, initial? }] }]} brand={<>mark and name</>} user={{ name, detail? }} userMenu={[...Menu items]} current onNavigate>page</RailShell> as the frame of a whole app. It fills a height you give it (default 640), never the window, so set height or give it a sized parent. header moves the search, actions and user menu into a top bar; tone is plain, muted or inverted; collapsed or defaultCollapsed narrows the sidebar (Cmd or Ctrl plus B), and persistKey remembers it. An item with children is a section: it opens and closes (expanded, defaultExpanded, onExpandedChange; a section with the current page in it opens itself), a closed section shows the sum of the counts below it, and on the narrow sidebar it shows its children in a flyout on hover and focus. current takes an item id or a path: an item with an href matches the path and every path below it, unless exact is set; the longest match wins. Below breakpoint px the sidebar becomes a drawer. Pass contained when the shell sits inside a frame so the drawer, menus and tooltips stay inside it.',
   showcase: {
     category: 'shells',
     order: 1,
@@ -20,7 +20,7 @@ export default {
     height: 640,
   },
   dependencies: [],
-  registryDependencies: ['menu', 'sheet', 'tooltip'],
+  registryDependencies: ['menu', 'nav-tree', 'popover', 'sheet', 'tooltip'],
   files: [
     { source: 'rail-shell.tsx', target: 'components/blocks/rail-shell.tsx' },
   ],
@@ -44,14 +44,14 @@ export default {
       name: 'current',
       type: 'string',
       optional: true,
-      description: 'The id of the current page, when you hold the state.',
+      description: "The current page, when you hold the state: the id of an item, or a path that matches an item's `href` (the longest match wins).",
       control: null,
     },
     {
       name: 'defaultCurrent',
       type: 'string',
       optional: true,
-      description: 'The id of the current page at first, when the shell holds the state.',
+      description: 'The current page at first, when the shell holds the state.',
       control: null,
     },
     {
@@ -59,6 +59,27 @@ export default {
       type: '(id: string) => void',
       optional: true,
       description: 'Called with the id of the item the user picks.',
+      control: null,
+    },
+    {
+      name: 'expanded',
+      type: 'string[]',
+      optional: true,
+      description: 'The ids of the open sections, when you hold the state.',
+      control: null,
+    },
+    {
+      name: 'defaultExpanded',
+      type: 'string[]',
+      optional: true,
+      description: 'The open sections at first, when the shell holds the state. A section with the current page in it opens itself.',
+      control: null,
+    },
+    {
+      name: 'onExpandedChange',
+      type: '(ids: string[]) => void',
+      optional: true,
+      description: 'Called with the ids of the open sections after a change.',
       control: null,
     },
     {
@@ -159,7 +180,7 @@ export default {
       name: 'persistKey',
       type: 'string',
       optional: true,
-      description: 'Remembers the collapsed state in local storage under this key.',
+      description: 'Remembers the collapsed state and the open sections in local storage under this key.',
       control: { type: 'text' },
     },
     {
