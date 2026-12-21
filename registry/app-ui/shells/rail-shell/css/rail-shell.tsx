@@ -114,6 +114,8 @@ export type RailShellProps = {
   tone?: 'plain' | 'muted' | 'inverted';
   /** Centres the page in a maximum width. */
   contentWidth?: 'full' | 'contained';
+  /** `none` removes the page padding so a full-width page, such as a split view, fills the area under the top bar. */
+  contentPadding?: 'default' | 'none';
   /** Below this width in px the sidebar leaves the layout and opens as a drawer. */
   breakpoint?: number;
   className?: string;
@@ -801,6 +803,7 @@ export function RailShell({
   header = false,
   tone = 'plain',
   contentWidth = 'full',
+  contentPadding = 'default',
   breakpoint = 720,
   className,
 }: RailShellProps) {
@@ -1040,7 +1043,7 @@ export function RailShell({
       <div className={S.column}>
         {topBar}
         <main ref={main} id={`${uid}-main`} tabIndex={-1} className={S.main}>
-          <div data-width={contentWidth} data-compact={narrow} className={S.page}>
+          <div data-width={contentWidth} data-compact={narrow} data-padding={contentPadding} className={S.page}>
             {children}
           </div>
         </main>

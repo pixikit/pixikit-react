@@ -113,6 +113,8 @@ export type RailShellProps = {
   tone?: 'plain' | 'muted' | 'inverted';
   /** Centres the page in a maximum width. */
   contentWidth?: 'full' | 'contained';
+  /** `none` removes the page padding so a full-width page, such as a split view, fills the area under the top bar. */
+  contentPadding?: 'default' | 'none';
   /** Below this width in px the sidebar leaves the layout and opens as a drawer. */
   breakpoint?: number;
   className?: string;
@@ -184,7 +186,7 @@ const S = {
   burger:
     'inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent p-0 text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-5',
   main: 'min-h-0 flex-1 overflow-y-auto outline-none',
-  page: 'box-border w-full p-6 data-[compact=true]:p-4 data-[width=contained]:mx-auto data-[width=contained]:max-w-5xl',
+  page: 'box-border w-full p-6 data-[compact=true]:p-4 data-[padding=none]:h-full data-[padding=none]:p-0 data-[padding=none]:data-[compact=true]:p-0 data-[width=contained]:mx-auto data-[width=contained]:max-w-5xl',
   drawer: 'flex min-h-full flex-col gap-3 pb-3 [--pk-fg:var(--foreground)] [--pk-dim:var(--muted-foreground)] [--pk-line:var(--border)] [--pk-pill:var(--muted)] [--pk-hover:color-mix(in_oklab,var(--muted)_55%,transparent)]',
   drawuser: 'mt-auto grid gap-1 border-0 border-t border-solid border-[var(--border)] pt-3',
   hidden: 'sr-only',
@@ -810,6 +812,7 @@ export function RailShell({
   header = false,
   tone = 'plain',
   contentWidth = 'full',
+  contentPadding = 'default',
   breakpoint = 720,
   className,
 }: RailShellProps) {
@@ -1049,7 +1052,7 @@ export function RailShell({
       <div className={S.column}>
         {topBar}
         <main ref={main} id={`${uid}-main`} tabIndex={-1} className={S.main}>
-          <div data-width={contentWidth} data-compact={narrow} className={S.page}>
+          <div data-width={contentWidth} data-compact={narrow} data-padding={contentPadding} className={S.page}>
             {children}
           </div>
         </main>
