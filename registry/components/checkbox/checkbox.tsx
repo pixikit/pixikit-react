@@ -25,6 +25,8 @@ export type CheckboxProps = {
   error?: string;
   /** Turns the checkbox off. */
   disabled?: boolean;
+  /** A name for the box when there is no `label`, read by screen readers. */
+  ariaLabel?: string;
   /** The field name sent with a form. */
   name?: string;
   /** The value sent with a form when checked. */
@@ -90,6 +92,7 @@ export function Checkbox({
   size = 'md',
   error,
   disabled = false,
+  ariaLabel,
   name,
   value,
   className,
@@ -117,6 +120,7 @@ export function Checkbox({
           value={value}
           checked={on}
           disabled={disabled}
+          aria-label={ariaLabel}
           aria-invalid={error ? true : undefined}
           aria-describedby={[descId, errorId].filter(Boolean).join(' ') || undefined}
           onChange={(event) => {

@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-311 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+313 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -37,7 +37,7 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
 | [Effects](https://pixikit.com/docs/effects) | 157 | Text, numbers, light and motion that make one section stand out |
-| [Components](https://pixikit.com/docs/components) | 106 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Components](https://pixikit.com/docs/components) | 108 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
 
@@ -241,7 +241,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Components</strong> (106)</summary>
+<summary><strong>Components</strong> (108)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -337,6 +337,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Chart](https://pixikit.com/r/chart.json) | Bar, line and area charts drawn as plain SVG: grid, ticks, a legend for several series, stacking, smooth curves and a tooltip that follows the pointer or the arrow keys. | `chart` |
 | [Color picker](https://pixikit.com/r/color-picker.json) | Picks a color as hex: a saturation and brightness area, a hue slider, optional opacity, a hex field and preset swatches, opened from a field box or a small swatch button. | `color-picker` |
 | [Date and time input](https://pixikit.com/r/date-input.json) | Picks a date, a date and time, or a time as a form field: a box or a compact button that opens a calendar and a time row, with a min and max, a Clear button and an ISO value. | `date-input` |
+| [Money field](https://pixikit.com/r/money-field.json) | An amount input with a searchable currency picker beside it: the number formats for the locale as you type and the cursor stays where it was, with a min and max, negative amounts on or off, and a hint and error like the other inputs. | `money-field` |
 | [Glide Grid](https://pixikit.com/r/glide-grid.json) | A large grid of images you drag around with momentum, a soft resistance at the edges and a wheel that glides it, with tiles that pop in from the middle. | `glide-grid` |
 | [Ambient Carousel](https://pixikit.com/r/ambient-carousel.json) | A coverflow-style 3D carousel of cards that tilt and shrink away from the middle, with a soft glow behind it that takes its color from the card in front. | `ambient-carousel` |
 | [Offset Carousel](https://pixikit.com/r/offset-carousel.json) | A draggable row of tall photos whose pictures slide against their frames as they cross the view, with wheel, drag, drift and a progress bar. | `offset-carousel` |
@@ -351,6 +352,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Wheel Gallery](https://pixikit.com/r/wheel-gallery.json) | Pictures set evenly on a full circle that you drag and throw: it coasts to a stop, can turn on its own, and a click brings one picture forward while the rest blur. | `wheel-gallery` |
 | [Share Ring](https://pixikit.com/r/share-ring.json) | A ring or pie chart: slices sweep in one after another as it scrolls into view, the total counts up in the hole, and hovering a slice or a legend row brings it forward with its value. | `share-ring` |
 | [Rich Text Editor](https://pixikit.com/r/rich-text-editor.json) | A block-based rich text editor: headings, lists, checklists, quotes, code, images, tables and dividers, with bold, italic, underline, strike, code and links. A slash menu inserts blocks, a floating toolbar formats the selection, a handle reorders blocks, and the content is JSON with Markdown and HTML in and out. | `rich-text-editor` |
+| [Split Bar](https://pixikit.com/r/split-bar.json) | One bar shared out between named parts with a fixed total: drag the dividers, lock a part, set a minimum and maximum shown as marks on the bar, and type an amount in the legend. A readout shows what is left to assign. | `split-bar` |
 
 </details>
 
