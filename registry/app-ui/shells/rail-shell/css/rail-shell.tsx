@@ -30,11 +30,13 @@ export type RailNavChild = {
   count?: number;
   /** A small dot that says something new is inside. */
   badge?: 'dot';
+  /** A small icon shown before the label, also in the flyout of the narrow sidebar. */
+  icon?: ReactNode;
   /** The items nested under this one, to any depth. An item with children opens and closes instead of linking. */
   children?: RailNavChild[];
 };
 
-export type RailNavItem = Omit<RailNavChild, 'children'> & {
+export type RailNavItem = Omit<RailNavChild, 'children' | 'icon'> & {
   /** A small icon; without one the first letter of the label is shown. */
   icon?: ReactNode;
   /** The items nested under this one, to any depth. An item with children opens and closes instead of linking. */
@@ -137,6 +139,8 @@ const S = {
   rule: 'pk-rail-shell__rule',
   item: 'pk-rail-shell__item',
   glyph: 'pk-rail-shell__glyph',
+  childicon: 'pk-rail-shell__childicon',
+  flyicon: 'pk-rail-shell__flyicon',
   chip: 'pk-rail-shell__chip',
   label: 'pk-rail-shell__label',
   badge: 'pk-rail-shell__badge',
@@ -313,6 +317,7 @@ function Entry({ id, parent, label, href, glyph, count, dot = false, depth, on, 
   const body = (
     <>
       {!depth && <span className={S.glyph}>{glyph}</span>}
+      {depth > 0 && glyph ? <span className={S.childicon}>{glyph}</span> : null}
       <span data-collapsed={collapsed} className={S.label}>
         {label}
       </span>
@@ -369,6 +374,7 @@ function FlyRows({ items, depth, ctx, close }: { items: RailNavChild[]; depth: n
         };
         const body = (
           <>
+            {item.icon ? <span className={S.flyicon}>{item.icon}</span> : null}
             <span className={S.flytext}>{item.label}</span>
             {item.count !== undefined ? (
               <span className={S.flycount}>{item.count}</span>
@@ -411,7 +417,7 @@ function Node({ item, depth, parent, glyph, ctx }: NodeProps) {
         parent={parent}
         label={item.label}
         href={item.href}
-        glyph={glyph}
+        glyph={depth ? item.icon : glyph}
         count={count}
         dot={dot}
         depth={depth}
@@ -472,6 +478,7 @@ function Node({ item, depth, parent, glyph, ctx }: NodeProps) {
         onClick={() => ctx.onToggle(item.id)}
       >
         {!depth && <span className={S.glyph}>{glyph}</span>}
+        {depth > 0 && item.icon ? <span className={S.childicon}>{item.icon}</span> : null}
         <span data-collapsed={false} className={S.label}>
           {item.label}
         </span>

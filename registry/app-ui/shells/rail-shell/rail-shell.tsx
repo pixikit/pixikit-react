@@ -29,11 +29,13 @@ export type RailNavChild = {
   count?: number;
   /** A small dot that says something new is inside. */
   badge?: 'dot';
+  /** A small icon shown before the label, also in the flyout of the narrow sidebar. */
+  icon?: ReactNode;
   /** The items nested under this one, to any depth. An item with children opens and closes instead of linking. */
   children?: RailNavChild[];
 };
 
-export type RailNavItem = Omit<RailNavChild, 'children'> & {
+export type RailNavItem = Omit<RailNavChild, 'children' | 'icon'> & {
   /** A small icon; without one the first letter of the label is shown. */
   icon?: ReactNode;
   /** The items nested under this one, to any depth. An item with children opens and closes instead of linking. */
@@ -141,6 +143,8 @@ const S = {
   rule: 'pointer-events-none absolute inset-x-2 top-1/2 h-px bg-[var(--pk-line)] opacity-0 transition-opacity duration-200 data-[collapsed=true]:opacity-100 motion-reduce:transition-none',
   item: `${ROW} h-9 text-sm`,
   child: `${ROW} h-8 text-[13px]`,
+  childicon: 'mr-2 grid size-4 shrink-0 place-items-center [&_svg]:size-4',
+  flyicon: 'grid size-4 shrink-0 place-items-center [&_svg]:size-4',
   glyph: 'relative grid h-full w-10 shrink-0 place-items-center [&_svg]:size-[18px] data-[place=icon]:w-full data-[place=bar]:w-9',
   chip: 'grid size-6 place-items-center rounded-md bg-[color-mix(in_oklab,var(--pk-fg)_12%,transparent)] text-xs font-semibold leading-none text-[color:var(--pk-fg)]',
   label:
@@ -322,6 +326,7 @@ function Entry({ id, parent, label, href, glyph, count, dot = false, depth, on, 
   const body = (
     <>
       {!depth && <span className={S.glyph}>{glyph}</span>}
+      {depth > 0 && glyph ? <span className={S.childicon}>{glyph}</span> : null}
       <span data-collapsed={collapsed} className={S.label}>
         {label}
       </span>
@@ -378,6 +383,7 @@ function FlyRows({ items, depth, ctx, close }: { items: RailNavChild[]; depth: n
         };
         const body = (
           <>
+            {item.icon ? <span className={S.flyicon}>{item.icon}</span> : null}
             <span className={S.flytext}>{item.label}</span>
             {item.count !== undefined ? (
               <span className={S.flycount}>{item.count}</span>
@@ -420,7 +426,7 @@ function Node({ item, depth, parent, glyph, ctx }: NodeProps) {
         parent={parent}
         label={item.label}
         href={item.href}
-        glyph={glyph}
+        glyph={depth ? item.icon : glyph}
         count={count}
         dot={dot}
         depth={depth}
@@ -481,6 +487,7 @@ function Node({ item, depth, parent, glyph, ctx }: NodeProps) {
         onClick={() => ctx.onToggle(item.id)}
       >
         {!depth && <span className={S.glyph}>{glyph}</span>}
+        {depth > 0 && item.icon ? <span className={S.childicon}>{item.icon}</span> : null}
         <span data-collapsed={false} className={S.label}>
           {item.label}
         </span>
