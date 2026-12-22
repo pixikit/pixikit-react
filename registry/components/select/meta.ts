@@ -67,6 +67,13 @@ export default {
       control: { type: 'text' },
     },
     {
+      name: 'ariaLabel',
+      type: 'string',
+      optional: true,
+      description: 'A name for the box when there is no `label`, read by screen readers.',
+      control: { type: 'text' },
+    },
+    {
       name: 'hint',
       type: 'string',
       optional: true,
