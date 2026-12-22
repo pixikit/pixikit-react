@@ -31,6 +31,8 @@ export type SelectProps = {
   size?: 'sm' | 'md' | 'lg';
   /** The text that names the field. */
   label?: string;
+  /** A name for the box when there is no `label`, read by screen readers. */
+  ariaLabel?: string;
   /** Help text under the field. */
   hint?: string;
   /** An error message. It marks the field invalid and is linked to it. */
@@ -89,6 +91,7 @@ export function Select({
   placeholder = 'Select an option',
   size = 'md',
   label,
+  ariaLabel,
   hint,
   error,
   disabled = false,
@@ -291,6 +294,7 @@ export function Select({
             data-size={size}
             data-tone={tone}
             data-empty={chosen === undefined}
+            aria-label={label ? undefined : ariaLabel}
             aria-invalid={error ? true : undefined}
             aria-describedby={described}
             onChange={(event) => pick(event.target.value)}
@@ -339,6 +343,7 @@ export function Select({
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
         aria-activedescendant={open && active >= 0 ? `${id}-option-${active}` : undefined}
+        aria-label={label ? undefined : ariaLabel}
         aria-labelledby={label ? `${labelId} ${valueId}` : undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={described}
@@ -372,7 +377,7 @@ export function Select({
             className={S.panel}
             style={{ ...pos.style, transformOrigin: originFor(pos.placement) }}
           >
-            <div ref={list} id={listId} role="listbox" aria-labelledby={label ? labelId : undefined} tabIndex={-1} className={S.list}>
+            <div ref={list} id={listId} role="listbox" aria-label={label ? undefined : ariaLabel} aria-labelledby={label ? labelId : undefined} tabIndex={-1} className={S.list}>
               <span aria-hidden="true" data-on={mark.on} data-glide={mark.glide} className={S.mark} style={{ height: mark.h, transform: `translateY(${mark.y}px)` }} />
               {sections.map((section, gi) => {
                 const rowsOf = section.items.map((option) => {
