@@ -55,6 +55,8 @@ export type StackItem = {
   href?: string;
   /** Image URL for the round avatar. */
   avatar?: string;
+  /** A bare, muted icon in the leading slot instead of the round avatar. */
+  icon?: ReactNode;
   /** Shown when there is no image or it has not loaded. Default: from the title. */
   initials?: string;
   /** A small dot on the avatar. */
@@ -125,6 +127,7 @@ const S = {
   item: 'pk-stack-list__item',
   row: 'pk-stack-list__row',
   avatar: 'pk-stack-list__avatar',
+  glyph: 'pk-stack-list__glyph',
   face: 'pk-stack-list__face',
   image: 'pk-stack-list__image',
   dot: 'pk-stack-list__dot',
@@ -472,14 +475,20 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
   return (
     <li ref={el} data-row="" data-leaving={leaving} aria-hidden={leaving || undefined} className={S.item}>
       <div data-density={density} data-divided={divided} data-first={first} data-clickable={clickable} data-selected={selected} className={S.row} onClick={onRowClick}>
-        <span data-density={density} className={S.avatar}>
-          <Face src={item.avatar} label={label} className={S.face} imageClass={S.image} />
-          {item.status && (
-            <span data-status={item.status} data-density={density} className={S.dot}>
-              <span className={S.hidden}>{item.status}</span>
-            </span>
-          )}
-        </span>
+        {item.icon ? (
+          <span aria-hidden="true" data-density={density} className={S.glyph}>
+            {item.icon}
+          </span>
+        ) : (
+          <span data-density={density} className={S.avatar}>
+            <Face src={item.avatar} label={label} className={S.face} imageClass={S.image} />
+            {item.status && (
+              <span data-status={item.status} data-density={density} className={S.dot}>
+                <span className={S.hidden}>{item.status}</span>
+              </span>
+            )}
+          </span>
+        )}
         <div className={S.body}>
           <div className={S.line}>
             {title}

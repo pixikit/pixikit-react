@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useMemo, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 
 export type PulseStat = {
   id: string;
@@ -14,6 +14,10 @@ export type PulseStat = {
   format?: Intl.NumberFormatOptions;
   /** Which direction is good news. Default `up`. */
   better?: 'up' | 'down';
+  /** A quiet line under the figure, such as "Across all networks". */
+  note?: ReactNode;
+  /** A change you give yourself, such as +612 in 30 days. A number is written with `format` and a sign, and its tone follows `better`. */
+  change?: { value: number | ReactNode; label?: string; tone?: 'good' | 'bad' | 'flat' };
 };
 
 export type PulseStatsProps = {
@@ -46,6 +50,9 @@ const S = {
   delta:
     'm-0 inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium tabular-nums data-[tone=good]:bg-[color-mix(in_oklab,var(--pk-ps-good)_12%,transparent)] data-[tone=good]:text-[color:var(--pk-ps-good)] data-[tone=bad]:bg-[color-mix(in_oklab,var(--pk-ps-bad)_12%,transparent)] data-[tone=bad]:text-[color:var(--pk-ps-bad)] data-[tone=flat]:bg-[var(--muted)] data-[tone=flat]:text-[color:var(--muted-foreground)]',
   arrow: 'size-3 transition-transform duration-300 data-[direction=down]:rotate-180 data-[direction=flat]:rotate-90 motion-reduce:transition-none',
+  shift: 'm-0 mt-0.5 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1',
+  shiftLabel: 'text-xs text-[color:var(--muted-foreground)]',
+  note: 'm-0 truncate text-xs leading-5 text-[color:var(--muted-foreground)]',
   chart:
     'relative m-0 mt-3 h-10 w-full touch-none data-[tone=good]:text-[color:var(--pk-ps-good)] data-[tone=bad]:text-[color:var(--pk-ps-bad)] data-[tone=flat]:text-[color:var(--muted-foreground)]',
   draw: 'absolute inset-0',
@@ -186,6 +193,12 @@ function Stat({
   const direction = change === null || Math.abs(change) < 0.0005 ? 'flat' : change > 0 ? 'up' : 'down';
   const tone = direction === 'flat' ? 'flat' : direction === (stat.better ?? 'up') ? 'good' : 'bad';
 
+  const given = stat.change;
+  const givenNumber = typeof given?.value === 'number' ? given.value : null;
+  const signed = useMemo(() => new Intl.NumberFormat(locale, { ...stat.format, signDisplay: 'exceptZero' }), [locale, optionsKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const givenDirection = givenNumber === null || givenNumber === 0 ? 'flat' : givenNumber > 0 ? 'up' : 'down';
+  const givenTone = given?.tone ?? (givenDirection === 'flat' ? 'flat' : givenDirection === (stat.better ?? 'up') ? 'good' : 'bad');
+
   return (
     <div data-surface={surface} className={S.cell}>
       <div className={S.head}>
@@ -206,7 +219,21 @@ function Stat({
         <span aria-hidden="true">{formatter.format(rounded)}</span>
         <span className={S.hidden}>{formatter.format(stat.value)}</span>
       </dd>
-      {showTrend && stat.trend && stat.trend.length > 1 && <Trend trend={stat.trend} tone={tone} format={(n) => formatter.format(n)} />}
+      {given && (
+        <dd className={S.shift}>
+          <span data-tone={givenTone} className={S.delta}>
+            {givenNumber !== null && (
+              <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" data-direction={givenDirection} className={S.arrow}>
+                <path d="M6 9.5v-7M2.75 5.5 6 2.25 9.25 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+            <span>{givenNumber !== null ? signed.format(givenNumber) : given.value}</span>
+          </span>
+          {given.label && <span className={S.shiftLabel}>{given.label}</span>}
+        </dd>
+      )}
+      {stat.note && <dd className={S.note}>{stat.note}</dd>}
+      {showTrend && stat.trend && stat.trend.length > 1 && <Trend trend={stat.trend} tone={change === null && given ? givenTone : tone} format={(n) => formatter.format(n)} />}
     </div>
   );
 }

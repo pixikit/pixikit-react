@@ -31,6 +31,18 @@ const MAIL: StackItem[] = [
   { id: 'm2', title: 'Nadia Rahman', subtitle: 'Connecting a second Instagram account', preview: 'Thanks, that worked.', meta: 'Dec 15', metaDetail: 'Support', indicators: [{ label: 'Draft', tone: 'danger' }] },
 ];
 
+const glyph = (path: string) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={path} />
+  </svg>
+);
+
+const NEEDS: StackItem[] = [
+  { id: 'reviews', title: 'Posts waiting for approval', icon: glyph('M5 12l5 5L20 7'), meta: '12' },
+  { id: 'failed', title: 'Posts that failed to publish', icon: glyph('M12 8v5M12 17h.01M10.3 4.2L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 4.2a2 2 0 00-3.4 0z'), meta: '3' },
+  { id: 'inbox', title: 'Unanswered messages', icon: glyph('M4 6h16v12H4zM4 7l8 6 8-6'), meta: '27' },
+];
+
 const BUTTON =
   'h-9 cursor-pointer rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50';
 
@@ -57,6 +69,7 @@ export default function Demo() {
           {note}
         </span>
       </div>
+      <StackList items={NEEDS} surface="card" divided trailing="chevron" ariaLabel="Needs you" onSelect={(id) => setNote(`Opened ${NEEDS.find((item) => item.id === id)?.title ?? id}`)} />
       <StackList
         items={MAIL}
         surface="card"
