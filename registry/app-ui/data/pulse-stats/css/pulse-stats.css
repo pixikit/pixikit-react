@@ -99,6 +99,31 @@
     color: var(--muted-foreground);
   }
 
+  .pk-pulse-stats__shift {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    margin: 0.125rem 0 0;
+  }
+
+  .pk-pulse-stats__shift-label {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-pulse-stats__note {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
   .pk-pulse-stats__arrow {
     width: 0.75rem;
     height: 0.75rem;

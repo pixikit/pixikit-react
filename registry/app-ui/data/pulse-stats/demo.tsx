@@ -27,6 +27,12 @@ const PERIODS: Record<string, PulseStat[]> = {
   ],
 };
 
+const NETWORKS: PulseStat[] = [
+  { id: 'accounts', label: 'Connected accounts', value: 18420, trend: [14, 15, 15, 16, 17, 17, 18, 18], note: 'Across all networks', change: { value: 612, label: 'in 30 days' } },
+  { id: 'posts', label: 'Posts published', value: 96340, trend: [60, 64, 66, 71, 75, 80, 88, 96], note: 'Scheduled and published', change: { value: 4310, label: 'this month' } },
+  { id: 'failed', label: 'Failed deliveries', value: 128, trend: [60, 72, 55, 80, 90, 110, 120, 128], better: 'down', note: 'Waiting for a retry', change: { value: 23, label: 'since last week' } },
+];
+
 export default function Demo() {
   const [period, setPeriod] = useState('Month');
   const [loading, setLoading] = useState(false);
@@ -37,6 +43,7 @@ export default function Demo() {
   };
   return (
     <div className="mx-auto grid w-full max-w-2xl gap-5 p-8">
+      <PulseStats stats={NETWORKS} surface="joined" minColumnWidth={200} />
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm font-medium text-foreground">Shop overview</p>
         <div className="flex gap-1">

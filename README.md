@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-313 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+315 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -37,7 +37,7 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
 | [Effects](https://pixikit.com/docs/effects) | 157 | Text, numbers, light and motion that make one section stand out |
-| [Components](https://pixikit.com/docs/components) | 108 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Components](https://pixikit.com/docs/components) | 110 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
 
@@ -241,7 +241,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Components</strong> (108)</summary>
+<summary><strong>Components</strong> (110)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -353,6 +353,8 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Share Ring](https://pixikit.com/r/share-ring.json) | A ring or pie chart: slices sweep in one after another as it scrolls into view, the total counts up in the hole, and hovering a slice or a legend row brings it forward with its value. | `share-ring` |
 | [Rich Text Editor](https://pixikit.com/r/rich-text-editor.json) | A block-based rich text editor: headings, lists, checklists, quotes, code, images, tables and dividers, with bold, italic, underline, strike, code and links. A slash menu inserts blocks, a floating toolbar formats the selection, a handle reorders blocks, and the content is JSON with Markdown and HTML in and out. | `rich-text-editor` |
 | [Split Bar](https://pixikit.com/r/split-bar.json) | One bar shared out between named parts with a fixed total: drag the dividers, lock a part, set a minimum and maximum shown as marks on the bar, and type an amount in the legend. A readout shows what is left to assign. | `split-bar` |
+| [Sparkline](https://pixikit.com/r/sparkline.json) | A bare mini trend line for a table cell or a stat: no axes, no padding, no tooltip. It turns green or red from the direction of the data, and can add a soft fill, an end dot and a one-time draw. | `sparkline` |
+| [Meter List](https://pixikit.com/r/meter-list.json) | Ranked rows with an icon or flag, a label, a proportional bar, a value and an optional share. The bars grow in once, rows can be links, a long list folds behind Show all, and an empty list says so. | `meter-list` |
 
 </details>
 

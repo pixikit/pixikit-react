@@ -54,6 +54,8 @@ export type StackItem = {
   href?: string;
   /** Image URL for the round avatar. */
   avatar?: string;
+  /** A bare, muted icon in the leading slot instead of the round avatar. */
+  icon?: ReactNode;
   /** Shown when there is no image or it has not loaded. Default: from the title. */
   initials?: string;
   /** A small dot on the avatar. */
@@ -125,6 +127,7 @@ const S = {
   item: 'relative m-0 list-none data-[leaving=true]:pointer-events-none data-[leaving=true]:overflow-hidden',
   row: 'group/row relative flex items-center gap-3 px-4 py-3 data-[density=compact]:gap-2.5 data-[density=compact]:py-2 data-[divided=true]:border-t data-[divided=true]:border-solid data-[divided=true]:border-[var(--border)] data-[first=true]:border-t-0 data-[clickable=true]:cursor-pointer data-[clickable=true]:transition-colors data-[clickable=true]:hover:bg-[color-mix(in_oklab,var(--muted)_55%,transparent)] data-[selected=true]:bg-[color-mix(in_oklab,var(--muted)_80%,transparent)] data-[selected=true]:data-[clickable=true]:hover:bg-[color-mix(in_oklab,var(--muted)_80%,transparent)] has-[[data-row-focus]:focus-visible]:shadow-[inset_0_0_0_2px_var(--ring)]',
   avatar: 'relative inline-flex size-9 shrink-0 data-[density=compact]:size-7',
+  glyph: 'inline-flex size-9 shrink-0 items-center justify-center text-[color:var(--muted-foreground)] data-[density=compact]:size-7 [&>svg]:size-5 data-[density=compact]:[&>svg]:size-4',
   face: 'relative inline-flex size-full items-center justify-center overflow-hidden rounded-full bg-[var(--muted)] text-xs font-medium text-[color:var(--muted-foreground)]',
   image: 'absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 data-[loaded=true]:opacity-100 motion-reduce:transition-none',
   dot: 'absolute -bottom-px -end-px size-2.5 rounded-full border-2 border-solid border-[var(--pk-sl-bg)] bg-[var(--pk-sl-dot,var(--muted-foreground))] data-[density=compact]:size-2 data-[status=online]:[--pk-sl-dot:var(--success,oklch(0.6_0.15_155))] data-[status=success]:[--pk-sl-dot:var(--success,oklch(0.6_0.15_155))] data-[status=away]:[--pk-sl-dot:var(--warning,oklch(0.72_0.16_70))] data-[status=warning]:[--pk-sl-dot:var(--warning,oklch(0.72_0.16_70))] data-[status=danger]:[--pk-sl-dot:var(--destructive,oklch(0.58_0.2_27))]',
@@ -478,14 +481,20 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
   return (
     <li ref={el} data-row="" data-leaving={leaving} aria-hidden={leaving || undefined} className={S.item}>
       <div data-density={density} data-divided={divided} data-first={first} data-clickable={clickable} data-selected={selected} className={S.row} onClick={onRowClick}>
-        <span data-density={density} className={S.avatar}>
-          <Face src={item.avatar} label={label} className={S.face} imageClass={S.image} />
-          {item.status && (
-            <span data-status={item.status} data-density={density} className={S.dot}>
-              <span className={S.hidden}>{item.status}</span>
-            </span>
-          )}
-        </span>
+        {item.icon ? (
+          <span aria-hidden="true" data-density={density} className={S.glyph}>
+            {item.icon}
+          </span>
+        ) : (
+          <span data-density={density} className={S.avatar}>
+            <Face src={item.avatar} label={label} className={S.face} imageClass={S.image} />
+            {item.status && (
+              <span data-status={item.status} data-density={density} className={S.dot}>
+                <span className={S.hidden}>{item.status}</span>
+              </span>
+            )}
+          </span>
+        )}
         <div className={S.body}>
           <div className={S.line}>
             {title}

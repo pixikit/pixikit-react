@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useMemo, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import './pulse-stats.css';
 
 export type PulseStat = {
@@ -15,6 +15,10 @@ export type PulseStat = {
   format?: Intl.NumberFormatOptions;
   /** Which direction is good news. Default `up`. */
   better?: 'up' | 'down';
+  /** A quiet line under the figure, such as "Across all networks". */
+  note?: ReactNode;
+  /** A change you give yourself, such as +612 in 30 days. A number is written with `format` and a sign, and its tone follows `better`. */
+  change?: { value: number | ReactNode; label?: string; tone?: 'good' | 'bad' | 'flat' };
 };
 
 export type PulseStatsProps = {
@@ -45,6 +49,9 @@ const S = {
   value: 'pk-pulse-stats__value',
   delta: 'pk-pulse-stats__delta',
   arrow: 'pk-pulse-stats__arrow',
+  shift: 'pk-pulse-stats__shift',
+  shiftLabel: 'pk-pulse-stats__shift-label',
+  note: 'pk-pulse-stats__note',
   chart: 'pk-pulse-stats__chart',
   draw: 'pk-pulse-stats__draw',
   svg: 'pk-pulse-stats__svg',
@@ -184,6 +191,12 @@ function Stat({
   const direction = change === null || Math.abs(change) < 0.0005 ? 'flat' : change > 0 ? 'up' : 'down';
   const tone = direction === 'flat' ? 'flat' : direction === (stat.better ?? 'up') ? 'good' : 'bad';
 
+  const given = stat.change;
+  const givenNumber = typeof given?.value === 'number' ? given.value : null;
+  const signed = useMemo(() => new Intl.NumberFormat(locale, { ...stat.format, signDisplay: 'exceptZero' }), [locale, optionsKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const givenDirection = givenNumber === null || givenNumber === 0 ? 'flat' : givenNumber > 0 ? 'up' : 'down';
+  const givenTone = given?.tone ?? (givenDirection === 'flat' ? 'flat' : givenDirection === (stat.better ?? 'up') ? 'good' : 'bad');
+
   return (
     <div data-surface={surface} className={S.cell}>
       <div className={S.head}>
@@ -204,7 +217,21 @@ function Stat({
         <span aria-hidden="true">{formatter.format(rounded)}</span>
         <span className={S.hidden}>{formatter.format(stat.value)}</span>
       </dd>
-      {showTrend && stat.trend && stat.trend.length > 1 && <Trend trend={stat.trend} tone={tone} format={(n) => formatter.format(n)} />}
+      {given && (
+        <dd className={S.shift}>
+          <span data-tone={givenTone} className={S.delta}>
+            {givenNumber !== null && (
+              <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" data-direction={givenDirection} className={S.arrow}>
+                <path d="M6 9.5v-7M2.75 5.5 6 2.25 9.25 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+            <span>{givenNumber !== null ? signed.format(givenNumber) : given.value}</span>
+          </span>
+          {given.label && <span className={S.shiftLabel}>{given.label}</span>}
+        </dd>
+      )}
+      {stat.note && <dd className={S.note}>{stat.note}</dd>}
+      {showTrend && stat.trend && stat.trend.length > 1 && <Trend trend={stat.trend} tone={change === null && given ? givenTone : tone} format={(n) => formatter.format(n)} />}
     </div>
   );
 }

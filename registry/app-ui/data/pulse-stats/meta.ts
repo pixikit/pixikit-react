@@ -9,7 +9,7 @@ export default {
   categories: ['data'],
   access: 'free',
   order: 1,
-  prompt: "Use <PulseStats stats={[{ id, label, value, previous?, trend?, format?, better? }]} /> at the top of a dashboard. value and previous are numbers: the change and its direction are worked out, and better: \"down\" marks a fall as good news. format takes Intl.NumberFormat options for currency and percent. Pass new stats to count from the old numbers to the new, and loading while they are fetched. surface is cards, joined or plain.",
+  prompt: "Use <PulseStats stats={[{ id, label, value, previous?, trend?, format?, better?, note?, change? }]} /> at the top of a dashboard. value and previous are numbers: the change and its direction are worked out, and better: \"down\" marks a fall as good news. format takes Intl.NumberFormat options for currency and percent. note is a quiet line under the figure; change is { value, label?, tone? } for a change you give yourself, such as +612 in 30 days, and a number there is written with format and a sign. Pass new stats to count from the old numbers to the new, and loading while they are fetched. surface is cards, joined or plain.",
   showcase: {
     category: 'data',
     order: 1,
