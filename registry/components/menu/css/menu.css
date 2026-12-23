@@ -69,12 +69,17 @@
     border-bottom: 1px solid var(--border);
   }
 
+  .pk-menu__scroll {
+    max-height: min(24rem, calc(100vh - 1rem));
+  }
+
   .pk-menu__list {
     position: relative;
     box-sizing: border-box;
-    max-height: min(24rem, calc(100vh - 1rem));
     padding: 0.25rem;
-    overflow-y: auto;
+  }
+
+  .pk-menu__menu {
     outline: none;
   }
 

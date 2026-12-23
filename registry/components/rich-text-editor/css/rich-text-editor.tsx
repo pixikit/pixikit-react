@@ -69,6 +69,7 @@ import {
 } from '@lexical/table';
 import { $findMatchingParent, $insertNodeToNearestRoot, mergeRegister } from '@lexical/utils';
 import { Button } from '@/components/pixikit/button';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import { Tooltip } from '@/components/pixikit/tooltip';
 import { usePortal, usePresence } from '@/lib/pixikit/layer';
 import {
@@ -177,10 +178,13 @@ const S = {
   rule: 'pk-rich-text-editor__rule',
   ruleOn: 'pk-rich-text-editor__rule-on',
   bar: 'pk-rich-text-editor__bar',
+  barScroll: 'pk-rich-text-editor__bar-scroll',
+  barView: 'pk-rich-text-editor__bar-view',
   split: 'pk-rich-text-editor__split',
   field: 'pk-rich-text-editor__field',
   anchor: 'pk-rich-text-editor__anchor',
   menu: 'pk-rich-text-editor__menu',
+  menuView: 'pk-rich-text-editor__menu-view',
   group: 'pk-rich-text-editor__group',
   item: 'pk-rich-text-editor__item',
   tile: 'pk-rich-text-editor__tile',
@@ -515,51 +519,53 @@ function FloatingToolbar() {
 
   return place(
     <div ref={bar} role="toolbar" aria-label="Formatting" data-state={state} className={S.bar} style={{ position: 'fixed' }} onMouseDown={keep}>
-      {linking ? (
-        <>
-          <input
-            ref={field}
-            type="url"
-            value={address}
-            placeholder="Paste a link"
-            aria-label="Link address"
-            className={S.field}
-            onChange={(event: ChangeEvent<HTMLInputElement>) => setAddress(event.target.value)}
-            onKeyDown={onField}
-          />
-          {tool('Apply link', I.check, () => address.trim() && safeUrl(withScheme(address)) && applyLink(address))}
-          {view.marks.link ? tool('Remove link', I.unlink, () => applyLink(null)) : null}
-        </>
-      ) : (
-        <>
-          {view.marks.text ? (
-            <>
-              {tool('Bold', I.bold, () => format('bold'), view.marks.bold, 'Ctrl B')}
-              {tool('Italic', I.italic, () => format('italic'), view.marks.italic, 'Ctrl I')}
-              {tool('Underline', I.underline, () => format('underline'), view.marks.underline, 'Ctrl U')}
-              {tool('Strikethrough', I.strike, () => format('strikethrough'), view.marks.strikethrough)}
-              {tool('Code', I.code, () => format('code'), view.marks.code)}
-              {tool('Link', I.link, startLink, view.marks.link !== null)}
-            </>
-          ) : null}
-          {view.marks.text && view.marks.table ? <span className={S.split} /> : null}
-          {view.marks.table ? (
-            <>
-              {tool('Add row below', I.rowAdd, () => tablePart(() => $insertTableRowAtSelection(true)))}
-              {tool('Add column after', I.colAdd, () => tablePart(() => $insertTableColumnAtSelection(true)))}
-              {tool('Delete row', I.rowDel, () => tablePart(() => $deleteTableRowAtSelection()))}
-              {tool('Delete column', I.colDel, () => tablePart(() => $deleteTableColumnAtSelection()))}
-              {tool('Delete table', I.trash, () =>
-                tablePart(() => {
-                  const selection = $getSelection();
-                  if (!$isRangeSelection(selection)) return;
-                  $findMatchingParent(selection.anchor.getNode(), $isTableNode)?.remove();
-                }),
-              )}
-            </>
-          ) : null}
-        </>
-      )}
+      <ScrollArea orientation="horizontal" className={S.barScroll} viewportClassName={S.barView}>
+        {linking ? (
+          <>
+            <input
+              ref={field}
+              type="url"
+              value={address}
+              placeholder="Paste a link"
+              aria-label="Link address"
+              className={S.field}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => setAddress(event.target.value)}
+              onKeyDown={onField}
+            />
+            {tool('Apply link', I.check, () => address.trim() && safeUrl(withScheme(address)) && applyLink(address))}
+            {view.marks.link ? tool('Remove link', I.unlink, () => applyLink(null)) : null}
+          </>
+        ) : (
+          <>
+            {view.marks.text ? (
+              <>
+                {tool('Bold', I.bold, () => format('bold'), view.marks.bold, 'Ctrl B')}
+                {tool('Italic', I.italic, () => format('italic'), view.marks.italic, 'Ctrl I')}
+                {tool('Underline', I.underline, () => format('underline'), view.marks.underline, 'Ctrl U')}
+                {tool('Strikethrough', I.strike, () => format('strikethrough'), view.marks.strikethrough)}
+                {tool('Code', I.code, () => format('code'), view.marks.code)}
+                {tool('Link', I.link, startLink, view.marks.link !== null)}
+              </>
+            ) : null}
+            {view.marks.text && view.marks.table ? <span className={S.split} /> : null}
+            {view.marks.table ? (
+              <>
+                {tool('Add row below', I.rowAdd, () => tablePart(() => $insertTableRowAtSelection(true)))}
+                {tool('Add column after', I.colAdd, () => tablePart(() => $insertTableColumnAtSelection(true)))}
+                {tool('Delete row', I.rowDel, () => tablePart(() => $deleteTableRowAtSelection()))}
+                {tool('Delete column', I.colDel, () => tablePart(() => $deleteTableColumnAtSelection()))}
+                {tool('Delete table', I.trash, () =>
+                  tablePart(() => {
+                    const selection = $getSelection();
+                    if (!$isRangeSelection(selection)) return;
+                    $findMatchingParent(selection.anchor.getNode(), $isTableNode)?.remove();
+                  }),
+                )}
+              </>
+            ) : null}
+          </>
+        )}
+      </ScrollArea>
     </div>,
   );
 }
@@ -615,30 +621,32 @@ function SlashMenu({ onPickImage }: { onPickImage: () => void }) {
       menuRenderFn={(anchor, { selectedIndex, selectOptionAndCleanUp, setHighlightedIndex, options: list }) =>
         anchor.current && list.length
           ? createPortal(
-              <div role="listbox" aria-label="Blocks" className={S.menu}>
-                {list.map((option, index) => (
-                  <div key={option.key}>
-                    {index === 0 || list[index - 1]?.group !== option.group ? <div className={S.group}>{option.group}</div> : null}
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={selectedIndex === index}
-                      data-selected={selectedIndex === index}
-                      ref={option.setRefElement}
-                      className={S.item}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onMouseEnter={() => setHighlightedIndex(index)}
-                      onClick={() => selectOptionAndCleanUp(option)}
-                    >
-                      <span className={S.tile}>{option.glyph}</span>
-                      <span className={S.text}>
-                        <span className={S.title}>{option.title}</span>
-                        <span className={S.hint}>{option.hint}</span>
-                      </span>
-                    </button>
-                  </div>
-                ))}
-              </div>,
+              <ScrollArea className={S.menu} viewportClassName={S.menuView}>
+                <div role="listbox" aria-label="Blocks">
+                  {list.map((option, index) => (
+                    <div key={option.key}>
+                      {index === 0 || list[index - 1]?.group !== option.group ? <div className={S.group}>{option.group}</div> : null}
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={selectedIndex === index}
+                        data-selected={selectedIndex === index}
+                        ref={option.setRefElement}
+                        className={S.item}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onMouseEnter={() => setHighlightedIndex(index)}
+                        onClick={() => selectOptionAndCleanUp(option)}
+                      >
+                        <span className={S.tile}>{option.glyph}</span>
+                        <span className={S.text}>
+                          <span className={S.title}>{option.title}</span>
+                          <span className={S.hint}>{option.hint}</span>
+                        </span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </ScrollArea>,
               anchor.current,
             )
           : null

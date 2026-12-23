@@ -12,7 +12,7 @@ export default {
   prompt: 'Use <Select label="Plan" options={[{ value, label, description?, icon?, disabled?, group? }]} /> to pick one option. It works controlled (value, onValueChange) or uncontrolled (defaultValue); name posts the value in a form through a hidden input; size is sm, md or lg; hint and error sit under the field. The list opens under the box with the width of the trigger, supports arrows, Home, End, Enter, Escape and typing. Set native for a styled native select on simple forms and phones.',
   thumb: { demo: true },
   dependencies: [],
-  registryDependencies: ['layer'],
+  registryDependencies: ['layer', 'scroll-area'],
   files: [{ source: 'select.tsx', target: 'components/pixikit/select.tsx' }],
   component: 'Select',
   props: [

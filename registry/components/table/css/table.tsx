@@ -1,7 +1,8 @@
 'use client';
 
 import './table.css';
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 export type TableRow = Record<string, unknown>;
 
@@ -42,6 +43,9 @@ const S = {
   root: 'pk-table',
   caption: 'pk-table__caption',
   frame: 'pk-table__frame',
+  view: 'pk-table__view',
+  fadeLeft: 'pk-table__frame--fade-left',
+  fadeRight: 'pk-table__frame--fade-right',
   table: 'pk-table__table',
   head: 'pk-table__head',
   th: 'pk-table__th',
@@ -49,12 +53,6 @@ const S = {
   td: 'pk-table__td',
   empty: 'pk-table__empty',
 };
-
-function fade(left: boolean, right: boolean): CSSProperties {
-  if (!left && !right) return {};
-  const mask = `linear-gradient(to right, ${left ? 'transparent, #000 28px' : '#000, #000'}, ${right ? '#000 calc(100% - 28px), transparent' : '#000, #000'})`;
-  return { WebkitMaskImage: mask, maskImage: mask };
-}
 
 /** A semantic data table with fixed columns, two densities, a sticky header and clickable rows; it scrolls sideways with faded edges when it is wider than its frame. */
 export function Table({
@@ -136,17 +134,28 @@ export function Table({
 
   const scrollable = edges.left || edges.right;
 
+  const hasCaption = !!caption;
+
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    if (scrollable) {
+      el.setAttribute('role', 'region');
+      el.tabIndex = 0;
+    }
+    if (scrollable && hasCaption) el.setAttribute('aria-labelledby', captionId);
+    return () => {
+      el.removeAttribute('role');
+      el.removeAttribute('tabindex');
+      el.removeAttribute('aria-labelledby');
+    };
+  }, [scrollable, hasCaption, captionId]);
+
+  const frameClass = [S.frame, edges.left && S.fadeLeft, edges.right && S.fadeRight].filter(Boolean).join(' ');
+
   return (
     <div data-slot="table" className={[S.root, className].filter(Boolean).join(' ')}>
-      <div
-        ref={frame}
-        className={S.frame}
-        style={fade(edges.left, edges.right)}
-        onScroll={measure}
-        tabIndex={scrollable ? 0 : undefined}
-        role={scrollable ? 'region' : undefined}
-        aria-labelledby={scrollable && caption ? captionId : undefined}
-      >
+      <ScrollArea orientation="horizontal" className={frameClass} viewportClassName={S.view} viewportRef={frame} onScroll={measure}>
         <table className={S.table}>
           {caption != null && (
             <caption id={captionId} className={S.caption}>
@@ -196,7 +205,7 @@ export function Table({
             )}
           </tbody>
         </table>
-      </div>
+      </ScrollArea>
     </div>
   );
 }

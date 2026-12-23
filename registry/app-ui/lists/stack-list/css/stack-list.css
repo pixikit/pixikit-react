@@ -19,21 +19,17 @@
   }
 
   .pk-stack-list__scroll {
-    position: relative;
     flex: 1 1 0%;
     min-height: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
+  }
+
+  .pk-stack-list__view {
+    position: relative;
     overscroll-behavior: contain;
   }
 
-  .pk-stack-list__scroll[data-rail='true'] {
-    padding-inline-end: 1.5rem;
-    scrollbar-width: none;
-  }
-
-  .pk-stack-list__scroll[data-rail='true']::-webkit-scrollbar {
-    display: none;
+  .pk-stack-list__view--rail {
+    padding-inline-end: 2.25rem;
   }
 
   .pk-stack-list__section {

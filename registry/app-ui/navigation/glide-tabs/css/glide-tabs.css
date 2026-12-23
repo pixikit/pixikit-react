@@ -8,16 +8,28 @@
 
   .pk-glide-tabs__strip {
     position: relative;
-    overflow-x: auto;
-    scrollbar-width: none;
   }
 
-  .pk-glide-tabs__strip::-webkit-scrollbar {
-    display: none;
-  }
-
-  .pk-glide-tabs__strip[data-variant='underline'] {
+  .pk-glide-tabs__strip--line {
     box-shadow: inset 0 -1px 0 var(--border);
+  }
+
+  .pk-glide-tabs__strip--fade-start {
+    --pk-glide-tabs-fl: 28px;
+  }
+
+  .pk-glide-tabs__strip--fade-end {
+    --pk-glide-tabs-fr: 28px;
+  }
+
+  .pk-glide-tabs__view {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--pk-glide-tabs-fl, 0px),
+      #000 calc(100% - var(--pk-glide-tabs-fr, 0px)),
+      transparent
+    );
   }
 
   .pk-glide-tabs__list {

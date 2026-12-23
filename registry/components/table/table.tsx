@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 export type TableRow = Record<string, unknown>;
 
@@ -40,8 +41,10 @@ export type TableProps = {
 const S = {
   root: 'relative w-full min-w-0',
   caption: 'caption-top px-4 pb-3 pt-4 text-start text-sm font-medium text-[color:var(--foreground)]',
-  frame:
-    'relative w-full overflow-x-auto overscroll-x-contain rounded-xl border border-solid border-[var(--border)] bg-[var(--background)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+  frame: 'w-full overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--background)]',
+  view: 'relative overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,#000_var(--fl,0px),#000_calc(100%-var(--fr,0px)),transparent)]',
+  fadeLeft: '[--fl:28px]',
+  fadeRight: '[--fr:28px]',
   table: 'w-full border-collapse text-start text-sm text-[color:var(--foreground)]',
   head: 'relative z-[1]',
   th: 'text-start whitespace-nowrap bg-[var(--muted)] font-medium text-[color:var(--muted-foreground)] transition-shadow duration-150 data-[align=center]:text-center data-[align=end]:text-end data-[density=compact]:px-3 data-[density=compact]:py-2 data-[density=compact]:text-xs data-[density=normal]:px-4 data-[density=normal]:py-3 data-[density=normal]:text-xs data-[stuck=true]:shadow-[0_1px_0_var(--border),0_8px_12px_-8px_rgb(0_0_0/0.2)] motion-reduce:transition-none',
@@ -49,12 +52,6 @@ const S = {
   td: 'whitespace-nowrap data-[align=center]:text-center data-[align=end]:text-end data-[density=compact]:px-3 data-[density=compact]:py-1.5 data-[density=normal]:px-4 data-[density=normal]:py-3',
   empty: 'px-4 py-10 text-center text-sm text-[color:var(--muted-foreground)]',
 };
-
-function fade(left: boolean, right: boolean): CSSProperties {
-  if (!left && !right) return {};
-  const mask = `linear-gradient(to right, ${left ? 'transparent, #000 28px' : '#000, #000'}, ${right ? '#000 calc(100% - 28px), transparent' : '#000, #000'})`;
-  return { WebkitMaskImage: mask, maskImage: mask };
-}
 
 /** A semantic data table with fixed columns, two densities, a sticky header and clickable rows; it scrolls sideways with faded edges when it is wider than its frame. */
 export function Table({
@@ -136,17 +133,28 @@ export function Table({
 
   const scrollable = edges.left || edges.right;
 
+  const hasCaption = !!caption;
+
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    if (scrollable) {
+      el.setAttribute('role', 'region');
+      el.tabIndex = 0;
+    }
+    if (scrollable && hasCaption) el.setAttribute('aria-labelledby', captionId);
+    return () => {
+      el.removeAttribute('role');
+      el.removeAttribute('tabindex');
+      el.removeAttribute('aria-labelledby');
+    };
+  }, [scrollable, hasCaption, captionId]);
+
+  const frameClass = [S.frame, edges.left && S.fadeLeft, edges.right && S.fadeRight].filter(Boolean).join(' ');
+
   return (
     <div data-slot="table" className={[S.root, className].filter(Boolean).join(' ')}>
-      <div
-        ref={frame}
-        className={S.frame}
-        style={fade(edges.left, edges.right)}
-        onScroll={measure}
-        tabIndex={scrollable ? 0 : undefined}
-        role={scrollable ? 'region' : undefined}
-        aria-labelledby={scrollable && caption ? captionId : undefined}
-      >
+      <ScrollArea orientation="horizontal" className={frameClass} viewportClassName={S.view} viewportRef={frame} onScroll={measure}>
         <table className={S.table}>
           {caption != null && (
             <caption id={captionId} className={S.caption}>
@@ -196,7 +204,7 @@ export function Table({
             )}
           </tbody>
         </table>
-      </div>
+      </ScrollArea>
     </div>
   );
 }

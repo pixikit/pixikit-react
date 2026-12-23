@@ -116,6 +116,8 @@
     margin: 0.75rem 0;
     padding: 0.75rem 1rem;
     overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
     white-space: pre-wrap;
     border-radius: 0.5rem;
     background-color: var(--muted);
@@ -242,6 +244,8 @@
     width: 100%;
     margin: 0.75rem 0;
     overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
   }
 
   .pk-rich-text-editor__table {
@@ -287,13 +291,10 @@
 
   .pk-rich-text-editor__bar {
     z-index: 60;
-    display: flex;
-    align-items: center;
-    gap: 0.125rem;
     box-sizing: border-box;
     max-width: calc(100vw - 1rem);
     padding: 0.25rem;
-    overflow-x: auto;
+    overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 0.75rem;
     background-color: var(--popover, var(--card));
@@ -304,6 +305,16 @@
     transition:
       opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
       transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pk-rich-text-editor__bar-scroll {
+    min-width: 0;
+  }
+
+  .pk-rich-text-editor__bar-view {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
   }
 
   .pk-rich-text-editor__bar[data-state='closed'] {
@@ -360,9 +371,7 @@
     width: 18rem;
     max-width: calc(100vw - 1rem);
     max-height: 20rem;
-    padding: 0.25rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 0.75rem;
     background-color: var(--popover, var(--card));
@@ -370,6 +379,11 @@
     box-shadow:
       0 12px 32px -8px rgb(0 0 0 / 0.18),
       0 2px 6px -2px rgb(0 0 0 / 0.08);
+  }
+
+  .pk-rich-text-editor__menu-view {
+    padding: 0.25rem;
+    overscroll-behavior: contain;
   }
 
   .pk-rich-text-editor__group {

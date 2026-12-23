@@ -18,7 +18,7 @@ export default {
     exports: ['StackList'],
   },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['scroll-area'],
   files: [{ source: 'stack-list.tsx', target: 'components/blocks/stack-list.tsx' }],
   component: 'StackList',
   props: [

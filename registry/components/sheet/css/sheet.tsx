@@ -9,6 +9,7 @@ import {
   usePresence,
   useScrollLock,
 } from '@/lib/pixikit/layer';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './sheet.css';
 
 export type SheetProps = {
@@ -63,6 +64,7 @@ const S = {
   title: 'pk-sheet__title',
   description: 'pk-sheet__description',
   body: 'pk-sheet__body',
+  bodyView: 'pk-sheet__body-view',
   content: 'pk-sheet__content',
   footer: 'pk-sheet__footer',
   close: 'pk-sheet__close',
@@ -236,11 +238,11 @@ export function Sheet({
                     )}
                   </div>
                 )}
-                <div ref={body} className={S.body}>
+                <ScrollArea className={S.body} viewportClassName={S.bodyView} viewportRef={body}>
                   <div ref={content} className={S.content}>
                     {children}
                   </div>
-                </div>
+                </ScrollArea>
                 {footer && (
                   <div data-raised={raised} className={S.footer}>
                     {footer}

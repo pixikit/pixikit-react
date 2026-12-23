@@ -15,6 +15,7 @@ import {
 } from 'react';
 import { useDismiss } from '@/lib/pixikit/layer';
 import { Menu, type MenuEntry, type MenuItem } from '@/components/pixikit/menu';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import { Tooltip } from '@/components/pixikit/tooltip';
 import './deck-shell.css';
 
@@ -139,10 +140,13 @@ const S = {
   middle: 'pk-deck-shell__middle',
   lower: 'pk-deck-shell__lower',
   sub: 'pk-deck-shell__sub',
+  subWide: 'pk-deck-shell__sub--wide',
+  subTight: 'pk-deck-shell__sub--tight',
   subitem: 'pk-deck-shell__subitem',
   panel: 'pk-deck-shell__panel',
   clip: 'pk-deck-shell__clip',
   sheet: 'pk-deck-shell__sheet',
+  sheetView: 'pk-deck-shell__sheet-view',
   stack: 'pk-deck-shell__stack',
   row: 'pk-deck-shell__row',
   rowtext: 'pk-deck-shell__rowtext',
@@ -212,7 +216,7 @@ type Box = { x: number; y: number; w: number; h: number };
 
 /** Measures the element of the current link inside `frame` so one marker can glide to it. */
 function useMark(active: string | undefined, shape: string, line: boolean, pad: number) {
-  const frame = useRef<HTMLElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const items = useRef(new Map<string, HTMLElement>());
   const [box, setBox] = useState<Box | null>(null);
   const [glide, setGlide] = useState(false);
@@ -518,7 +522,7 @@ export function DeckShell({
       >
         Skip to content
       </a>
-      <div onScroll={onScroll} className={S.scroll}>
+      <ScrollArea onScroll={onScroll} className={S.scroll}>
         <div
           ref={top}
           data-tone={tone}
@@ -628,17 +632,19 @@ export function DeckShell({
             )}
           </div>
           {secondary.length > 0 && (
-            <nav aria-label="Section" ref={subFrame} data-compact={narrow} className={S.sub}>
-              <Mark box={subBox} glide={subGlide} link="underline" />
-              {secondary.map((item) => (
-                <Link key={item.id} id={item.id} label={item.label} on={item.id === second} cls={S.subitem} mount={subMount} onPick={pickSecond} />
-              ))}
+            <nav aria-label="Section">
+              <ScrollArea orientation="horizontal" type="scroll" size={4} viewportRef={subFrame} viewportClassName={[S.sub, narrow ? S.subTight : S.subWide].join(' ')}>
+                <Mark box={subBox} glide={subGlide} link="underline" />
+                {secondary.map((item) => (
+                  <Link key={item.id} id={item.id} label={item.label} on={item.id === second} cls={S.subitem} mount={subMount} onPick={pickSecond} />
+                ))}
+              </ScrollArea>
             </nav>
           )}
           {narrow && (
             <div id={`${uid}-panel`} data-open={open} inert={!open} className={S.panel}>
               <div className={S.clip}>
-                <div className={S.sheet} style={{ maxHeight: Math.max(160, size.height - 120) }}>
+                <ScrollArea className={S.sheet} viewportClassName={S.sheetView} maxHeight={Math.max(160, size.height - 120)}>
                   <nav aria-label="Primary">
                     <ul className={S.stack}>
                       {nav.map((item) => (
@@ -714,7 +720,7 @@ export function DeckShell({
                       </ul>
                     </div>
                   )}
-                </div>
+                </ScrollArea>
               </div>
             </div>
           )}
@@ -734,7 +740,7 @@ export function DeckShell({
             {title && overlap ? <div className={S.card}>{children}</div> : <div className={S.page}>{children}</div>}
           </div>
         </main>
-      </div>
+      </ScrollArea>
     </div>
   );
 }

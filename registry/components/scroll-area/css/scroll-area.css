@@ -1,0 +1,107 @@
+@layer components {
+  .pk-scroll-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .pk-scroll-area__viewport {
+    flex: 1 1 auto;
+    min-height: 0;
+    scrollbar-width: none;
+  }
+
+  .pk-scroll-area__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pk-scroll-area__viewport:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  .pk-scroll-area__viewport--y {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .pk-scroll-area__viewport--x {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .pk-scroll-area__viewport--both {
+    overflow: auto;
+  }
+
+  .pk-scroll-area__track {
+    position: absolute;
+    z-index: 10;
+    border-radius: 9999px;
+    opacity: 0;
+    pointer-events: none;
+    touch-action: none;
+    user-select: none;
+    transition:
+      opacity 150ms,
+      background-color 150ms;
+  }
+
+  .pk-scroll-area__track[data-show='true'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .pk-scroll-area__track[data-show='true']:hover,
+  .pk-scroll-area__track[data-groove='true'] {
+    background-color: color-mix(in oklab, var(--border) 45%, transparent);
+  }
+
+  .pk-scroll-area__thumb {
+    position: absolute;
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+    transition-duration: 150ms;
+  }
+
+  .pk-scroll-area__thumb:hover {
+    background-color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+  }
+
+  .pk-scroll-area__thumb[data-drag='true'] {
+    background-color: color-mix(in oklab, var(--foreground) 55%, transparent);
+  }
+
+  .pk-scroll-area__thumb--y {
+    inset-inline-end: 0;
+    top: 0;
+    width: var(--sa-size);
+    transition-property: background-color, width;
+  }
+
+  .pk-scroll-area__thumb--y:hover,
+  .pk-scroll-area__thumb--y[data-drag='true'] {
+    width: calc(var(--sa-size) + 2px);
+  }
+
+  .pk-scroll-area__thumb--x {
+    bottom: 0;
+    left: 0;
+    height: var(--sa-size);
+    transition-property: background-color, height;
+  }
+
+  .pk-scroll-area__thumb--x:hover,
+  .pk-scroll-area__thumb--x[data-drag='true'] {
+    height: calc(var(--sa-size) + 2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-scroll-area__track,
+    .pk-scroll-area__thumb {
+      transition: none;
+    }
+  }
+}

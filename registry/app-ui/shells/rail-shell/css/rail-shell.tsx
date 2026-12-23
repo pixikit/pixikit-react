@@ -14,6 +14,7 @@ import {
 import { flatten, firstLeaf, matchCurrent, pathTo, shownCount, shownDot } from '@/lib/pixikit/nav-tree';
 import { Menu, type MenuEntry, type MenuItem } from '@/components/pixikit/menu';
 import { Popover } from '@/components/pixikit/popover';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import { Sheet } from '@/components/pixikit/sheet';
 import { Tooltip } from '@/components/pixikit/tooltip';
 import './rail-shell.css';
@@ -133,6 +134,9 @@ const S = {
   search: 'pk-rail-shell__search',
   kbd: 'pk-rail-shell__kbd',
   scroll: 'pk-rail-shell__scroll',
+  fill: 'pk-rail-shell__fill',
+  pane: 'pk-rail-shell__pane',
+  view: 'pk-rail-shell__view',
   mark: 'pk-rail-shell__mark',
   list: 'pk-rail-shell__list',
   section: 'pk-rail-shell__section',
@@ -613,6 +617,7 @@ const ROWS = 'a[data-nav], button[data-nav], [data-nav] > [data-slot="popover"] 
 function Nav({ nav, groups, current, open, collapsed, contained, ready, pad, onPick, onToggle }: NavProps) {
   const uid = useId();
   const scroll = useRef<HTMLElement>(null);
+  const view = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const items = useRef(new Map<string, HTMLElement>());
   const [box, setBox] = useState<{ y: number; h: number } | null>(null);
@@ -657,7 +662,7 @@ function Nav({ nav, groups, current, open, collapsed, contained, ready, pad, onP
 
   // Keeps the current row in view when the page changes.
   useEffect(() => {
-    const box = scroll.current;
+    const box = view.current;
     const el = current ? items.current.get(current) : undefined;
     if (!box || !el || el.offsetParent === null) return;
     const top = el.offsetTop;
@@ -744,35 +749,39 @@ function Nav({ nav, groups, current, open, collapsed, contained, ready, pad, onP
   );
 
   return (
-    <nav ref={scroll} aria-label="Primary" onKeyDown={onKeyDown} data-collapsed={collapsed} className={S.scroll} style={{ padding: pad }}>
-      <span
-        aria-hidden="true"
-        data-glide={glide}
-        className={S.mark}
-        style={{ left: pad, right: pad, height: box?.h ?? 0, opacity: box ? 1 : 0, transform: `translateY(${box?.y ?? 0}px)` }}
-      />
-      <div ref={content}>
-        <ul className={S.list}>
-          {nav.map((item) => (
-            <li key={item.id}>
-              <Node item={item} depth={0} glyph={item.icon ?? <span className={S.chip}>{item.label.charAt(0)}</span>} ctx={ctx} />
-            </li>
-          ))}
-        </ul>
-        {groups.map((group, g) => (
-          <div key={group.title} className={S.section}>
-            <p id={`${uid}-group-${g}`} className={S.heading}>
-              <span data-collapsed={collapsed} className={S.caption}>
-                {group.title}
-              </span>
-              <span aria-hidden="true" data-collapsed={collapsed} className={S.rule} />
-            </p>
-            <ul aria-labelledby={`${uid}-group-${g}`} className={S.list}>
-              {group.items.map(entry)}
+    <nav ref={scroll} aria-label="Primary" onKeyDown={onKeyDown} data-collapsed={collapsed} className={S.scroll}>
+      <ScrollArea viewportRef={view} className={S.fill} viewportClassName={S.view}>
+        <span
+          aria-hidden="true"
+          data-glide={glide}
+          className={S.mark}
+          style={{ left: pad, right: pad, height: box?.h ?? 0, opacity: box ? 1 : 0, transform: `translateY(${box?.y ?? 0}px)` }}
+        />
+        <div style={{ padding: pad }}>
+          <div ref={content}>
+            <ul className={S.list}>
+              {nav.map((item) => (
+                <li key={item.id}>
+                  <Node item={item} depth={0} glyph={item.icon ?? <span className={S.chip}>{item.label.charAt(0)}</span>} ctx={ctx} />
+                </li>
+              ))}
             </ul>
+            {groups.map((group, g) => (
+              <div key={group.title} className={S.section}>
+                <p id={`${uid}-group-${g}`} className={S.heading}>
+                  <span data-collapsed={collapsed} className={S.caption}>
+                    {group.title}
+                  </span>
+                  <span aria-hidden="true" data-collapsed={collapsed} className={S.rule} />
+                </p>
+                <ul aria-labelledby={`${uid}-group-${g}`} className={S.list}>
+                  {group.items.map(entry)}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      </ScrollArea>
     </nav>
   );
 }
@@ -1042,11 +1051,13 @@ export function RailShell({
       )}
       <div className={S.column}>
         {topBar}
-        <main ref={main} id={`${uid}-main`} tabIndex={-1} className={S.main}>
-          <div data-width={contentWidth} data-compact={narrow} data-padding={contentPadding} className={S.page}>
-            {children}
-          </div>
-        </main>
+        <ScrollArea className={S.fill} viewportClassName={S.pane}>
+          <main ref={main} id={`${uid}-main`} tabIndex={-1} className={S.main}>
+            <div data-width={contentWidth} data-compact={narrow} data-padding={contentPadding} className={S.page}>
+              {children}
+            </div>
+          </main>
+        </ScrollArea>
       </div>
       {narrow && (
         <Sheet

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 export type GlideTab = {
   /** What `value` and `onValueChange` name the tab by. */
@@ -39,8 +40,11 @@ export type GlideTabsProps = {
 
 const S = {
   root: 'flex w-full min-w-0 flex-col',
-  strip:
-    'relative overflow-x-auto [scrollbar-width:none] data-[variant=underline]:shadow-[inset_0_-1px_0_var(--border)] [&::-webkit-scrollbar]:hidden',
+  strip: 'relative',
+  line: 'shadow-[inset_0_-1px_0_var(--border)]',
+  fadeStart: '[--fl:28px]',
+  fadeEnd: '[--fr:28px]',
+  view: '[mask-image:linear-gradient(to_right,transparent,#000_var(--fl,0px),#000_calc(100%-var(--fr,0px)),transparent)]',
   list: 'relative inline-flex min-w-full items-stretch align-top data-[variant=underline]:gap-6 data-[variant=pill]:gap-1 data-[variant=bar]:gap-1 data-[variant=bar]:rounded-xl data-[variant=bar]:bg-[var(--muted)] data-[variant=bar]:p-1',
   mark: 'pointer-events-none absolute left-0 top-0 data-[variant=underline]:rounded-full data-[variant=underline]:bg-[var(--foreground)] data-[variant=pill]:rounded-full data-[variant=pill]:bg-[var(--muted)] data-[variant=bar]:rounded-lg data-[variant=bar]:bg-[var(--background)] data-[variant=bar]:shadow-[0_1px_2px_rgb(0_0_0/0.08),0_0_0_1px_var(--border)] motion-reduce:!transition-none',
   tab: 'relative z-[1] inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap border-0 bg-transparent font-[inherit] font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-[color:var(--muted-foreground)] data-[active=true]:text-[color:var(--foreground)] data-[size=sm]:h-8 data-[size=sm]:text-xs data-[size=md]:h-10 data-[size=md]:text-sm data-[variant=underline]:rounded-sm data-[variant=underline]:px-0.5 data-[variant=pill]:rounded-full data-[variant=pill]:px-3.5 data-[variant=bar]:rounded-lg data-[variant=bar]:px-3.5 data-[full=true]:flex-1 motion-reduce:transition-none',
@@ -207,20 +211,11 @@ export function GlideTabs({
   };
 
   const curve = CURVES[easing];
-  const mask =
-    fade.start || fade.end
-      ? `linear-gradient(to right, ${fade.start ? 'transparent' : '#000'}, #000 ${FADE}px, #000 calc(100% - ${FADE}px), ${fade.end ? 'transparent' : '#000'})`
-      : undefined;
+  const stripClass = [S.strip, variant === 'underline' && S.line, fade.start && S.fadeStart, fade.end && S.fadeEnd].filter(Boolean).join(' ');
 
   return (
     <div data-slot="glide-tabs" className={[S.root, className].filter(Boolean).join(' ')}>
-      <div
-        ref={strip}
-        data-variant={variant}
-        onScroll={edges}
-        className={S.strip}
-        style={{ maskImage: mask, WebkitMaskImage: mask }}
-      >
+      <ScrollArea orientation="horizontal" type="scroll" size={4} viewportRef={strip} onScroll={edges} className={stripClass} viewportClassName={S.view}>
         <div
           ref={list}
           role="tablist"
@@ -266,7 +261,7 @@ export function GlideTabs({
             </button>
           ))}
         </div>
-      </div>
+      </ScrollArea>
       {renderPanel && open !== undefined && (
         <div
           ref={panel}

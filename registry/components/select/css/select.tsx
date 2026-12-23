@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { originFor, useDismiss, usePortal, usePosition, usePresence } from '@/lib/pixikit/layer';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './select.css';
 
 export type SelectOption = {
@@ -60,7 +61,9 @@ const S = {
   icon: 'pk-select__icon',
   chevron: 'pk-select__chevron',
   panel: 'pk-select__panel',
+  scroll: 'pk-select__scroll',
   list: 'pk-select__list',
+  listbox: 'pk-select__listbox',
   mark: 'pk-select__mark',
   heading: 'pk-select__heading',
   option: 'pk-select__option',
@@ -374,53 +377,55 @@ export function Select({
             className={S.panel}
             style={{ ...pos.style, transformOrigin: originFor(pos.placement) }}
           >
-            <div ref={list} id={listId} role="listbox" aria-label={label ? undefined : ariaLabel} aria-labelledby={label ? labelId : undefined} tabIndex={-1} className={S.list}>
-              <span aria-hidden="true" data-on={mark.on} data-glide={mark.glide} className={S.mark} style={{ height: mark.h, transform: `translateY(${mark.y}px)` }} />
-              {sections.map((section, gi) => {
-                const rowsOf = section.items.map((option) => {
-                  index += 1;
-                  const i = index;
-                  return (
-                    <div
-                      key={option.value}
-                      ref={(node) => {
-                        rows.current[i] = node;
-                      }}
-                      id={`${id}-option-${i}`}
-                      role="option"
-                      aria-selected={option.value === value}
-                      aria-disabled={option.disabled || undefined}
-                      onClick={() => choose(i)}
-                      onPointerMove={() => active !== i && !option.disabled && activate(i)}
-                      className={S.option}
-                    >
-                      {flat.some((o) => o.icon) && (
-                        <span aria-hidden="true" className={S.icon}>
-                          {option.icon}
+            <ScrollArea className={S.scroll} viewportClassName={S.list} viewportRef={list}>
+              <div id={listId} role="listbox" aria-label={label ? undefined : ariaLabel} aria-labelledby={label ? labelId : undefined} tabIndex={-1} className={S.listbox}>
+                <span aria-hidden="true" data-on={mark.on} data-glide={mark.glide} className={S.mark} style={{ height: mark.h, transform: `translateY(${mark.y}px)` }} />
+                {sections.map((section, gi) => {
+                  const rowsOf = section.items.map((option) => {
+                    index += 1;
+                    const i = index;
+                    return (
+                      <div
+                        key={option.value}
+                        ref={(node) => {
+                          rows.current[i] = node;
+                        }}
+                        id={`${id}-option-${i}`}
+                        role="option"
+                        aria-selected={option.value === value}
+                        aria-disabled={option.disabled || undefined}
+                        onClick={() => choose(i)}
+                        onPointerMove={() => active !== i && !option.disabled && activate(i)}
+                        className={S.option}
+                      >
+                        {flat.some((o) => o.icon) && (
+                          <span aria-hidden="true" className={S.icon}>
+                            {option.icon}
+                          </span>
+                        )}
+                        <span className={S.optionText}>
+                          <span className={S.text}>{option.label}</span>
+                          {option.description && <span className={S.description}>{option.description}</span>}
                         </span>
-                      )}
-                      <span className={S.optionText}>
-                        <span className={S.text}>{option.label}</span>
-                        {option.description && <span className={S.description}>{option.description}</span>}
-                      </span>
-                      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={S.check}>
-                        <path d="M3.5 8.5l3 3 6-7" pathLength={1} data-on={option.value === value} className={S.tick} />
-                      </svg>
+                        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={S.check}>
+                          <path d="M3.5 8.5l3 3 6-7" pathLength={1} data-on={option.value === value} className={S.tick} />
+                        </svg>
+                      </div>
+                    );
+                  });
+                  if (section.group === undefined) return rowsOf;
+                  const headingId = `${id}-group-${gi}`;
+                  return (
+                    <div key={`group-${section.group}`} role="group" aria-labelledby={headingId}>
+                      <div id={headingId} role="presentation" className={S.heading}>
+                        {section.group}
+                      </div>
+                      {rowsOf}
                     </div>
                   );
-                });
-                if (section.group === undefined) return rowsOf;
-                const headingId = `${id}-group-${gi}`;
-                return (
-                  <div key={`group-${section.group}`} role="group" aria-labelledby={headingId}>
-                    <div id={headingId} role="presentation" className={S.heading}>
-                      {section.group}
-                    </div>
-                    {rowsOf}
-                  </div>
-                );
-              })}
-            </div>
+                })}
+              </div>
+            </ScrollArea>
           </div>
         ),
       )}

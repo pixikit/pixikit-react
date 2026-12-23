@@ -24,7 +24,7 @@ export default {
     '@lexical/table@^0.54.0',
     '@lexical/utils@^0.54.0',
   ],
-  registryDependencies: ['button', 'tooltip', 'layer'],
+  registryDependencies: ['button', 'layer', 'scroll-area', 'tooltip'],
   files: [
     { source: 'rich-text-editor.tsx', target: 'components/pixikit/rich-text-editor.tsx' },
     { source: 'rich-text-editor-core.ts', target: 'components/pixikit/rich-text-editor-core.ts' },

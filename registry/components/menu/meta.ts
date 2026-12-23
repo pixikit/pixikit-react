@@ -12,7 +12,7 @@ export default {
   prompt: 'Use <Menu trigger="Actions" items={[{ id, label, icon?, shortcut?, tone?: "danger", disabled?, checked?, onSelect? }, { type: "separator" }, { type: "label", label }]} />. A row with checked set becomes a menuitemcheckbox and draws a check. header adds content above the rows, width sets px, closeOnSelect (default true) closes after a choice. A row with items (the same entry types) instead of onSelect opens a submenu beside it on hover, ArrowRight or Enter, closes with ArrowLeft or Escape, and nests two levels or more. It opens with click, Enter, Space or ArrowDown (ArrowUp for the last row), and supports open, defaultOpen and onOpenChange.',
   thumb: { demo: true },
   dependencies: [],
-  registryDependencies: ['layer'],
+  registryDependencies: ['layer', 'scroll-area'],
   files: [{ source: 'menu.tsx', target: 'components/pixikit/menu.tsx' }],
   component: 'Menu',
   props: [

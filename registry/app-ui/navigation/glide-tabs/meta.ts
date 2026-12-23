@@ -18,7 +18,7 @@ export default {
     exports: ['GlideTabs'],
   },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['scroll-area'],
   files: [{ source: 'glide-tabs.tsx', target: 'components/blocks/glide-tabs.tsx' }],
   component: 'GlideTabs',
   props: [

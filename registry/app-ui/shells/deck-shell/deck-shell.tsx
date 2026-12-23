@@ -15,6 +15,7 @@ import {
 } from 'react';
 import { useDismiss } from '@/lib/pixikit/layer';
 import { Menu, type MenuEntry, type MenuItem } from '@/components/pixikit/menu';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import { Tooltip } from '@/components/pixikit/tooltip';
 
 export type DeckNavItem = {
@@ -113,7 +114,7 @@ export type DeckShellProps = {
 const S = {
   root: 'relative isolate box-border w-full min-w-0 overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--background)] text-sm text-[color:var(--foreground)]',
   skip: 'absolute left-3 top-3 z-[60] rounded-lg bg-[var(--foreground)] px-3 py-2 text-sm font-medium text-[color:var(--background)] no-underline outline-none transition-transform duration-150 [transform:translateY(-250%)] focus:[transform:none] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
-  scroll: 'h-full overflow-y-auto overflow-x-hidden [scrollbar-width:thin]',
+  scroll: 'h-full',
   top: 'sticky top-0 z-10 border-0 border-b border-solid border-[color:var(--pk-line)] bg-[var(--background)] text-[color:var(--pk-fg)] transition-[transform,box-shadow] duration-[300ms] ease-[cubic-bezier(0.22,1,0.36,1)] [--pk-fg:var(--foreground)] [--pk-dim:var(--muted-foreground)] [--pk-line:var(--border)] [--pk-pill:var(--muted)] data-[scrolled=true]:shadow-[0_8px_16px_-12px_rgb(0_0_0/0.3)] data-[hidden=true]:pointer-events-none data-[hidden=true]:shadow-none data-[hidden=true]:[transform:translateY(-100%)] data-[tone=muted]:bg-[var(--muted)] data-[tone=muted]:[--pk-pill:var(--background)] data-[tone=inverted]:bg-[var(--foreground)] data-[tone=inverted]:[--pk-fg:var(--background)] data-[tone=inverted]:[--pk-dim:color-mix(in_oklab,var(--background)_62%,transparent)] data-[tone=inverted]:[--pk-line:color-mix(in_oklab,var(--background)_18%,transparent)] data-[tone=inverted]:[--pk-pill:color-mix(in_oklab,var(--background)_18%,transparent)] motion-reduce:transition-none',
   bar: 'flex h-14 items-center gap-3 px-4 data-[compact=true]:gap-2 data-[compact=true]:px-3',
   brand: 'flex shrink-0 items-center gap-2.5 whitespace-nowrap pr-2 text-sm font-semibold',
@@ -139,12 +140,15 @@ const S = {
   upper: '[transform-box:fill-box] [transform-origin:center] transition-[transform,opacity] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:[transform:translateY(4px)_rotate(45deg)] motion-reduce:transition-none',
   middle: '[transform-box:fill-box] [transform-origin:center] transition-[transform,opacity] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:opacity-0 data-[open=true]:[transform:scaleX(0.2)] motion-reduce:transition-none',
   lower: '[transform-box:fill-box] [transform-origin:center] transition-[transform,opacity] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:[transform:translateY(-4px)_rotate(-45deg)] motion-reduce:transition-none',
-  sub: 'relative flex items-stretch gap-1 overflow-x-auto px-4 [scrollbar-width:none] data-[compact=true]:px-2 [&::-webkit-scrollbar]:hidden',
+  sub: 'relative flex items-stretch gap-1',
+  subWide: 'px-4',
+  subTight: 'px-2',
   subitem:
     'relative z-[1] inline-flex h-10 shrink-0 cursor-pointer select-none items-center whitespace-nowrap border-0 bg-transparent px-2 font-[inherit] text-sm font-medium text-[color:var(--pk-dim)] outline-none transition-colors duration-150 hover:text-[color:var(--pk-fg)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[current=true]:text-[color:var(--pk-fg)] motion-reduce:transition-none',
   panel: 'grid grid-rows-[0fr] transition-[grid-template-rows] duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:grid-rows-[1fr] motion-reduce:transition-none',
   clip: 'min-h-0 overflow-hidden',
-  sheet: 'grid gap-3 overflow-y-auto border-0 border-t border-solid border-[color:var(--pk-line)] p-3',
+  sheet: 'border-0 border-t border-solid border-[color:var(--pk-line)]',
+  sheetView: 'grid gap-3 p-3',
   stack: 'm-0 grid list-none gap-0.5 p-0',
   row: 'flex h-10 w-full cursor-pointer select-none items-center gap-3 rounded-lg border-0 bg-transparent px-3 text-left font-[inherit] text-sm font-medium text-[color:var(--pk-dim)] no-underline opacity-0 outline-none transition-[opacity,transform,color,background-color] duration-[260ms] [transform:translateY(-6px)] hover:text-[color:var(--pk-fg)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed data-[open=true]:opacity-100 data-[open=true]:disabled:opacity-45 data-[open=true]:[transform:none] data-[open=true]:[transition-delay:calc(60ms+var(--pk-i)*35ms)] data-[current=true]:bg-[var(--pk-pill)] data-[current=true]:text-[color:var(--pk-fg)] motion-reduce:transition-none [&_svg]:size-[18px] [&_svg]:shrink-0',
   rowtext: 'min-w-0 flex-1 truncate',
@@ -214,7 +218,7 @@ type Box = { x: number; y: number; w: number; h: number };
 
 /** Measures the element of the current link inside `frame` so one marker can glide to it. */
 function useMark(active: string | undefined, shape: string, line: boolean, pad: number) {
-  const frame = useRef<HTMLElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const items = useRef(new Map<string, HTMLElement>());
   const [box, setBox] = useState<Box | null>(null);
   const [glide, setGlide] = useState(false);
@@ -520,7 +524,7 @@ export function DeckShell({
       >
         Skip to content
       </a>
-      <div onScroll={onScroll} className={S.scroll}>
+      <ScrollArea onScroll={onScroll} className={S.scroll}>
         <div
           ref={top}
           data-tone={tone}
@@ -630,17 +634,19 @@ export function DeckShell({
             )}
           </div>
           {secondary.length > 0 && (
-            <nav aria-label="Section" ref={subFrame} data-compact={narrow} className={S.sub}>
-              <Mark box={subBox} glide={subGlide} link="underline" />
-              {secondary.map((item) => (
-                <Link key={item.id} id={item.id} label={item.label} on={item.id === second} cls={S.subitem} mount={subMount} onPick={pickSecond} />
-              ))}
+            <nav aria-label="Section">
+              <ScrollArea orientation="horizontal" type="scroll" size={4} viewportRef={subFrame} viewportClassName={[S.sub, narrow ? S.subTight : S.subWide].join(' ')}>
+                <Mark box={subBox} glide={subGlide} link="underline" />
+                {secondary.map((item) => (
+                  <Link key={item.id} id={item.id} label={item.label} on={item.id === second} cls={S.subitem} mount={subMount} onPick={pickSecond} />
+                ))}
+              </ScrollArea>
             </nav>
           )}
           {narrow && (
             <div id={`${uid}-panel`} data-open={open} inert={!open} className={S.panel}>
               <div className={S.clip}>
-                <div className={S.sheet} style={{ maxHeight: Math.max(160, size.height - 120) }}>
+                <ScrollArea className={S.sheet} viewportClassName={S.sheetView} maxHeight={Math.max(160, size.height - 120)}>
                   <nav aria-label="Primary">
                     <ul className={S.stack}>
                       {nav.map((item) => (
@@ -716,7 +722,7 @@ export function DeckShell({
                       </ul>
                     </div>
                   )}
-                </div>
+                </ScrollArea>
               </div>
             </div>
           )}
@@ -736,7 +742,7 @@ export function DeckShell({
             {title && overlap ? <div className={S.card}>{children}</div> : <div className={S.page}>{children}</div>}
           </div>
         </main>
-      </div>
+      </ScrollArea>
     </div>
   );
 }
