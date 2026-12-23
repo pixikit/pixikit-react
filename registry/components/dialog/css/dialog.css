@@ -182,10 +182,12 @@
   .pk-dialog__body {
     flex: 1 1 0%;
     min-height: 0;
-    padding: 1rem 1.25rem 0;
-    overflow-y: auto;
     font-size: 0.875rem;
     line-height: 1.25rem;
+  }
+
+  .pk-dialog__body-view {
+    padding: 1rem 1.25rem 0;
   }
 
   .pk-dialog__footer {

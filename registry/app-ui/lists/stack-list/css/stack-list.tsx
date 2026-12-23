@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './stack-list.css';
 
 export type StackStatus = 'online' | 'away' | 'offline' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -123,6 +124,8 @@ export type StackListProps = {
 const S = {
   root: 'pk-stack-list',
   scroll: 'pk-stack-list__scroll',
+  view: 'pk-stack-list__view',
+  viewRail: 'pk-stack-list__view--rail',
   section: 'pk-stack-list__section',
   heading: 'pk-stack-list__heading',
   list: 'pk-stack-list__list',
@@ -758,9 +761,16 @@ export function StackList({
           Loading
         </span>
       )}
-      <div ref={scroller} data-rail={rail} className={S.scroll} style={height ? { maxHeight: height } : undefined} onScroll={onScroll}>
+      <ScrollArea
+        viewportRef={scroller}
+        className={S.scroll}
+        viewportClassName={[S.view, rail && S.viewRail].filter(Boolean).join(' ')}
+        maxHeight={height || undefined}
+        inset={rail ? 24 : undefined}
+        onScroll={onScroll}
+      >
         {content}
-      </div>
+      </ScrollArea>
       {footer && <div className={S.footer}>{footer}</div>}
       {rail && (
         <div

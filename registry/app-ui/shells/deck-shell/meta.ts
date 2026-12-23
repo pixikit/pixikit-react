@@ -20,7 +20,7 @@ export default {
     height: 640,
   },
   dependencies: [],
-  registryDependencies: ['layer', 'menu', 'tooltip'],
+  registryDependencies: ['layer', 'menu', 'scroll-area', 'tooltip'],
   files: [
     { source: 'deck-shell.tsx', target: 'components/blocks/deck-shell.tsx' },
   ],

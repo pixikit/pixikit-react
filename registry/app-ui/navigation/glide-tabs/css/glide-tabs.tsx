@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './glide-tabs.css';
 
 export type GlideTab = {
@@ -41,6 +42,10 @@ export type GlideTabsProps = {
 const S = {
   root: 'pk-glide-tabs',
   strip: 'pk-glide-tabs__strip',
+  line: 'pk-glide-tabs__strip--line',
+  fadeStart: 'pk-glide-tabs__strip--fade-start',
+  fadeEnd: 'pk-glide-tabs__strip--fade-end',
+  view: 'pk-glide-tabs__view',
   list: 'pk-glide-tabs__list',
   mark: 'pk-glide-tabs__mark',
   tab: 'pk-glide-tabs__tab',
@@ -206,20 +211,11 @@ export function GlideTabs({
   };
 
   const curve = CURVES[easing];
-  const mask =
-    fade.start || fade.end
-      ? `linear-gradient(to right, ${fade.start ? 'transparent' : '#000'}, #000 ${FADE}px, #000 calc(100% - ${FADE}px), ${fade.end ? 'transparent' : '#000'})`
-      : undefined;
+  const stripClass = [S.strip, variant === 'underline' && S.line, fade.start && S.fadeStart, fade.end && S.fadeEnd].filter(Boolean).join(' ');
 
   return (
     <div data-slot="glide-tabs" className={[S.root, className].filter(Boolean).join(' ')}>
-      <div
-        ref={strip}
-        data-variant={variant}
-        onScroll={edges}
-        className={S.strip}
-        style={{ maskImage: mask, WebkitMaskImage: mask }}
-      >
+      <ScrollArea orientation="horizontal" type="scroll" size={4} viewportRef={strip} onScroll={edges} className={stripClass} viewportClassName={S.view}>
         <div
           ref={list}
           role="tablist"
@@ -265,7 +261,7 @@ export function GlideTabs({
             </button>
           ))}
         </div>
-      </div>
+      </ScrollArea>
       {renderPanel && open !== undefined && (
         <div
           ref={panel}

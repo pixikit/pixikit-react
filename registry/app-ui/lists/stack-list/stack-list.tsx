@@ -13,6 +13,7 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 export type StackStatus = 'online' | 'away' | 'offline' | 'success' | 'warning' | 'danger' | 'neutral';
 
@@ -121,7 +122,9 @@ export type StackListProps = {
 
 const S = {
   root: 'relative flex min-w-0 flex-col text-sm text-[color:var(--foreground)] [--pk-sl-bg:var(--background)] data-[surface=card]:overflow-hidden data-[surface=card]:rounded-xl data-[surface=card]:border data-[surface=card]:border-solid data-[surface=card]:border-[var(--border)] data-[surface=card]:bg-[var(--card)] data-[surface=card]:[--pk-sl-bg:var(--card)]',
-  scroll: 'relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain data-[rail=true]:pe-6 data-[rail=true]:[scrollbar-width:none] data-[rail=true]:[&::-webkit-scrollbar]:hidden',
+  scroll: 'min-h-0 flex-1',
+  view: 'relative overscroll-contain',
+  viewRail: 'pe-9',
   section: 'block',
   heading:
     'sticky top-0 z-[2] m-0 border-b border-solid border-[var(--border)] bg-[color-mix(in_oklab,var(--muted)_70%,var(--pk-sl-bg))] px-4 py-1.5 text-xs font-medium uppercase tracking-wide text-[color:var(--muted-foreground)]',
@@ -764,9 +767,16 @@ export function StackList({
           Loading
         </span>
       )}
-      <div ref={scroller} data-rail={rail} className={S.scroll} style={height ? { maxHeight: height } : undefined} onScroll={onScroll}>
+      <ScrollArea
+        viewportRef={scroller}
+        className={S.scroll}
+        viewportClassName={[S.view, rail && S.viewRail].filter(Boolean).join(' ')}
+        maxHeight={height || undefined}
+        inset={rail ? 24 : undefined}
+        onScroll={onScroll}
+      >
         {content}
-      </div>
+      </ScrollArea>
       {footer && <div className={S.footer}>{footer}</div>}
       {rail && (
         <div

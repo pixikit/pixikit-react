@@ -10,6 +10,7 @@ import {
   usePresence,
   type Placement,
 } from '@/lib/pixikit/layer';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './menu.css';
 
 export type MenuItem = {
@@ -75,7 +76,9 @@ const S = {
   trigger: 'pk-menu__trigger',
   panel: 'pk-menu__panel',
   header: 'pk-menu__header',
+  scroll: 'pk-menu__scroll',
   list: 'pk-menu__list',
+  menu: 'pk-menu__menu',
   mark: 'pk-menu__mark',
   item: 'pk-menu__item',
   icon: 'pk-menu__icon',
@@ -122,6 +125,7 @@ type MenuListProps = {
 /** The rows of one menu level: highlight, keys, typeahead and the submenu a row may open. */
 function MenuList({ items, id, labelledBy, open, start, kick = 0, tree, onBack }: MenuListProps) {
   const list = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const rows = useRef<(HTMLButtonElement | null)[]>([]);
   const typed = useRef({ text: '', at: 0 });
   const [active, setActive] = useState(-1);
@@ -147,7 +151,7 @@ function MenuList({ items, id, labelledBy, open, start, kick = 0, tree, onBack }
     setMark((prev) => ({ y: el.offsetTop, h: el.offsetHeight, danger: el.dataset.tone === 'danger', on: true, glide: prev.on }));
     if (!focus) return;
     el.focus({ preventScroll: true });
-    const box = list.current;
+    const box = scroller.current;
     if (!box) return;
     if (el.offsetTop < box.scrollTop) box.scrollTop = el.offsetTop - 4;
     else if (el.offsetTop + el.offsetHeight > box.scrollTop + box.clientHeight) {
@@ -287,100 +291,102 @@ function MenuList({ items, id, labelledBy, open, start, kick = 0, tree, onBack }
   };
 
   return (
-    <div
-      ref={list}
-      id={id}
-      role="menu"
-      aria-labelledby={labelledBy}
-      tabIndex={-1}
-      onKeyDown={onKeyDown}
-      onPointerLeave={() => {
-        if (sub?.open) return;
-        clear();
-        list.current?.focus({ preventScroll: true });
-      }}
-      className={S.list}
-    >
-      <span
-        aria-hidden="true"
-        data-on={mark.on}
-        data-glide={mark.glide}
-        data-tone={mark.danger ? 'danger' : 'default'}
-        className={S.mark}
-        style={{ height: mark.h, transform: `translateY(${mark.y}px)` }}
-      />
-      {items.map((entry, i) => {
-        if (!isItem(entry)) {
-          return entry.type === 'separator' ? (
-            <div key={`separator-${i}`} role="separator" className={S.line} />
-          ) : (
-            <div key={`label-${i}`} role="presentation" className={S.group}>
-              {entry.label}
-            </div>
-          );
-        }
-        const checkable = entry.items === undefined && entry.checked !== undefined;
-        const nested = entry.items !== undefined;
-        const expanded = nested && !!sub?.open && sub.id === entry.id;
-        return (
-          <button
-            key={entry.id}
-            ref={(node) => {
-              rows.current[i] = node;
-            }}
-            id={`${id}-item-${i}`}
-            type="button"
-            role={checkable ? 'menuitemcheckbox' : 'menuitem'}
-            aria-checked={checkable ? entry.checked : undefined}
-            aria-haspopup={nested ? 'menu' : undefined}
-            aria-expanded={nested ? expanded : undefined}
-            aria-controls={expanded ? `${id}-sub-${i}` : undefined}
-            aria-disabled={entry.disabled || undefined}
-            tabIndex={-1}
-            data-tone={entry.tone ?? 'default'}
-            data-active={active === i}
-            onClick={(event) => choose(entry, event, i)}
-            onPointerMove={() => hover(i, entry)}
-            onFocus={() => active !== i && activate(i, false)}
-            className={S.item}
-          >
-            {hasIcons && (
-              <span aria-hidden="true" className={S.icon}>
-                {entry.icon}
-              </span>
-            )}
-            <span className={S.text}>{entry.label}</span>
-            {!nested && entry.shortcut && <kbd className={S.shortcut}>{entry.shortcut}</kbd>}
-            {nested && (
-              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={S.chevron}>
-                <path d="M6 3.5l4.5 4.5L6 12.5" />
-              </svg>
-            )}
-            {checkable && (
-              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={S.check}>
-                <path d="M3.5 8.5l3 3 6-7" pathLength={1} data-on={entry.checked} className={S.tick} />
-              </svg>
-            )}
-          </button>
-        );
-      })}
-      {sub && subItem?.items && (
-        <Submenu
-          key={sub.id}
-          id={`${id}-sub-${subIndex}`}
-          labelledBy={`${id}-item-${subIndex}`}
-          items={subItem.items}
-          open={sub.open}
-          placement={sub.placement}
-          kick={sub.kick}
-          anchor={subAnchor}
-          start={subStart}
-          tree={tree}
-          onEnter={stop}
-          onBack={() => closeSub(true)}
+    <ScrollArea className={S.scroll} viewportClassName={S.list} viewportRef={scroller}>
+      <div
+        ref={list}
+        id={id}
+        role="menu"
+        aria-labelledby={labelledBy}
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
+        onPointerLeave={() => {
+          if (sub?.open) return;
+          clear();
+          list.current?.focus({ preventScroll: true });
+        }}
+        className={S.menu}
+      >
+        <span
+          aria-hidden="true"
+          data-on={mark.on}
+          data-glide={mark.glide}
+          data-tone={mark.danger ? 'danger' : 'default'}
+          className={S.mark}
+          style={{ height: mark.h, transform: `translateY(${mark.y}px)` }}
         />
-      )}
-    </div>
+        {items.map((entry, i) => {
+          if (!isItem(entry)) {
+            return entry.type === 'separator' ? (
+              <div key={`separator-${i}`} role="separator" className={S.line} />
+            ) : (
+              <div key={`label-${i}`} role="presentation" className={S.group}>
+                {entry.label}
+              </div>
+            );
+          }
+          const checkable = entry.items === undefined && entry.checked !== undefined;
+          const nested = entry.items !== undefined;
+          const expanded = nested && !!sub?.open && sub.id === entry.id;
+          return (
+            <button
+              key={entry.id}
+              ref={(node) => {
+                rows.current[i] = node;
+              }}
+              id={`${id}-item-${i}`}
+              type="button"
+              role={checkable ? 'menuitemcheckbox' : 'menuitem'}
+              aria-checked={checkable ? entry.checked : undefined}
+              aria-haspopup={nested ? 'menu' : undefined}
+              aria-expanded={nested ? expanded : undefined}
+              aria-controls={expanded ? `${id}-sub-${i}` : undefined}
+              aria-disabled={entry.disabled || undefined}
+              tabIndex={-1}
+              data-tone={entry.tone ?? 'default'}
+              data-active={active === i}
+              onClick={(event) => choose(entry, event, i)}
+              onPointerMove={() => hover(i, entry)}
+              onFocus={() => active !== i && activate(i, false)}
+              className={S.item}
+            >
+              {hasIcons && (
+                <span aria-hidden="true" className={S.icon}>
+                  {entry.icon}
+                </span>
+              )}
+              <span className={S.text}>{entry.label}</span>
+              {!nested && entry.shortcut && <kbd className={S.shortcut}>{entry.shortcut}</kbd>}
+              {nested && (
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={S.chevron}>
+                  <path d="M6 3.5l4.5 4.5L6 12.5" />
+                </svg>
+              )}
+              {checkable && (
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={S.check}>
+                  <path d="M3.5 8.5l3 3 6-7" pathLength={1} data-on={entry.checked} className={S.tick} />
+                </svg>
+              )}
+            </button>
+          );
+        })}
+        {sub && subItem?.items && (
+          <Submenu
+            key={sub.id}
+            id={`${id}-sub-${subIndex}`}
+            labelledBy={`${id}-item-${subIndex}`}
+            items={subItem.items}
+            open={sub.open}
+            placement={sub.placement}
+            kick={sub.kick}
+            anchor={subAnchor}
+            start={subStart}
+            tree={tree}
+            onEnter={stop}
+            onBack={() => closeSub(true)}
+          />
+        )}
+      </div>
+    </ScrollArea>
   );
 }
 

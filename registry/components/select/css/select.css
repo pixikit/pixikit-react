@@ -201,12 +201,17 @@
     pointer-events: none;
   }
 
+  .pk-select__scroll {
+    max-height: min(18rem, calc(100vh - 1rem));
+  }
+
   .pk-select__list {
     position: relative;
     box-sizing: border-box;
-    max-height: min(18rem, calc(100vh - 1rem));
     padding: 0.25rem;
-    overflow-y: auto;
+  }
+
+  .pk-select__listbox {
     outline: none;
   }
 

@@ -9,6 +9,7 @@ import {
   usePresence,
   useScrollLock,
 } from '@/lib/pixikit/layer';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 export type DialogProps = {
   /** What the trigger button shows. Leave it out to open the dialog with `open` instead. */
@@ -60,7 +61,8 @@ const S = {
   text: 'grid min-w-0 gap-1 pt-0.5',
   title: 'm-0 text-base font-semibold leading-6 text-[color:var(--foreground)]',
   description: 'm-0 text-sm leading-5 text-[color:var(--muted-foreground)]',
-  body: 'min-h-0 flex-1 overflow-y-auto px-5 pt-4 text-sm',
+  body: 'min-h-0 flex-1 text-sm',
+  bodyView: 'px-5 pt-4',
   footer:
     'flex shrink-0 flex-wrap items-center justify-end gap-2 px-5 pb-5 pt-5 data-[sheet=true]:flex-col-reverse data-[sheet=true]:items-stretch data-[sheet=true]:[&>*]:w-full',
   close:
@@ -163,7 +165,11 @@ export function Dialog({
                   </div>
                 </div>
               )}
-              {children && <div className={S.body}>{children}</div>}
+              {children && (
+                <ScrollArea className={S.body} viewportClassName={S.bodyView}>
+                  {children}
+                </ScrollArea>
+              )}
               {footer && (
                 <div data-sheet={sheet} className={S.footer}>
                   {footer}

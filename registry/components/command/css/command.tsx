@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Dialog } from '@/components/pixikit/dialog';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import { Kbd } from '@/components/pixikit/kbd';
 import { Spinner } from '@/components/pixikit/spinner';
 import { useControlledOpen } from '@/lib/pixikit/layer';
@@ -62,6 +63,7 @@ const S = {
   bar: 'pk-command__bar',
   search: 'pk-command__search',
   input: 'pk-command__input',
+  scroll: 'pk-command__scroll',
   list: 'pk-command__list',
   mark: 'pk-command__mark',
   heading: 'pk-command__heading',
@@ -198,61 +200,65 @@ export function Command({
           className={S.input}
         />
       </div>
-      <div ref={list} id={listId} role="listbox" aria-label={placeholder} hidden={flat.length === 0} className={S.list}>
-        <span aria-hidden="true" data-on={mark.on} data-glide={mark.glide} className={S.mark} style={{ height: mark.h, transform: `translateY(${mark.y}px)` }} />
-        {shown.map((group, gi) => {
-          const headingId = `${uid}-group-${gi}`;
-          const options = group.items.map((item, ii) => {
-            const i = starts[gi] + ii;
-            return (
-              <div
-                key={item.id}
-                ref={(node) => {
-                  rows.current[i] = node;
-                }}
-                id={`${uid}-option-${i}`}
-                role="option"
-                aria-selected={active === i}
-                aria-disabled={item.disabled || undefined}
-                onClick={() => !item.disabled && item.onSelect()}
-                onPointerMove={() => active !== i && !item.disabled && move(i)}
-                className={S.option}
-              >
-                {flat.some((entry) => entry.icon) && (
-                  <span aria-hidden="true" className={S.icon}>
-                    {item.icon}
-                  </span>
-                )}
-                <span className={S.text}>
-                  <span className={S.label}>
-                    <Highlight text={item.label} query={query} />
-                  </span>
-                  {item.description && <span className={S.description}>{item.description}</span>}
-                </span>
-                {item.shortcut && (
-                  <span aria-hidden="true" className={S.keys}>
-                    <Kbd keys={item.shortcut.split('+')} />
-                  </span>
-                )}
-              </div>
-            );
-          });
-          return (
-            <div key={`group-${gi}`}>
-              {gi > 0 && <div role="presentation" className={S.line} />}
-              {group.label ? (
-                <div role="group" aria-labelledby={headingId}>
-                  <div id={headingId} role="presentation" className={S.heading}>
-                    {group.label}
+      <div hidden={flat.length === 0}>
+        <ScrollArea className={S.scroll} viewportClassName={S.list} viewportRef={list}>
+          <div id={listId} role="listbox" aria-label={placeholder}>
+            <span aria-hidden="true" data-on={mark.on} data-glide={mark.glide} className={S.mark} style={{ height: mark.h, transform: `translateY(${mark.y}px)` }} />
+            {shown.map((group, gi) => {
+              const headingId = `${uid}-group-${gi}`;
+              const options = group.items.map((item, ii) => {
+                const i = starts[gi] + ii;
+                return (
+                  <div
+                    key={item.id}
+                    ref={(node) => {
+                      rows.current[i] = node;
+                    }}
+                    id={`${uid}-option-${i}`}
+                    role="option"
+                    aria-selected={active === i}
+                    aria-disabled={item.disabled || undefined}
+                    onClick={() => !item.disabled && item.onSelect()}
+                    onPointerMove={() => active !== i && !item.disabled && move(i)}
+                    className={S.option}
+                  >
+                    {flat.some((entry) => entry.icon) && (
+                      <span aria-hidden="true" className={S.icon}>
+                        {item.icon}
+                      </span>
+                    )}
+                    <span className={S.text}>
+                      <span className={S.label}>
+                        <Highlight text={item.label} query={query} />
+                      </span>
+                      {item.description && <span className={S.description}>{item.description}</span>}
+                    </span>
+                    {item.shortcut && (
+                      <span aria-hidden="true" className={S.keys}>
+                        <Kbd keys={item.shortcut.split('+')} />
+                      </span>
+                    )}
                   </div>
-                  {options}
+                );
+              });
+              return (
+                <div key={`group-${gi}`}>
+                  {gi > 0 && <div role="presentation" className={S.line} />}
+                  {group.label ? (
+                    <div role="group" aria-labelledby={headingId}>
+                      <div id={headingId} role="presentation" className={S.heading}>
+                        {group.label}
+                      </div>
+                      {options}
+                    </div>
+                  ) : (
+                    options
+                  )}
                 </div>
-              ) : (
-                options
-              )}
-            </div>
-          );
-        })}
+              );
+            })}
+          </div>
+        </ScrollArea>
       </div>
       {loading && (
         <div role="status" data-row={flat.length > 0} className={S.status}>

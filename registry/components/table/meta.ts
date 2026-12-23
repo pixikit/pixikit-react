@@ -11,7 +11,7 @@ export default {
   order: 840,
   prompt: 'Use <Table columns={[{ key, header, align, width, render }]} rows={[...]} rowKey="id" /> to show rows of data. density is compact or normal. stickyHeader keeps the header in view while the page scrolls (it follows the --sticky-top offset a Banner writes). onRowClick makes rows clickable and keyboard focusable. empty fills the table when there are no rows and caption titles it. It is a real table element and scrolls sideways with faded edges when it is wider than its frame. No sorting, search or paging.',
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['scroll-area'],
   files: [{ source: 'table.tsx', target: 'components/pixikit/table.tsx' }],
   component: 'Table',
   props: [

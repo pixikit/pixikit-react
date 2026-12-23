@@ -222,17 +222,26 @@
     opacity: 0;
   }
 
-  .pk-rail-shell__scroll[data-collapsed='false'] {
-    scrollbar-gutter: stable;
-  }
-
   .pk-rail-shell__scroll {
     position: relative;
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .pk-rail-shell__fill {
     flex: 1 1 0%;
     min-height: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    scrollbar-width: thin;
+  }
+
+  .pk-rail-shell__view {
+    position: relative;
+  }
+
+  .pk-rail-shell__pane {
+    display: flex;
+    flex-direction: column;
   }
 
   .pk-rail-shell__mark {
@@ -909,8 +918,6 @@
 
   .pk-rail-shell__main {
     flex: 1 1 0%;
-    min-height: 0;
-    overflow-y: auto;
     outline: none;
   }
 

@@ -12,7 +12,7 @@ export default {
   prompt: 'Use <Command groups={[{ label?, items: [{ id, label, description?, icon?, shortcut?: "mod+K", keywords?, disabled?, onSelect }] }]} /> for a searchable list; placeholder, emptyText and loading (a spinner row) set the texts and state, filter replaces the default match on label and keywords, and value with onValueChange holds the search text. <CommandDialog> takes the same props plus open, onOpenChange and hotkey (such as "mod+j"), which toggles it from anywhere; choosing a row runs it and closes the dialog.',
   thumb: { demo: true },
   dependencies: [],
-  registryDependencies: ['dialog', 'kbd', 'layer', 'spinner'],
+  registryDependencies: ['dialog', 'kbd', 'layer', 'scroll-area', 'spinner'],
   files: [{ source: 'command.tsx', target: 'components/pixikit/command.tsx' }],
   component: 'Command',
   props: [

@@ -9,6 +9,7 @@ import {
   usePresence,
   useScrollLock,
 } from '@/lib/pixikit/layer';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './dialog.css';
 
 export type DialogProps = {
@@ -59,6 +60,7 @@ const S = {
   title: 'pk-dialog__title',
   description: 'pk-dialog__description',
   body: 'pk-dialog__body',
+  bodyView: 'pk-dialog__body-view',
   footer: 'pk-dialog__footer',
   close: 'pk-dialog__close',
   hidden: 'pk-dialog__hidden',
@@ -159,7 +161,11 @@ export function Dialog({
                   </div>
                 </div>
               )}
-              {children && <div className={S.body}>{children}</div>}
+              {children && (
+                <ScrollArea className={S.body} viewportClassName={S.bodyView}>
+                  {children}
+                </ScrollArea>
+              )}
               {footer && (
                 <div data-sheet={sheet} className={S.footer}>
                   {footer}

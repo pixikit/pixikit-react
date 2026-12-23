@@ -20,7 +20,7 @@ export default {
     height: 640,
   },
   dependencies: [],
-  registryDependencies: ['menu', 'nav-tree', 'popover', 'sheet', 'tooltip'],
+  registryDependencies: ['menu', 'nav-tree', 'popover', 'scroll-area', 'sheet', 'tooltip'],
   files: [
     { source: 'rail-shell.tsx', target: 'components/blocks/rail-shell.tsx' },
   ],

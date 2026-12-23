@@ -9,6 +9,7 @@ import {
   usePresence,
   useScrollLock,
 } from '@/lib/pixikit/layer';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 export type SheetProps = {
   /** What the trigger button shows. Leave it out to open the sheet with `open` instead. */
@@ -64,7 +65,8 @@ const S = {
   head: 'shrink-0 px-5 pb-3 pt-5 data-[close=true]:pr-14 data-[axis=y]:[touch-action:none]',
   title: 'm-0 text-base font-semibold leading-6 text-[color:var(--foreground)]',
   description: 'm-0 mt-1 text-sm leading-5 text-[color:var(--muted-foreground)]',
-  body: 'min-h-0 flex-1 overflow-y-auto px-5 py-2 text-sm',
+  body: 'min-h-0 flex-1 text-sm',
+  bodyView: 'px-5 py-2',
   content: 'min-w-0',
   footer:
     'relative z-[1] flex shrink-0 flex-wrap items-center justify-end gap-2 bg-[var(--popover,var(--card))] px-5 py-4 transition-shadow duration-200 data-[raised=true]:shadow-[0_-10px_16px_-10px_rgb(0_0_0/0.18)] motion-reduce:transition-none',
@@ -241,11 +243,11 @@ export function Sheet({
                     )}
                   </div>
                 )}
-                <div ref={body} className={S.body}>
+                <ScrollArea className={S.body} viewportClassName={S.bodyView} viewportRef={body}>
                   <div ref={content} className={S.content}>
                     {children}
                   </div>
-                </div>
+                </ScrollArea>
                 {footer && (
                   <div data-raised={raised} className={S.footer}>
                     {footer}

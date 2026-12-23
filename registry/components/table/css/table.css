@@ -6,19 +6,32 @@
   }
 
   .pk-table__frame {
-    position: relative;
     box-sizing: border-box;
     width: 100%;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
+    overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 0.75rem;
     background-color: var(--background);
-    outline: none;
   }
 
-  .pk-table__frame:focus-visible {
-    box-shadow: 0 0 0 2px var(--ring);
+  .pk-table__frame--fade-left {
+    --pk-table-fl: 28px;
+  }
+
+  .pk-table__frame--fade-right {
+    --pk-table-fr: 28px;
+  }
+
+  .pk-table__view {
+    position: relative;
+    overscroll-behavior-x: contain;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--pk-table-fl, 0px),
+      #000 calc(100% - var(--pk-table-fr, 0px)),
+      transparent
+    );
   }
 
   .pk-table__table {
