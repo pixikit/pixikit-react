@@ -107,6 +107,8 @@ export type StackListProps = {
   trailing?: 'chevron' | 'menu' | 'none';
   /** Keeps titles and subtitles to one line. */
   truncate?: boolean;
+  /** Container width in px below which the meta moves under the title. `0` keeps it at the row end. Default 420. */
+  narrowAt?: number;
   /** Maximum height in px; the list then scrolls inside itself. */
   height?: number;
   /** Shows rows shaped like the real ones. */
@@ -163,7 +165,6 @@ const S = {
 
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const EXIT = 300;
-const NARROW = 420;
 const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 type Shown<T> = { item: T; leaving: boolean };
@@ -576,6 +577,7 @@ export function StackList({
   jumpRail = false,
   trailing = 'chevron',
   truncate = true,
+  narrowAt = 420,
   height,
   loading = false,
   empty,
@@ -607,12 +609,12 @@ export function StackList({
     const el = root.current;
     if (!el) return;
     const observer = new ResizeObserver(([entry]) => {
-      setNarrow(entry.contentRect.width < NARROW);
+      setNarrow(entry.contentRect.width < narrowAt);
       flip.sync();
     });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [flip]);
+  }, [flip, narrowAt]);
 
   const groups: { name: string; rows: Shown<StackItem>[] }[] = [];
   if (grouped) {

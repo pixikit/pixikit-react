@@ -113,6 +113,14 @@ export default {
       control: { type: 'switch' },
     },
     {
+      name: 'narrowAt',
+      type: 'number',
+      optional: true,
+      description: 'Container width in px below which the meta moves under the title. `0` keeps it at the row end. Default 420.',
+      default: 420,
+      control: { type: 'slider', min: 0, max: 800, step: 20, unit: 'px' },
+    },
+    {
       name: 'height',
       type: 'number',
       optional: true,

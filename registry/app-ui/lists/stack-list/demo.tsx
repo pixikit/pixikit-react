@@ -69,7 +69,7 @@ export default function Demo() {
           {note}
         </span>
       </div>
-      <StackList items={NEEDS} surface="card" divided trailing="chevron" ariaLabel="Needs you" onSelect={(id) => setNote(`Opened ${NEEDS.find((item) => item.id === id)?.title ?? id}`)} />
+      <StackList items={NEEDS} surface="card" divided trailing="chevron" narrowAt={0} ariaLabel="Needs you" onSelect={(id) => setNote(`Opened ${NEEDS.find((item) => item.id === id)?.title ?? id}`)} />
       <StackList
         items={MAIL}
         surface="card"
