@@ -9,7 +9,7 @@ export default {
   categories: ['lists'],
   access: 'free',
   order: 2,
-  prompt: "Use <TileGrid items={[{ id, title, subtitle?, description?, media?, initials?, icon?, tone?, href?, badge?, fields?, actions?, footer? }]} /> for projects, files or products. minTileWidth sets the auto-fit columns, layout moves the media beside the text, and surface=\"joined\" makes one bordered grid. For selection pass selected and onSelectedChange (or defaultSelected) with selectable. Pass new items to animate adds, moves and removals.",
+  prompt: "Use <TileGrid items={[{ id, title, subtitle?, description?, media?, progress?, initials?, icon?, tone?, href?, badge?, fields?, actions?, footer? }]} /> for projects, files or products. media is an image URL or any node (a string is a URL) and progress is { value, label? } for a bar under the text. minTileWidth sets the auto-fit columns, layout moves the media beside the text, and surface=\"joined\" makes one bordered grid. For selection pass selected and onSelectedChange (or defaultSelected) with selectable. Pass new items to animate adds, moves and removals.",
   showcase: {
     category: 'lists',
     order: 2,
@@ -18,7 +18,7 @@ export default {
     exports: ['TileGrid'],
   },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['progress'],
   files: [{ source: 'tile-grid.tsx', target: 'components/blocks/tile-grid.tsx' }],
   component: 'TileGrid',
   props: [

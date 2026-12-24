@@ -11,6 +11,12 @@ export type ChoiceOption = {
   badge?: ReactNode;
   /** A line under the label. */
   description?: ReactNode;
+  /** A node before the text, such as a photo, a logo or an icon. */
+  leading?: ReactNode;
+  /** Content under the note, such as short lines of detail. */
+  children?: ReactNode;
+  /** Set to false to keep the label out of sight but read by screen readers, for a card made of art alone. */
+  showLabel?: boolean;
   /** A short fact that stands out, such as a price. */
   note?: ReactNode;
   disabled?: boolean;
@@ -25,6 +31,14 @@ export type ChoiceCardsProps = {
   defaultValue?: string;
   /** Called with the option the user picks. */
   onValueChange?: (value: string) => void;
+  /** Lets several cards be chosen: each gets its own frame and sign. Use `values` instead of `value`. */
+  multiple?: boolean;
+  /** With `multiple`: the chosen options, when you hold the state. */
+  values?: string[];
+  /** With `multiple`: the options chosen at first, when the cards hold the state. */
+  defaultValues?: string[];
+  /** With `multiple`: called with all the chosen options each time one is toggled. */
+  onValuesChange?: (values: string[]) => void;
   /** The field name sent with a form. */
   name?: string;
   /** The question the cards answer, shown above them. */
@@ -66,6 +80,9 @@ const S = {
   label: 'pk-choice-cards__label',
   description: 'pk-choice-cards__description',
   note: 'pk-choice-cards__note',
+  lead: 'pk-choice-cards__lead',
+  extra: 'pk-choice-cards__extra',
+  hidden: 'pk-choice-cards__hidden',
   sign: 'pk-choice-cards__sign',
   check: 'pk-choice-cards__check',
   dot: 'pk-choice-cards__dot',
@@ -91,6 +108,10 @@ export function ChoiceCards({
   value,
   defaultValue,
   onValueChange,
+  multiple = false,
+  values,
+  defaultValues,
+  onValuesChange,
   name,
   legend,
   layout = 'stack',
@@ -108,19 +129,20 @@ export function ChoiceCards({
 }: ChoiceCardsProps) {
   const uid = useId();
   const [inner, setInner] = useState(defaultValue);
+  const [innerList, setInnerList] = useState(defaultValues ?? []);
   const chosen = value ?? inner;
-  const index = options.findIndex((option) => option.value === chosen);
+  const picked = new Set(multiple ? (values ?? innerList) : chosen === undefined ? [] : [chosen]);
+  const index = multiple ? -1 : options.findIndex((option) => option.value === chosen);
   const grid = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLLabelElement | null)[]>([]);
-  const [box, setBox] = useState<Box | null>(null);
+  const [boxes, setBoxes] = useState<(Box | null)[]>([]);
   const shape = options.map((o) => o.value).join('\u0001');
 
   const measure = useCallback(() => {
-    const el = cards.current[index];
-    if (!el) return setBox(null);
-    const next = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
-    setBox((prev) => (prev && prev.x === next.x && prev.y === next.y && prev.w === next.w && prev.h === next.h ? prev : next));
-  }, [index]);
+    const next = cards.current.map((el) => (el ? { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight } : null));
+    const same = (a: Box | null, b: Box | null) => (a && b ? a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h : a === b);
+    setBoxes((prev) => (prev.length === next.length && prev.every((box, i) => same(box, next[i])) ? prev : next));
+  }, []);
 
   useEffect(() => {
     measure();
@@ -138,11 +160,18 @@ export function ChoiceCards({
   }, [measure, shape, layout, columns, indicator]);
 
   const pick = (next: string) => {
-    if (value === undefined) setInner(next);
-    onValueChange?.(next);
+    if (!multiple) {
+      if (value === undefined) setInner(next);
+      onValueChange?.(next);
+      return;
+    }
+    const list = options.map((option) => option.value).filter((v) => (v === next ? !picked.has(v) : picked.has(v)));
+    if (values === undefined) setInnerList(list);
+    onValuesChange?.(list);
   };
 
   const curve = CURVES[easing];
+  const one = boxes[index];
   const most = Math.max(1, Math.round(columns));
   const share = (n: number) => `(100% - ${(n - 1) * 0.75}rem) / ${n}`;
   // Too narrow for a full row: halve it, so no card is left alone on the last one.
@@ -155,7 +184,7 @@ export function ChoiceCards({
   return (
     <fieldset
       data-slot="choice-cards"
-      role="radiogroup"
+      role={multiple ? 'group' : 'radiogroup'}
       aria-label={ariaLabel}
       disabled={disabled}
       className={[S.root, className].filter(Boolean).join(' ')}
@@ -171,7 +200,7 @@ export function ChoiceCards({
       {legend && <legend className={S.legend}>{legend}</legend>}
       <div ref={grid} className={S.grid} style={{ gridTemplateColumns: template }}>
         {options.map((option, i) => {
-          const checked = i === index;
+          const checked = multiple ? picked.has(option.value) : i === index;
           const off = disabled || !!option.disabled;
           return (
             <label
@@ -184,7 +213,7 @@ export function ChoiceCards({
               className={S.card}
             >
               <input
-                type="radio"
+                type={multiple ? 'checkbox' : 'radio'}
                 name={name ?? uid}
                 value={option.value}
                 checked={checked}
@@ -192,13 +221,15 @@ export function ChoiceCards({
                 onChange={() => pick(option.value)}
                 className={S.input}
               />
+              {option.leading && <span className={S.lead}>{option.leading}</span>}
               <span className={S.text}>
                 <span className={S.head}>
-                  <span className={S.label}>{option.label}</span>
+                  <span className={option.showLabel === false ? S.hidden : S.label}>{option.label}</span>
                   {option.badge}
                 </span>
                 {option.description && <span className={S.description}>{option.description}</span>}
                 {option.note && <span className={S.note}>{option.note}</span>}
+                {option.children && <span className={S.extra}>{option.children}</span>}
               </span>
               {indicator !== 'none' && (
                 <span aria-hidden="true" data-checked={checked} className={S.sign}>
@@ -214,18 +245,38 @@ export function ChoiceCards({
             </label>
           );
         })}
-        {box && (
-          <span
-            aria-hidden="true"
-            className={S.mark}
-            style={{
-              width: box.w,
-              height: box.h,
-              transform: `translate(${box.x}px, ${box.y}px)`,
-              transition: `transform ${duration}ms ${curve}, width ${duration}ms ${curve}, height ${duration}ms ${curve}`,
-            }}
-          />
-        )}
+        {multiple
+          ? options.map((option, i) => {
+              const box = boxes[i];
+              return (
+                box && (
+                  <span
+                    key={option.value}
+                    aria-hidden="true"
+                    className={S.mark}
+                    style={{
+                      width: box.w,
+                      height: box.h,
+                      transform: `translate(${box.x}px, ${box.y}px)`,
+                      opacity: picked.has(option.value) ? 1 : 0,
+                      transition: `opacity ${duration}ms ${curve}`,
+                    }}
+                  />
+                )
+              );
+            })
+          : one && (
+              <span
+                aria-hidden="true"
+                className={S.mark}
+                style={{
+                  width: one.w,
+                  height: one.h,
+                  transform: `translate(${one.x}px, ${one.y}px)`,
+                  transition: `transform ${duration}ms ${curve}, width ${duration}ms ${curve}, height ${duration}ms ${curve}`,
+                }}
+              />
+            )}
       </div>
     </fieldset>
   );

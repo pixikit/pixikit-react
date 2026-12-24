@@ -17,6 +17,10 @@ export type TableColumn = {
   width?: string | number;
   /** Draws the cell from the row; the default prints the field. */
   render?: (row: TableRow) => ReactNode;
+  /** A small line under the value of each cell, such as a unit or a remark. Return nothing for a cell without one. */
+  note?: (row: TableRow) => ReactNode;
+  /** Tints the whole column, header included, to set it apart. */
+  highlight?: boolean;
 };
 
 export type TableProps = {
@@ -32,6 +36,8 @@ export type TableProps = {
   stickyHeader?: boolean;
   /** Called when a row is clicked or chosen with Enter or Space; rows then get hover and keyboard focus. */
   onRowClick?: (row: TableRow, index: number) => void;
+  /** A closing row in bold, drawn with the same columns; it is a footer row of the table. */
+  totalRow?: TableRow;
   /** Shown in place of the rows when there are none. */
   empty?: ReactNode;
   /** A title for the table, shown above it and read by screen readers. */
@@ -51,6 +57,8 @@ const S = {
   th: 'pk-table__th',
   row: 'pk-table__row',
   td: 'pk-table__td',
+  note: 'pk-table__note',
+  total: 'pk-table__total',
   empty: 'pk-table__empty',
 };
 
@@ -62,6 +70,7 @@ export function Table({
   density = 'normal',
   stickyHeader = false,
   onRowClick,
+  totalRow,
   empty,
   caption,
   className,
@@ -171,6 +180,7 @@ export function Table({
                   data-align={column.align ?? 'start'}
                   data-density={density}
                   data-stuck={stuck}
+                  data-highlight={column.highlight || undefined}
                   className={S.th}
                   style={column.width != null ? { width: column.width } : undefined}
                 >
@@ -190,8 +200,9 @@ export function Table({
                 className={S.row}
               >
                 {columns.map((column) => (
-                  <td key={column.key} data-align={column.align ?? 'start'} data-density={density} className={S.td}>
+                  <td key={column.key} data-align={column.align ?? 'start'} data-density={density} data-highlight={column.highlight || undefined} className={S.td}>
                     {column.render ? column.render(row) : (row[column.key] as ReactNode)}
+                    {column.note?.(row) != null && <span className={S.note}>{column.note(row)}</span>}
                   </td>
                 ))}
               </tr>
@@ -204,6 +215,18 @@ export function Table({
               </tr>
             )}
           </tbody>
+          {totalRow && (
+            <tfoot>
+              <tr className={S.total}>
+                {columns.map((column) => (
+                  <td key={column.key} data-align={column.align ?? 'start'} data-density={density} data-highlight={column.highlight || undefined} className={S.td}>
+                    {column.render ? column.render(totalRow) : (totalRow[column.key] as ReactNode)}
+                    {column.note?.(totalRow) != null && <span className={S.note}>{column.note(totalRow)}</span>}
+                  </td>
+                ))}
+              </tr>
+            </tfoot>
+          )}
         </table>
       </ScrollArea>
     </div>

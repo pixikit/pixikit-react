@@ -67,6 +67,11 @@
     transition: box-shadow 150ms;
   }
 
+  .pk-table__th[data-highlight='true'] {
+    background-color: color-mix(in oklab, var(--primary) 14%, var(--muted));
+    color: var(--foreground);
+  }
+
   .pk-table__th[data-density='compact'] {
     padding: 0.5rem 0.75rem;
   }
@@ -109,6 +114,24 @@
 
   .pk-table__td {
     white-space: nowrap;
+  }
+
+  .pk-table__td[data-highlight='true'] {
+    background-color: color-mix(in oklab, var(--primary) 6%, transparent);
+  }
+
+  .pk-table__note {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+
+  .pk-table__total {
+    border-top: 1px solid var(--border);
+    background-color: var(--muted);
+    font-weight: 600;
   }
 
   .pk-table__td[data-density='compact'] {

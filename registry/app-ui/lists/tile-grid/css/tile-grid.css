@@ -167,6 +167,19 @@
     height: 1.5rem;
   }
 
+  .pk-tile-grid__art {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .pk-tile-grid__bar {
+    margin-top: 0.25rem;
+  }
+
   .pk-tile-grid__check {
     position: absolute;
     top: 0.5rem;

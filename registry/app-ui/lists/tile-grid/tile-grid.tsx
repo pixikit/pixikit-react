@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { Progress } from '@/components/pixikit/progress';
 
 export type TileTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
 
@@ -27,8 +28,8 @@ export type TileItem = {
   title: string;
   subtitle?: string;
   description?: string;
-  /** Image URL. It fades in once loaded; the initials or icon tile shows until then and if it fails. */
-  media?: string;
+  /** An image URL (a string) that fades in once loaded, the initials or icon tile showing until then and if it fails; or any node, which fills the media area in place of the tile. */
+  media?: ReactNode;
   /** Shown on the tile when there is no image. Default: from the title. */
   initials?: string;
   /** Shown instead of the initials. */
@@ -38,6 +39,8 @@ export type TileItem = {
   /** Makes the whole tile a link. */
   href?: string;
   badge?: { label: string; tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
+  /** A progress bar under the text. `label` is shown above the bar and names it. */
+  progress?: { value: number; label?: string };
   /** A small label and value list at the bottom. */
   fields?: { label: string; value: string }[];
   /** The entries of the tile menu. */
@@ -90,6 +93,8 @@ const S = {
     'relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden bg-[color-mix(in_oklab,var(--pk-tg-tone,var(--muted-foreground))_14%,var(--muted))] text-[color:var(--pk-tg-tone,var(--muted-foreground))] data-[layout=horizontal]:aspect-auto data-[layout=horizontal]:w-28 data-[tone=primary]:[--pk-tg-tone:var(--primary)] data-[tone=success]:[--pk-tg-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=warning]:[--pk-tg-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-tg-tone:var(--destructive,oklch(0.58_0.2_27))] data-[tone=info]:[--pk-tg-tone:var(--info,oklch(0.6_0.15_250))]',
   image:
     'absolute inset-0 size-full scale-105 object-cover opacity-0 blur-xl transition-[opacity,filter,transform] duration-500 data-[loaded=true]:scale-100 data-[loaded=true]:opacity-100 data-[loaded=true]:blur-0 motion-reduce:transition-none',
+  art: 'absolute inset-0 flex items-center justify-center overflow-hidden',
+  bar: 'mt-1',
   mark: 'inline-flex items-center justify-center text-xl font-semibold leading-none tracking-wide [&_svg]:size-6',
   check:
     'absolute start-2 top-2 z-[2] inline-flex size-6 cursor-pointer items-center justify-center rounded-md border border-solid border-[var(--border)] bg-[var(--card)] p-0 text-[color:var(--primary-foreground)] opacity-0 shadow-sm outline-none transition-[opacity,background-color,border-color] duration-150 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[checked=true]:border-[var(--primary)] data-[checked=true]:bg-[var(--primary)] data-[checked=true]:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none',
@@ -395,6 +400,7 @@ function Tile({ item, leaving, index, settled, flip, layout, surface, selectable
   const actions = item.actions ?? [];
   const footer = item.footer ?? [];
   const markFocus = !clickable && !selectable;
+  const isNode = item.media != null && item.media !== false && item.media !== true && typeof item.media !== 'string';
 
   const onCardClick = (event: MouseEvent<HTMLDivElement>) => {
     if ((event.target as Element).closest('a, button, input, [role="menu"]')) return;
@@ -424,10 +430,16 @@ function Tile({ item, leaving, index, settled, flip, layout, surface, selectable
       <div data-surface={surface} data-selected={checked} data-clickable={clickable} className={S.card} onClick={onCardClick}>
         <div data-layout={layout} className={S.main}>
           <div data-layout={layout} data-tone={item.tone ?? 'neutral'} className={S.media}>
-            <span aria-hidden="true" className={S.mark}>
-              {item.icon ?? item.initials ?? initialsOf(item.title)}
-            </span>
-            {item.media && <Photo key={item.media} src={item.media} loadedClass={S.image} />}
+            {isNode ? (
+              <div className={S.art}>{item.media}</div>
+            ) : (
+              <>
+                <span aria-hidden="true" className={S.mark}>
+                  {item.icon ?? item.initials ?? initialsOf(item.title)}
+                </span>
+                {typeof item.media === 'string' && item.media && <Photo key={item.media} src={item.media} loadedClass={S.image} />}
+              </>
+            )}
             {selectable && (
               <button
                 type="button"
@@ -462,6 +474,11 @@ function Tile({ item, leaving, index, settled, flip, layout, surface, selectable
               </span>
             )}
             {item.description && <p className={S.description}>{item.description}</p>}
+            {item.progress && (
+              <div className={S.bar}>
+                <Progress value={item.progress.value} label={item.progress.label} size="sm" />
+              </div>
+            )}
           </div>
         </div>
         {item.fields && item.fields.length > 0 && (

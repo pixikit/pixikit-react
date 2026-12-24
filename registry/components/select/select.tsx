@@ -30,6 +30,8 @@ export type SelectProps = {
   placeholder?: string;
   /** The height of the box. */
   size?: 'sm' | 'md' | 'lg';
+  /** `ghost` drops the border and fill at rest, for a select that sits inside a toolbar or header. */
+  variant?: 'outline' | 'ghost';
   /** The text that names the field. */
   label?: string;
   /** A name for the box when there is no `label`, read by screen readers. */
@@ -49,7 +51,7 @@ export type SelectProps = {
 };
 
 const BOX =
-  'box-border flex w-full items-center rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow,background-color] duration-200 data-[size=sm]:h-8 data-[size=md]:h-10 data-[size=lg]:h-12 data-[tone=error]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[tone=none]:focus-visible:border-[var(--ring)] data-[tone=none]:data-[open=true]:border-[var(--ring)] focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[open=true]:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[tone=error]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] data-[tone=error]:data-[open=true]:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none';
+  'box-border flex w-full items-center rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow,background-color] duration-200 data-[size=sm]:h-8 data-[size=md]:h-10 data-[size=lg]:h-12 data-[tone=error]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[tone=none]:focus-visible:border-[var(--ring)] data-[tone=none]:data-[open=true]:border-[var(--ring)] focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[open=true]:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[tone=error]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] data-[tone=error]:data-[open=true]:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none data-[variant=ghost]:border-transparent data-[variant=ghost]:bg-transparent data-[variant=ghost]:hover:bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))] data-[variant=ghost]:data-[tone=none]:focus-visible:border-transparent data-[variant=ghost]:data-[tone=none]:data-[open=true]:border-transparent';
 
 const S = {
   root: 'flex w-full min-w-0 flex-col',
@@ -93,6 +95,7 @@ export function Select({
   onValueChange,
   placeholder = 'Select an option',
   size = 'md',
+  variant = 'outline',
   label,
   ariaLabel,
   hint,
@@ -295,6 +298,7 @@ export function Select({
             value={value}
             disabled={disabled}
             data-size={size}
+            data-variant={variant}
             data-tone={tone}
             data-empty={chosen === undefined}
             aria-label={label ? undefined : ariaLabel}
@@ -352,6 +356,7 @@ export function Select({
         aria-describedby={described}
         disabled={disabled}
         data-size={size}
+        data-variant={variant}
         data-tone={tone}
         data-open={open}
         onClick={onClick}

@@ -1,12 +1,20 @@
 'use client';
 
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { Tooltip } from '@/components/pixikit/tooltip';
 import './pulse-stats.css';
 
 export type PulseStat = {
   id: string;
   label: string;
-  value: number;
+  /** A number counts up and is written with `format`; text is shown as it is, with no count. */
+  value: number | string;
+  /** A small icon before the label. */
+  icon?: ReactNode;
+  /** Help text in a tooltip on the label; the label becomes focusable so the tip opens from the keyboard. */
+  hint?: string;
+  /** A chip beside the label, such as "Fits" or "Hard". */
+  tag?: { label: string; tone: 'good' | 'bad' | 'flat' };
   /** The value one period earlier; the change is worked out from it. */
   previous?: number;
   /** The points of the small chart, oldest first. */
@@ -36,6 +44,8 @@ export type PulseStatsProps = {
   showTrend?: boolean;
   /** Shows placeholders while the figures load. */
   loading?: boolean;
+  /** Lets long labels take more lines, with the figures of a row kept level; without it they are cut to one. */
+  wrapLabels?: boolean;
   /** The words after a change, for screen readers, e.g. "from last month". */
   compareLabel?: string;
   className?: string;
@@ -46,6 +56,10 @@ const S = {
   cell: 'pk-pulse-stats__cell',
   head: 'pk-pulse-stats__head',
   label: 'pk-pulse-stats__label',
+  labelIcon: 'pk-pulse-stats__label-icon',
+  labelText: 'pk-pulse-stats__label-text',
+  hint: 'pk-pulse-stats__hint',
+  chips: 'pk-pulse-stats__chips',
   value: 'pk-pulse-stats__value',
   delta: 'pk-pulse-stats__delta',
   arrow: 'pk-pulse-stats__arrow',
@@ -169,6 +183,7 @@ function Stat({
   duration,
   showTrend,
   compareLabel,
+  wrapLabels,
 }: {
   stat: PulseStat;
   surface: string;
@@ -176,18 +191,21 @@ function Stat({
   duration: number;
   showTrend: boolean;
   compareLabel: string;
+  wrapLabels: boolean;
 }) {
-  const shown = useCountUp(stat.value, duration);
+  const numeric = typeof stat.value === 'number';
+  const count = typeof stat.value === 'number' ? stat.value : 0;
+  const shown = useCountUp(count, duration);
   const optionsKey = JSON.stringify(stat.format ?? {});
   const formatter = useMemo(() => new Intl.NumberFormat(locale, stat.format), [locale, optionsKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const percent = useMemo(() => new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }), [locale]);
 
   // Whole numbers stay whole while they count.
   const ratio = stat.format?.style === 'percent';
-  const digits = (stat.format?.maximumFractionDigits ?? (Number.isInteger(stat.value) && !ratio ? 0 : 2)) + (ratio ? 2 : 0);
+  const digits = (stat.format?.maximumFractionDigits ?? (Number.isInteger(count) && !ratio ? 0 : 2)) + (ratio ? 2 : 0);
   const rounded = Math.round(shown * 10 ** digits) / 10 ** digits;
 
-  const change = stat.previous ? (stat.value - stat.previous) / Math.abs(stat.previous) : null;
+  const change = numeric && stat.previous ? (count - stat.previous) / Math.abs(stat.previous) : null;
   const direction = change === null || Math.abs(change) < 0.0005 ? 'flat' : change > 0 ? 'up' : 'down';
   const tone = direction === 'flat' ? 'flat' : direction === (stat.better ?? 'up') ? 'good' : 'bad';
 
@@ -199,24 +217,58 @@ function Stat({
 
   return (
     <div data-surface={surface} className={S.cell}>
-      <div className={S.head}>
-        <dt className={S.label}>{stat.label}</dt>
-        {change !== null && (
-          <dd data-tone={tone} className={S.delta}>
-            <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" data-direction={direction} className={S.arrow}>
-              <path d="M6 9.5v-7M2.75 5.5 6 2.25 9.25 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span aria-hidden="true">{percent.format(Math.abs(change))}</span>
-            <span className={S.hidden}>
-              {direction === 'flat' ? 'No change' : `${direction === 'up' ? 'Up' : 'Down'} ${percent.format(Math.abs(change))}`} {compareLabel}
+      <div data-wrap={wrapLabels || undefined} className={S.head}>
+        <dt data-rich={stat.icon || stat.hint ? true : undefined} data-wrap={wrapLabels || undefined} className={S.label}>
+          {stat.icon && (
+            <span aria-hidden="true" className={S.labelIcon}>
+              {stat.icon}
             </span>
-          </dd>
+          )}
+          {stat.icon || stat.hint ? (
+            <span data-wrap={wrapLabels || undefined} className={S.labelText}>
+              {stat.hint ? (
+                <Tooltip content={stat.hint}>
+                  <span tabIndex={0} className={S.hint}>
+                    {stat.label}
+                  </span>
+                </Tooltip>
+              ) : (
+                stat.label
+              )}
+            </span>
+          ) : (
+            stat.label
+          )}
+        </dt>
+        {(stat.tag || change !== null) && (
+          <div className={stat.tag ? S.chips : undefined} style={stat.tag ? undefined : { display: 'contents' }}>
+            {stat.tag && (
+              <dd data-tone={stat.tag.tone} className={S.delta}>
+                {stat.tag.label}
+              </dd>
+            )}
+            {change !== null && (
+              <dd data-tone={tone} className={S.delta}>
+                <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" data-direction={direction} className={S.arrow}>
+                  <path d="M6 9.5v-7M2.75 5.5 6 2.25 9.25 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span aria-hidden="true">{percent.format(Math.abs(change))}</span>
+                <span className={S.hidden}>
+                  {direction === 'flat' ? 'No change' : `${direction === 'up' ? 'Up' : 'Down'} ${percent.format(Math.abs(change))}`} {compareLabel}
+                </span>
+              </dd>
+            )}
+          </div>
         )}
       </div>
-      <dd className={S.value}>
-        <span aria-hidden="true">{formatter.format(rounded)}</span>
-        <span className={S.hidden}>{formatter.format(stat.value)}</span>
-      </dd>
+      {typeof stat.value === 'string' ? (
+        <dd className={S.value}>{stat.value}</dd>
+      ) : (
+        <dd className={S.value}>
+          <span aria-hidden="true">{formatter.format(rounded)}</span>
+          <span className={S.hidden}>{formatter.format(stat.value)}</span>
+        </dd>
+      )}
       {given && (
         <dd className={S.shift}>
           <span data-tone={givenTone} className={S.delta}>
@@ -246,6 +298,7 @@ export function PulseStats({
   showTrend = true,
   loading = false,
   compareLabel = 'from the period before',
+  wrapLabels = false,
   className,
 }: PulseStatsProps) {
   return (
@@ -269,7 +322,7 @@ export function PulseStats({
             </div>
           ))
         : stats.map((stat) => (
-            <Stat key={stat.id} stat={stat} surface={surface} locale={locale} duration={duration} showTrend={showTrend} compareLabel={compareLabel} />
+            <Stat key={stat.id} stat={stat} surface={surface} locale={locale} duration={duration} showTrend={showTrend} compareLabel={compareLabel} wrapLabels={wrapLabels} />
           ))}
     </dl>
   );

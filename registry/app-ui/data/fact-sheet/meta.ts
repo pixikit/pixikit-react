@@ -9,7 +9,7 @@ export default {
   categories: ['data'],
   access: 'free',
   order: 2,
-  prompt: "Use <FactSheet title items={[{ id, label, value, type?, format?, href?, tone?, editable?, copyable?, files? }]} /> for the details of one record. type is text, long, date, number, money, badge, link or files; format takes Intl options. Pass onChange to let rows marked editable be edited in place (Enter saves, Escape cancels), and onFileAction for file buttons. layout is rows, columns or compact; surface is plain or card.",
+  prompt: "Use <FactSheet title items={[{ id, label, value, type?, format?, href?, tone?, editable?, copyable?, files?, description?, emphasis? }]} /> for the details of one record. type is text, long, date, number, money, badge, link or files; format takes Intl options. Pass onChange to let rows marked editable be edited in place (Enter saves, Escape cancels), and onFileAction for file buttons. description adds a second line under the value and emphasis sets a row in bold, for a total; layout is rows, columns or compact; surface is plain or card.",
   showcase: {
     category: 'data',
     order: 2,
@@ -51,6 +51,14 @@ export default {
       description: '`rows` puts the label left and the value right, `columns` a grid of stacked pairs, `compact` tight single lines.',
       default: 'rows',
       control: { type: 'select', options: ['rows', 'columns', 'compact'] },
+    },
+    {
+      name: 'align',
+      type: "'start' | 'end'",
+      optional: true,
+      description: '`end` sets the values against the end edge, for amounts and totals. Has no effect on `columns`.',
+      default: 'start',
+      control: { type: 'select', options: ['start', 'end'] },
     },
     {
       name: 'striped',

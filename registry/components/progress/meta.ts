@@ -11,7 +11,7 @@ export default {
   ],
   "access": "free",
   "order": 705,
-  "prompt": "Use <Progress value label showValue /> for known progress and omit value for an indeterminate bar. max defaults to 100. Pass stages as an array of names to label the steps under the bar; the ones the value has reached are emphasised. tone colours the fill and duration sets how long it takes to move.",
+  "prompt": "Use <Progress value label showValue /> for known progress and omit value for an indeterminate bar. max defaults to 100. Pass stages as an array of names to label the steps under the bar; the ones the value has reached are emphasised. tone colours the fill (color takes any CSS colour instead) and duration sets how long it takes to move.",
   "thumb": { "demo": true },
   "dependencies": [],
   "registryDependencies": [],
@@ -97,6 +97,15 @@ export default {
           "warning",
           "danger"
         ]
+      }
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "description": "Any CSS colour for the fill; it replaces the tone's colour.",
+      "optional": true,
+      "control": {
+        "type": "color"
       }
     },
     {

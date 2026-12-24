@@ -1,10 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 
 export type SegmentedControlProps = {
-  /** The choices, in order. */
-  options?: string[];
+  /** The choices, in order. An object adds an icon and an ariaLabel; an icon with an empty label is icon-only and needs the ariaLabel. */
+  options?: (string | { value: string; label: string; icon?: ReactNode; ariaLabel?: string })[];
   /** The chosen option, when you hold the state. */
   value?: string;
   /** The option chosen at first, when the control holds the state. */
@@ -60,7 +60,8 @@ export type SegmentedControlProps = {
 const S = {
   root: 'relative inline-flex items-stretch border-solid align-middle data-[orientation=column]:flex-col data-[full=true]:flex data-[full=true]:w-full data-[disabled=true]:opacity-50',
   pill: 'pointer-events-none absolute left-0 top-0 motion-reduce:transition-none',
-  item: 'relative inline-flex cursor-pointer select-none items-center justify-center whitespace-nowrap border-0 bg-transparent font-[inherit] leading-none text-[color:var(--pk-sc-text)] outline-none transition-colors duration-[250ms] hover:text-[color:var(--pk-sc-active)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-[color:var(--pk-sc-text)] data-[active=true]:text-[color:var(--pk-sc-active)] data-[full=true]:flex-1 motion-reduce:transition-none',
+  icon: 'inline-flex size-[1.25em] shrink-0 items-center justify-center [&>svg]:size-full',
+  item: 'relative inline-flex cursor-pointer select-none items-center justify-center gap-[0.5em] whitespace-nowrap border-0 bg-transparent font-[inherit] leading-none text-[color:var(--pk-sc-text)] outline-none transition-colors duration-[250ms] hover:text-[color:var(--pk-sc-active)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-[color:var(--pk-sc-text)] data-[active=true]:text-[color:var(--pk-sc-active)] data-[full=true]:flex-1 motion-reduce:transition-none',
 };
 
 const DEFAULT_OPTIONS = ['Personal', 'Team'];
@@ -74,6 +75,9 @@ const CURVES = {
 };
 
 type Box = { x: number; y: number; w: number; h: number };
+type Option = Exclude<NonNullable<SegmentedControlProps['options']>[number], string>;
+
+const toOption = (option: string | Option): Option => (typeof option === 'string' ? { value: option, label: option } : option);
 
 /** A row of options with a pill that slides and resizes to the chosen one. */
 export function SegmentedControl({
@@ -105,14 +109,16 @@ export function SegmentedControl({
   className = '',
   style,
 }: SegmentedControlProps) {
-  const [inner, setInner] = useState(defaultValue ?? options[0]);
-  const chosen = value ?? (options.includes(inner) ? inner : options[0]);
+  const entries = options.map(toOption);
+  const values = entries.map((entry) => entry.value);
+  const [inner, setInner] = useState(defaultValue ?? values[0]);
+  const chosen = value ?? (values.includes(inner) ? inner : values[0]);
   const root = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLButtonElement | null)[]>([]);
   const [box, setBox] = useState<Box | null>(null);
   const [moving, setMoving] = useState(false);
-  const index = Math.max(0, options.indexOf(chosen));
-  const optionKey = options.join('\u0001');
+  const index = Math.max(0, values.indexOf(chosen));
+  const optionKey = entries.map((entry) => `${entry.value}:${entry.label}:${entry.icon ? 1 : 0}`).join('\u0001');
 
   // Layout units, so the pill stays right under a scaled ancestor.
   const measure = useCallback(() => {
@@ -148,17 +154,17 @@ export function SegmentedControl({
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
     const back = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
-    const edge = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : -1;
+    const edge = event.key === 'Home' ? 0 : event.key === 'End' ? values.length - 1 : -1;
     if (!forward && !back && edge < 0) return;
     event.preventDefault();
-    const usable = (i: number) => !disabledOptions.includes(options[i]);
+    const usable = (i: number) => !disabledOptions.includes(values[i]);
     let next = edge >= 0 ? edge : index;
-    for (let step = 0; step < options.length; step += 1) {
-      if (edge < 0 || step > 0) next = (next + (back || event.key === 'End' ? -1 : 1) + options.length) % options.length;
+    for (let step = 0; step < values.length; step += 1) {
+      if (edge < 0 || step > 0) next = (next + (back || event.key === 'End' ? -1 : 1) + values.length) % values.length;
       if (usable(next)) break;
     }
     if (!usable(next)) return;
-    pick(options[next]);
+    pick(values[next]);
     items.current[next]?.focus();
   };
 
@@ -204,9 +210,9 @@ export function SegmentedControl({
           transition: moving ? `transform ${duration}s ${CURVES[easing]}, width ${duration}s ${CURVES[easing]}, height ${duration}s ${CURVES[easing]}, background-color 0.25s` : 'none',
         }}
       />
-      {options.map((option, i) => (
+      {entries.map((entry, i) => (
         <button
-          key={option}
+          key={entry.value}
           ref={(node) => {
             items.current[i] = node;
           }}
@@ -214,14 +220,20 @@ export function SegmentedControl({
           role="radio"
           aria-checked={i === index}
           tabIndex={i === index ? 0 : -1}
-          disabled={disabled || disabledOptions.includes(option)}
+          aria-label={entry.ariaLabel ?? (entry.label ? undefined : entry.value)}
+          disabled={disabled || disabledOptions.includes(entry.value)}
           data-active={i === index}
           data-full={fullWidth}
-          onClick={() => pick(option)}
+          onClick={() => pick(entry.value)}
           className={S.item}
           style={{ padding: `0 ${itemPaddingX}px`, minHeight: orientation === 'column' ? height - padding * 2 - borderWidth * 2 : undefined, borderRadius: pillRadius }}
         >
-          {option}
+          {entry.icon && (
+            <span aria-hidden="true" className={S.icon}>
+              {entry.icon}
+            </span>
+          )}
+          {entry.label}
         </button>
       ))}
     </div>

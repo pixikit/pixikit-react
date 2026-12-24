@@ -31,6 +31,8 @@ export type SelectProps = {
   placeholder?: string;
   /** The height of the box. */
   size?: 'sm' | 'md' | 'lg';
+  /** `ghost` drops the border and fill at rest, for a select that sits inside a toolbar or header. */
+  variant?: 'outline' | 'ghost';
   /** The text that names the field. */
   label?: string;
   /** A name for the box when there is no `label`, read by screen readers. */
@@ -90,6 +92,7 @@ export function Select({
   onValueChange,
   placeholder = 'Select an option',
   size = 'md',
+  variant = 'outline',
   label,
   ariaLabel,
   hint,
@@ -292,6 +295,7 @@ export function Select({
             value={value}
             disabled={disabled}
             data-size={size}
+            data-variant={variant}
             data-tone={tone}
             data-empty={chosen === undefined}
             aria-label={label ? undefined : ariaLabel}
@@ -349,6 +353,7 @@ export function Select({
         aria-describedby={described}
         disabled={disabled}
         data-size={size}
+        data-variant={variant}
         data-tone={tone}
         data-open={open}
         onClick={onClick}

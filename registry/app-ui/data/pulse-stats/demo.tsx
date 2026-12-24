@@ -33,6 +33,18 @@ const NETWORKS: PulseStat[] = [
   { id: 'failed', label: 'Failed deliveries', value: 128, trend: [60, 72, 55, 80, 90, 110, 120, 128], better: 'down', note: 'Waiting for a retry', change: { value: 23, label: 'since last week' } },
 ];
 
+const Glyph = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+const CHECKS: PulseStat[] = [
+  { id: 'budget', label: 'Budget', value: '$9,000 ready', icon: <Glyph d="M2.5 5.5h11v7h-11zM2.5 5.5l2-2.5h7l2 2.5" />, hint: 'What is set aside for this plan', tag: { label: 'Fits', tone: 'good' } },
+  { id: 'effort', label: 'Effort', value: 'About 40 hours', icon: <Glyph d="M8 3v5l3 2M8 14a6 6 0 100-12 6 6 0 000 12z" />, hint: 'An estimate across the whole team', tag: { label: 'Hard', tone: 'bad' }, note: 'Spread over two weeks' },
+  { id: 'risk', label: 'Risk', value: 'Low', icon: <Glyph d="M8 2l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V4z" />, tag: { label: 'Steady', tone: 'flat' } },
+];
+
 export default function Demo() {
   const [period, setPeriod] = useState('Month');
   const [loading, setLoading] = useState(false);
@@ -44,6 +56,7 @@ export default function Demo() {
   return (
     <div className="mx-auto grid w-full max-w-2xl gap-5 p-8">
       <PulseStats stats={NETWORKS} surface="joined" minColumnWidth={200} />
+      <PulseStats stats={CHECKS} surface="plain" minColumnWidth={180} />
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm font-medium text-foreground">Shop overview</p>
         <div className="flex gap-1">

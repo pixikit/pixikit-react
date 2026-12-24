@@ -48,6 +48,8 @@ export type StackIndicator = {
   description?: string;
 };
 
+export type StackBadge = { label: string; tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
+
 export type StackItem = {
   id: string;
   title: string;
@@ -66,9 +68,15 @@ export type StackItem = {
   meta?: string;
   /** A second, quieter line under the meta. */
   metaDetail?: string;
-  badge?: { label: string; tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
+  badge?: StackBadge;
+  /** More badges after `badge`, in order. */
+  badges?: StackBadge[];
   /** Coloured labels on their own line under the text. */
   labels?: StackLabel[];
+  /** Content at the end of the row after the meta, such as an amount or buttons. Clicks on buttons and links in it do not open the row. */
+  end?: ReactNode;
+  /** Content under the text, such as a row of chips or a progress bar. */
+  children?: ReactNode;
   /** Small icons and short texts after the title, such as a paperclip or a note count. */
   indicators?: StackIndicator[];
   /** A quieter line under the subtitle. With it the subtitle is a subject line and bolds with the title when the row is unread. */
@@ -163,6 +171,8 @@ const S = {
   indicator: 'pk-stack-list__indicator',
   preview: 'pk-stack-list__preview',
   tags: 'pk-stack-list__tags',
+  extra: 'pk-stack-list__extra',
+  end: 'pk-stack-list__end',
   footer: 'pk-stack-list__footer',
 };
 
@@ -506,6 +516,11 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
                 {item.badge.label}
               </span>
             )}
+            {item.badges?.map((extra, at) => (
+              <span key={`${extra.label}-${at}`} data-tone={extra.tone ?? 'neutral'} className={S.badge}>
+                {extra.label}
+              </span>
+            ))}
             {item.indicators?.map((indicator, at) => (
               <span key={at} data-tone={indicator.tone ?? 'default'} title={indicator.description} className={S.indicator}>
                 {indicator.icon}
@@ -533,6 +548,7 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
               ))}
             </div>
           )}
+          {item.children && <div className={S.extra}>{item.children}</div>}
           {narrow && tail.length > 0 && (
             <p className={S.narrow}>
               {tail.map((text) => (
@@ -559,6 +575,7 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
             {item.metaDetail && <span className={S.detail}>{item.metaDetail}</span>}
           </span>
         )}
+        {item.end && <div className={S.end}>{item.end}</div>}
         {trailing === 'chevron' && clickable && <Chevron className={S.chevron} />}
         {showMenu && <RowMenu title={item.title} actions={actions} focusMark={!clickable} onPick={(actionId) => onAction?.(id, actionId)} />}
       </div>

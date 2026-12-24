@@ -16,6 +16,8 @@ export type SplitPart = {
   min?: number;
   /** The most the part may hold; shown as a mark on the bar. */
   max?: number;
+  /** A second line under the label in the legend. */
+  description?: string;
 };
 
 export type SplitBarProps = {
@@ -39,6 +41,12 @@ export type SplitBarProps = {
   step?: number;
   /** Text before every amount, such as a currency sign. */
   prefix?: string;
+  /** Shows the bar and the legend as text only: no dividers, no typed amounts, no locks and no Left to assign row. */
+  readOnly?: boolean;
+  /** Shows each part's share of the total in the legend. */
+  showShare?: boolean;
+  /** Formats the amounts written as text (the read-only legend and Left to assign); it replaces `prefix` there. */
+  formatValue?: (value: number) => string;
   className?: string;
 };
 
@@ -60,6 +68,9 @@ const S = {
   mark: 'pk-split-bar__mark',
   legend: 'pk-split-bar__legend',
   row: 'pk-split-bar__row',
+  text: 'pk-split-bar__text',
+  note: 'pk-split-bar__note',
+  figure: 'pk-split-bar__figure',
   swatch: 'pk-split-bar__swatch',
   name: 'pk-split-bar__name',
   share: 'pk-split-bar__share',
@@ -120,6 +131,9 @@ export function SplitBar({
   onLockedChange,
   step: stepProp = 1,
   prefix,
+  readOnly = false,
+  showShare = true,
+  formatValue,
   className,
 }: SplitBarProps) {
   const total = totalProp > 0 ? totalProp : 1;
@@ -243,18 +257,21 @@ export function SplitBar({
     start = fix(start + v);
     return at;
   });
-  const handles = Array.from({ length: left > 0 ? n : n - 1 }, (_, k) => k);
+  const handles = readOnly ? [] : Array.from({ length: left > 0 ? n : n - 1 }, (_, k) => k);
+  const text = (v: number) => (formatValue ? formatValue(v) : `${prefix ?? ''}${money.format(v)}`);
+  const columns = ['auto', 'minmax(0,1fr)', ...(showShare ? ['auto'] : []), readOnly ? 'auto' : 'auto auto'].join(' ');
 
   return (
     <div data-slot="split-bar" className={[S.root, className].filter(Boolean).join(' ')}>
       <div className={S.stage}>
-        <div ref={bar} className={S.bar}>
+        <div ref={bar} aria-hidden={readOnly || undefined} className={S.bar}>
           {parts.map((p, i) => (
             <div key={p.id} className={S.part} style={{ width: `${pct(vals[i])}%`, backgroundColor: p.color }} />
           ))}
           <div className={S.rest} style={{ width: `${pct(left)}%` }} />
         </div>
         {parts.map((p, i) => {
+          if (readOnly) return null;
           const marks: { side: 'min' | 'max'; at: number }[] = [];
           if (p.min && p.min > 0) marks.push({ side: 'min', at: starts[i] + low[i] });
           if (p.max !== undefined && starts[i] + high[i] < total) marks.push({ side: 'max', at: starts[i] + high[i] });
@@ -303,50 +320,60 @@ export function SplitBar({
         {parts.map((p, i) => {
           const share = Number(pct(vals[i]).toFixed(1));
           return (
-            <li key={p.id} className={S.row}>
+            <li key={p.id} className={S.row} style={{ gridTemplateColumns: columns }}>
               <span aria-hidden className={S.swatch} style={{ '--swatch': p.color } as CSSProperties} />
-              <span className={S.name}>{p.label}</span>
-              <span className={S.share}>{share}%</span>
-              <div className={S.amount}>
-                <Field
-                  label={p.label}
-                  labelStyle="hidden"
-                  size="sm"
-                  prefix={prefix}
-                  inputMode="decimal"
-                  autoComplete="off"
-                  disabled={isLocked(i)}
-                  value={drafts[p.id] ?? String(vals[i])}
-                  onChange={(event) => setDrafts((d) => ({ ...d, [p.id]: event.target.value }))}
-                  onBlur={() => commit(i)}
-                  onKeyDown={(event) => event.key === 'Enter' && commit(i)}
+              <span className={S.text}>
+                <span className={S.name}>{p.label}</span>
+                {p.description && <span className={S.note}>{p.description}</span>}
+              </span>
+              {showShare && <span className={S.share}>{share}%</span>}
+              {readOnly ? (
+                <span className={S.figure}>{text(vals[i])}</span>
+              ) : (
+                <div className={S.amount}>
+                  <Field
+                    label={p.label}
+                    labelStyle="hidden"
+                    size="sm"
+                    prefix={prefix}
+                    inputMode="decimal"
+                    autoComplete="off"
+                    disabled={isLocked(i)}
+                    value={drafts[p.id] ?? String(vals[i])}
+                    onChange={(event) => setDrafts((d) => ({ ...d, [p.id]: event.target.value }))}
+                    onBlur={() => commit(i)}
+                    onKeyDown={(event) => event.key === 'Enter' && commit(i)}
+                  />
+                </div>
+              )}
+              {!readOnly && (
+                <Button
+                  variant={isLocked(i) ? 'soft' : 'ghost'}
+                  size="xs"
+                  shape="square"
+                  aria-label={`Lock ${p.label}`}
+                  aria-pressed={isLocked(i)}
+                  onClick={() => toggle(p.id)}
+                  leading={
+                    <svg {...svg}>
+                      <rect x="5" y="11" width="14" height="9" rx="2" />
+                      <path d={isLocked(i) ? 'M8 11V8a4 4 0 0 1 8 0v3' : 'M8 11V8a4 4 0 0 1 7.5-1.9'} />
+                    </svg>
+                  }
                 />
-              </div>
-              <Button
-                variant={isLocked(i) ? 'soft' : 'ghost'}
-                size="xs"
-                shape="square"
-                aria-label={`Lock ${p.label}`}
-                aria-pressed={isLocked(i)}
-                onClick={() => toggle(p.id)}
-                leading={
-                  <svg {...svg}>
-                    <rect x="5" y="11" width="14" height="9" rx="2" />
-                    <path d={isLocked(i) ? 'M8 11V8a4 4 0 0 1 8 0v3' : 'M8 11V8a4 4 0 0 1 7.5-1.9'} />
-                  </svg>
-                }
-              />
+              )}
             </li>
           );
         })}
       </ul>
-      <div className={S.left}>
-        <span className={S.leftLabel}>Left to assign</span>
-        <output data-zero={left === 0} className={S.leftValue}>
-          {prefix}
-          {money.format(left)}
-        </output>
-      </div>
+      {!readOnly && (
+        <div className={S.left}>
+          <span className={S.leftLabel}>Left to assign</span>
+          <output data-zero={left === 0} className={S.leftValue}>
+            {text(left)}
+          </output>
+        </div>
+      )}
     </div>
   );
 }

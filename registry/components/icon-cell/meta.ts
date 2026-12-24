@@ -9,7 +9,7 @@ export default {
   categories: ['interaction'],
   access: 'free',
   order: 305,
-  prompt: 'Use one <IconCell icon={<YourIcon />} label="Name" /> per item and lay them out in a CSS grid (overlap the hairlines with a -1px margin). tag is the small text in the top corner, showAdd the round button in the bottom corner with its own onAdd; onClick is the cell itself. selected keeps the hover look on. size, iconSize, cornerSize, cornerInset and radius set the shape; hoverColor and accentColor read the theme. The cell and the add button are two real buttons, both reachable by Tab.',
+  prompt: 'Use one <IconCell icon={<YourIcon />} label="Name" /> per item and lay them out in a CSS grid (overlap the hairlines with a -1px margin). tag is the small text in the top corner, showAdd the round button in the bottom corner with its own onAdd; onClick is the cell itself. selected keeps the hover look on. size, iconSize, cornerSize, cornerInset and radius set the shape; hoverColor and accentColor read the theme. The cell and the add button are two real buttons, both reachable by Tab. Set interactive={false} for a plain display tile that is a labelled group, not a button, and is not dimmed.',
   thumb: { props: { size: 220, iconSize: 64, cornerSize: 8, selected: true } },
   dependencies: [],
   registryDependencies: [],
@@ -248,6 +248,14 @@ export default {
       type: 'boolean',
       optional: true,
       default: false,
+      control: { type: 'switch' },
+    },
+    {
+      name: 'interactive',
+      type: 'boolean',
+      optional: true,
+      default: true,
+      description: 'Set to false for a plain tile: no button, no hover look, no tag, add button or corner marks, and no dimming.',
       control: { type: 'switch' },
     },
     {

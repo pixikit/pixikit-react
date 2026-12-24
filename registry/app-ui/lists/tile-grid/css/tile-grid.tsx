@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { Progress } from '@/components/pixikit/progress';
 import './tile-grid.css';
 
 export type TileTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
@@ -28,8 +29,8 @@ export type TileItem = {
   title: string;
   subtitle?: string;
   description?: string;
-  /** Image URL. It fades in once loaded; the initials or icon tile shows until then and if it fails. */
-  media?: string;
+  /** An image URL (a string) that fades in once loaded, the initials or icon tile showing until then and if it fails; or any node, which fills the media area in place of the tile. */
+  media?: ReactNode;
   /** Shown on the tile when there is no image. Default: from the title. */
   initials?: string;
   /** Shown instead of the initials. */
@@ -39,6 +40,8 @@ export type TileItem = {
   /** Makes the whole tile a link. */
   href?: string;
   badge?: { label: string; tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
+  /** A progress bar under the text. `label` is shown above the bar and names it. */
+  progress?: { value: number; label?: string };
   /** A small label and value list at the bottom. */
   fields?: { label: string; value: string }[];
   /** The entries of the tile menu. */
@@ -90,6 +93,8 @@ const S = {
   media: 'pk-tile-grid__media',
   image: 'pk-tile-grid__image',
   mark: 'pk-tile-grid__mark',
+  art: 'pk-tile-grid__art',
+  bar: 'pk-tile-grid__bar',
   check: 'pk-tile-grid__check',
   tick: 'pk-tile-grid__tick',
   body: 'pk-tile-grid__body',
@@ -389,6 +394,7 @@ function Tile({ item, leaving, index, settled, flip, layout, surface, selectable
   const actions = item.actions ?? [];
   const footer = item.footer ?? [];
   const markFocus = !clickable && !selectable;
+  const isNode = item.media != null && item.media !== false && item.media !== true && typeof item.media !== 'string';
 
   const onCardClick = (event: MouseEvent<HTMLDivElement>) => {
     if ((event.target as Element).closest('a, button, input, [role="menu"]')) return;
@@ -418,10 +424,16 @@ function Tile({ item, leaving, index, settled, flip, layout, surface, selectable
       <div data-surface={surface} data-selected={checked} data-clickable={clickable} className={S.card} onClick={onCardClick}>
         <div data-layout={layout} className={S.main}>
           <div data-layout={layout} data-tone={item.tone ?? 'neutral'} className={S.media}>
-            <span aria-hidden="true" className={S.mark}>
-              {item.icon ?? item.initials ?? initialsOf(item.title)}
-            </span>
-            {item.media && <Photo key={item.media} src={item.media} loadedClass={S.image} />}
+            {isNode ? (
+              <div className={S.art}>{item.media}</div>
+            ) : (
+              <>
+                <span aria-hidden="true" className={S.mark}>
+                  {item.icon ?? item.initials ?? initialsOf(item.title)}
+                </span>
+                {typeof item.media === 'string' && item.media && <Photo key={item.media} src={item.media} loadedClass={S.image} />}
+              </>
+            )}
             {selectable && (
               <button
                 type="button"
@@ -456,6 +468,11 @@ function Tile({ item, leaving, index, settled, flip, layout, surface, selectable
               </span>
             )}
             {item.description && <p className={S.description}>{item.description}</p>}
+            {item.progress && (
+              <div className={S.bar}>
+                <Progress value={item.progress.value} label={item.progress.label} size="sm" />
+              </div>
+            )}
           </div>
         </div>
         {item.fields && item.fields.length > 0 && (

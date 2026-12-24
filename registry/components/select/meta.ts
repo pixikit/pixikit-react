@@ -9,7 +9,7 @@ export default {
   categories: ['forms'],
   access: 'free',
   order: 733,
-  prompt: 'Use <Select label="Plan" options={[{ value, label, description?, icon?, disabled?, group? }]} /> to pick one option. It works controlled (value, onValueChange) or uncontrolled (defaultValue); name posts the value in a form through a hidden input; size is sm, md or lg; hint and error sit under the field. The list opens under the box with the width of the trigger, supports arrows, Home, End, Enter, Escape and typing. Set native for a styled native select on simple forms and phones.',
+  prompt: 'Use <Select label="Plan" options={[{ value, label, description?, icon?, disabled?, group? }]} /> to pick one option. It works controlled (value, onValueChange) or uncontrolled (defaultValue); name posts the value in a form through a hidden input; size is sm, md or lg; variant="ghost" gives a borderless trigger; hint and error sit under the field. The list opens under the box with the width of the trigger, supports arrows, Home, End, Enter, Escape and typing. Set native for a styled native select on simple forms and phones.',
   thumb: { demo: true },
   dependencies: [],
   registryDependencies: ['layer', 'scroll-area'],
@@ -58,6 +58,14 @@ export default {
       description: 'The height of the box.',
       default: 'md',
       control: { type: 'select', options: ['sm', 'md', 'lg'] },
+    },
+    {
+      name: 'variant',
+      type: "'outline' | 'ghost'",
+      optional: true,
+      description: 'ghost drops the border and fill at rest, for a select that sits inside a toolbar or header.',
+      default: 'outline',
+      control: { type: 'select', options: ['outline', 'ghost'] },
     },
     {
       name: 'label',

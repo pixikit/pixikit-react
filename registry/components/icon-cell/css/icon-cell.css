@@ -20,6 +20,20 @@
     opacity: 0.4;
   }
 
+  .pk-icon-cell[data-static='true']:not([data-on='true']):hover {
+    background-color: var(--pk-ic-bg);
+  }
+
+  .pk-icon-cell__still {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
   .pk-icon-cell__main {
     position: absolute;
     inset: 0;

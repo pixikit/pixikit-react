@@ -9,7 +9,7 @@ export default {
   categories: ['lists'],
   access: 'free',
   order: 1,
-  prompt: "Use <StackList items={[{ id, title, subtitle?, avatar?, initials?, icon?, status?, meta?, badge?, people?, unread?, group?, actions? }]} /> for people, projects or conversations. Pass new items to animate adds, moves and removals; handle onAction(itemId, actionId) to remove or change a row, and onSelect(itemId) or an href per item for the row click. grouped with height gives sticky headings, and jumpRail adds an A to Z style rail. trailing is chevron, menu or none.",
+  prompt: "Use <StackList items={[{ id, title, subtitle?, avatar?, initials?, icon?, status?, meta?, badge?, badges?, end?, children?, people?, unread?, group?, actions? }]} /> for people, projects or conversations. Pass new items to animate adds, moves and removals; handle onAction(itemId, actionId) to remove or change a row, and onSelect(itemId) or an href per item for the row click. grouped with height gives sticky headings, and jumpRail adds an A to Z style rail. trailing is chevron, menu or none. On an item, end is a node at the row end (an amount or buttons), children a node under the text (chips or a progress bar) and badges more badges after badge.",
   showcase: {
     category: 'lists',
     order: 1,

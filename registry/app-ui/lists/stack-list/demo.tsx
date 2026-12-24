@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { StackList, type StackItem } from '@/components/blocks/stack-list';
+import { Progress } from '@/components/pixikit/progress';
 
 const MENU = [
   { id: 'message', label: 'Send message' },
@@ -18,6 +19,35 @@ const TEAM: StackItem[] = [
   { id: 'bram', title: 'Bram Castellanos', subtitle: 'Backend engineer', group: 'Engineering', status: 'away', meta: 'Yesterday', metaDetail: '18:02', actions: MENU },
   { id: 'sofia', title: 'Sofia Brandt', subtitle: 'Head of operations', group: 'Operations', status: 'online', meta: 'Today', metaDetail: '08:47', badge: { label: 'New', tone: 'success' }, actions: MENU },
   { id: 'kenji', title: 'Kenji Volkov', subtitle: 'Support specialist', group: 'Operations', status: 'offline', meta: 'Fri', metaDetail: '16:11', actions: MENU },
+];
+
+const PLANS: StackItem[] = [
+  {
+    id: 'bike',
+    title: 'City bike',
+    subtitle: 'Saved $620 of $900',
+    badge: { label: 'On track', tone: 'success' },
+    badges: [{ label: 'Shared', tone: 'info' }],
+    end: (
+      <span className="text-end">
+        <span className="block text-sm font-medium tabular-nums text-foreground">$90</span>
+        <span className="block text-xs text-muted-foreground">per month</span>
+      </span>
+    ),
+    children: <Progress value={69} size="sm" label="Progress" />,
+  },
+  {
+    id: 'trip',
+    title: 'Summer trip',
+    subtitle: 'Saved $300 of $1,400',
+    badge: { label: 'Behind', tone: 'warning' },
+    end: (
+      <button type="button" className="h-8 cursor-pointer rounded-md border border-border px-3 text-xs font-medium text-foreground hover:bg-muted">
+        Add money
+      </button>
+    ),
+    children: <Progress value={21} size="sm" tone="warning" label="Progress" />,
+  },
 ];
 
 const NEWCOMERS: StackItem[] = [
@@ -69,6 +99,7 @@ export default function Demo() {
           {note}
         </span>
       </div>
+      <StackList items={PLANS} surface="card" trailing="none" ariaLabel="Plans" />
       <StackList items={NEEDS} surface="card" divided trailing="chevron" narrowAt={0} ariaLabel="Needs you" onSelect={(id) => setNote(`Opened ${NEEDS.find((item) => item.id === id)?.title ?? id}`)} />
       <StackList
         items={MAIL}

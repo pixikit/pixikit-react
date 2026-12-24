@@ -51,6 +51,8 @@ export type IconCellProps = {
   /** Seconds the hover takes. */
   duration?: number;
   disabled?: boolean;
+  /** Set to false for a plain tile: no button, no hover look, no tag, add button or corner marks, and no dimming. */
+  interactive?: boolean;
   /** Called when the cell is clicked. */
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   /** Called when the add button is clicked. */
@@ -62,6 +64,7 @@ export type IconCellProps = {
 const S = {
   root: 'pk-icon-cell',
   main: 'pk-icon-cell__main',
+  still: 'pk-icon-cell__still',
   glyph: 'pk-icon-cell__glyph',
   caption: 'pk-icon-cell__caption',
   corner: 'pk-icon-cell__corner',
@@ -108,15 +111,18 @@ export function IconCell({
   accentColor = 'var(--foreground)',
   duration = 0.2,
   disabled = false,
+  interactive = true,
   onClick,
   onAdd,
   className = '',
   style,
 }: IconCellProps) {
   const time = { transitionDuration: `${duration}s` };
+  const still = !interactive;
   return (
     <div
       data-on={selected}
+      data-static={still}
       data-disabled={disabled}
       className={[S.root, className].filter(Boolean).join(' ')}
       style={
@@ -129,20 +135,29 @@ export function IconCell({
           color: iconColor,
           '--pk-ic-bg': backgroundColor,
           '--pk-ic-hover': hoverColor,
-          '--pk-ic-scale': hoverScale,
+          '--pk-ic-scale': still ? 1 : hoverScale,
           '--pk-ic-accent': accentColor,
           ...time,
           ...style,
         } as CSSProperties
       }
     >
-      <button type="button" aria-label={label} aria-pressed={selected} disabled={disabled} onClick={onClick} className={S.main} style={{ borderRadius: radius }}>
-        <span className={S.glyph} style={{ width: iconSize, height: iconSize, ...time }}>
-          {icon ?? <SampleGlyph />}
-        </span>
-        {showLabel && <span className={S.caption}>{label}</span>}
-      </button>
-      {corners &&
+      {still ? (
+        <div role="group" aria-label={label} className={S.still}>
+          <span className={S.glyph} style={{ width: iconSize, height: iconSize, ...time }}>
+            {icon ?? <SampleGlyph />}
+          </span>
+          {showLabel && <span className={S.caption}>{label}</span>}
+        </div>
+      ) : (
+        <button type="button" aria-label={label} aria-pressed={selected} disabled={disabled} onClick={onClick} className={S.main} style={{ borderRadius: radius }}>
+          <span className={S.glyph} style={{ width: iconSize, height: iconSize, ...time }}>
+            {icon ?? <SampleGlyph />}
+          </span>
+          {showLabel && <span className={S.caption}>{label}</span>}
+        </button>
+      )}
+      {corners && !still &&
         CORNERS.filter((corner) => !(cornerStyle === 'bracket' && showAdd && !corner.top && !corner.left)).map((corner, index) => (
           <span
             key={index}
@@ -176,12 +191,12 @@ export function IconCell({
             }
           />
         ))}
-      {tag && (
+      {tag && !still && (
         <span className={S.tag} style={{ color: accentColor, transitionDuration: `${duration * 2}s`, margin: cornerStyle === 'bracket' && corners ? cornerInset : 0 }}>
           {tag}
         </span>
       )}
-      {showAdd && (
+      {showAdd && !still && (
         <button
           type="button"
           aria-label={addLabel}

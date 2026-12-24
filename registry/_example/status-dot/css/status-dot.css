@@ -1,0 +1,55 @@
+@layer components {
+  .pk-status-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .pk-status-dot__mark {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .pk-status-dot__dot {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(infinity * 1px);
+  }
+
+  .pk-status-dot__ping {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(infinity * 1px);
+    opacity: 0.75;
+    animation: pk-status-dot-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .pk-status-dot--online {
+    background-color: oklch(69.6% 0.17 162.48);
+  }
+
+  .pk-status-dot--away {
+    background-color: oklch(76.9% 0.188 70.08);
+  }
+
+  .pk-status-dot--offline {
+    background-color: var(--muted-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-status-dot__ping {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pk-status-dot-ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}

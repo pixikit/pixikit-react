@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type ElementType,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -119,6 +120,16 @@ export type RailShellProps = {
   contentPadding?: 'default' | 'none';
   /** Below this width in px the sidebar leaves the layout and opens as a drawer. */
   breakpoint?: number;
+  /** A main action under the brand, such as a New button. Its wrapper has `data-collapsed` while the sidebar is narrow, so it can show only its icon. */
+  sideAction?: ReactNode;
+  /** What links with an href render as, such as a framework's Link. Plain clicks then navigate through it, and `onNavigate` is still called. */
+  linkComponent?: ElementType;
+  /** A bar under the page, such as a tab bar. Below `breakpoint` it replaces the menu button and the drawer. */
+  bottomBar?: ReactNode;
+  /** The top bar's title; without it the bar shows the label of the current item. */
+  title?: ReactNode;
+  /** A back link in the top bar, before the title: an `href` renders a link (through `linkComponent`), otherwise a button that runs `onClick`. */
+  back?: { label: string; href?: string; onClick?: () => void };
   className?: string;
 };
 
@@ -130,6 +141,8 @@ const S = {
   head: 'pk-rail-shell__head',
   brand: 'pk-rail-shell__brand',
   toggle: 'pk-rail-shell__toggle',
+  action: 'pk-rail-shell__action',
+  dock: 'pk-rail-shell__dock',
   finder: 'pk-rail-shell__finder',
   search: 'pk-rail-shell__search',
   kbd: 'pk-rail-shell__kbd',
@@ -164,6 +177,7 @@ const S = {
   column: 'pk-rail-shell__column',
   bar: 'pk-rail-shell__bar',
   crumb: 'pk-rail-shell__crumb',
+  back: 'pk-rail-shell__back',
   burger: 'pk-rail-shell__burger',
   main: 'pk-rail-shell__main',
   page: 'pk-rail-shell__page',
@@ -224,6 +238,25 @@ function Chevron() {
   );
 }
 
+function Back({ back, link }: { back: NonNullable<RailShellProps['back']>; link?: ElementType }) {
+  const Anchor: ElementType = link ?? 'a';
+  const body = (
+    <>
+      <Chevron />
+      <span className={S.hidden}>{back.label}</span>
+    </>
+  );
+  return back.href ? (
+    <Anchor href={back.href} title={back.label} onClick={back.onClick} className={S.back}>
+      {body}
+    </Anchor>
+  ) : (
+    <button type="button" title={back.label} onClick={back.onClick} className={S.back}>
+      {body}
+    </button>
+  );
+}
+
 function Burger() {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" {...stroke}>
@@ -275,6 +308,7 @@ type NavCtx = {
   onPick: (id: string) => void;
   onToggle: (id: string) => void;
   mount: (id: string, node: HTMLElement | null) => void;
+  link?: ElementType;
 };
 
 function Badge({ count, dot, collapsed }: { count?: number; dot: boolean; collapsed: boolean }) {
@@ -303,9 +337,11 @@ type EntryProps = {
   contained: boolean;
   onPick: (id: string) => void;
   mount: (id: string, node: HTMLElement | null) => void;
+  link?: ElementType;
 };
 
-function Entry({ id, parent, label, href, glyph, count, dot = false, depth, on, marked, collapsed, contained, onPick, mount }: EntryProps) {
+function Entry({ id, parent, label, href, glyph, count, dot = false, depth, on, marked, collapsed, contained, onPick, mount, link: linkComponent }: EntryProps) {
+  const Anchor: ElementType = linkComponent ?? 'a';
   const shared = {
     ref: (node: HTMLElement | null) => mount(id, node),
     'data-nav': id,
@@ -316,7 +352,7 @@ function Entry({ id, parent, label, href, glyph, count, dot = false, depth, on, 
     style: depth ? { paddingLeft: 28 + depth * 12 } : undefined,
     onClick: (event: MouseEvent<HTMLElement>) => {
       if (href && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
-      event.preventDefault();
+      if (!(href && linkComponent)) event.preventDefault();
       onPick(id);
     },
   };
@@ -331,9 +367,9 @@ function Entry({ id, parent, label, href, glyph, count, dot = false, depth, on, 
     </>
   );
   const link = href ? (
-    <a href={href} {...shared}>
+    <Anchor href={href} {...shared}>
       {body}
-    </a>
+    </Anchor>
   ) : (
     <button type="button" {...shared}>
       {body}
@@ -349,6 +385,7 @@ function Entry({ id, parent, label, href, glyph, count, dot = false, depth, on, 
 }
 
 function FlyRows({ items, depth, ctx, close }: { items: RailNavChild[]; depth: number; ctx: NavCtx; close: () => void }) {
+  const Anchor: ElementType = ctx.link ?? 'a';
   return (
     <>
       {items.map((item) => {
@@ -373,7 +410,7 @@ function FlyRows({ items, depth, ctx, close }: { items: RailNavChild[]; depth: n
           style: depth ? { paddingLeft: 8 + depth * 12 } : undefined,
           onClick: (event: MouseEvent<HTMLElement>) => {
             if (item.href && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
-            event.preventDefault();
+            if (!(item.href && ctx.link)) event.preventDefault();
             ctx.onPick(item.id);
             close();
           },
@@ -392,9 +429,9 @@ function FlyRows({ items, depth, ctx, close }: { items: RailNavChild[]; depth: n
         return (
           <li key={item.id}>
             {item.href ? (
-              <a href={item.href} {...props}>
+              <Anchor href={item.href} {...props}>
                 {body}
-              </a>
+              </Anchor>
             ) : (
               <button type="button" {...props}>
                 {body}
@@ -433,6 +470,7 @@ function Node({ item, depth, parent, glyph, ctx }: NodeProps) {
         contained={ctx.contained}
         onPick={ctx.onPick}
         mount={ctx.mount}
+        link={ctx.link}
       />
     );
   }
@@ -609,12 +647,13 @@ type NavProps = {
   pad: number;
   onPick: (id: string) => void;
   onToggle: (id: string) => void;
+  link?: ElementType;
 };
 
 const NAV_KEYS = ['ArrowDown', 'ArrowUp', 'Home', 'End', 'ArrowRight', 'ArrowLeft'];
 const ROWS = 'a[data-nav], button[data-nav], [data-nav] > [data-slot="popover"] > button';
 
-function Nav({ nav, groups, current, open, collapsed, contained, ready, pad, onPick, onToggle }: NavProps) {
+function Nav({ nav, groups, current, open, collapsed, contained, ready, pad, onPick, onToggle, link }: NavProps) {
   const uid = useId();
   const scroll = useRef<HTMLElement>(null);
   const view = useRef<HTMLDivElement>(null);
@@ -692,6 +731,7 @@ function Nav({ nav, groups, current, open, collapsed, contained, ready, pad, onP
     },
     onToggle,
     mount,
+    link,
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -744,6 +784,7 @@ function Nav({ nav, groups, current, open, collapsed, contained, ready, pad, onP
         contained={contained}
         onPick={ctx.onPick}
         mount={mount}
+        link={link}
       />
     </li>
   );
@@ -814,6 +855,11 @@ export function RailShell({
   contentWidth = 'full',
   contentPadding = 'default',
   breakpoint = 720,
+  sideAction,
+  linkComponent,
+  bottomBar,
+  title,
+  back,
   className,
 }: RailShellProps) {
   const uid = useId();
@@ -960,23 +1006,29 @@ export function RailShell({
 
   const topBar = narrow ? (
     <div data-compact="true" className={S.bar}>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        aria-expanded={drawer}
-        onClick={() => setDrawer(true)}
-        className={S.burger}
-      >
-        <Burger />
-        <span className={S.hidden}>Open menu</span>
-      </button>
-      <span className={S.crumb}>{label}</span>
+      {!bottomBar && (
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          aria-expanded={drawer}
+          onClick={() => setDrawer(true)}
+          className={S.burger}
+        >
+          <Burger />
+          <span className={S.hidden}>Open menu</span>
+        </button>
+      )}
+      {back && <Back back={back} link={linkComponent} />}
+      <span data-pad={Boolean(bottomBar) && !back} className={S.crumb}>
+        {title ?? label}
+      </span>
       {search && <Find place="icon" contained={contained} hint={hint} onSearch={onSearch} />}
       {actions}
     </div>
   ) : header ? (
     <div data-compact="false" className={S.bar}>
-      <span className={S.crumb}>{label}</span>
+      {back && <Back back={back} link={linkComponent} />}
+      <span className={S.crumb}>{title ?? label}</span>
       {search && <Find place="bar" contained={contained} hint={hint} onSearch={onSearch} />}
       {actions}
       {user && <Who user={user} menu={userMenu} place="bar" collapsed={false} contained={contained} />}
@@ -1007,6 +1059,11 @@ export function RailShell({
             <div className={S.head}>
               <div className={S.brand}>{brand}</div>
             </div>
+            {sideAction && (
+              <div data-collapsed={collapsed} className={S.action}>
+                {sideAction}
+              </div>
+            )}
             {search && !header && (
               <div className={S.finder}>
                 <Find place="side" collapsed={collapsed} contained={contained} hint={hint} onSearch={onSearch} />
@@ -1023,6 +1080,7 @@ export function RailShell({
               pad={12}
               onPick={pick}
               onToggle={toggle}
+              link={linkComponent}
             />
             {!header && (actions || user) && (
               <div className={S.foot}>
@@ -1058,8 +1116,9 @@ export function RailShell({
             </div>
           </main>
         </ScrollArea>
+        {narrow && bottomBar && <div className={S.dock}>{bottomBar}</div>}
       </div>
-      {narrow && (
+      {narrow && !bottomBar && (
         <Sheet
           open={drawer}
           onOpenChange={setDrawer}
@@ -1069,6 +1128,11 @@ export function RailShell({
           portal={!contained}
         >
           <div data-tone="plain" className={S.drawer}>
+            {sideAction && (
+              <div data-collapsed={false} data-place="drawer" className={S.action}>
+                {sideAction}
+              </div>
+            )}
             <Nav
               nav={nav}
               groups={groups}
@@ -1080,6 +1144,7 @@ export function RailShell({
               pad={0}
               onPick={pick}
               onToggle={toggle}
+              link={linkComponent}
             />
             {user && (
               <div className={S.drawuser}>
