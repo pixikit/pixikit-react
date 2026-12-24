@@ -12,10 +12,14 @@ export type PlanSwitchPlan = {
   name: string;
   /** One line under the name. */
   text: string;
+  /** A small word before the price, such as "from". */
+  prefix?: string;
   /** Price per month when billed monthly. */
   monthly: number;
   /** Price per month when billed yearly. */
   yearly: number;
+  /** The line under this plan's price in each mode, in place of `billedLabel`. */
+  note?: { monthly?: string; yearly?: string };
   /** What the plan includes, one row each. */
   features: string[];
   /** The button at the foot of the card. */
@@ -33,10 +37,14 @@ export type PlanSwitchProps = {
   heading?: string;
   /** The line under the heading. Leave empty for none. */
   lead?: string;
-  /** The plans, three read best; a featured one goes first when the cards stack. */
+  /** The plans, three or four; in the raised look a featured one goes first when the cards stack. */
   plans?: PlanSwitchPlan[];
   /** The sign written before each price. */
   currency?: string;
+  /** The language prices are written in, such as `de-DE`. */
+  locale?: string;
+  /** An ISO code such as `USD`: writes each price the way `locale` does, in place of `currency`. */
+  currencyCode?: string;
   /** Label of the monthly option. */
   monthlyLabel?: string;
   /** Label of the yearly option. */
@@ -47,6 +55,10 @@ export type PlanSwitchProps = {
   perLabel?: string;
   /** The note that fades in under the price in yearly mode. */
   billedLabel?: string;
+  /** `raised` lifts the featured card with a sheen; `flat` keeps a hairline, a tinted featured card and the button at the foot. */
+  variant?: 'raised' | 'flat';
+  /** The name screen readers give the switch. */
+  switchLabel?: string;
   /** The option selected first. */
   defaultPeriod?: 'monthly' | 'yearly';
   /** Called with the new period when the switch changes. */
@@ -86,6 +98,17 @@ const S = {
   feature: 'pk-pricing-plan-switch__feature',
   tick: 'pk-pricing-plan-switch__tick',
   draw: 'pk-pricing-plan-switch__draw',
+};
+
+/** The flat look: hairlines, a tinted featured card and solid buttons. */
+const FLAT: typeof S = {
+  ...S,
+  stretch: 'pk-pricing-plan-switch__stretch pk-pricing-plan-switch__stretch--flat',
+  option: 'pk-pricing-plan-switch__option pk-pricing-plan-switch__option--flat',
+  card: 'pk-pricing-plan-switch__card pk-pricing-plan-switch__card--flat',
+  badge: 'pk-pricing-plan-switch__badge pk-pricing-plan-switch__badge--flat',
+  features: 'pk-pricing-plan-switch__features pk-pricing-plan-switch__features--flat',
+  action: 'pk-pricing-plan-switch__action pk-pricing-plan-switch__action--flat',
 };
 
 const QUERY = '(prefers-reduced-motion: reduce)';
@@ -175,51 +198,67 @@ type CardProps = {
   index: number;
   period: PlanSwitchPeriod;
   currency: string;
+  locale?: string;
+  currencyCode?: string;
   perLabel: string;
   billedLabel: string;
+  flat: boolean;
   seen: boolean;
   calm: boolean;
 };
 
-function Card({ plan, index, period, currency, perLabel, billedLabel, seen, calm }: CardProps) {
+function Card({ plan, index, period, currency, locale, currencyCode, perLabel, billedLabel, flat, seen, calm }: CardProps) {
+  const C = flat ? FLAT : S;
   const yearly = period === 'yearly';
   const featured = Boolean(plan.featured);
+  const amount = yearly ? plan.yearly : plan.monthly;
+  const note = plan.note ? plan.note[period] : yearly ? billedLabel : undefined;
+  const action = (
+    <a href={plan.action.href} data-featured={featured} className={C.action}>
+      {plan.action.label}
+    </a>
+  );
   return (
-    <li data-featured={featured} className={S.card}>
-      {featured && <Sheen calm={calm} />}
-      <div className={S.top}>
-        <h3 className={S.name}>{plan.name}</h3>
-        {plan.badge && <span className={S.badge}>{plan.badge}</span>}
+    <li data-featured={featured} className={C.card}>
+      {featured && !flat && <Sheen calm={calm} />}
+      <div className={C.top}>
+        <h3 className={C.name}>{plan.name}</h3>
+        {plan.badge && <span className={C.badge}>{plan.badge}</span>}
       </div>
-      <p className={S.text}>{plan.text}</p>
+      <p className={C.text}>{plan.text}</p>
       <div>
-        <p className={S.price}>
-          <span className={S.amount}>
-            <span>{currency}</span>
-            <RollingNumber value={yearly ? plan.yearly : plan.monthly} fontSize={0} duration={500} formatOptions={{ minimumFractionDigits: 0, maximumFractionDigits: 2 }} />
+        <p className={C.price}>
+          {plan.prefix && <span className={C.per}>{plan.prefix}</span>}
+          <span className={C.amount}>
+            {!currencyCode && <span>{currency}</span>}
+            <RollingNumber
+              value={amount}
+              locale={locale}
+              fontSize={0}
+              duration={500}
+              formatOptions={{ ...(currencyCode ? { style: 'currency', currency: currencyCode } : {}), minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 }}
+            />
           </span>
-          <span className={S.per}>{perLabel}</span>
+          <span className={C.per}>{perLabel}</span>
         </p>
-        <div data-on={yearly} className={S.drawer}>
-          <div className={S.clip}>
-            <p data-on={yearly} aria-hidden={!yearly} className={S.note}>
-              {billedLabel}
+        <div data-on={note !== undefined} className={C.drawer}>
+          <div className={C.clip}>
+            <p data-on={note !== undefined} aria-hidden={note === undefined} className={C.note}>
+              {note ?? (plan.note ? plan.note.monthly ?? plan.note.yearly : billedLabel)}
             </p>
           </div>
         </div>
       </div>
-      <a href={plan.action.href} data-featured={featured} className={S.action}>
-        {plan.action.label}
-      </a>
-      <ul className={S.features}>
+      {!flat && action}
+      <ul className={C.features}>
         {plan.features.map((feature, i) => (
-          <li key={i} className={S.feature}>
-            <svg viewBox="0 0 16 16" aria-hidden="true" className={S.tick}>
+          <li key={i} className={C.feature}>
+            <svg viewBox="0 0 16 16" aria-hidden="true" className={C.tick}>
               <path
                 d="M3 8.5l3.2 3.2L13 4.8"
                 pathLength={1}
                 data-seen={seen}
-                className={S.draw}
+                className={C.draw}
                 style={{ transitionDelay: calm ? undefined : `${index * 120 + i * 70}ms` }}
               />
             </svg>
@@ -227,6 +266,7 @@ function Card({ plan, index, period, currency, perLabel, billedLabel, seen, calm
           </li>
         ))}
       </ul>
+      {flat && action}
     </li>
   );
 }
@@ -238,16 +278,22 @@ export function PlanSwitch({
   lead = 'Pay monthly, or switch to yearly and pay less each month.',
   plans = DEFAULT_PLANS,
   currency = '$',
+  locale,
+  currencyCode,
   monthlyLabel = 'Monthly',
   yearlyLabel = 'Yearly',
   saveLabel = 'Save {percent}%',
   perLabel = 'per month',
   billedLabel = 'billed yearly',
+  variant = 'raised',
+  switchLabel,
   defaultPeriod = 'monthly',
   onPeriodChange,
   className,
 }: PlanSwitchProps) {
   const calm = useCalm();
+  const flat = variant === 'flat';
+  const T = flat ? FLAT : S;
   const [period, setPeriod] = useState<PlanSwitchPeriod>(defaultPeriod);
   const [seen, setSeen] = useState(false);
   const list = useRef<HTMLUListElement>(null);
@@ -304,9 +350,9 @@ export function PlanSwitch({
           </div>
         )}
         <div className={S.bar}>
-          <div role="radiogroup" aria-label={`${monthlyLabel} / ${yearlyLabel}`} className={S.toggle} onKeyDown={onKeyDown}>
+          <div role="radiogroup" aria-label={switchLabel ?? `${monthlyLabel} / ${yearlyLabel}`} className={S.toggle} onKeyDown={onKeyDown}>
             <span data-period={period} aria-hidden="true" className={S.thumb}>
-              <span ref={stretch} className={S.stretch} />
+              <span ref={stretch} className={T.stretch} />
             </span>
             {PERIODS.map((value, i) => (
               <button
@@ -319,7 +365,7 @@ export function PlanSwitch({
                 aria-checked={period === value}
                 tabIndex={period === value ? 0 : -1}
                 data-on={period === value}
-                className={S.option}
+                className={T.option}
                 onClick={() => choose(value)}
               >
                 {labels[i]}
@@ -328,9 +374,9 @@ export function PlanSwitch({
             ))}
           </div>
         </div>
-        <ul ref={list} className={S.list}>
+        <ul ref={list} data-four={plans.length === 4} className={S.list}>
           {plans.map((plan, i) => (
-            <Card key={i} plan={plan} index={i} period={period} currency={currency} perLabel={perLabel} billedLabel={billedLabel} seen={seen || calm} calm={calm} />
+            <Card key={i} plan={plan} index={i} period={period} currency={currency} locale={locale} currencyCode={currencyCode} perLabel={perLabel} billedLabel={billedLabel} flat={flat} seen={seen || calm} calm={calm} />
           ))}
         </ul>
       </div>

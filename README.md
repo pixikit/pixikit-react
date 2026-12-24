@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-317 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+318 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -37,7 +37,7 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
 | [Effects](https://pixikit.com/docs/effects) | 158 | Text, numbers, light and motion that make one section stand out |
-| [Components](https://pixikit.com/docs/components) | 111 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Components](https://pixikit.com/docs/components) | 112 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
 
@@ -242,7 +242,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Components</strong> (111)</summary>
+<summary><strong>Components</strong> (112)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -357,6 +357,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Sparkline](https://pixikit.com/r/sparkline.json) | A bare mini trend line for a table cell or a stat: no axes, no padding, no tooltip. It turns green or red from the direction of the data, and can add a soft fill, an end dot and a one-time draw. | `sparkline` |
 | [Meter List](https://pixikit.com/r/meter-list.json) | Ranked rows with an icon or flag, a label, a proportional bar, a value and an optional share. The bars grow in once, rows can be links, a long list folds behind Show all, and an empty list says so. | `meter-list` |
 | [Scroll Area](https://pixikit.com/r/scroll-area.json) | A scroll container with a thin overlay scrollbar in place of the browser one. The content scrolls natively, so wheel, touch, keyboard, focus and find-in-page keep working; the thumb drags, the track pages, and the bar fades in on hover or while scrolling. | `scroll-area` |
+| [Number Stepper](https://pixikit.com/r/number-stepper.json) | A number with a minus and a plus button: press, type or use the arrow keys. It stays between its limits and each button turns off at its end. | `number-stepper` |
 
 </details>
 
@@ -396,7 +397,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Product Tour](https://pixikit.com/r/demos-product-tour.json) | Steps on the left play one after another, each with its own animated screen in a dark window. A click or key press ends the tour and hands it to the visitor. | `demos-product-tour` |
 | [Steps Rail](https://pixikit.com/r/demos-steps-rail.json) | Numbered steps on a rail: each node pops and lights, the rail grows to the next and its card fades up, in order, once in view. Each step can hold a small drawn screen. Runs down the left on a phone. | `demos-steps-rail` |
 | [Usage Calculator](https://pixikit.com/r/pricing-usage-calculator.json) | Sliders split into price bands on one side and a rolling total on the other, for any product priced by usage. | `pricing-usage-calculator` |
-| [Plan Switch](https://pixikit.com/r/pricing-plan-switch.json) | Three plan cards with a monthly and yearly switch: a thumb that glides and stretches, prices that roll, a featured card with a slow border sheen and checks that draw in. | `pricing-plan-switch` |
+| [Plan Switch](https://pixikit.com/r/pricing-plan-switch.json) | Three or four plan cards with a monthly and yearly switch: a thumb that glides and stretches, prices that roll, a featured card with a slow border sheen and checks that draw in. | `pricing-plan-switch` |
 | [Comparison Lights](https://pixikit.com/r/comparison-lights.json) | A head-to-head header with your product highlighted, and rows of yes, partly, no and unknown lights for each side. | `comparison-lights` |
 | [Card Rail](https://pixikit.com/r/features-card-rail.json) | A horizontal rail of feature cards that snaps as it scrolls, with arrow buttons and a mini screen on each card that a scanline sweeps on hover. | `features-card-rail` |
 | [Pill Header](https://pixikit.com/r/navigation-pill-header.json) | A floating pill header that tightens and deepens its shadow on scroll, glides a highlight under its links, and unfolds its menu out of the pill on narrow widths. | `navigation-pill-header` |

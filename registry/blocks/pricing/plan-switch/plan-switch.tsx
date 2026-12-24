@@ -11,10 +11,14 @@ export type PlanSwitchPlan = {
   name: string;
   /** One line under the name. */
   text: string;
+  /** A small word before the price, such as "from". */
+  prefix?: string;
   /** Price per month when billed monthly. */
   monthly: number;
   /** Price per month when billed yearly. */
   yearly: number;
+  /** The line under this plan's price in each mode, in place of `billedLabel`. */
+  note?: { monthly?: string; yearly?: string };
   /** What the plan includes, one row each. */
   features: string[];
   /** The button at the foot of the card. */
@@ -32,10 +36,14 @@ export type PlanSwitchProps = {
   heading?: string;
   /** The line under the heading. Leave empty for none. */
   lead?: string;
-  /** The plans, three read best; a featured one goes first when the cards stack. */
+  /** The plans, three or four; in the raised look a featured one goes first when the cards stack. */
   plans?: PlanSwitchPlan[];
   /** The sign written before each price. */
   currency?: string;
+  /** The language prices are written in, such as `de-DE`. */
+  locale?: string;
+  /** An ISO code such as `USD`: writes each price the way `locale` does, in place of `currency`. */
+  currencyCode?: string;
   /** Label of the monthly option. */
   monthlyLabel?: string;
   /** Label of the yearly option. */
@@ -46,6 +54,10 @@ export type PlanSwitchProps = {
   perLabel?: string;
   /** The note that fades in under the price in yearly mode. */
   billedLabel?: string;
+  /** `raised` lifts the featured card with a sheen; `flat` keeps a hairline, a tinted featured card and the button at the foot. */
+  variant?: 'raised' | 'flat';
+  /** The name screen readers give the switch. */
+  switchLabel?: string;
   /** The option selected first. */
   defaultPeriod?: 'monthly' | 'yearly';
   /** Called with the new period when the switch changes. */
@@ -62,11 +74,11 @@ const S = {
   lead: 'm-0 text-pretty text-base text-[color:var(--muted-foreground)]',
   bar: 'flex justify-center',
   toggle: 'relative grid grid-cols-2 rounded-full border border-solid border-[var(--border)] bg-[var(--card)] p-1',
-  thumb: 'pointer-events-none absolute bottom-1 left-1 top-1 w-[calc((100%-0.5rem)/2)] transition-transform duration-[380ms] ease-[cubic-bezier(0.34,1.4,0.5,1)] data-[period=yearly]:translate-x-full motion-reduce:transition-none',
+  thumb: 'pointer-events-none absolute bottom-1 start-1 top-1 w-[calc((100%-0.5rem)/2)] transition-transform duration-[380ms] ease-[cubic-bezier(0.34,1.4,0.5,1)] data-[period=yearly]:translate-x-full rtl:data-[period=yearly]:-translate-x-full motion-reduce:transition-none',
   stretch: 'block h-full w-full rounded-full bg-[color-mix(in_oklab,var(--primary)_14%,var(--background))] shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_35%,var(--border))]',
-  option: 'relative z-[1] inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-transparent px-5 py-2 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[on=true]:text-[color:var(--foreground)] motion-reduce:transition-none',
+  option: 'relative z-[1] inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-transparent px-2 py-2 text-center @min-[36rem]:px-5 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[on=true]:text-[color:var(--foreground)] motion-reduce:transition-none',
   chip: 'rounded-full bg-[var(--primary)] px-2 py-0.5 text-xs font-medium leading-4 text-[color:var(--primary-foreground)]',
-  list: 'mx-auto my-0 grid w-full max-w-md list-none grid-cols-1 gap-5 p-0 @[56rem]:max-w-none @[56rem]:grid-cols-3',
+  list: 'mx-auto my-0 grid w-full max-w-md list-none grid-cols-1 gap-5 p-0 @[56rem]:max-w-none @[56rem]:grid-cols-3 data-[four=true]:@[40rem]:max-w-none data-[four=true]:@[40rem]:grid-cols-2 data-[four=true]:@[68rem]:grid-cols-4',
   card: 'group relative flex min-w-0 flex-col gap-5 rounded-2xl border border-solid border-[var(--border)] bg-[var(--card)] p-6 shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_6%,transparent)] transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] after:absolute after:inset-x-0 after:top-full after:h-0 after:content-[""] hover:-translate-y-[3px] hover:shadow-[0_14px_32px_-12px_color-mix(in_oklab,var(--foreground)_22%,transparent)] hover:after:h-[3px] data-[featured=true]:order-first data-[featured=true]:border-[color-mix(in_oklab,var(--primary)_40%,var(--border))] data-[featured=true]:shadow-[0_0_0_1px_color-mix(in_oklab,var(--primary)_30%,transparent),0_18px_40px_-14px_color-mix(in_oklab,var(--primary)_35%,transparent)] @[56rem]:data-[featured=true]:order-none @[56rem]:data-[featured=true]:[translate:0_-0.75rem] motion-reduce:transition-none motion-reduce:hover:transform-none',
   sheen: 'pointer-events-none absolute -inset-px overflow-hidden rounded-2xl p-px [mask:linear-gradient(black_0_0)_content-box_exclude,linear-gradient(black_0_0)]',
   spin: 'absolute left-1/2 top-1/2 block aspect-square w-[250%] [translate:-50%_-50%] [background:conic-gradient(from_0deg,transparent_0deg,transparent_240deg,color-mix(in_oklab,var(--primary)_90%,transparent)_330deg,transparent_360deg)]',
@@ -85,6 +97,18 @@ const S = {
   feature: 'flex items-start gap-3 text-sm',
   tick: 'mt-0.5 size-4 shrink-0 fill-none stroke-[var(--primary)] stroke-[2.5] [stroke-linecap:round] [stroke-linejoin:round]',
   draw: '[stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-[seen=true]:[stroke-dashoffset:0] motion-reduce:transition-none',
+};
+
+/** The flat look: hairlines, a tinted featured card and solid buttons. */
+const FLAT: typeof S = {
+  ...S,
+  stretch: 'block h-full w-full rounded-full bg-[var(--foreground)]',
+  option: 'relative z-[1] inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-transparent px-2 py-2 text-center @min-[36rem]:px-5 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[on=true]:text-[color:var(--background)] motion-reduce:transition-none',
+  card: 'relative flex min-w-0 flex-col gap-5 rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] p-7 data-[featured=true]:border-[var(--primary)] data-[featured=true]:shadow-[inset_0_0_0_1px_var(--primary)] data-[featured=true]:[background-image:linear-gradient(color-mix(in_oklab,var(--primary)_9%,transparent),transparent_10rem)]',
+  badge: 'whitespace-nowrap rounded-full bg-[var(--primary)] px-2.5 py-0.5 text-xs font-medium leading-5 text-[color:var(--primary-foreground)]',
+  features: 'm-0 flex flex-1 list-none flex-col gap-2.5 p-0',
+  feature: 'flex items-start gap-2 text-sm',
+  action: 'inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--foreground)] px-4 py-2.5 text-center text-sm font-medium text-[color:var(--background)] no-underline outline-none transition-opacity duration-200 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] data-[featured=true]:bg-[var(--primary)] data-[featured=true]:text-[color:var(--primary-foreground)] motion-reduce:transition-none',
 };
 
 const QUERY = '(prefers-reduced-motion: reduce)';
@@ -174,51 +198,67 @@ type CardProps = {
   index: number;
   period: PlanSwitchPeriod;
   currency: string;
+  locale?: string;
+  currencyCode?: string;
   perLabel: string;
   billedLabel: string;
+  flat: boolean;
   seen: boolean;
   calm: boolean;
 };
 
-function Card({ plan, index, period, currency, perLabel, billedLabel, seen, calm }: CardProps) {
+function Card({ plan, index, period, currency, locale, currencyCode, perLabel, billedLabel, flat, seen, calm }: CardProps) {
+  const C = flat ? FLAT : S;
   const yearly = period === 'yearly';
   const featured = Boolean(plan.featured);
+  const amount = yearly ? plan.yearly : plan.monthly;
+  const note = plan.note ? plan.note[period] : yearly ? billedLabel : undefined;
+  const action = (
+    <a href={plan.action.href} data-featured={featured} className={C.action}>
+      {plan.action.label}
+    </a>
+  );
   return (
-    <li data-featured={featured} className={S.card}>
-      {featured && <Sheen calm={calm} />}
-      <div className={S.top}>
-        <h3 className={S.name}>{plan.name}</h3>
-        {plan.badge && <span className={S.badge}>{plan.badge}</span>}
+    <li data-featured={featured} className={C.card}>
+      {featured && !flat && <Sheen calm={calm} />}
+      <div className={C.top}>
+        <h3 className={C.name}>{plan.name}</h3>
+        {plan.badge && <span className={C.badge}>{plan.badge}</span>}
       </div>
-      <p className={S.text}>{plan.text}</p>
+      <p className={C.text}>{plan.text}</p>
       <div>
-        <p className={S.price}>
-          <span className={S.amount}>
-            <span>{currency}</span>
-            <RollingNumber value={yearly ? plan.yearly : plan.monthly} fontSize={0} duration={500} formatOptions={{ minimumFractionDigits: 0, maximumFractionDigits: 2 }} />
+        <p className={C.price}>
+          {plan.prefix && <span className={C.per}>{plan.prefix}</span>}
+          <span className={C.amount}>
+            {!currencyCode && <span>{currency}</span>}
+            <RollingNumber
+              value={amount}
+              locale={locale}
+              fontSize={0}
+              duration={500}
+              formatOptions={{ ...(currencyCode ? { style: 'currency', currency: currencyCode } : {}), minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 }}
+            />
           </span>
-          <span className={S.per}>{perLabel}</span>
+          <span className={C.per}>{perLabel}</span>
         </p>
-        <div data-on={yearly} className={S.drawer}>
-          <div className={S.clip}>
-            <p data-on={yearly} aria-hidden={!yearly} className={S.note}>
-              {billedLabel}
+        <div data-on={note !== undefined} className={C.drawer}>
+          <div className={C.clip}>
+            <p data-on={note !== undefined} aria-hidden={note === undefined} className={C.note}>
+              {note ?? (plan.note ? plan.note.monthly ?? plan.note.yearly : billedLabel)}
             </p>
           </div>
         </div>
       </div>
-      <a href={plan.action.href} data-featured={featured} className={S.action}>
-        {plan.action.label}
-      </a>
-      <ul className={S.features}>
+      {!flat && action}
+      <ul className={C.features}>
         {plan.features.map((feature, i) => (
-          <li key={i} className={S.feature}>
-            <svg viewBox="0 0 16 16" aria-hidden="true" className={S.tick}>
+          <li key={i} className={C.feature}>
+            <svg viewBox="0 0 16 16" aria-hidden="true" className={C.tick}>
               <path
                 d="M3 8.5l3.2 3.2L13 4.8"
                 pathLength={1}
                 data-seen={seen}
-                className={S.draw}
+                className={C.draw}
                 style={{ transitionDelay: calm ? undefined : `${index * 120 + i * 70}ms` }}
               />
             </svg>
@@ -226,6 +266,7 @@ function Card({ plan, index, period, currency, perLabel, billedLabel, seen, calm
           </li>
         ))}
       </ul>
+      {flat && action}
     </li>
   );
 }
@@ -237,16 +278,22 @@ export function PlanSwitch({
   lead = 'Pay monthly, or switch to yearly and pay less each month.',
   plans = DEFAULT_PLANS,
   currency = '$',
+  locale,
+  currencyCode,
   monthlyLabel = 'Monthly',
   yearlyLabel = 'Yearly',
   saveLabel = 'Save {percent}%',
   perLabel = 'per month',
   billedLabel = 'billed yearly',
+  variant = 'raised',
+  switchLabel,
   defaultPeriod = 'monthly',
   onPeriodChange,
   className,
 }: PlanSwitchProps) {
   const calm = useCalm();
+  const flat = variant === 'flat';
+  const T = flat ? FLAT : S;
   const [period, setPeriod] = useState<PlanSwitchPeriod>(defaultPeriod);
   const [seen, setSeen] = useState(false);
   const list = useRef<HTMLUListElement>(null);
@@ -303,9 +350,9 @@ export function PlanSwitch({
           </div>
         )}
         <div className={S.bar}>
-          <div role="radiogroup" aria-label={`${monthlyLabel} / ${yearlyLabel}`} className={S.toggle} onKeyDown={onKeyDown}>
+          <div role="radiogroup" aria-label={switchLabel ?? `${monthlyLabel} / ${yearlyLabel}`} className={S.toggle} onKeyDown={onKeyDown}>
             <span data-period={period} aria-hidden="true" className={S.thumb}>
-              <span ref={stretch} className={S.stretch} />
+              <span ref={stretch} className={T.stretch} />
             </span>
             {PERIODS.map((value, i) => (
               <button
@@ -318,7 +365,7 @@ export function PlanSwitch({
                 aria-checked={period === value}
                 tabIndex={period === value ? 0 : -1}
                 data-on={period === value}
-                className={S.option}
+                className={T.option}
                 onClick={() => choose(value)}
               >
                 {labels[i]}
@@ -327,9 +374,9 @@ export function PlanSwitch({
             ))}
           </div>
         </div>
-        <ul ref={list} className={S.list}>
+        <ul ref={list} data-four={plans.length === 4} className={S.list}>
           {plans.map((plan, i) => (
-            <Card key={i} plan={plan} index={i} period={period} currency={currency} perLabel={perLabel} billedLabel={billedLabel} seen={seen || calm} calm={calm} />
+            <Card key={i} plan={plan} index={i} period={period} currency={currency} locale={locale} currencyCode={currencyCode} perLabel={perLabel} billedLabel={billedLabel} flat={flat} seen={seen || calm} calm={calm} />
           ))}
         </ul>
       </div>

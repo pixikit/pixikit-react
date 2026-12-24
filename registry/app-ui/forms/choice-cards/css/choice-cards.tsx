@@ -1,16 +1,18 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import './choice-cards.css';
 
 export type ChoiceOption = {
   /** What `value` and `onValueChange` name the option by. */
   value: string;
-  label: string;
+  label: ReactNode;
+  /** A mark beside the label, such as a badge. */
+  badge?: ReactNode;
   /** A line under the label. */
-  description?: string;
+  description?: ReactNode;
   /** A short fact that stands out, such as a price. */
-  note?: string;
+  note?: ReactNode;
   disabled?: boolean;
 };
 
@@ -37,6 +39,16 @@ export type ChoiceCardsProps = {
   duration?: number;
   /** How the frame moves. */
   easing?: 'spring' | 'smooth' | 'linear';
+  /** Corner radius of the cards, in px. */
+  radius?: number;
+  /** The colour of the chosen card's frame and sign. */
+  accentColor?: string;
+  /** The colour drawn on the sign. */
+  signColor?: string;
+  /** The fill of the chosen card. */
+  activeColor?: string;
+  /** Name for the group when there is no legend, read by screen readers. */
+  ariaLabel?: string;
   /** Turns every card off. */
   disabled?: boolean;
   className?: string;
@@ -50,6 +62,7 @@ const S = {
   card: 'pk-choice-cards__card',
   input: 'pk-choice-cards__input',
   text: 'pk-choice-cards__text',
+  head: 'pk-choice-cards__head',
   label: 'pk-choice-cards__label',
   description: 'pk-choice-cards__description',
   note: 'pk-choice-cards__note',
@@ -85,6 +98,11 @@ export function ChoiceCards({
   indicator = 'check',
   duration = 380,
   easing = 'spring',
+  radius = 12,
+  accentColor = 'var(--foreground)',
+  signColor = 'var(--background)',
+  activeColor = 'color-mix(in oklab, var(--foreground) 4%, transparent)',
+  ariaLabel,
   disabled = false,
   className,
 }: ChoiceCardsProps) {
@@ -95,7 +113,7 @@ export function ChoiceCards({
   const grid = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLLabelElement | null)[]>([]);
   const [box, setBox] = useState<Box | null>(null);
-  const shape = options.map((o) => `${o.value}:${o.label}:${o.description ?? ''}:${o.note ?? ''}`).join('\u0001');
+  const shape = options.map((o) => o.value).join('\u0001');
 
   const measure = useCallback(() => {
     const el = cards.current[index];
@@ -110,6 +128,7 @@ export function ChoiceCards({
     if (!el) return;
     const observer = new ResizeObserver(measure);
     observer.observe(el);
+    for (const card of cards.current) if (card) observer.observe(card);
     let live = true;
     document.fonts?.ready.then(() => live && measure());
     return () => {
@@ -125,13 +144,30 @@ export function ChoiceCards({
 
   const curve = CURVES[easing];
   const most = Math.max(1, Math.round(columns));
+  const share = (n: number) => `(100% - ${(n - 1) * 0.75}rem) / ${n}`;
+  // Too narrow for a full row: halve it, so no card is left alone on the last one.
+  const half = `min(${share(Math.ceil(most / 2))}, (${most * 11 + (most - 1) * 0.75}rem - 100%) * 999)`;
   const template =
     layout === 'grid'
-      ? `repeat(auto-fit, minmax(min(100%, max(11rem, calc((100% - ${(most - 1) * 0.75}rem) / ${most}))), 1fr))`
+      ? `repeat(auto-fit, minmax(min(100%, max(11rem, ${share(most)}, ${half})), 1fr))`
       : 'minmax(0, 1fr)';
 
   return (
-    <fieldset data-slot="choice-cards" disabled={disabled} className={[S.root, className].filter(Boolean).join(' ')}>
+    <fieldset
+      data-slot="choice-cards"
+      role="radiogroup"
+      aria-label={ariaLabel}
+      disabled={disabled}
+      className={[S.root, className].filter(Boolean).join(' ')}
+      style={
+        {
+          '--pk-cc-radius': `${radius}px`,
+          '--pk-cc-accent': accentColor,
+          '--pk-cc-sign': signColor,
+          '--pk-cc-active': activeColor,
+        } as CSSProperties
+      }
+    >
       {legend && <legend className={S.legend}>{legend}</legend>}
       <div ref={grid} className={S.grid} style={{ gridTemplateColumns: template }}>
         {options.map((option, i) => {
@@ -157,7 +193,10 @@ export function ChoiceCards({
                 className={S.input}
               />
               <span className={S.text}>
-                <span className={S.label}>{option.label}</span>
+                <span className={S.head}>
+                  <span className={S.label}>{option.label}</span>
+                  {option.badge}
+                </span>
                 {option.description && <span className={S.description}>{option.description}</span>}
                 {option.note && <span className={S.note}>{option.note}</span>}
               </span>

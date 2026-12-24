@@ -25,10 +25,10 @@
     position: absolute;
     top: 0;
     left: 0;
-    z-index: 2;
-    border-radius: 0.75rem;
-    background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
-    box-shadow: inset 0 0 0 2px var(--foreground);
+    z-index: 0;
+    border-radius: var(--pk-cc-radius);
+    background-color: var(--pk-cc-active);
+    box-shadow: inset 0 0 0 2px var(--pk-cc-accent);
     pointer-events: none;
   }
 
@@ -41,7 +41,7 @@
     box-sizing: border-box;
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    border-radius: var(--pk-cc-radius);
     background-color: var(--card);
     cursor: pointer;
     user-select: none;
@@ -80,11 +80,21 @@
   }
 
   .pk-choice-cards__text {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex: 1 1 0%;
     flex-direction: column;
     gap: 0.125rem;
     min-width: 0;
+  }
+
+  .pk-choice-cards__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 1.25rem;
   }
 
   .pk-choice-cards__label {
@@ -110,6 +120,8 @@
   }
 
   .pk-choice-cards__sign {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -120,15 +132,15 @@
     margin-top: 1px;
     border: 1px solid var(--border);
     border-radius: calc(infinity * 1px);
-    color: var(--background);
+    color: var(--pk-cc-sign);
     transition:
       background-color 200ms,
       border-color 200ms;
   }
 
   .pk-choice-cards__sign[data-checked='true'] {
-    border-color: var(--foreground);
-    background-color: var(--foreground);
+    border-color: var(--pk-cc-accent);
+    background-color: var(--pk-cc-accent);
   }
 
   .pk-choice-cards__check {

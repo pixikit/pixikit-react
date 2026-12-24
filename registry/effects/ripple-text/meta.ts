@@ -9,9 +9,9 @@ export default {
   categories: ['text'],
   access: 'free',
   order: 1,
-  prompt: 'Render <RippleText /> as a closing wordmark, usually full width at the bottom of a footer or a sign-in side panel. Set text to the brand or a short word (any length or script; it is fitted to the box), width for the widest it grows and height for the band, fontFamily and fontWeight for the letters, and color for the resting dots (currentColor follows the text colour). Pick rippleColor for the waves. Dots scale with the width; lower spacing and dotSize together for more detail; raise damping for waves that ring on longer.',
+  prompt: 'Render <RippleText /> as a closing wordmark, usually full width at the bottom of a footer or a sign-in side panel. Set text to the brand or a short word (any length or script; it is fitted to the box), width for the widest it grows and height for the band, fontFamily and fontWeight for the letters, and color for the resting dots (currentColor follows the text colour). Pick rippleColor for the waves. Dots scale with the width; lower spacing and dotSize together for more detail; raise damping for waves that ring on longer. For a quiet footer wordmark, set dotShape to mixed, restOpacity near 0.34 and field to rise.',
   thumb: {
-    props: { height: 110, spacing: 6, dotSize: 4 },
+    props: { text: 'FoPost', dotShape: 'mixed', height: 110, spacing: 6, dotSize: 4 },
     script: [
       { type: 'move', from: [10, 40], to: [90, 60], ms: 1000 },
       { type: 'click', at: [50, 50] },
@@ -65,11 +65,27 @@ export default {
     },
     {
       name: 'dotShape',
-      type: '\'circle\' | \'square\'',
+      type: "'circle' | 'square' | 'triangle' | 'mixed'",
       optional: true,
       default: 'circle',
-      description: 'Round or square dots.',
-      control: { type: 'select', options: ['circle', 'square'] },
+      description: 'The shape of the dots; `mixed` gives each letter its own: squares, circles, then triangles.',
+      control: { type: 'select', options: ['circle', 'square', 'triangle', 'mixed'] },
+    },
+    {
+      name: 'restOpacity',
+      type: 'number',
+      optional: true,
+      default: 0.92,
+      description: 'How strong the word is at rest, 0 to 1; a wave lights it up from there.',
+      control: { type: 'slider', min: 0.1, max: 1, step: 0.02 },
+    },
+    {
+      name: 'field',
+      type: "'even' | 'rise'",
+      optional: true,
+      default: 'even',
+      description: 'The faint dots around the word: `even` everywhere, or `rise` to fade them in towards the bottom.',
+      control: { type: 'select', options: ['even', 'rise'] },
     },
     {
       name: 'damping',
