@@ -34,7 +34,7 @@ export type SnowDriftProps = {
   snowball?: boolean;
   /** Largest radius of a snowball, in pixels. */
   snowballSize?: number;
-  /** Balls stacked three high turn into a snowman. */
+  /** Balls stack on each other, and every three make a snowman. */
   snowman?: boolean;
   /** Clumps thrown up when the pointer ploughs the snow. */
   spray?: number;
@@ -72,7 +72,7 @@ const STEP = 3;
 const TILE_W = 640;
 const TILE_H = 96;
 const SPRITES = 6;
-const MAX_BALLS = 9;
+const MAX_BALLS = 24;
 const MAX_CLUMPS = 160;
 const PACKING = 0.2;
 const COAL = '#2A2D36';
@@ -340,7 +340,7 @@ export function SnowDrift({
 
     const canStack = (b: Ball, t: Ball) => {
       const root = rootOf(t);
-      return latest.current.snowman && root !== b && !!root.on && !riderOf(t) && stackFrom(root).length + stackFrom(b).length <= 3;
+      return latest.current.snowman && root !== b && !!root.on && !riderOf(t);
     };
     const stack = (b: Ball, t: Ball) => {
       b.under = t;
@@ -437,8 +437,8 @@ export function SnowDrift({
       const b = held.ball;
       const r = radiusOf(b);
       const follow = 1 - Math.exp(-dt * 32);
-      const x = lerp(b.x, held.x + held.dx, follow);
-      const y = lerp(b.y, Math.min(h - r * 0.8, held.y + held.dy), follow);
+      const x = lerp(b.x, clamp(held.x + held.dx, r, w - r), follow);
+      const y = lerp(b.y, clamp(held.y + held.dy, r, h - r * 0.8), follow);
       b.vx = lerp(b.vx, (x - b.x) / dt, 0.35);
       b.vy = lerp(b.vy, (y - b.y) / dt, 0.35);
       b.turn += (x - b.x) / r / 3;
@@ -458,16 +458,24 @@ export function SnowDrift({
       const r = radiusOf(b);
       const seat = balls.find((t) => {
         const q = radiusOf(t);
-        return t !== b && canStack(b, t) && b.y < t.y && Math.abs(b.x - t.x) < q * 0.9 && Math.hypot(b.x - t.x, b.y - t.y) < (r + q) * 1.25;
+        return t !== b && canStack(b, t) && b.y < t.y && Math.abs(b.x - t.x) < (r + q) * 0.5 && Math.hypot(b.x - t.x, b.y - t.y) < (r + q) * 1.25;
       });
       if (seat) stack(b, seat);
     };
 
+    const bounce = (b: Ball) => {
+      const r = radiusOf(b);
+      const x = clamp(b.x, r, Math.max(r, w - r));
+      if (x === b.x) return;
+      b.x = x;
+      b.vx *= -0.4;
+    };
     const rollBall = (b: Ball, dt: number) => {
       const s = b.on;
       const before = radiusOf(b);
       if (s) {
         b.x += b.vx * dt;
+        bounce(b);
         b.vx *= Math.exp(-dt * (2.4 + snowAt(s, b.x) * 0.05));
         if (Math.abs(b.vx) < 2) b.vx = 0;
         const moved = b.x - b.fromX;
@@ -478,7 +486,7 @@ export function SnowDrift({
         b.fromX = b.x;
         const r = radiusOf(b);
         b.y = lerp(b.y, s.y - snowAt(s, b.x) * 0.4 - r + 1, 1 - Math.exp(-dt * 16));
-        const off = s.el ? b.x < s.x || b.x > s.x + s.w : b.x < -r || b.x > w + r;
+        const off = !!s.el && (b.x < s.x || b.x > s.x + s.w);
         if (off) {
           b.on = null;
           b.vx = clamp(b.vx || moved / Math.max(dt, 0.008), -260, 260) || (b.x < s.x ? -40 : 40);
@@ -491,6 +499,7 @@ export function SnowDrift({
       b.vy += 900 * dt;
       b.x += b.vx * dt;
       b.y += b.vy * dt;
+      bounce(b);
       b.turn += (b.vx * dt) / before;
       b.fromX = b.x;
       for (const t of b.free ? [] : balls) {
@@ -504,7 +513,7 @@ export function SnowDrift({
       for (const t of piles) {
         if (b.x < t.x || b.x > t.x + t.w) continue;
         const line = t.y - snowAt(t, b.x) * 0.4;
-        if (was > line + 2 || b.y + before < line) continue;
+        if ((t.el && was > line + 2) || b.y + before < line) continue;
         if (b.vy > 560) shatter(b, t);
         else {
           b.on = t;
@@ -529,12 +538,18 @@ export function SnowDrift({
     };
     const dressUp = (b: Ball, dt: number) => {
       const parts = stackFrom(b);
-      if (parts.length < 3 || !latest.current.snowman) {
-        b.dress = 0;
-        return;
+      for (let i = 0; i < parts.length; i++) {
+        const [base, body, head] = parts.slice(i, i + 3);
+        // A finished snowman keeps its three balls when more are added above or below it.
+        if (!head || body.dress || head.dress || !latest.current.snowman) {
+          base.dress = 0;
+          continue;
+        }
+        if (!base.dress) for (let n = 0; n < 16; n++) toss(body.x + (Math.random() - 0.5) * 60, head.y + Math.random() * 50, 0, 1);
+        base.dress += dt;
+        body.dress = head.dress = 0;
+        i += 2;
       }
-      if (!b.dress) for (let i = 0; i < 16; i++) toss(parts[1].x + (Math.random() - 0.5) * 60, parts[2].y + Math.random() * 50, 0, 1);
-      b.dress += dt;
     };
 
     const settle = (s: Ledge, dt: number) => {
@@ -787,7 +802,7 @@ export function SnowDrift({
         if (b.under) continue;
         const parts = stackFrom(b);
         parts.forEach(drawBall);
-        if (b.dress) drawOutfit(parts[1], parts[2], b.dress);
+        parts.forEach((part, i) => part.dress && drawOutfit(parts[i + 1], parts[i + 2], part.dress));
       }
 
       ctx.fillStyle = clumpFill;
@@ -845,27 +860,24 @@ export function SnowDrift({
         const from = last ?? { x: q.x, y: q.y, t: now };
         last = { x: q.x, y: q.y, t: now };
         if (still || !p.interactive || p.disabled) return;
-        if (held) {
-          held.x = q.x;
-          held.y = q.y;
-          return;
-        }
+        if (held) return;
         plough(from.x, q.x, q.y, (q.x - from.x) / Math.max(0.008, (now - from.t) / 1000), now);
       },
       up: release,
       leave: () => {
         last = null;
-        release();
       },
     });
+    const point = (e: PointerEvent) => {
+      const box = el.getBoundingClientRect();
+      const k = box.width / (el.offsetWidth || 1) || 1;
+      return { x: (e.clientX - box.left) / k, y: (e.clientY - box.top) / k };
+    };
     const onDown = (e: PointerEvent) => {
       const p = latest.current;
       swallowClick = false;
       if (still || !p.interactive || p.disabled || e.button !== 0) return;
-      const box = el.getBoundingClientRect();
-      const k = box.width / (el.offsetWidth || 1) || 1;
-      const x = (e.clientX - box.left) / k;
-      const y = (e.clientY - box.top) / k;
+      const { x, y } = point(e);
       const b = ballAt(x, y, e.pointerType === 'touch' ? 18 : 10);
       if (!b) return;
       held = { ball: b, dx: b.x - x, dy: b.y - y, x, y };
@@ -873,6 +885,11 @@ export function SnowDrift({
       b.under = null;
       b.vx = b.vy = 0;
       swallowClick = true;
+      host.setPointerCapture(e.pointerId);
+    };
+    // The ball stays in hand while the pointer is outside the area.
+    const onDrag = (e: PointerEvent) => {
+      if (held) Object.assign(held, point(e));
     };
     const keepHold = (e: Event) => {
       if (held && e.cancelable) e.preventDefault();
@@ -884,6 +901,8 @@ export function SnowDrift({
       e.stopPropagation();
     };
     host.addEventListener('pointerdown', onDown, { capture: true });
+    host.addEventListener('pointermove', onDrag);
+    host.addEventListener('pointercancel', release);
     host.addEventListener('mousedown', keepHold, { capture: true });
     host.addEventListener('touchstart', keepHold, { capture: true, passive: false });
     host.addEventListener('click', onClick, { capture: true });
@@ -895,6 +914,8 @@ export function SnowDrift({
       unwatch();
       stop();
       host.removeEventListener('pointerdown', onDown, { capture: true });
+      host.removeEventListener('pointermove', onDrag);
+      host.removeEventListener('pointercancel', release);
       host.removeEventListener('mousedown', keepHold, { capture: true });
       host.removeEventListener('touchstart', keepHold, { capture: true });
       host.removeEventListener('click', onClick, { capture: true });
