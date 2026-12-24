@@ -17,7 +17,7 @@ export default {
       { type: 'wait', ms: 900 },
     ],
   },
-  prompt: 'Wrap a page or a section in <SnowDrift className="min-h-96">...</SnowDrift> and put data-ledge on every element that should catch snow on its top edge (a card, a prompt box, a button); ledges takes another CSS selector. The canvas lies over the content and never takes clicks. ground also piles snow along the bottom edge. density, size, speed, wind and sway shape the snowfall; depth is the deepest the snow gets in pixels, buildUp how fast it gets there and startDepth (0 to 1) how much already lies there at the start. The pointer ploughs the snow (interactive): spray sets the clumps it throws up, and with snowball the pushed snow rolls into a ball up to snowballSize pixels in radius that falls off the end of a ledge, or can be grabbed, dragged and thrown with a mouse or finger. With snowman, a ball dropped on another stacks, and three make a snowman that gets its eyes, carrot, buttons and branch arms by itself; a thrown ball knocks it apart. flakeColor, snowColor, shadeColor and grain set the look. disabled turns the snow off and removes it, so it can sit behind a toggle. The ref gives clear(). Reduced motion shows still snow.',
+  prompt: 'Wrap a page or a section in <SnowDrift className="min-h-96">...</SnowDrift> and put data-ledge on every element that should catch snow on its top edge (a card, a prompt box, a button); ledges takes another CSS selector. The canvas lies over the content and never takes clicks. ground also piles snow along the bottom edge. density, size, speed, wind and sway shape the snowfall; depth is the deepest the snow gets in pixels, buildUp how fast it gets there and startDepth (0 to 1) how much already lies there at the start. The pointer ploughs the snow (interactive): spray sets the clumps it throws up, and with snowball the pushed snow rolls into a ball up to snowballSize pixels in radius that falls off the end of a ledge, or can be grabbed, dragged and thrown with a mouse or finger. With snowman, balls and whole snowmen stack to any height, and every three balls make a snowman that gets its eyes, carrot, buttons and branch arms by itself; a thrown ball knocks it apart. flakeColor, snowColor, shadeColor and grain set the look. disabled turns the snow off and removes it, so it can sit behind a toggle. The ref gives clear(). Reduced motion shows still snow.',
   dependencies: [],
   registryDependencies: ['pointer-field'],
   files: [
@@ -125,7 +125,7 @@ export default {
       name: 'snowman',
       type: 'boolean',
       optional: true,
-      description: 'Balls stacked three high turn into a snowman.',
+      description: 'Balls stack on each other, and every three make a snowman.',
       default: true,
       control: { type: 'switch' },
     },
