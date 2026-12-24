@@ -14,8 +14,12 @@ export type RippleTextProps = {
   dotSize?: number;
   /** The distance between dots in pixels at 720px wide; it scales with the width. */
   spacing?: number;
-  /** Round or square dots. */
-  dotShape?: 'circle' | 'square';
+  /** The shape of the dots; `mixed` gives each letter its own: squares, circles, then triangles. */
+  dotShape?: 'circle' | 'square' | 'triangle' | 'mixed';
+  /** How strong the word is at rest, 0 to 1; a wave lights it up from there. */
+  restOpacity?: number;
+  /** The faint dots around the word: `even` everywhere, or `rise` to fade them in towards the bottom. */
+  field?: 'even' | 'rise';
   /** How much of a wave survives each step: lower settles sooner, higher rings on. */
   damping?: number;
   /** The widest it grows, in pixels; it never overflows a narrower container. */
@@ -29,8 +33,10 @@ export type RippleTextProps = {
   className?: string;
 };
 
-type Dot = { x: number; y: number; i: number; base: number };
+type Shape = 'circle' | 'square' | 'triangle';
+type Dot = { x: number; y: number; i: number; base: number; shape: Shape };
 
+const SHAPES: Shape[] = ['square', 'circle', 'triangle'];
 const LEVELS = 16;
 const DROP = 5;
 const BASE_WIDTH = 720;
@@ -51,6 +57,8 @@ export function RippleText({
   dotSize = 4,
   spacing = 6,
   dotShape = 'circle',
+  restOpacity = 0.92,
+  field = 'even',
   damping = 0.965,
   width = 720,
   height = 280,
@@ -127,6 +135,26 @@ export function RippleText({
       o.textBaseline = 'alphabetic';
       const fit = o.measureText(text);
       o.fillText(text, w / 2, h / 2 + (fit.actualBoundingBoxAscent - fit.actualBoundingBoxDescent) / 2);
+      // Where each letter ends, so `mixed` can give each its own shape.
+      const rtl = o.direction === 'rtl';
+      const full = fit.width;
+      o.textAlign = 'left';
+      const ends: number[] = [];
+      let read = '';
+      if (dotShape === 'mixed') {
+        for (const letter of text) {
+          read += letter;
+          ends.push(o.measureText(read).width);
+        }
+      }
+      const shapeAt = (x: number): Shape => {
+        if (dotShape !== 'mixed') return dotShape;
+        const along = rtl ? (w + full) / 2 - x : x - (w - full) / 2;
+        const letter = ends.findIndex((end) => along < end);
+        return SHAPES[(letter < 0 ? ends.length - 1 : letter) % SHAPES.length];
+      };
+      const word = Math.min(1, Math.max(0, restOpacity));
+      const around: Shape = dotShape === 'mixed' ? 'circle' : dotShape;
       const data = o.getImageData(0, 0, w, h).data;
       dots = [];
       for (let r = 0; r < rows; r++) {
@@ -136,8 +164,10 @@ export function RippleText({
           const x = c * step + step / 2;
           if (x >= w) continue;
           const i = r * cols + c;
-          if (data[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 128) dots.push({ x, y, i, base: 0.92 });
-          else if (c % 2 === 0 && r % 2 === 0) dots.push({ x, y, i, base: 0.12 });
+          if (data[(Math.floor(y) * w + Math.floor(x)) * 4 + 3] > 128) dots.push({ x, y, i, base: word, shape: shapeAt(x) });
+          else if (field === 'rise') {
+            if (y > h * 0.3) dots.push({ x, y, i, base: 0.05 + Math.min(1, (y - h * 0.3) / (h * 0.6)) * 0.08, shape: around });
+          } else if (c % 2 === 0 && r % 2 === 0) dots.push({ x, y, i, base: 0.12, shape: around });
         }
       }
     };
@@ -182,8 +212,13 @@ export function RippleText({
         const y = d.y + Math.max(-shift, Math.min(shift, gy * 0.9));
         const s = r0 * (1 + Math.max(0, v) * 0.06);
         const p = paths[tint * LEVELS + level];
-        if (dotShape === 'square') p.rect(x - s, y - s, s * 2, s * 2);
-        else {
+        if (d.shape === 'square') p.rect(x - s, y - s, s * 2, s * 2);
+        else if (d.shape === 'triangle') {
+          p.moveTo(x, y - s * 1.1);
+          p.lineTo(x + s * 1.1, y + s * 0.9);
+          p.lineTo(x - s * 1.1, y + s * 0.9);
+          p.closePath();
+        } else {
           p.moveTo(x + s, y);
           p.arc(x, y, s, 0, Math.PI * 2);
         }
@@ -279,7 +314,7 @@ export function RippleText({
       cv.removeEventListener('pointerleave', onLeave);
       cv.removeEventListener('pointerdown', onDown);
     };
-  }, [text, color, rippleColor, dotSize, spacing, dotShape, damping, width, height, fontFamily, fontWeight]);
+  }, [text, color, rippleColor, dotSize, spacing, dotShape, restOpacity, field, damping, width, height, fontFamily, fontWeight]);
 
   return (
     <div

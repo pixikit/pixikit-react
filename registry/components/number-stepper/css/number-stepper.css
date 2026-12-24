@@ -1,0 +1,63 @@
+@layer components {
+  .pk-number-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--foreground);
+  }
+
+  .pk-number-stepper__button,
+  .pk-number-stepper__input {
+    height: var(--ns-size);
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--foreground);
+    outline: none;
+  }
+
+  .pk-number-stepper__button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--ns-size);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 150ms;
+  }
+
+  .pk-number-stepper__button:hover:not(:disabled) {
+    background: var(--muted);
+  }
+
+  .pk-number-stepper__input {
+    width: var(--ns-width);
+    margin: 0;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .pk-number-stepper__button:focus-visible,
+  .pk-number-stepper__input:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px var(--ring);
+  }
+
+  .pk-number-stepper__button:disabled,
+  .pk-number-stepper__input:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  @media (min-width: 40rem) {
+    .pk-number-stepper__input {
+      font-size: 0.875rem;
+    }
+  }
+}

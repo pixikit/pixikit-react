@@ -3,56 +3,51 @@ import { UsageCalculator } from '@/components/marketing/pricing/usage-calculator
 export default function Demo() {
   return (
     <UsageCalculator
-      title="Estimate your monthly bill"
-      description="Set the numbers for your team. The first few of each are free, and every band after that costs less per unit."
+      variant="detailed"
+      title="Need more accounts? Build your own"
+      description="Pick the accounts and storage you need, and see the FoPost price before you start."
       meters={[
         {
-          id: 'members',
-          label: 'Members',
+          id: 'accounts',
+          label: 'Connected social accounts',
           min: 1,
-          max: 40,
+          max: 10000,
           step: 1,
-          defaultValue: 6,
+          defaultValue: 4,
+          unit: 'accounts',
+          unitOne: 'account',
+          averageLabel: 'average per account',
           tiers: [
-            { upTo: 2, unitPrice: 0 },
-            { upTo: 15, unitPrice: 12 },
-            { upTo: null, unitPrice: 9 },
+            { upTo: 4, unitPrice: 0, included: true, label: 'Included in $19/mo' },
+            { upTo: 10, unitPrice: 6 },
+            { upTo: 100, unitPrice: 3 },
+            { upTo: 2000, unitPrice: 1 },
+            { upTo: null, unitPrice: 1 },
           ],
         },
         {
-          id: 'projects',
-          label: 'Projects',
-          min: 1,
-          max: 100,
-          step: 1,
-          defaultValue: 10,
-          tiers: [
-            { upTo: 5, unitPrice: 0 },
-            { upTo: null, unitPrice: 2 },
-          ],
-        },
-        {
-          id: 'minutes',
-          label: 'Build minutes',
+          id: 'storage',
+          label: 'Media storage',
           min: 0,
-          max: 20000,
-          step: 500,
-          defaultValue: 4000,
-          unit: 'min',
+          max: 1000,
+          step: 1,
+          defaultValue: 25,
+          unit: 'GB',
+          stepper: false,
           tiers: [
-            { upTo: 2000, unitPrice: 0 },
-            { upTo: null, unitPrice: 0.004 },
+            { upTo: 25, unitPrice: 0 },
+            { upTo: null, unitPrice: 0.1 },
           ],
         },
       ]}
       currency="USD"
       locale="en-US"
       period="month"
-      baseFee={0}
-      note="Sample prices for this demo. Taxes are added at checkout."
-      cta={{ label: 'Start a project', href: '#' }}
-      labels={{ total: 'Estimated monthly', base: 'Base fee', free: 'Free', each: 'each' }}
-      accentColor="#7c3aed"
+      baseFee={19}
+      note="Each price applies only to the accounts inside its range. Prices before tax."
+      cta={{ label: 'Start with FoPost', href: '#' }}
+      labels={{ total: 'Your monthly price', base: 'Base fee', free: 'Free', each: 'each' }}
+      accentColor="#0072f5"
     />
   );
 }

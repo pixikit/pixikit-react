@@ -10,10 +10,10 @@ export default {
   categories: ['pricing'],
   access: 'free',
   order: 0,
-  prompt: 'Use <UsageCalculator /> on a pricing page for usage-based prices. Give each meter an id, a label, min, max, step, defaultValue, an optional unit and graduated tiers: each tier prices every unit up to upTo (null for no limit) at unitPrice, so a first tier at 0 is a free allowance. Set currency (ISO code), locale, period, baseFee for a flat part of the price and cta for the button. Use your real rate card: the total is only as true as the tiers you pass.',
+  prompt: 'Use <UsageCalculator /> on a pricing page for usage-based prices. Give each meter an id, a label, min, max, step, defaultValue, an optional unit and graduated tiers: each tier prices every unit up to upTo (null for no limit) at unitPrice, so a first tier at 0 is a free allowance. Set currency (ISO code), locale, period, baseFee for a flat part of the price and cta for the button. variant="detailed" gives each meter a stepper, a large rolling number, equal-width bands and a chip for every price in use: set a meter\'s unit and unitOne, stepper false to drop its buttons, averageLabel for its average under the total, a tier\'s label for the words under its band and included on the band the base fee pays for. Use your real rate card: the total is only as true as the tiers you pass.',
   intro: { baseFee: 99 },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['band-slider', 'number-stepper', 'rolling-number'],
   files: [
     {
       source: 'usage-calculator.tsx',
@@ -104,6 +104,14 @@ export default {
       description: 'The words for the total, the base fee, a free band and a unit price.',
       defaultCode: 'DEFAULT_LABELS',
       control: null,
+    },
+    {
+      name: 'variant',
+      type: "'compact' | 'detailed'",
+      optional: true,
+      description: '`compact` is a slider per meter; `detailed` adds a stepper, a large number, equal bands and price chips.',
+      default: 'compact',
+      control: { type: 'select', options: ['compact', 'detailed'] },
     },
     {
       name: 'accentColor',
