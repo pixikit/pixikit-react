@@ -26,6 +26,10 @@ export type FactItem = {
   href?: string;
   /** The colour of a `badge`. */
   tone?: FactTone;
+  /** A second line under the value, such as a note or a unit. */
+  description?: string;
+  /** Sets the row in bold, for a total. */
+  emphasis?: boolean;
   /** Lets the value be edited in place when the sheet has `onChange`. */
   editable?: boolean;
   /** Shows a copy button on hover and focus. */
@@ -43,6 +47,8 @@ export type FactSheetProps = {
   items?: FactItem[];
   /** `rows` puts the label left and the value right, `columns` a grid of stacked pairs, `compact` tight single lines. */
   layout?: 'rows' | 'columns' | 'compact';
+  /** `end` sets the values against the end edge, for amounts and totals. Has no effect on `columns`. */
+  align?: 'start' | 'end';
   /** Tints every other row. */
   striped?: boolean;
   /** `card` frames the sheet, `plain` leaves it open. */
@@ -68,6 +74,7 @@ const S = {
   list: 'pk-fact-sheet__list',
   row: 'pk-fact-sheet__row',
   label: 'pk-fact-sheet__label',
+  sub: 'pk-fact-sheet__sub',
   value: 'pk-fact-sheet__value',
   body: 'pk-fact-sheet__body',
   actions: 'pk-fact-sheet__actions',
@@ -240,6 +247,7 @@ function Row({
   item,
   layout,
   striped,
+  align,
   inset,
   wide,
   locale,
@@ -251,6 +259,7 @@ function Row({
   item: FactItem;
   layout: string;
   striped: boolean;
+  align: 'start' | 'end';
   inset: boolean;
   wide: boolean;
   locale: string;
@@ -414,7 +423,9 @@ function Row({
       data-split={layout === 'rows' && wide}
       data-line={layout === 'rows' && !striped}
       data-striped={striped}
+      data-align={layout === 'columns' ? 'start' : align}
       data-inset={inset}
+      data-emphasis={item.emphasis || undefined}
       className={S.row}
     >
       <dt className={S.label}>{item.label}</dt>
@@ -423,7 +434,10 @@ function Row({
           <div className={S.body}>{editor}</div>
         ) : (
           <>
-            <div className={S.body}>{body}</div>
+            <div className={S.body}>
+              {body}
+              {item.description && <p className={S.sub}>{item.description}</p>}
+            </div>
             {(canEdit || canCopy) && (
               <div data-copied={copied} className={S.actions}>
                 {canCopy && (
@@ -454,6 +468,7 @@ export function FactSheet({
   items = DEFAULT_ITEMS,
   layout = 'rows',
   striped = false,
+  align = 'start',
   surface = 'plain',
   locale = 'en-US',
   emptyText,
@@ -521,7 +536,7 @@ export function FactSheet({
       >
         {loading
           ? ghosts.map((item, index) => (
-              <div key={item.id} data-layout={layout} data-split={layout === 'rows' && wide} data-line={layout === 'rows' && !striped} data-striped={striped} data-inset={inset} className={S.row}>
+              <div key={item.id} data-layout={layout} data-split={layout === 'rows' && wide} data-line={layout === 'rows' && !striped} data-striped={striped} data-align={layout === 'columns' ? 'start' : align} data-inset={inset} className={S.row}>
                 <dt className={S.label}>
                   <span className={S.ghost} style={{ width: '40%', height: 14 }} />
                 </dt>
@@ -536,6 +551,7 @@ export function FactSheet({
                 item={item}
                 layout={layout}
                 striped={striped}
+                align={align}
                 inset={inset}
                 wide={wide}
                 locale={locale}

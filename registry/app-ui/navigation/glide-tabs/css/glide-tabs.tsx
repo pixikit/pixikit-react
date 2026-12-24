@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type ElementType, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './glide-tabs.css';
 
@@ -8,8 +8,12 @@ export type GlideTab = {
   /** What `value` and `onValueChange` name the tab by. */
   id: string;
   label: string;
+  /** Shown before the label, at the text colour. */
+  icon?: ReactNode;
   /** A number shown after the label; it pops when it changes. */
   count?: number;
+  /** Makes the tab a link. When every tab has one, the list is a nav of links. */
+  href?: string;
   disabled?: boolean;
 };
 
@@ -36,6 +40,8 @@ export type GlideTabsProps = {
   easing?: 'smooth' | 'spring' | 'linear';
   /** Name for the tab list, read by screen readers. */
   ariaLabel?: string;
+  /** What link tabs render as, such as a framework's Link. */
+  linkComponent?: ElementType;
   className?: string;
 };
 
@@ -49,6 +55,7 @@ const S = {
   list: 'pk-glide-tabs__list',
   mark: 'pk-glide-tabs__mark',
   tab: 'pk-glide-tabs__tab',
+  icon: 'pk-glide-tabs__icon',
   count: 'pk-glide-tabs__count',
   panel: 'pk-glide-tabs__panel',
 };
@@ -105,6 +112,7 @@ export function GlideTabs({
   duration = 320,
   easing = 'smooth',
   ariaLabel = 'Sections',
+  linkComponent,
   className,
 }: GlideTabsProps) {
   const uid = useId();
@@ -114,14 +122,15 @@ export function GlideTabs({
   const open = tabs[index]?.id;
 
   const strip = useRef<HTMLDivElement>(null);
-  const list = useRef<HTMLDivElement>(null);
-  const items = useRef<(HTMLButtonElement | null)[]>([]);
+  const list = useRef<HTMLElement>(null);
+  const items = useRef<(HTMLElement | null)[]>([]);
   const panel = useRef<HTMLDivElement>(null);
   const lastIndex = useRef(index);
   const [box, setBox] = useState<Box | null>(null);
   const [moving, setMoving] = useState(false);
   const [fade, setFade] = useState({ start: false, end: false });
-  const shape = tabs.map((tab) => `${tab.id}:${tab.label}:${tab.count ?? ''}`).join('\u0001');
+  const links = tabs.length > 0 && tabs.every((tab) => tab.href);
+  const shape = tabs.map((tab) => `${tab.id}:${tab.label}:${tab.count ?? ''}:${tab.icon ? 1 : 0}`).join('\u0001');
 
   const measure = useCallback(() => {
     const el = items.current[index];
@@ -156,6 +165,7 @@ export function GlideTabs({
     });
     observer.observe(el);
     observer.observe(outer);
+    items.current.forEach((item) => item && observer.observe(item));
     let live = true;
     document.fonts?.ready.then(() => live && measure());
     // The first placement must not animate.
@@ -195,7 +205,7 @@ export function GlideTabs({
     onValueChange?.(id);
   };
 
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
     const edge = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
     if (!step && edge < 0) return;
@@ -211,17 +221,21 @@ export function GlideTabs({
   };
 
   const curve = CURVES[easing];
+  const List: ElementType = links ? 'nav' : 'div';
+  const Anchor: ElementType = linkComponent ?? 'a';
   const stripClass = [S.strip, variant === 'underline' && S.line, fade.start && S.fadeStart, fade.end && S.fadeEnd].filter(Boolean).join(' ');
 
   return (
     <div data-slot="glide-tabs" className={[S.root, className].filter(Boolean).join(' ')}>
       <ScrollArea orientation="horizontal" type="scroll" size={4} viewportRef={strip} onScroll={edges} className={stripClass} viewportClassName={S.view}>
-        <div
-          ref={list}
-          role="tablist"
+        <List
+          ref={(node: HTMLElement | null) => {
+            list.current = node;
+          }}
+          role={links ? undefined : 'tablist'}
           aria-label={ariaLabel}
           data-variant={variant}
-          onKeyDown={onKeyDown}
+          onKeyDown={links ? undefined : onKeyDown}
           className={S.list}
         >
           <span
@@ -236,39 +250,72 @@ export function GlideTabs({
               transition: moving ? `transform ${duration}ms ${curve}, width ${duration}ms ${curve}, height ${duration}ms ${curve}` : 'none',
             }}
           />
-          {tabs.map((tab, i) => (
-            <button
-              key={tab.id}
-              ref={(node) => {
+          {tabs.map((tab, i) => {
+            const inner = (
+              <>
+                {tab.icon && (
+                  <span aria-hidden="true" data-size={size} className={S.icon}>
+                    {tab.icon}
+                  </span>
+                )}
+                {tab.label}
+                {tab.count !== undefined && <Count value={tab.count} />}
+              </>
+            );
+            const shared = {
+              ref: (node: HTMLElement | null) => {
                 items.current[i] = node;
-              }}
-              type="button"
-              role="tab"
-              id={`${uid}-tab-${tab.id}`}
-              aria-selected={i === index}
-              aria-controls={renderPanel ? `${uid}-panel` : undefined}
-              tabIndex={i === index ? 0 : -1}
-              disabled={tab.disabled}
-              data-active={i === index}
-              data-variant={variant}
-              data-size={size}
-              data-full={fullWidth}
-              onClick={() => pick(tab.id)}
-              className={S.tab}
-            >
-              {tab.label}
-              {tab.count !== undefined && <Count value={tab.count} />}
-            </button>
-          ))}
-        </div>
+              },
+              'data-active': i === index,
+              'data-variant': variant,
+              'data-size': size,
+              'data-full': fullWidth,
+              className: S.tab,
+            };
+            if (links) {
+              return (
+                <Anchor
+                  key={tab.id}
+                  {...shared}
+                  href={tab.disabled ? undefined : tab.href}
+                  aria-current={i === index ? 'page' : undefined}
+                  aria-disabled={tab.disabled || undefined}
+                  tabIndex={tab.disabled ? -1 : undefined}
+                  onClick={(event: MouseEvent<HTMLElement>) => {
+                    if (tab.disabled) event.preventDefault();
+                    else if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0)) pick(tab.id);
+                  }}
+                >
+                  {inner}
+                </Anchor>
+              );
+            }
+            return (
+              <button
+                key={tab.id}
+                {...shared}
+                type="button"
+                role="tab"
+                id={`${uid}-tab-${tab.id}`}
+                aria-selected={i === index}
+                aria-controls={renderPanel ? `${uid}-panel` : undefined}
+                tabIndex={i === index ? 0 : -1}
+                disabled={tab.disabled}
+                onClick={() => pick(tab.id)}
+              >
+                {inner}
+              </button>
+            );
+          })}
+        </List>
       </ScrollArea>
       {renderPanel && open !== undefined && (
         <div
           ref={panel}
-          role="tabpanel"
+          role={links ? undefined : 'tabpanel'}
           id={`${uid}-panel`}
-          aria-labelledby={`${uid}-tab-${open}`}
-          tabIndex={0}
+          aria-labelledby={links ? undefined : `${uid}-tab-${open}`}
+          tabIndex={links ? undefined : 0}
           className={S.panel}
         >
           {renderPanel(open)}

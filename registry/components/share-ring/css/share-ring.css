@@ -93,6 +93,45 @@
     font-weight: 600;
   }
 
+  .pk-share-ring__text {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 0%;
+    flex-direction: column;
+  }
+
+  .pk-share-ring__line {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .pk-share-ring__sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-share-ring__frame {
+    position: relative;
+  }
+
+  .pk-share-ring__centre {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
   .pk-share-ring__share {
     font-weight: 700;
     font-variant-numeric: tabular-nums;

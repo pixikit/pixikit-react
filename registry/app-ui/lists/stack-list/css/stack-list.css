@@ -313,6 +313,18 @@
     margin-top: 0.125rem;
   }
 
+  .pk-stack-list__extra {
+    min-width: 0;
+    margin-top: 0.25rem;
+  }
+
+  .pk-stack-list__end {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   .pk-stack-list__footer {
     flex-shrink: 0;
     padding: 0.5rem 1rem;

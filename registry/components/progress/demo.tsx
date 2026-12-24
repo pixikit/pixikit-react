@@ -24,6 +24,7 @@ export default function Demo() {
         </div>
       </div>
       <Progress label="Preparing your export" size="sm" tone="neutral" />
+      <Progress label="Storage used" value={64} showValue color="oklch(0.7 0.14 300)" />
       <div className="grid gap-3">
         <Progress label="Order 4821" value={(step / (STAGES.length - 1)) * 100} stages={STAGES} tone="success" size="lg" duration={600} />
         <button type="button" className={BUTTON} onClick={() => setStep((s) => (s + 1) % STAGES.length)}>

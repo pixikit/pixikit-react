@@ -1,12 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 export type ShareRingProps = {
   /** The name of each slice, in order. */
   labels?: string[];
   /** The value of each slice, in the order of the labels. */
   values?: (number | string)[];
+  /** A second line under each name in the legend, in the order of the labels. */
+  descriptions?: string[];
   /** The color of each slice. Default: `--chart-1` to `--chart-5`. */
   colors?: string[];
   /** The words under the total in the hole. */
@@ -37,6 +39,8 @@ export type ShareRingProps = {
   once?: boolean;
   /** The name of the chart for screen readers. */
   label?: string;
+  /** Content for the middle of the hole, such as a percent. It replaces the total, so the ring can stand for one value: two slices, a value and the rest. */
+  children?: ReactNode;
   className?: string;
 };
 
@@ -54,6 +58,11 @@ const S = {
   row: 'flex cursor-default items-center gap-3 border-0 border-t border-solid border-[var(--border)] px-1 py-2.5 text-sm transition-opacity duration-200 first:border-t-0 data-[dim=true]:opacity-45 motion-reduce:transition-none',
   dot: 'size-3 shrink-0 rounded-[4px]',
   name: 'min-w-0 flex-1 truncate font-semibold',
+  text: 'flex min-w-0 flex-1 flex-col',
+  line: 'truncate font-semibold',
+  sub: 'truncate text-xs text-[color:var(--muted-foreground)]',
+  frame: 'relative',
+  centre: 'pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center',
   share: 'font-bold tabular-nums text-[color:var(--muted-foreground)]',
   sr: 'sr-only',
 };
@@ -119,6 +128,7 @@ function useClock(total: number, once: boolean, key: string) {
 export function ShareRing({
   labels = ['Instagram', 'TikTok', 'LinkedIn', 'X'],
   values = [4820, 3910, 2140, 1260],
+  descriptions,
   colors = [],
   totalLabel = 'Total reach',
   showTotal = true,
@@ -134,6 +144,7 @@ export function ShareRing({
   stagger = 0.3,
   once = false,
   label = 'Share of reach',
+  children,
   className,
 }: ShareRingProps) {
   const parts = labels.map((name, i) => ({
@@ -183,48 +194,55 @@ export function ShareRing({
 
   return (
     <div ref={ref} data-slot="share-ring" className={[S.root, className].filter(Boolean).join(' ')} style={{ maxWidth: size }}>
-      <svg
-        className={S.svg}
-        viewBox={`${-box} ${-box} ${box * 2} ${box * 2}`}
-        role="img"
-        aria-label={label}
-        tabIndex={0}
-        onKeyDown={onKeyDown}
-        onBlur={() => setActive(-1)}
-        onPointerLeave={() => setActive(-1)}
-      >
-        {slices.map((part, i) => (
-          <g
-            key={i}
-            className={S.slice}
-            data-dim={shown >= 0 && shown !== i}
-            data-active={shown === i}
-            transform={`translate(${part.dx} ${part.dy})`}
-            style={{ transition: settled ? 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms' : undefined }}
-            opacity={part.grow > 0 ? undefined : 0}
-            onPointerEnter={() => setActive(i)}
-          >
-            <path d={slicePath(r, inner, part.from, Math.max(part.from + 0.01, part.to))} fill={part.color} />
-            {showLabels && part.span > 24 && (
-              <text className={S.sliceLabel} x={part.lx} y={part.ly + 4.5} textAnchor="middle" fontSize={12.5} opacity={clamp(part.grow * 2 - 1)}>
-                {share(part.value)}%
+      <div className={S.frame}>
+        <svg
+          className={S.svg}
+          viewBox={`${-box} ${-box} ${box * 2} ${box * 2}`}
+          role="img"
+          aria-label={label}
+          tabIndex={0}
+          onKeyDown={onKeyDown}
+          onBlur={() => setActive(-1)}
+          onPointerLeave={() => setActive(-1)}
+        >
+          {slices.map((part, i) => (
+            <g
+              key={i}
+              className={S.slice}
+              data-dim={shown >= 0 && shown !== i}
+              data-active={shown === i}
+              transform={`translate(${part.dx} ${part.dy})`}
+              style={{ transition: settled ? 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms' : undefined }}
+              opacity={part.grow > 0 ? undefined : 0}
+              onPointerEnter={() => setActive(i)}
+            >
+              <path d={slicePath(r, inner, part.from, Math.max(part.from + 0.01, part.to))} fill={part.color} />
+              {showLabels && part.span > 24 && (
+                <text className={S.sliceLabel} x={part.lx} y={part.ly + 4.5} textAnchor="middle" fontSize={12.5} opacity={clamp(part.grow * 2 - 1)}>
+                  {share(part.value)}%
+                </text>
+              )}
+            </g>
+          ))}
+          {showTotal && hole && inner > 30 && children === undefined && (
+            <>
+              <text className={S.total} x={0} y={sub ? inner * 0.05 : inner * 0.14} textAnchor="middle" fontSize={inner * 0.4} letterSpacing="-0.04em">
+                {shown >= 0 ? format(parts[shown].value) : format(sum * counted)}
               </text>
-            )}
-          </g>
-        ))}
-        {showTotal && hole && inner > 30 && (
-          <>
-            <text className={S.total} x={0} y={sub ? inner * 0.05 : inner * 0.14} textAnchor="middle" fontSize={inner * 0.4} letterSpacing="-0.04em">
-              {shown >= 0 ? format(parts[shown].value) : format(sum * counted)}
-            </text>
-            {sub && (
-              <text className={S.totalLabel} x={0} y={inner * 0.36} textAnchor="middle" fontSize={inner * 0.15}>
-                {sub}
-              </text>
-            )}
-          </>
+              {sub && (
+                <text className={S.totalLabel} x={0} y={inner * 0.36} textAnchor="middle" fontSize={inner * 0.15}>
+                  {sub}
+                </text>
+              )}
+            </>
+          )}
+        </svg>
+        {hole && children !== undefined && inner > 0 && (
+          <div className={S.centre} style={{ width: `${(inner / box) * 100}%`, height: `${(inner / box) * 100}%` }}>
+            {children}
+          </div>
         )}
-      </svg>
+      </div>
       {showLegend && (
         <ul className={S.legend} aria-hidden="true" onPointerLeave={() => setActive(-1)}>
           {parts.map((part, i) => {
@@ -239,7 +257,14 @@ export function ShareRing({
                 onPointerEnter={() => setActive(i)}
               >
                 <span className={S.dot} style={{ background: part.color }} />
-                <span className={S.name}>{part.name}</span>
+                {descriptions?.[i] ? (
+                  <span className={S.text}>
+                    <span className={S.line}>{part.name}</span>
+                    <span className={S.sub}>{descriptions[i]}</span>
+                  </span>
+                ) : (
+                  <span className={S.name}>{part.name}</span>
+                )}
                 <span className={S.share}>{share(part.value)}%</span>
               </li>
             );
@@ -261,7 +286,7 @@ export function ShareRing({
         <tbody>
           {parts.map((part, i) => (
             <tr key={i}>
-              <th scope="row">{part.name}</th>
+              <th scope="row">{descriptions?.[i] ? `${part.name}, ${descriptions[i]}` : part.name}</th>
               <td>{format(part.value)}</td>
               <td>{share(part.value)}%</td>
             </tr>

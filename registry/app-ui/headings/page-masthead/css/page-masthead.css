@@ -23,6 +23,14 @@
     transition: box-shadow 250ms;
   }
 
+  .pk-page-masthead__bar[data-surface='none'] {
+    padding-inline: 0;
+  }
+
+  .pk-page-masthead__bar[data-surface='none'][data-condensed='false'] {
+    background-color: transparent;
+  }
+
   .pk-page-masthead__bar[data-divider='true'] {
     border: 0;
     border-bottom: 1px solid var(--border);
@@ -209,11 +217,25 @@
     color: var(--foreground);
   }
 
+  .pk-page-masthead__title[data-size='lg'] {
+    font-size: 2.25rem;
+    line-height: 1.15;
+  }
+
+  .pk-page-masthead__title[data-size='lg'][data-narrow='true'] {
+    font-size: 1.75rem;
+  }
+
   .pk-page-masthead__sub {
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.25rem;
     color: var(--muted-foreground);
+  }
+
+  .pk-page-masthead__sub[data-size='lg'] {
+    font-size: 1rem;
+    line-height: 1.5rem;
   }
 
   .pk-page-masthead__badge {

@@ -81,6 +81,10 @@ export type PageMastheadProps = {
   scrollContainer?: RefObject<HTMLElement | null>;
   /** Draws a line under the masthead. */
   divider?: boolean;
+  /** `solid` paints the page colour behind the masthead, `none` leaves it clear and without side padding, for a heading on a banner or a tinted page. */
+  surface?: 'solid' | 'none';
+  /** The size of the title and the line under it. */
+  size?: 'md' | 'lg';
   /** The heading element: 1 is an h1, 2 an h2. */
   level?: 1 | 2;
   /** Shows a skeleton for the title, meta and actions. */
@@ -300,6 +304,8 @@ export function PageMasthead({
   sticky = false,
   scrollContainer,
   divider = false,
+  surface = 'solid',
+  size = 'md',
   level = 1,
   loading = false,
   portal = true,
@@ -409,7 +415,7 @@ export function PageMasthead({
         className={[S.root, className].filter(Boolean).join(' ')}
         style={condensed && reserve ? { minHeight: reserve } : undefined}
       >
-        <div data-condensed={condensed} data-divider={divider && tabs.length === 0} className={S.bar}>
+        <div data-condensed={condensed} data-divider={divider && tabs.length === 0} data-surface={surface} className={S.bar}>
           <div data-condensed={condensed} inert={condensed} aria-hidden={condensed || undefined} className={S.full}>
             <div className={S.fullin}>
               <div className={S.pad}>
@@ -425,7 +431,7 @@ export function PageMasthead({
                   ) : (
                     <>
                       <div className={S.line}>
-                        <Heading className={S.title}>{title}</Heading>
+                        <Heading data-size={size} data-narrow={narrow} className={S.title}>{title}</Heading>
                         {status && (
                           <span className={S.badge}>
                             <span aria-hidden="true" data-tone={status.tone ?? 'neutral'} className={S.dot} />
@@ -433,7 +439,7 @@ export function PageMasthead({
                           </span>
                         )}
                       </div>
-                      {subtitle && <p className={S.sub}>{subtitle}</p>}
+                      {subtitle && <p data-size={size} className={S.sub}>{subtitle}</p>}
                     </>
                   )}
                 </div>

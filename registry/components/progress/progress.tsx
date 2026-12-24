@@ -15,6 +15,8 @@ export type ProgressProps = {
   size?: 'sm' | 'md' | 'lg';
   /** The colour of the fill. */
   tone?: 'neutral' | 'success' | 'info' | 'warning' | 'danger';
+  /** Any CSS colour for the fill; it replaces the tone's colour. */
+  color?: string;
   /** Names of the steps, shown under the bar; the ones reached stand out. */
   stages?: string[];
   /** Milliseconds the fill takes to move to a new value. */
@@ -63,6 +65,7 @@ export function Progress({
   showValue = false,
   size = 'md',
   tone = 'neutral',
+  color,
   stages,
   duration = 500,
   className,
@@ -121,7 +124,7 @@ export function Progress({
           data-tone={tone}
           data-indeterminate={indeterminate}
           className={S.fill}
-          style={indeterminate ? undefined : { width: `${percent}%` }}
+          style={{ ...(indeterminate ? null : { width: `${percent}%` }), ...(color ? { backgroundColor: color } : null) }}
         />
       </div>
       {stages && stages.length > 0 && (

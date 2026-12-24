@@ -155,6 +155,22 @@ export default {
       }
     },
     {
+      name: 'surface',
+      type: "'solid' | 'none'",
+      optional: true,
+      description: '`solid` paints the page colour behind the masthead, `none` leaves it clear and without side padding, for a heading on a banner or a tinted page.',
+      default: 'solid',
+      control: { type: 'select', options: ['solid', 'none'] },
+    },
+    {
+      name: 'size',
+      type: "'md' | 'lg'",
+      optional: true,
+      description: 'The size of the title and the line under it.',
+      default: 'md',
+      control: { type: 'select', options: ['md', 'lg'] },
+    },
+    {
       name: "level",
       type: "1 | 2",
       optional: true,

@@ -25,6 +25,10 @@ export type FactItem = {
   href?: string;
   /** The colour of a `badge`. */
   tone?: FactTone;
+  /** A second line under the value, such as a note or a unit. */
+  description?: string;
+  /** Sets the row in bold, for a total. */
+  emphasis?: boolean;
   /** Lets the value be edited in place when the sheet has `onChange`. */
   editable?: boolean;
   /** Shows a copy button on hover and focus. */
@@ -42,6 +46,8 @@ export type FactSheetProps = {
   items?: FactItem[];
   /** `rows` puts the label left and the value right, `columns` a grid of stacked pairs, `compact` tight single lines. */
   layout?: 'rows' | 'columns' | 'compact';
+  /** `end` sets the values against the end edge, for amounts and totals. Has no effect on `columns`. */
+  align?: 'start' | 'end';
   /** Tints every other row. */
   striped?: boolean;
   /** `card` frames the sheet, `plain` leaves it open. */
@@ -65,10 +71,11 @@ const S = {
   title: 'm-0 text-sm font-semibold text-[color:var(--foreground)]',
   description: 'm-0 text-sm text-[color:var(--muted-foreground)]',
   list: 'm-0 grid p-0',
-  row: 'group relative grid min-w-0 grid-cols-[minmax(0,1fr)] items-baseline rounded-lg py-3 data-[inset=true]:px-3 data-[layout=rows]:gap-x-6 data-[layout=rows]:gap-y-1 data-[split=true]:grid-cols-[minmax(7rem,11rem)_minmax(0,1fr)] data-[line=true]:border-b data-[line=true]:border-solid data-[line=true]:border-[var(--border)] data-[line=true]:last:border-b-0 data-[layout=columns]:content-start data-[layout=columns]:gap-1 data-[layout=compact]:grid-cols-[minmax(5.5rem,9rem)_minmax(0,1fr)] data-[layout=compact]:gap-x-3 data-[layout=compact]:py-1.5 data-[striped=true]:even:bg-[color-mix(in_oklab,var(--muted)_55%,transparent)]',
-  label: 'm-0 truncate text-sm text-[color:var(--muted-foreground)]',
-  value: 'm-0 flex min-w-0 items-start gap-2 text-sm text-[color:var(--foreground)]',
-  body: 'min-w-0 flex-1 [overflow-wrap:anywhere]',
+  row: 'group relative grid min-w-0 grid-cols-[minmax(0,1fr)] items-baseline rounded-lg py-3 data-[inset=true]:px-3 data-[layout=rows]:gap-x-6 data-[layout=rows]:gap-y-1 data-[split=true]:grid-cols-[minmax(7rem,11rem)_minmax(0,1fr)] data-[line=true]:border-b data-[line=true]:border-solid data-[line=true]:border-[var(--border)] data-[line=true]:last:border-b-0 data-[layout=columns]:content-start data-[layout=columns]:gap-1 data-[layout=compact]:grid-cols-[minmax(5.5rem,9rem)_minmax(0,1fr)] data-[layout=compact]:gap-x-3 data-[layout=compact]:py-1.5 data-[striped=true]:even:bg-[color-mix(in_oklab,var(--muted)_55%,transparent)] data-[align=end]:!grid-cols-[minmax(0,1fr)_minmax(0,auto)]',
+  label: 'm-0 truncate text-sm text-[color:var(--muted-foreground)] group-data-[emphasis=true]:font-semibold group-data-[emphasis=true]:text-[color:var(--foreground)]',
+  sub: 'm-0 mt-0.5 text-xs leading-4 text-[color:var(--muted-foreground)]',
+  value: 'm-0 flex min-w-0 items-start gap-2 text-sm text-[color:var(--foreground)] group-data-[emphasis=true]:font-semibold',
+  body: 'min-w-0 flex-1 [overflow-wrap:anywhere] group-data-[align=end]:text-end',
   actions:
     'flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 data-[copied=true]:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none',
   tool: 'inline-grid size-6 shrink-0 cursor-pointer place-items-center rounded-md border-0 bg-transparent p-0 text-[color:var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--ring)] motion-reduce:transition-none',
@@ -242,6 +249,7 @@ function Row({
   item,
   layout,
   striped,
+  align,
   inset,
   wide,
   locale,
@@ -253,6 +261,7 @@ function Row({
   item: FactItem;
   layout: string;
   striped: boolean;
+  align: 'start' | 'end';
   inset: boolean;
   wide: boolean;
   locale: string;
@@ -416,7 +425,9 @@ function Row({
       data-split={layout === 'rows' && wide}
       data-line={layout === 'rows' && !striped}
       data-striped={striped}
+      data-align={layout === 'columns' ? 'start' : align}
       data-inset={inset}
+      data-emphasis={item.emphasis || undefined}
       className={S.row}
     >
       <dt className={S.label}>{item.label}</dt>
@@ -425,7 +436,10 @@ function Row({
           <div className={S.body}>{editor}</div>
         ) : (
           <>
-            <div className={S.body}>{body}</div>
+            <div className={S.body}>
+              {body}
+              {item.description && <p className={S.sub}>{item.description}</p>}
+            </div>
             {(canEdit || canCopy) && (
               <div data-copied={copied} className={S.actions}>
                 {canCopy && (
@@ -456,6 +470,7 @@ export function FactSheet({
   items = DEFAULT_ITEMS,
   layout = 'rows',
   striped = false,
+  align = 'start',
   surface = 'plain',
   locale = 'en-US',
   emptyText,
@@ -523,7 +538,7 @@ export function FactSheet({
       >
         {loading
           ? ghosts.map((item, index) => (
-              <div key={item.id} data-layout={layout} data-split={layout === 'rows' && wide} data-line={layout === 'rows' && !striped} data-striped={striped} data-inset={inset} className={S.row}>
+              <div key={item.id} data-layout={layout} data-split={layout === 'rows' && wide} data-line={layout === 'rows' && !striped} data-striped={striped} data-align={layout === 'columns' ? 'start' : align} data-inset={inset} className={S.row}>
                 <dt className={S.label}>
                   <span className={S.ghost} style={{ width: '40%', height: 14 }} />
                 </dt>
@@ -538,6 +553,7 @@ export function FactSheet({
                 item={item}
                 layout={layout}
                 striped={striped}
+                align={align}
                 inset={inset}
                 wide={wide}
                 locale={locale}

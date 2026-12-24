@@ -35,6 +35,18 @@ const COLUMNS: TableColumn[] = [
   { key: 'amount', header: 'Amount', align: 'end' },
 ];
 
+const OFFERS = [
+  { id: 'price', item: 'Price', a: '$1,200', b: '$1,150', c: '$1,320' },
+  { id: 'fees', item: 'Fees', a: '$40', b: '$85', c: '$0' },
+];
+
+const OFFER_COLUMNS: TableColumn[] = [
+  { key: 'item', header: 'Cost' },
+  { key: 'a', header: 'Offer A', align: 'end' },
+  { key: 'b', header: 'Offer B', align: 'end', highlight: true, note: (row) => (row.id === 'fees' ? 'Paid once' : null) },
+  { key: 'c', header: 'Offer C', align: 'end' },
+];
+
 export default function Demo() {
   const [picked, setPicked] = useState<string | null>(null);
   return (
@@ -49,6 +61,7 @@ export default function Demo() {
       <p className="text-sm text-[color:var(--muted-foreground)]" aria-live="polite">
         {picked ? `Opened ${picked}` : 'Click a row or press Enter on it.'}
       </p>
+      <Table caption="Compare offers" columns={OFFER_COLUMNS} rows={OFFERS} rowKey="id" totalRow={{ item: 'Total', a: '$1,240', b: '$1,235', c: '$1,320' }} />
       <Table columns={COLUMNS.slice(0, 3)} rows={[]} density="compact" empty="No invoices yet" />
     </div>
   );

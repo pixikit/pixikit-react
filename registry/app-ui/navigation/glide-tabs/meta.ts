@@ -9,7 +9,7 @@ export default {
   categories: ['navigation'],
   access: 'free',
   order: 1,
-  prompt: "Use <GlideTabs tabs={[{ id, label, count? }]} renderPanel={(id) => ...} /> for the sections of one page. Pass value and onValueChange to hold the state yourself (for example from the route), or defaultValue to let it hold its own. variant is underline, pill or bar; fullWidth shares the width. Leave renderPanel out when the tabs only drive navigation. A count pops when its number changes.",
+  prompt: "Use <GlideTabs tabs={[{ id, label, icon?, count?, href? }]} renderPanel={(id) => ...} /> for the sections of one page. Pass value and onValueChange to hold the state yourself (for example from the route), or defaultValue to let it hold its own. variant is underline, pill or bar; fullWidth shares the width. Give a tab an icon to show it before the label. Give every tab an href and the list becomes a nav of links (aria-current marks the open one, no arrow-key roving); pass linkComponent={Link} to render a framework's Link. Leave renderPanel out when the tabs only drive navigation. A count pops when its number changes.",
   showcase: {
     category: 'navigation',
     order: 1,
@@ -105,6 +105,13 @@ export default {
       description: 'Name for the tab list, read by screen readers.',
       default: 'Sections',
       control: { type: 'text' },
+    },
+    {
+      name: 'linkComponent',
+      type: 'ElementType',
+      optional: true,
+      description: "What link tabs render as, such as a framework's Link.",
+      control: null,
     },
     { name: 'className', type: 'string', optional: true, control: null },
   ],

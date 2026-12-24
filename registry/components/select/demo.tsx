@@ -33,6 +33,7 @@ export default function Demo() {
       <Select label="Plan" name="plan" options={PLANS} value={plan} onValueChange={setPlan} hint="You can change plans at any time." />
       <Select label="Region" name="region" options={REGIONS} placeholder="Choose a region" size="md" />
       <Select label="Region (native)" name="region-native" options={REGIONS} placeholder="Choose a region" native />
+      <Select ariaLabel="Region, borderless" options={REGIONS} defaultValue="north" variant="ghost" size="sm" />
       <Select label="Team size" options={REGIONS} error="Choose one to continue." size="sm" />
     </form>
   );

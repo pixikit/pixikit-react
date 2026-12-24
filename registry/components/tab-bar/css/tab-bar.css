@@ -1,0 +1,220 @@
+@layer components {
+  .pk-tab-bar {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 6px env(safe-area-inset-bottom, 0px);
+    border: 0;
+    border-top: 1px solid var(--border);
+    background: color-mix(in oklab, var(--background) 82%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    &[data-position='fixed'] {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+    }
+    &[data-position='sticky'] {
+      position: sticky;
+      bottom: 0;
+      z-index: 40;
+    }
+  }
+
+  .pk-tab-bar__row {
+    position: relative;
+    display: grid;
+    height: 64px;
+    align-items: center;
+  }
+
+  .pk-tab-bar__mark {
+    pointer-events: none;
+    position: absolute;
+    top: -1px;
+    width: 28px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--pk-tb-indicator);
+    transition:
+      left 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .pk-tab-bar__item {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    min-height: 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 150ms;
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--ring);
+    }
+    &[data-current='true'] {
+      font-weight: 600;
+      color: var(--pk-tb-accent);
+    }
+  }
+
+  .pk-tab-bar__glyph {
+    display: inline-flex;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    & > svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .pk-tab-bar__item:active .pk-tab-bar__glyph {
+    transform: scale(0.88);
+  }
+
+  .pk-tab-bar__item[data-current='true'] .pk-tab-bar__glyph {
+    transform: translateY(-1px) scale(1.1);
+  }
+
+  .pk-tab-bar__badge {
+    position: absolute;
+    top: 6px;
+    left: calc(50% + 6px);
+    box-sizing: border-box;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--pk-tb-badge);
+    color: var(--pk-tb-badge-ink);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  .pk-tab-bar__fab {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 3px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--foreground);
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pk-tab-bar__fab-btn {
+    position: relative;
+    display: grid;
+    box-sizing: border-box;
+    width: 52px;
+    height: 52px;
+    margin-top: -16px;
+    place-items: center;
+    border: 4px solid var(--background);
+    border-radius: 50%;
+    background: var(--pk-tb-action);
+    color: var(--pk-tb-action-ink);
+    box-shadow: 0 10px 22px -8px rgb(0 0 0 / 0.35);
+    transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    &::before {
+      content: '';
+      pointer-events: none;
+      position: absolute;
+      inset: -4px;
+      border: 2px solid color-mix(in oklab, var(--pk-tb-accent) 50%, transparent);
+      border-radius: 50%;
+      animation: pk-tab-bar-halo 2.8s ease-out infinite;
+    }
+    & > svg {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  .pk-tab-bar__fab:focus-visible .pk-tab-bar__fab-btn {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .pk-tab-bar__fab:active .pk-tab-bar__fab-btn {
+    transform: scale(0.92);
+  }
+
+  .pk-tab-bar__fab[data-current='true'] .pk-tab-bar__fab-btn {
+    box-shadow:
+      0 0 0 3px color-mix(in oklab, var(--pk-tb-accent) 45%, transparent),
+      0 10px 22px -8px rgb(0 0 0 / 0.35);
+  }
+
+  .pk-tab-bar__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @keyframes pk-tab-bar-halo {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-tab-bar__mark,
+    .pk-tab-bar__item,
+    .pk-tab-bar__glyph,
+    .pk-tab-bar__fab-btn {
+      transition: none;
+    }
+
+    .pk-tab-bar__fab-btn::before {
+      animation: none;
+    }
+  }
+}

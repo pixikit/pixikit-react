@@ -30,6 +30,12 @@ const INITIAL: FactItem[] = [
   },
 ];
 
+const COSTS: FactItem[] = [
+  { id: 'rent', label: 'Rent', value: 1200, type: 'money', description: 'Due on the first of the month' },
+  { id: 'power', label: 'Power', value: 86, type: 'money', description: 'Average of the last three bills' },
+  { id: 'total', label: 'Total each month', value: 1286, type: 'money', emphasis: true },
+];
+
 export default function Demo() {
   const [items, setItems] = useState(INITIAL);
   const [last, setLast] = useState('');
@@ -52,6 +58,7 @@ export default function Demo() {
         loading={false}
       />
       <p className="m-0 min-h-5 text-xs text-muted-foreground">{last}</p>
+      <FactSheet title="Monthly costs" items={COSTS} surface="card" />
     </div>
   );
 }

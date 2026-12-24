@@ -87,8 +87,6 @@ function scan(text: string, p: Pieces, allowNegative: boolean): Draft {
   return d;
 }
 
-const sameDraft = (a: Draft, b: Draft) => a.neg === b.neg && a.int === b.int && a.frac === b.frac && a.dec === b.dec;
-
 const amountOf = (d: Draft): number | null => (d.int || d.frac ? Number(`${d.neg ? '-' : ''}${d.int || '0'}.${d.frac || '0'}`) + 0 : null);
 
 function draftOf(amount: number | null, p: Pieces): Draft {

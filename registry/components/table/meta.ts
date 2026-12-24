@@ -9,7 +9,7 @@ export default {
   categories: ['data'],
   access: 'free',
   order: 840,
-  prompt: 'Use <Table columns={[{ key, header, align, width, render }]} rows={[...]} rowKey="id" /> to show rows of data. density is compact or normal. stickyHeader keeps the header in view while the page scrolls (it follows the --sticky-top offset a Banner writes). onRowClick makes rows clickable and keyboard focusable. empty fills the table when there are no rows and caption titles it. It is a real table element and scrolls sideways with faded edges when it is wider than its frame. No sorting, search or paging.',
+  prompt: 'Use <Table columns={[{ key, header, align, width, render, note, highlight }]} rows={[...]} rowKey="id" /> to show rows of data. density is compact or normal. stickyHeader keeps the header in view while the page scrolls (it follows the --sticky-top offset a Banner writes). onRowClick makes rows clickable and keyboard focusable. highlight on a column tints it, note(row) adds a small line under each value and totalRow adds a bold closing row. empty fills the table when there are no rows and caption titles it. It is a real table element and scrolls sideways with faded edges when it is wider than its frame. No sorting, search or paging.',
   dependencies: [],
   registryDependencies: ['scroll-area'],
   files: [{ source: 'table.tsx', target: 'components/pixikit/table.tsx' }],
@@ -55,6 +55,13 @@ export default {
       type: '(row: TableRow, index: number) => void',
       optional: true,
       description: 'Called when a row is clicked or chosen with Enter or Space; rows then get hover and keyboard focus.',
+      control: null,
+    },
+    {
+      name: 'totalRow',
+      type: 'TableRow',
+      optional: true,
+      description: 'A closing row in bold, drawn with the same columns; it is a footer row of the table.',
       control: null,
     },
     {

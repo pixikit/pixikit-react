@@ -85,6 +85,20 @@ export default function Demo() {
           </label>
         </form>
       </Sheet>
+      <Sheet
+        trigger="Open a thread"
+        side="right"
+        size="sm"
+        ariaLabel="Thread"
+        header={
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-semibold text-foreground">Thread</span>
+            <span className="text-xs text-muted-foreground">3 messages</span>
+          </div>
+        }
+      >
+        <p className="m-0 text-sm text-muted-foreground">Any node can sit in the header; the sheet is still named for screen readers.</p>
+      </Sheet>
       <p className="m-0 text-xs text-muted-foreground" aria-live="polite">
         {saved ? 'Profile saved.' : 'Profile not changed.'}
       </p>

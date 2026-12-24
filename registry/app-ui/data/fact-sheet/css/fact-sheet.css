@@ -93,6 +93,14 @@
     background-color: color-mix(in oklab, var(--muted) 55%, transparent);
   }
 
+  .pk-fact-sheet__row[data-align='end'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  }
+
+  .pk-fact-sheet__row[data-align='end'] .pk-fact-sheet__body {
+    text-align: end;
+  }
+
   .pk-fact-sheet__label {
     margin: 0;
     overflow: hidden;
@@ -112,6 +120,22 @@
     font-size: 0.875rem;
     line-height: 1.25rem;
     color: var(--foreground);
+  }
+
+  .pk-fact-sheet__row[data-emphasis='true'] .pk-fact-sheet__label {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .pk-fact-sheet__row[data-emphasis='true'] .pk-fact-sheet__value {
+    font-weight: 600;
+  }
+
+  .pk-fact-sheet__sub {
+    margin: 0.125rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
   }
 
   .pk-fact-sheet__body {

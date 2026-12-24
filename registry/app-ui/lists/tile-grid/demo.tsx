@@ -18,6 +18,23 @@ const PROJECTS: TileItem[] = [
   { id: 'meadow', title: 'Meadow Onboarding', subtitle: 'Growth', description: 'A short tour that helps new people reach their first result.', initials: 'MO', tone: 'neutral', badge: { label: 'Planning' }, fields: [{ label: 'Owner', value: 'Iris Vandenberg' }, { label: 'Due', value: '18 May' }], actions: MENU, footer: [{ id: 'open', label: 'Open' }, { id: 'share', label: 'Share' }] },
 ];
 
+const PLANS: TileItem[] = [
+  {
+    id: 'bike',
+    title: 'City bike',
+    subtitle: 'Saved $620 of $900',
+    media: <span className="grid size-16 place-items-center rounded-2xl bg-primary text-2xl font-semibold text-primary-foreground">B</span>,
+    progress: { value: 69, label: '69% saved' },
+  },
+  {
+    id: 'trip',
+    title: 'Summer trip',
+    subtitle: 'Saved $300 of $1,400',
+    media: <span className="grid size-16 place-items-center rounded-full bg-foreground text-2xl font-semibold text-background">T</span>,
+    progress: { value: 21, label: '21% saved' },
+  },
+];
+
 const BUTTON =
   'h-9 cursor-pointer rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground hover:bg-muted';
 
@@ -64,6 +81,7 @@ export default function Demo() {
           if (action === 'archive') setItems((list) => list.filter((item) => item.id !== id));
         }}
       />
+      <TileGrid items={PLANS} minTileWidth={200} surface="cards" ariaLabel="Plans" />
     </div>
   );
 }

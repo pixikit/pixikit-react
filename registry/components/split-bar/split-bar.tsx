@@ -16,6 +16,8 @@ export type SplitPart = {
   min?: number;
   /** The most the part may hold; shown as a mark on the bar. */
   max?: number;
+  /** A second line under the label in the legend. */
+  description?: string;
 };
 
 export type SplitBarProps = {
@@ -39,6 +41,12 @@ export type SplitBarProps = {
   step?: number;
   /** Text before every amount, such as a currency sign. */
   prefix?: string;
+  /** Shows the bar and the legend as text only: no dividers, no typed amounts, no locks and no Left to assign row. */
+  readOnly?: boolean;
+  /** Shows each part's share of the total in the legend. */
+  showShare?: boolean;
+  /** Formats the amounts written as text (the read-only legend and Left to assign); it replaces `prefix` there. */
+  formatValue?: (value: number) => string;
   className?: string;
 };
 
@@ -60,7 +68,10 @@ const S = {
   grip: 'h-full w-1.5 rounded-full border border-solid border-[color-mix(in_oklab,var(--foreground)_30%,var(--border))] bg-[var(--background)] shadow-[0_1px_3px_rgb(0_0_0/0.25)] transition-transform duration-150 group-hover:scale-x-125 group-focus-visible:ring-2 group-focus-visible:ring-[var(--ring)] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[var(--background)] group-data-[active=true]:scale-x-125 motion-reduce:transition-none',
   mark: 'pointer-events-none absolute top-full box-border h-2 w-1.5 border-0 border-b-2 border-solid border-[var(--mark)] data-[side=min]:border-s-2 data-[side=max]:border-e-2 data-[side=max]:-translate-x-full rtl:data-[side=max]:translate-x-full',
   legend: 'm-0 grid list-none gap-2 p-0',
-  row: 'grid grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] items-center gap-x-3',
+  row: 'grid items-center gap-x-3',
+  text: 'grid min-w-0',
+  note: 'truncate text-xs leading-4 text-[color:var(--muted-foreground)]',
+  figure: 'text-end text-sm font-medium tabular-nums text-[color:var(--foreground)]',
   swatch: 'size-3 shrink-0 rounded-full bg-[var(--swatch)]',
   name: 'min-w-0 truncate text-sm font-medium text-[color:var(--foreground)]',
   share: 'min-w-10 text-end text-sm tabular-nums text-[color:var(--muted-foreground)]',
@@ -121,6 +132,9 @@ export function SplitBar({
   onLockedChange,
   step: stepProp = 1,
   prefix,
+  readOnly = false,
+  showShare = true,
+  formatValue,
   className,
 }: SplitBarProps) {
   const total = totalProp > 0 ? totalProp : 1;
@@ -244,18 +258,21 @@ export function SplitBar({
     start = fix(start + v);
     return at;
   });
-  const handles = Array.from({ length: left > 0 ? n : n - 1 }, (_, k) => k);
+  const handles = readOnly ? [] : Array.from({ length: left > 0 ? n : n - 1 }, (_, k) => k);
+  const text = (v: number) => (formatValue ? formatValue(v) : `${prefix ?? ''}${money.format(v)}`);
+  const columns = ['auto', 'minmax(0,1fr)', ...(showShare ? ['auto'] : []), readOnly ? 'auto' : 'auto auto'].join(' ');
 
   return (
     <div data-slot="split-bar" className={cn(S.root, className)}>
       <div className={S.stage}>
-        <div ref={bar} className={S.bar}>
+        <div ref={bar} aria-hidden={readOnly || undefined} className={S.bar}>
           {parts.map((p, i) => (
             <div key={p.id} className={S.part} style={{ width: `${pct(vals[i])}%`, backgroundColor: p.color }} />
           ))}
           <div className={S.rest} style={{ width: `${pct(left)}%` }} />
         </div>
         {parts.map((p, i) => {
+          if (readOnly) return null;
           const marks: { side: 'min' | 'max'; at: number }[] = [];
           if (p.min && p.min > 0) marks.push({ side: 'min', at: starts[i] + low[i] });
           if (p.max !== undefined && starts[i] + high[i] < total) marks.push({ side: 'max', at: starts[i] + high[i] });
@@ -304,50 +321,60 @@ export function SplitBar({
         {parts.map((p, i) => {
           const share = Number(pct(vals[i]).toFixed(1));
           return (
-            <li key={p.id} className={S.row}>
+            <li key={p.id} className={S.row} style={{ gridTemplateColumns: columns }}>
               <span aria-hidden className={S.swatch} style={{ '--swatch': p.color } as CSSProperties} />
-              <span className={S.name}>{p.label}</span>
-              <span className={S.share}>{share}%</span>
-              <div className={S.amount}>
-                <Field
-                  label={p.label}
-                  labelStyle="hidden"
-                  size="sm"
-                  prefix={prefix}
-                  inputMode="decimal"
-                  autoComplete="off"
-                  disabled={isLocked(i)}
-                  value={drafts[p.id] ?? String(vals[i])}
-                  onChange={(event) => setDrafts((d) => ({ ...d, [p.id]: event.target.value }))}
-                  onBlur={() => commit(i)}
-                  onKeyDown={(event) => event.key === 'Enter' && commit(i)}
+              <span className={S.text}>
+                <span className={S.name}>{p.label}</span>
+                {p.description && <span className={S.note}>{p.description}</span>}
+              </span>
+              {showShare && <span className={S.share}>{share}%</span>}
+              {readOnly ? (
+                <span className={S.figure}>{text(vals[i])}</span>
+              ) : (
+                <div className={S.amount}>
+                  <Field
+                    label={p.label}
+                    labelStyle="hidden"
+                    size="sm"
+                    prefix={prefix}
+                    inputMode="decimal"
+                    autoComplete="off"
+                    disabled={isLocked(i)}
+                    value={drafts[p.id] ?? String(vals[i])}
+                    onChange={(event) => setDrafts((d) => ({ ...d, [p.id]: event.target.value }))}
+                    onBlur={() => commit(i)}
+                    onKeyDown={(event) => event.key === 'Enter' && commit(i)}
+                  />
+                </div>
+              )}
+              {!readOnly && (
+                <Button
+                  variant={isLocked(i) ? 'soft' : 'ghost'}
+                  size="xs"
+                  shape="square"
+                  aria-label={`Lock ${p.label}`}
+                  aria-pressed={isLocked(i)}
+                  onClick={() => toggle(p.id)}
+                  leading={
+                    <svg {...svg}>
+                      <rect x="5" y="11" width="14" height="9" rx="2" />
+                      <path d={isLocked(i) ? 'M8 11V8a4 4 0 0 1 8 0v3' : 'M8 11V8a4 4 0 0 1 7.5-1.9'} />
+                    </svg>
+                  }
                 />
-              </div>
-              <Button
-                variant={isLocked(i) ? 'soft' : 'ghost'}
-                size="xs"
-                shape="square"
-                aria-label={`Lock ${p.label}`}
-                aria-pressed={isLocked(i)}
-                onClick={() => toggle(p.id)}
-                leading={
-                  <svg {...svg}>
-                    <rect x="5" y="11" width="14" height="9" rx="2" />
-                    <path d={isLocked(i) ? 'M8 11V8a4 4 0 0 1 8 0v3' : 'M8 11V8a4 4 0 0 1 7.5-1.9'} />
-                  </svg>
-                }
-              />
+              )}
             </li>
           );
         })}
       </ul>
-      <div className={S.left}>
-        <span className={S.leftLabel}>Left to assign</span>
-        <output data-zero={left === 0} className={S.leftValue}>
-          {prefix}
-          {money.format(left)}
-        </output>
-      </div>
+      {!readOnly && (
+        <div className={S.left}>
+          <span className={S.leftLabel}>Left to assign</span>
+          <output data-zero={left === 0} className={S.leftValue}>
+            {text(left)}
+          </output>
+        </div>
+      )}
     </div>
   );
 }

@@ -29,6 +29,10 @@ export type SheetProps = {
   title?: string;
   /** A line under the title; it describes the sheet for screen readers. */
   description?: string;
+  /** Replaces the title block with your own header, such as a select and icon buttons. Give `title` or `ariaLabel` too, so the sheet keeps its name. */
+  header?: ReactNode;
+  /** The name for screen readers when `header` stands in for the title and no `title` is given. */
+  ariaLabel?: string;
   /** The body content; it scrolls when it is long. */
   children?: ReactNode;
   /** Sticks to the bottom of the panel; a shadow shows above it while the body has more to scroll. */
@@ -92,6 +96,8 @@ export function Sheet({
   size = 'md',
   title,
   description,
+  header,
+  ariaLabel,
   children,
   footer,
   backdrop = true,
@@ -205,6 +211,7 @@ export function Sheet({
               ref={panel}
               role="dialog"
               aria-modal={backdrop || undefined}
+              aria-label={header !== undefined && !title ? (ariaLabel ?? 'Sheet') : undefined}
               aria-labelledby={title ? `${uid}-title` : undefined}
               aria-describedby={description ? `${uid}-description` : undefined}
               tabIndex={-1}
@@ -224,7 +231,16 @@ export function Sheet({
                     <span className={S.grip} />
                   </div>
                 )}
-                {(title || description) && (
+                {header !== undefined ? (
+                  <div data-axis={axis} data-close={closePlacement === 'inside'} className={S.head}>
+                    {title && (
+                      <h2 id={`${uid}-title`} className={S.hidden}>
+                        {title}
+                      </h2>
+                    )}
+                    {header}
+                  </div>
+                ) : (title || description) && (
                   <div data-axis={axis} data-close={closePlacement === 'inside'} className={S.head}>
                     {title && (
                       <h2 id={`${uid}-title`} className={S.title}>

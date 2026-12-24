@@ -21,6 +21,7 @@ export default function Demo() {
       />
       <IconCell label="Star, picked" tag="Pro" selected className="-ml-px" />
       <IconCell label="Star, plain" tag="" showAdd={false} className="-ml-px" />
+      <IconCell label="Star, display only" interactive={false} showLabel className="-ml-px" />
     </div>
   );
 }
