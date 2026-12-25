@@ -57,7 +57,7 @@ const S = {
   row: 'border-t border-solid border-[var(--border)] transition-colors duration-150 first:border-t-0 data-[action=true]:cursor-pointer data-[action=true]:hover:bg-[var(--muted)] data-[action=true]:active:bg-[color-mix(in_oklab,var(--muted)_80%,var(--foreground))] data-[action=true]:focus-visible:outline-none data-[action=true]:focus-visible:ring-2 data-[action=true]:focus-visible:ring-inset data-[action=true]:focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
   note: 'block text-xs font-normal text-[color:var(--muted-foreground)]',
   total: 'border-t border-solid border-[var(--border)] bg-[var(--muted)] font-semibold',
-  td: 'whitespace-nowrap data-[highlight=true]:bg-[color-mix(in_oklab,var(--primary)_6%,transparent)] data-[align=center]:text-center:text-center data-[align=end]:text-end data-[density=compact]:px-3 data-[density=compact]:py-1.5 data-[density=normal]:px-4 data-[density=normal]:py-3',
+  td: 'whitespace-nowrap data-[highlight=true]:bg-[color-mix(in_oklab,var(--primary)_6%,transparent)] data-[align=center]:text-center data-[align=end]:text-end data-[density=compact]:px-3 data-[density=compact]:py-1.5 data-[density=normal]:px-4 data-[density=normal]:py-3',
   empty: 'px-4 py-10 text-center text-sm text-[color:var(--muted-foreground)]',
 };
 

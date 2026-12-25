@@ -58,6 +58,7 @@
   }
 
   .pk-table__th {
+    text-align: start;
     white-space: nowrap;
     background-color: var(--muted);
     font-size: 0.75rem;

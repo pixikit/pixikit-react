@@ -28,6 +28,8 @@ export type FactItem = {
   tone?: FactTone;
   /** A second line under the value, such as a note or a unit. A long one goes under the whole row. */
   description?: string;
+  /** A short text at the far end of the row, such as a result. */
+  aside?: string;
   /** A small badge after the label, such as "New". */
   badge?: string | { label: string; tone?: FactTone };
   /** Sets the row in bold, for a total. */
@@ -70,6 +72,7 @@ export type FactSheetProps = {
 
 const S = {
   root: 'pk-fact-sheet',
+  aside: 'pk-fact-sheet__aside',
   head: 'pk-fact-sheet__head',
   title: 'pk-fact-sheet__title',
   description: 'pk-fact-sheet__description',
@@ -451,6 +454,7 @@ function Row({
               {body}
               {item.description && !under && <p className={S.sub}>{item.description}</p>}
             </div>
+            {item.aside && <span className={S.aside}>{item.aside}</span>}
             {(canEdit || canCopy) && (
               <div data-copied={copied} className={S.actions}>
                 {canCopy && (

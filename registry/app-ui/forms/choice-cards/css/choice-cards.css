@@ -119,6 +119,10 @@
     color: var(--foreground);
   }
 
+  .pk-choice-cards__text[data-bare='true'] {
+    position: absolute;
+  }
+
   .pk-choice-cards__lead {
     position: relative;
     z-index: 1;
@@ -126,6 +130,11 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
+  }
+
+  .pk-choice-cards__lead[data-bare='true'] {
+    flex: 1 1 0%;
+    min-width: 0;
   }
 
   .pk-choice-cards__extra {

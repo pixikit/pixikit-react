@@ -46,6 +46,8 @@ export type ChoiceCardsProps = {
   layout?: 'stack' | 'grid';
   /** The most cards in a row of the grid; fewer when there is no room. */
   columns?: number;
+  /** The narrowest a card in the grid gets, in px. */
+  minCardWidth?: number;
   /** The sign of the chosen card: a check that draws itself, a radio dot, or only the frame. */
   indicator?: 'check' | 'dot' | 'none';
   /** Milliseconds the frame takes to move to the chosen card. */
@@ -74,12 +76,12 @@ const S = {
   mark: 'pointer-events-none absolute left-0 top-0 z-0 rounded-[var(--pk-cc-radius)] bg-[var(--pk-cc-active)] shadow-[inset_0_0_0_2px_var(--pk-cc-accent)] motion-reduce:!transition-none',
   card: 'relative flex min-w-0 cursor-pointer select-none items-start gap-3 rounded-[var(--pk-cc-radius)] border border-solid border-[var(--border)] bg-[var(--card)] p-4 transition-[border-color,transform] duration-200 hover:border-[color-mix(in_oklab,var(--foreground)_30%,var(--border))] active:scale-[0.99] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--ring)] data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50 data-[disabled=true]:hover:border-[var(--border)] data-[disabled=true]:active:scale-100 motion-reduce:transition-none motion-reduce:active:scale-100',
   input: 'pointer-events-none absolute m-0 size-px opacity-0',
-  text: 'relative z-[1] flex min-w-0 flex-1 flex-col gap-0.5',
+  text: 'relative z-[1] flex min-w-0 flex-1 flex-col gap-0.5 data-[bare=true]:absolute',
   head: 'flex min-h-5 flex-wrap items-center gap-2',
   label: 'text-sm font-medium leading-5 text-[color:var(--foreground)]',
   description: 'text-sm leading-5 text-[color:var(--muted-foreground)]',
   note: 'mt-2 text-sm font-semibold leading-5 tabular-nums text-[color:var(--foreground)]',
-  lead: 'relative z-[1] inline-flex shrink-0 items-center justify-center',
+  lead: 'relative z-[1] inline-flex shrink-0 items-center justify-center data-[bare=true]:min-w-0 data-[bare=true]:flex-1',
   extra: 'mt-1 text-sm leading-5 text-[color:var(--muted-foreground)]',
   hidden: 'sr-only',
   sign: 'relative z-[1] mt-px inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-solid border-[var(--border)] text-[color:var(--pk-cc-sign)] transition-[background-color,border-color] duration-200 data-[checked=true]:border-[var(--pk-cc-accent)] data-[checked=true]:bg-[var(--pk-cc-accent)] motion-reduce:transition-none',
@@ -115,6 +117,7 @@ export function ChoiceCards({
   legend,
   layout = 'stack',
   columns = 3,
+  minCardWidth = 176,
   indicator = 'check',
   duration = 380,
   easing = 'spring',
@@ -174,10 +177,10 @@ export function ChoiceCards({
   const most = Math.max(1, Math.round(columns));
   const share = (n: number) => `(100% - ${(n - 1) * 0.75}rem) / ${n}`;
   // Too narrow for a full row: halve it, so no card is left alone on the last one.
-  const half = `min(${share(Math.ceil(most / 2))}, (${most * 11 + (most - 1) * 0.75}rem - 100%) * 999)`;
+  const half = `min(${share(Math.ceil(most / 2))}, (${most * minCardWidth}px + ${(most - 1) * 0.75}rem - 100%) * 999)`;
   const template =
     layout === 'grid'
-      ? `repeat(auto-fit, minmax(min(100%, max(11rem, ${share(most)}, ${half})), 1fr))`
+      ? `repeat(auto-fit, minmax(min(100%, max(${minCardWidth}px, ${share(most)}, ${half})), 1fr))`
       : 'minmax(0, 1fr)';
 
   return (
@@ -201,6 +204,7 @@ export function ChoiceCards({
         {options.map((option, i) => {
           const checked = multiple ? picked.has(option.value) : i === index;
           const off = disabled || !!option.disabled;
+          const bare = option.showLabel === false && !option.badge && !option.description && !option.note && !option.children;
           return (
             <label
               key={option.value}
@@ -220,8 +224,8 @@ export function ChoiceCards({
                 onChange={() => pick(option.value)}
                 className={S.input}
               />
-              {option.leading && <span className={S.lead}>{option.leading}</span>}
-              <span className={S.text}>
+              {option.leading && <span data-bare={bare} className={S.lead}>{option.leading}</span>}
+              <span data-bare={bare} className={S.text}>
                 <span className={S.head}>
                   <span className={option.showLabel === false ? S.hidden : S.label}>{option.label}</span>
                   {option.badge}

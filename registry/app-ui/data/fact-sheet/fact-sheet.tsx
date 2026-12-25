@@ -27,6 +27,8 @@ export type FactItem = {
   tone?: FactTone;
   /** A second line under the value, such as a note or a unit. A long one goes under the whole row. */
   description?: string;
+  /** A short text at the far end of the row, such as a result. */
+  aside?: string;
   /** A small badge after the label, such as "New". */
   badge?: string | { label: string; tone?: FactTone };
   /** Sets the row in bold, for a total. */
@@ -79,6 +81,7 @@ const S = {
   sub: 'm-0 mt-0.5 text-xs leading-4 text-[color:var(--muted-foreground)]',
   value: 'm-0 flex min-w-0 items-start gap-2 text-sm text-[color:var(--foreground)] group-data-[emphasis=true]:font-semibold',
   body: 'min-w-0 flex-1 [overflow-wrap:anywhere] group-data-[align=end]:text-end',
+  aside: 'shrink-0 text-end text-sm font-normal text-[color:var(--muted-foreground)]',
   actions:
     'flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 data-[copied=true]:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none',
   tool: 'inline-grid size-6 shrink-0 cursor-pointer place-items-center rounded-md border-0 bg-transparent p-0 text-[color:var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--ring)] motion-reduce:transition-none',
@@ -453,6 +456,7 @@ function Row({
               {body}
               {item.description && !under && <p className={S.sub}>{item.description}</p>}
             </div>
+            {item.aside && <span className={S.aside}>{item.aside}</span>}
             {(canEdit || canCopy) && (
               <div data-copied={copied} className={S.actions}>
                 {canCopy && (
