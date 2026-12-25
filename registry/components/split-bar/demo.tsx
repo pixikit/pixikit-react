@@ -17,9 +17,9 @@ export default function Demo() {
         total={2000}
         formatValue={(value) => `$${value}`}
         parts={[
-          { id: 'needs', label: 'Needs', color: '#6366f1', description: 'Rent, food and bills' },
-          { id: 'wants', label: 'Wants', color: '#f59e0b', description: 'Fun and travel' },
-          { id: 'saved', label: 'Saved', color: '#10b981', description: 'Goals and a buffer' },
+          { id: 'needs', label: 'Needs', color: '#6366f1', description: 'Rent, food and bills', help: 'What you must pay every month.' },
+          { id: 'wants', label: 'Wants', color: '#f59e0b', description: 'Fun and travel', help: 'What you like, and could skip.' },
+          { id: 'saved', label: 'Saved', color: '#10b981', description: 'Goals and a buffer', help: 'What you keep for later.' },
         ]}
         defaultValue={{ needs: 1000, wants: 600, saved: 400 }}
       />

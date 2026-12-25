@@ -40,6 +40,10 @@ export type PopoverProps = {
   portal?: boolean;
   /** `click` toggles on a click. `hover` also opens on pointer hover and keyboard focus without moving focus in; the arrow key towards the panel, or a click, moves focus into it. */
   openOn?: 'click' | 'hover';
+  /** `button` is a bordered button, `icon` a small round button for one icon in a line of text. */
+  triggerLook?: 'button' | 'icon';
+  /** Names the trigger for screen readers when it shows only an icon. */
+  triggerLabel?: string;
   /** Extra classes for the panel. */
   className?: string;
 };
@@ -48,6 +52,8 @@ const S = {
   root: 'inline-flex',
   trigger:
     'inline-flex h-9 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[state=open]:bg-[var(--muted)] motion-reduce:transition-none',
+  icon:
+    "relative inline-flex size-5 cursor-pointer select-none items-center justify-center rounded-full border-0 bg-transparent p-0 text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 after:absolute after:-inset-2 after:content-[''] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[state=open]:text-[color:var(--foreground)] motion-reduce:transition-none [&_svg]:size-4",
   panel:
     'z-[60] box-border max-w-[calc(100vw-1rem)] rounded-xl border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] p-3 text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] outline-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[220ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[140ms] data-[state=closed]:[transform:scale(0.95)] motion-reduce:transition-none',
   arrow:
@@ -69,6 +75,8 @@ export function Popover({
   width,
   portal = true,
   openOn = 'click',
+  triggerLook = 'button',
+  triggerLabel,
   className,
 }: PopoverProps) {
   const uid = useId();
@@ -81,6 +89,7 @@ export function Popover({
   const side = pos.placement.split('-')[0];
   const vertical = side === 'top' || side === 'bottom';
   const hover = openOn === 'hover';
+  const look = triggerLook === 'icon' ? S.icon : S.trigger;
   const timer = useRef(0);
 
   const later = (next: boolean, wait: number) => {
@@ -131,6 +140,7 @@ export function Popover({
         ref={anchor}
         id={`${uid}-trigger`}
         type="button"
+        aria-label={triggerLabel}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? `${uid}-panel` : undefined}
@@ -154,7 +164,7 @@ export function Popover({
               }
             : undefined
         }
-        className={S.trigger}
+        className={look}
       >
         {trigger}
       </button>

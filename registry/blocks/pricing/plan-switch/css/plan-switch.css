@@ -326,6 +326,8 @@
     outline: none;
     transition-property: background-color, color, border-color;
     transition-duration: 300ms;
+    font-family: inherit;
+    cursor: pointer;
   }
 
   .pk-pricing-plan-switch__card:hover .pk-pricing-plan-switch__action,
@@ -488,6 +490,13 @@
 
   .pk-pricing-plan-switch__card .pk-pricing-plan-switch__action--flat:hover {
     opacity: 0.9;
+  }
+
+  .pk-pricing-plan-switch__card .pk-pricing-plan-switch__action[data-featured]:disabled {
+    border-color: var(--border);
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    pointer-events: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

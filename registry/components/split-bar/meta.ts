@@ -9,10 +9,10 @@ export default {
   categories: ['forms'],
   access: 'free',
   order: 929,
-  prompt: 'Use <SplitBar parts={[{ id, label, color, min?, max? }]} total={2000} defaultValue={{ rent: 800, food: 450 }} /> to divide a fixed total across named parts, such as budget buckets. Dividers drag with the pointer and move with the arrow keys (Shift moves ten steps); a divider moves value between the unlocked parts on each side of it, so a locked part keeps its value. min and max on a part limit it and show as marks on the bar. The legend shows each value and share and the value can be typed. What is not assigned shows as a hatched end of the bar and in the Left to assign readout. Read the shares with onValueChange (or control them with value) as an object by part id, and the locks with onLockedChange. step sets the unit, prefix a currency sign. readOnly turns it into a static summary (no dividers, inputs, locks or Left to assign row) that lists each part as text; a part can carry a description line, showShare={false} hides the percent and formatValue formats the amounts shown as text.',
+  prompt: 'Use <SplitBar parts={[{ id, label, color, min?, max? }]} total={2000} defaultValue={{ rent: 800, food: 450 }} /> to divide a fixed total across named parts, such as budget buckets. Dividers drag with the pointer and move with the arrow keys (Shift moves ten steps); a divider moves value between the unlocked parts on each side of it, so a locked part keeps its value. min and max on a part limit it and show as marks on the bar. The legend shows each value and share and the value can be typed. What is not assigned shows as a hatched end of the bar and in the Left to assign readout. Read the shares with onValueChange (or control them with value) as an object by part id, and the locks with onLockedChange. step sets the unit, prefix a currency sign. readOnly turns it into a static summary (no dividers, inputs, locks or Left to assign row) that lists each part as text; a part can carry a description line and a help text behind a question mark, showShare={false} hides the percent and formatValue formats the amounts shown as text.',
   thumb: { demo: true },
   dependencies: [],
-  registryDependencies: ['button', 'field'],
+  registryDependencies: ['button', 'field', 'popover'],
   files: [{ source: 'split-bar.tsx', target: 'components/pixikit/split-bar.tsx' }],
   component: 'SplitBar',
   props: [

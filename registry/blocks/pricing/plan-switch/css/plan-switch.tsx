@@ -22,8 +22,8 @@ export type PlanSwitchPlan = {
   note?: { monthly?: string; yearly?: string };
   /** What the plan includes, one row each. */
   features: string[];
-  /** The button at the foot of the card. */
-  action: { label: string; href: string };
+  /** The button at the foot of the card: a link with `href`, a button with `onClick`. `disabled` turns it off, such as on the plan someone has. */
+  action?: { label: string; href?: string; onClick?: () => void; disabled?: boolean };
   /** Raises the card and rings it with a slow sheen. */
   featured?: boolean;
   /** A small tag beside the name. */
@@ -213,11 +213,18 @@ function Card({ plan, index, period, currency, locale, currencyCode, perLabel, b
   const featured = Boolean(plan.featured);
   const amount = yearly ? plan.yearly : plan.monthly;
   const note = plan.note ? plan.note[period] : yearly ? billedLabel : undefined;
-  const action = (
-    <a href={plan.action.href} data-featured={featured} className={C.action}>
-      {plan.action.label}
-    </a>
-  );
+  const { label, href, onClick, disabled = false } = plan.action ?? {};
+  const action = !plan.action
+    ? null
+    : href && !disabled ? (
+      <a href={href} data-featured={featured} className={C.action}>
+        {label}
+      </a>
+    ) : (
+      <button type="button" disabled={disabled} onClick={onClick} data-featured={featured} className={C.action}>
+        {label}
+      </button>
+    );
   return (
     <li data-featured={featured} className={C.card}>
       {featured && !flat && <Sheen calm={calm} />}

@@ -71,6 +71,7 @@
   }
 
   .pk-fact-sheet__row[data-line='true'] {
+    border-radius: 0;
     border-bottom: 1px solid var(--border);
   }
 

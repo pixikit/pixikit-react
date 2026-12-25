@@ -21,8 +21,8 @@ export type PlanSwitchPlan = {
   note?: { monthly?: string; yearly?: string };
   /** What the plan includes, one row each. */
   features: string[];
-  /** The button at the foot of the card. */
-  action: { label: string; href: string };
+  /** The button at the foot of the card: a link with `href`, a button with `onClick`. `disabled` turns it off, such as on the plan someone has. */
+  action?: { label: string; href?: string; onClick?: () => void; disabled?: boolean };
   /** Raises the card and rings it with a slow sheen. */
   featured?: boolean;
   /** A small tag beside the name. */
@@ -92,7 +92,7 @@ const S = {
   drawer: 'grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[on=true]:grid-rows-[1fr] motion-reduce:transition-none',
   clip: 'min-h-0 overflow-hidden',
   note: 'm-0 pt-2 text-sm text-[color:var(--muted-foreground)] opacity-0 transition-opacity duration-300 data-[on=true]:opacity-100 motion-reduce:transition-none',
-  action: 'inline-flex items-center justify-center rounded-lg border border-solid border-[var(--border)] bg-transparent px-4 py-2.5 text-sm font-medium text-[color:var(--foreground)] no-underline outline-none transition-[background-color,color,border-color] duration-300 group-hover:border-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-[color:var(--primary-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[featured=true]:border-[var(--primary)] data-[featured=true]:bg-[var(--primary)] data-[featured=true]:text-[color:var(--primary-foreground)] motion-reduce:transition-none',
+  action: 'disabled:pointer-events-none disabled:!border-[var(--border)] disabled:!bg-[var(--muted)] disabled:!text-[color:var(--muted-foreground)] cursor-pointer font-[inherit] inline-flex items-center justify-center rounded-lg border border-solid border-[var(--border)] bg-transparent px-4 py-2.5 text-sm font-medium text-[color:var(--foreground)] no-underline outline-none transition-[background-color,color,border-color] duration-300 group-hover:border-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-[color:var(--primary-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[featured=true]:border-[var(--primary)] data-[featured=true]:bg-[var(--primary)] data-[featured=true]:text-[color:var(--primary-foreground)] motion-reduce:transition-none',
   features: 'm-0 flex list-none flex-col gap-3 border-0 border-t border-solid border-[var(--border)] p-0 pt-5',
   feature: 'flex items-start gap-3 text-sm',
   tick: 'mt-0.5 size-4 shrink-0 fill-none stroke-[var(--primary)] stroke-[2.5] [stroke-linecap:round] [stroke-linejoin:round]',
@@ -108,7 +108,7 @@ const FLAT: typeof S = {
   badge: 'whitespace-nowrap rounded-full bg-[var(--primary)] px-2.5 py-0.5 text-xs font-medium leading-5 text-[color:var(--primary-foreground)]',
   features: 'm-0 flex flex-1 list-none flex-col gap-2.5 p-0',
   feature: 'flex items-start gap-2 text-sm',
-  action: 'inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--foreground)] px-4 py-2.5 text-center text-sm font-medium text-[color:var(--background)] no-underline outline-none transition-opacity duration-200 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] data-[featured=true]:bg-[var(--primary)] data-[featured=true]:text-[color:var(--primary-foreground)] motion-reduce:transition-none',
+  action: 'disabled:pointer-events-none disabled:!bg-[var(--muted)] disabled:!text-[color:var(--muted-foreground)] cursor-pointer font-[inherit] inline-flex min-h-11 items-center justify-center rounded-md border-0 bg-[var(--foreground)] px-4 py-2.5 text-center text-sm font-medium text-[color:var(--background)] no-underline outline-none transition-opacity duration-200 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] data-[featured=true]:bg-[var(--primary)] data-[featured=true]:text-[color:var(--primary-foreground)] motion-reduce:transition-none',
 };
 
 const QUERY = '(prefers-reduced-motion: reduce)';
@@ -213,11 +213,18 @@ function Card({ plan, index, period, currency, locale, currencyCode, perLabel, b
   const featured = Boolean(plan.featured);
   const amount = yearly ? plan.yearly : plan.monthly;
   const note = plan.note ? plan.note[period] : yearly ? billedLabel : undefined;
-  const action = (
-    <a href={plan.action.href} data-featured={featured} className={C.action}>
-      {plan.action.label}
-    </a>
-  );
+  const { label, href, onClick, disabled = false } = plan.action ?? {};
+  const action = !plan.action
+    ? null
+    : href && !disabled ? (
+      <a href={href} data-featured={featured} className={C.action}>
+        {label}
+      </a>
+    ) : (
+      <button type="button" disabled={disabled} onClick={onClick} data-featured={featured} className={C.action}>
+        {label}
+      </button>
+    );
   return (
     <li data-featured={featured} className={C.card}>
       {featured && !flat && <Sheen calm={calm} />}

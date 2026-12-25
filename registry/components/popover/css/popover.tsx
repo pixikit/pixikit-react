@@ -41,6 +41,10 @@ export type PopoverProps = {
   portal?: boolean;
   /** `click` toggles on a click. `hover` also opens on pointer hover and keyboard focus without moving focus in; the arrow key towards the panel, or a click, moves focus into it. */
   openOn?: 'click' | 'hover';
+  /** `button` is a bordered button, `icon` a small round button for one icon in a line of text. */
+  triggerLook?: 'button' | 'icon';
+  /** Names the trigger for screen readers when it shows only an icon. */
+  triggerLabel?: string;
   /** Extra classes for the panel. */
   className?: string;
 };
@@ -48,6 +52,7 @@ export type PopoverProps = {
 const S = {
   root: 'pk-popover',
   trigger: 'pk-popover__trigger',
+  icon: 'pk-popover__icon',
   panel: 'pk-popover__panel',
   arrow: 'pk-popover__arrow',
 };
@@ -67,6 +72,8 @@ export function Popover({
   width,
   portal = true,
   openOn = 'click',
+  triggerLook = 'button',
+  triggerLabel,
   className,
 }: PopoverProps) {
   const uid = useId();
@@ -79,6 +86,7 @@ export function Popover({
   const side = pos.placement.split('-')[0];
   const vertical = side === 'top' || side === 'bottom';
   const hover = openOn === 'hover';
+  const look = triggerLook === 'icon' ? S.icon : S.trigger;
   const timer = useRef(0);
 
   const later = (next: boolean, wait: number) => {
@@ -129,6 +137,7 @@ export function Popover({
         ref={anchor}
         id={`${uid}-trigger`}
         type="button"
+        aria-label={triggerLabel}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? `${uid}-panel` : undefined}
@@ -152,7 +161,7 @@ export function Popover({
               }
             : undefined
         }
-        className={S.trigger}
+        className={look}
       >
         {trigger}
       </button>
