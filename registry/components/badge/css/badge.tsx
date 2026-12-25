@@ -16,6 +16,8 @@ export type BadgeProps = {
   color?: string;
   /** Shows a small dot before the label. */
   dot?: boolean;
+  /** An icon before the label. */
+  icon?: ReactNode;
   /** Makes the dot send out a soft ping; needs `dot`. */
   pulse?: boolean;
   /** Shows a remove button; the badge shrinks away, then this is called. */
@@ -29,6 +31,7 @@ export type BadgeProps = {
 
 const S = {
   root: 'pk-badge',
+  icon: 'pk-badge__icon',
   dot: 'pk-badge__dot',
   ping: 'pk-badge__ping',
   label: 'pk-badge__label',
@@ -47,6 +50,7 @@ export function Badge({
   shape = 'pill',
   color,
   dot = false,
+  icon,
   pulse = false,
   onRemove,
   removeLabel = 'Remove',
@@ -96,6 +100,11 @@ export function Badge({
       style={color ? ({ '--pk-b': color, '--pk-bt': 'oklch(0.985 0 0)' } as CSSProperties) : undefined}
       className={[S.root, className].filter(Boolean).join(' ')}
     >
+      {icon && (
+        <span aria-hidden="true" className={S.icon}>
+          {icon}
+        </span>
+      )}
       {dot && (
         <span aria-hidden="true" className={S.dot}>
           {pulse && <span className={S.ping} />}

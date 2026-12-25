@@ -15,6 +15,8 @@ export type BadgeProps = {
   color?: string;
   /** Shows a small dot before the label. */
   dot?: boolean;
+  /** An icon before the label. */
+  icon?: ReactNode;
   /** Makes the dot send out a soft ping; needs `dot`. */
   pulse?: boolean;
   /** Shows a remove button; the badge shrinks away, then this is called. */
@@ -28,6 +30,7 @@ export type BadgeProps = {
 
 const S = {
   root: 'relative inline-flex max-w-full shrink-0 items-center whitespace-nowrap border border-solid font-medium leading-none data-[tone=neutral]:[--pk-b:var(--foreground)] data-[tone=neutral]:[--pk-bt:var(--background)] data-[tone=success]:[--pk-b:var(--success,oklch(0.6_0.15_155))] data-[tone=success]:[--pk-bt:oklch(0.985_0_0)] data-[tone=info]:[--pk-b:var(--info,oklch(0.6_0.15_250))] data-[tone=info]:[--pk-bt:oklch(0.985_0_0)] data-[tone=warning]:[--pk-b:var(--warning,oklch(0.72_0.16_70))] data-[tone=warning]:[--pk-bt:oklch(0.2_0.02_70)] data-[tone=danger]:[--pk-b:var(--destructive,oklch(0.58_0.2_27))] data-[tone=danger]:[--pk-bt:oklch(0.985_0_0)] data-[size=sm]:h-5 data-[size=sm]:gap-1 data-[size=sm]:px-1.5 data-[size=sm]:text-[11px] data-[size=md]:h-6 data-[size=md]:gap-1.5 data-[size=md]:px-2.5 data-[size=md]:text-xs data-[shape=rounded]:rounded-md data-[shape=pill]:rounded-full data-[variant=soft]:border-transparent data-[variant=soft]:bg-[color-mix(in_oklab,var(--pk-b)_13%,transparent)] data-[variant=soft]:text-[color:color-mix(in_oklab,var(--pk-b)_82%,var(--foreground))] data-[variant=outline]:border-[color-mix(in_oklab,var(--pk-b)_38%,var(--border))] data-[variant=outline]:bg-transparent data-[variant=outline]:text-[color:color-mix(in_oklab,var(--pk-b)_82%,var(--foreground))] data-[variant=solid]:border-transparent data-[variant=solid]:bg-[var(--pk-b)] data-[variant=solid]:text-[color:var(--pk-bt)] data-[removable=true]:pr-1',
+  icon: 'inline-flex size-3.5 shrink-0 [&>svg]:size-full',
   dot: 'relative inline-flex size-1.5 shrink-0 rounded-full bg-current',
   ping: 'absolute inset-0 animate-ping rounded-full bg-current opacity-60 motion-reduce:animate-none',
   label: 'min-w-0 truncate',
@@ -46,6 +49,7 @@ export function Badge({
   shape = 'pill',
   color,
   dot = false,
+  icon,
   pulse = false,
   onRemove,
   removeLabel = 'Remove',
@@ -95,6 +99,11 @@ export function Badge({
       style={color ? ({ '--pk-b': color, '--pk-bt': 'oklch(0.985 0 0)' } as CSSProperties) : undefined}
       className={[S.root, className].filter(Boolean).join(' ')}
     >
+      {icon && (
+        <span aria-hidden="true" className={S.icon}>
+          {icon}
+        </span>
+      )}
       {dot && (
         <span aria-hidden="true" className={S.dot}>
           {pulse && <span className={S.ping} />}
