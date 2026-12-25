@@ -134,6 +134,19 @@ export default {
       default: 'Collection',
       control: { type: 'text' },
     },
+    {
+      name: 'maxColumns',
+      type: 'number',
+      optional: true,
+      description: 'The most tiles in a row; without it, as many as fit.',
+      control: {
+        type: 'slider',
+        min: 1,
+        max: 8,
+        step: 1,
+        unit: ''
+      }
+    },
     { name: 'className', type: 'string', optional: true, control: null },
   ],
 } satisfies ItemMeta;

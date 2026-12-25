@@ -158,6 +158,13 @@
     overflow-wrap: anywhere;
   }
 
+  .pk-fact-sheet__aside {
+    flex-shrink: 0;
+    font-weight: 400;
+    text-align: end;
+    color: var(--muted-foreground);
+  }
+
   .pk-fact-sheet__actions {
     display: flex;
     flex-shrink: 0;

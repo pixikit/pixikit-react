@@ -61,6 +61,8 @@ export type TileGridProps = {
   layout?: 'vertical' | 'horizontal';
   /** The least width of a tile in px; columns fill the container. */
   minTileWidth?: number;
+  /** The most tiles in a row; without it, as many as fit. */
+  maxColumns?: number;
   /** Space between tiles in px. */
   gap?: number;
   /** `cards` gives each tile its own card, `joined` one bordered grid with shared dividers. */
@@ -506,6 +508,7 @@ export function TileGrid({
   onSelect,
   layout = 'vertical',
   minTileWidth = 240,
+  maxColumns,
   gap = 16,
   surface = 'cards',
   selectable = false,
@@ -578,7 +581,8 @@ export function TileGrid({
   };
 
   const joined = surface === 'joined';
-  const columns = `repeat(auto-fit, minmax(min(100%, ${minTileWidth}px), 1fr))`;
+  const share = maxColumns ? `, calc((100% - ${(maxColumns - 1) * (joined ? 0 : gap)}px) / ${maxColumns})` : '';
+  const columns = `repeat(auto-fit, minmax(min(100%, max(${minTileWidth}px${share})), 1fr))`;
   const style = { gridTemplateColumns: columns, gap: joined ? 0 : gap };
 
   let content: ReactNode;

@@ -47,6 +47,8 @@ export type ChoiceCardsProps = {
   layout?: 'stack' | 'grid';
   /** The most cards in a row of the grid; fewer when there is no room. */
   columns?: number;
+  /** The narrowest a card in the grid gets, in px. */
+  minCardWidth?: number;
   /** The sign of the chosen card: a check that draws itself, a radio dot, or only the frame. */
   indicator?: 'check' | 'dot' | 'none';
   /** Milliseconds the frame takes to move to the chosen card. */
@@ -116,6 +118,7 @@ export function ChoiceCards({
   legend,
   layout = 'stack',
   columns = 3,
+  minCardWidth = 176,
   indicator = 'check',
   duration = 380,
   easing = 'spring',
@@ -175,10 +178,10 @@ export function ChoiceCards({
   const most = Math.max(1, Math.round(columns));
   const share = (n: number) => `(100% - ${(n - 1) * 0.75}rem) / ${n}`;
   // Too narrow for a full row: halve it, so no card is left alone on the last one.
-  const half = `min(${share(Math.ceil(most / 2))}, (${most * 11 + (most - 1) * 0.75}rem - 100%) * 999)`;
+  const half = `min(${share(Math.ceil(most / 2))}, (${most * minCardWidth}px + ${(most - 1) * 0.75}rem - 100%) * 999)`;
   const template =
     layout === 'grid'
-      ? `repeat(auto-fit, minmax(min(100%, max(11rem, ${share(most)}, ${half})), 1fr))`
+      ? `repeat(auto-fit, minmax(min(100%, max(${minCardWidth}px, ${share(most)}, ${half})), 1fr))`
       : 'minmax(0, 1fr)';
 
   return (
@@ -202,6 +205,7 @@ export function ChoiceCards({
         {options.map((option, i) => {
           const checked = multiple ? picked.has(option.value) : i === index;
           const off = disabled || !!option.disabled;
+          const bare = option.showLabel === false && !option.badge && !option.description && !option.note && !option.children;
           return (
             <label
               key={option.value}
@@ -221,8 +225,8 @@ export function ChoiceCards({
                 onChange={() => pick(option.value)}
                 className={S.input}
               />
-              {option.leading && <span className={S.lead}>{option.leading}</span>}
-              <span className={S.text}>
+              {option.leading && <span data-bare={bare} className={S.lead}>{option.leading}</span>}
+              <span data-bare={bare} className={S.text}>
                 <span className={S.head}>
                   <span className={option.showLabel === false ? S.hidden : S.label}>{option.label}</span>
                   {option.badge}

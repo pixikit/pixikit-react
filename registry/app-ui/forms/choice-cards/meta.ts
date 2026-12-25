@@ -181,6 +181,20 @@ export default {
       default: false,
       control: { type: 'switch' },
     },
+    {
+      name: 'minCardWidth',
+      type: 'number',
+      optional: true,
+      description: 'The narrowest a card in the grid gets, in px.',
+      default: 176,
+      control: {
+        type: 'slider',
+        min: 72,
+        max: 280,
+        step: 4,
+        unit: 'px'
+      }
+    },
     { name: 'className', type: 'string', optional: true, control: null },
   ],
 } satisfies ItemMeta;
