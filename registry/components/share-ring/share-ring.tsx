@@ -13,6 +13,8 @@ export type ShareRingProps = {
   colors?: string[];
   /** The words under the total in the hole. */
   totalLabel?: string;
+  /** How the total and the values are written, as `Intl.NumberFormat` options such as `{ style: 'currency', currency: 'USD' }`. Default: whole numbers. */
+  valueFormat?: Intl.NumberFormatOptions;
   /** Shows the total in the hole. */
   showTotal?: boolean;
   /** Shows the legend rows under the ring. */
@@ -69,7 +71,8 @@ const S = {
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (t: number, at: number, span: number) => 1 - (1 - clamp((t - at) / Math.max(0.001, span))) ** 3;
-const format = (value: number) => new Intl.NumberFormat('en-US').format(Math.round(value));
+const write = (value: number, options?: Intl.NumberFormatOptions) =>
+  new Intl.NumberFormat('en-US', options).format(options ? value : Math.round(value));
 const point = (r: number, deg: number) => [r * Math.cos((deg * Math.PI) / 180), r * Math.sin((deg * Math.PI) / 180)];
 
 function slicePath(r: number, inner: number, from: number, to: number) {
@@ -131,6 +134,7 @@ export function ShareRing({
   descriptions,
   colors = [],
   totalLabel = 'Total reach',
+  valueFormat,
   showTotal = true,
   showLegend = true,
   showLabels = false,
@@ -167,6 +171,7 @@ export function ShareRing({
   const settled = t >= end;
   const shown = active >= 0 && active < n ? active : -1;
   const counted = ease(t, 0, sweepEnd);
+  const format = (value: number) => write(value, valueFormat);
   const share = (value: number) => Math.round((value / total) * 100);
   const sub = shown >= 0 ? `${parts[shown].name} · ${share(parts[shown].value)}%` : totalLabel;
 

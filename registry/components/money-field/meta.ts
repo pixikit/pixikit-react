@@ -111,6 +111,13 @@ export default {
       default: false,
       control: { type: 'switch' },
     },
+    {
+      name: 'currencies',
+      type: 'string[]',
+      optional: true,
+      description: 'The ISO 4217 codes to offer. With one code the picker becomes plain text. Default: every currency.',
+      control: null
+    },
     { name: 'className', type: 'string', optional: true, control: null },
     { name: 'id', type: 'string', optional: true, control: { type: 'text' } },
   ],

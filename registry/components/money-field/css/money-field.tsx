@@ -24,6 +24,8 @@ export type MoneyFieldProps = {
   min?: number;
   /** The largest amount; a higher one is lowered to it when the box loses focus or Enter is pressed. */
   max?: number;
+  /** The ISO 4217 codes to offer. With one code the picker becomes plain text. Default: every currency. */
+  currencies?: string[];
   /** Lets the amount go below zero. */
   allowNegative?: boolean;
   /** A BCP 47 tag for the digits, the separators and the currency names, such as `de-DE`. Default: the browser's. */
@@ -46,6 +48,7 @@ export type MoneyFieldProps = {
 
 const S = {
   trigger: 'pk-money-field__trigger',
+  fixed: 'pk-money-field__fixed',
   chevron: 'pk-money-field__chevron',
   panel: 'pk-money-field__panel',
 };
@@ -112,6 +115,7 @@ export function MoneyField({
   onChange,
   min,
   max,
+  currencies,
   allowNegative = false,
   locale: localeProp,
   label,
@@ -146,10 +150,10 @@ export function MoneyField({
 
   const names = useMemo(() => new Intl.DisplayNames(locale, { type: 'currency' }), [locale]);
   const codes = useMemo(() => {
-    const all = Intl.supportedValuesOf('currency');
+    const all = currencies?.length ? currencies.map((code) => code.toUpperCase()) : Intl.supportedValuesOf('currency');
     if (!all.includes(currency.toUpperCase())) all.push(currency.toUpperCase());
     return all;
-  }, [currency]);
+  }, [currency, currencies]);
 
   const emit = (next: MoneyValue) => {
     if (valueProp === undefined) setInner(next);
@@ -236,7 +240,9 @@ export function MoneyField({
     close();
   };
 
-  const picker = (
+  const picker = codes.length === 1 ? (
+    <span className={S.fixed}>{codes[0]}</span>
+  ) : (
     <button
       ref={anchor}
       type="button"

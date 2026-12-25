@@ -166,6 +166,13 @@ export default {
       description: 'Content for the middle of the hole, such as a percent. It replaces the total, so the ring can stand for one value: two slices, a value and the rest.',
       control: null,
     },
+    {
+      name: 'valueFormat',
+      type: 'Intl.NumberFormatOptions',
+      optional: true,
+      description: 'How the total and the values are written. Default: whole numbers.',
+      control: null
+    },
     { name: 'className', type: 'string', optional: true, control: null },
   ],
 } satisfies ItemMeta;
