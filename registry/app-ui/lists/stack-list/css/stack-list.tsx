@@ -48,7 +48,12 @@ export type StackIndicator = {
   description?: string;
 };
 
-export type StackBadge = { label: string; tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
+export type StackBadge = {
+  label: string;
+  tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info';
+  /** `soft` tints the badge, `outline` draws a border, `solid` fills it; as for the Badge. Without it the tinted look with a border. */
+  variant?: 'soft' | 'outline' | 'solid';
+};
 
 export type StackItem = {
   id: string;
@@ -112,6 +117,12 @@ export type StackListProps = {
   grouped?: boolean;
   /** With `grouped`, a slim rail of the group names on the end edge that scrolls to a group. */
   jumpRail?: boolean;
+  /** The shape of the image or initials at the start of a row; `tile` is a tall photo, 60 by 72 px at the default size. */
+  leadingShape?: 'circle' | 'square' | 'tile';
+  /** The width in px of the image or initials at the start of a row; a `tile` is 1.2 times as tall. Without it the size follows `density`. */
+  leadingSize?: number;
+  /** `tile` puts an item's `icon` in a 40px rounded tinted tile; `plain` is a bare muted icon. */
+  iconStyle?: 'plain' | 'tile';
   /** What sits at the end of a row. */
   trailing?: 'chevron' | 'menu' | 'none';
   /** Keeps titles and subtitles to one line. */
@@ -257,6 +268,13 @@ const Chevron = ({ className }: { className: string }) => (
   </svg>
 );
 
+/** The width and height of the leading slot when the shape or size is set; none keeps the default. */
+const leadBox = (shape: 'circle' | 'square' | 'tile', size?: number): CSSProperties | undefined => {
+  if (size === undefined && shape !== 'tile') return undefined;
+  const width = size ?? 60;
+  return { width, height: shape === 'tile' ? Math.round(width * 1.2) : width };
+};
+
 const initialsOf = (title: string) =>
   title
     .split(/\s+/)
@@ -265,7 +283,7 @@ const initialsOf = (title: string) =>
     .map((word) => word[0]?.toUpperCase())
     .join('');
 
-function Face({ src, label, className, imageClass }: { src?: string; label: string; className: string; imageClass: string }) {
+function Face({ src, label, className, imageClass, shape }: { src?: string; label: string; className: string; imageClass: string; shape?: string }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const img = useRef<HTMLImageElement>(null);
@@ -276,7 +294,7 @@ function Face({ src, label, className, imageClass }: { src?: string; label: stri
     return () => cancelAnimationFrame(frame);
   }, []);
   return (
-    <span aria-hidden="true" className={className}>
+    <span aria-hidden="true" data-shape={shape} className={className}>
       {label}
       {src && !failed && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -416,12 +434,15 @@ type RowProps = {
   trailing: 'chevron' | 'menu' | 'none';
   truncate: boolean;
   narrow: boolean;
+  shape: 'circle' | 'square' | 'tile';
+  lead?: number;
+  iconStyle: 'plain' | 'tile';
   selected: boolean;
   onSelect?: (itemId: string) => void;
   onAction?: (itemId: string, actionId: string) => void;
 };
 
-function Row({ item, leaving, index, first, settled, flip, density, divided, trailing, truncate, narrow, selected, onSelect, onAction }: RowProps) {
+function Row({ item, leaving, index, first, settled, flip, density, divided, trailing, truncate, narrow, shape, lead, iconStyle, selected, onSelect, onAction }: RowProps) {
   const el = useRef<HTMLLIElement>(null);
   const { id } = item;
 
@@ -490,12 +511,12 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
     <li ref={el} data-row="" data-leaving={leaving} aria-hidden={leaving || undefined} className={S.item}>
       <div data-density={density} data-divided={divided} data-first={first} data-clickable={clickable} data-selected={selected} className={S.row} onClick={onRowClick}>
         {item.icon ? (
-          <span aria-hidden="true" data-density={density} className={S.glyph}>
+          <span aria-hidden="true" data-density={density} data-tile={iconStyle === 'tile'} className={S.glyph}>
             {item.icon}
           </span>
         ) : (
-          <span data-density={density} className={S.avatar}>
-            <Face src={item.avatar} label={label} className={S.face} imageClass={S.image} />
+          <span data-density={density} className={S.avatar} style={leadBox(shape, lead)}>
+            <Face src={item.avatar} label={label} className={S.face} imageClass={S.image} shape={shape} />
             {item.status && (
               <span data-status={item.status} data-density={density} className={S.dot}>
                 <span className={S.hidden}>{item.status}</span>
@@ -512,12 +533,12 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
               </span>
             )}
             {item.badge && (
-              <span data-tone={item.badge.tone ?? 'neutral'} className={S.badge}>
+              <span data-tone={item.badge.tone ?? 'neutral'} data-variant={item.badge.variant} className={S.badge}>
                 {item.badge.label}
               </span>
             )}
             {item.badges?.map((extra, at) => (
-              <span key={`${extra.label}-${at}`} data-tone={extra.tone ?? 'neutral'} className={S.badge}>
+              <span key={`${extra.label}-${at}`} data-tone={extra.tone ?? 'neutral'} data-variant={extra.variant} className={S.badge}>
                 {extra.label}
               </span>
             ))}
@@ -595,6 +616,9 @@ export function StackList({
   divided = true,
   grouped = false,
   jumpRail = false,
+  leadingShape = 'circle',
+  iconStyle = 'plain',
+  leadingSize,
   trailing = 'chevron',
   truncate = true,
   narrowAt = 420,
@@ -712,6 +736,9 @@ export function StackList({
           trailing={trailing}
           truncate={truncate}
           narrow={narrow}
+          shape={leadingShape}
+          lead={leadingSize}
+          iconStyle={iconStyle}
           selected={entry.item.id === selectedId}
           onSelect={onSelect}
           onAction={onAction}
@@ -726,7 +753,7 @@ export function StackList({
       <ul className={S.list} aria-hidden="true">
         {[62, 48, 70, 54, 66, 44].map((width, index) => (
           <li key={width} data-density={density} data-divided={divided} data-first={index === 0} className={S.placeholder}>
-            <span className={S.ghost} style={{ width: density === 'compact' ? 28 : 36, height: density === 'compact' ? 28 : 36, borderRadius: 999 }} />
+            <span className={S.ghost} style={{ width: density === 'compact' ? 28 : 36, height: density === 'compact' ? 28 : 36, borderRadius: 999, ...leadBox(leadingShape, leadingSize), ...(leadingShape === 'circle' ? null : { borderRadius: 8 }) }} />
             <span className={S.lines}>
               <span className={S.ghost} style={{ width: `${width}%`, height: 12 }} />
               <span className={S.ghost} style={{ width: `${width - 22}%`, height: 10 }} />

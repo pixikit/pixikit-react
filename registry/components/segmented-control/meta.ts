@@ -9,7 +9,7 @@ export default {
   categories: ['forms'],
   access: 'free',
   order: 302,
-  prompt: 'Use <SegmentedControl options={["Monthly", "Yearly"]} onValueChange={...} /> to switch between a few views or modes. Pass value to hold the state yourself, or defaultValue to let it hold its own. The pill takes the width of each label, so labels of different lengths work. duration and easing set the slide; height, padding, radius and pillRadius set the shape; pillColor, textColor and activeTextColor read the theme by default. orientation="column" stacks the options and fullWidth shares the width between them. An option can be { value, label, icon, ariaLabel }: the icon shows before the label, and an icon with label "" is icon-only and needs ariaLabel. It is a radio group: Tab reaches the chosen option, the arrow keys, Home and End move it.',
+  prompt: 'Use <SegmentedControl options={["Monthly", "Yearly"]} onValueChange={...} /> to switch between a few views or modes. Pass value to hold the state yourself, or defaultValue to let it hold its own. The pill takes the width of each label, so labels of different lengths work. duration and easing set the slide; height, padding, radius and pillRadius set the shape; pillColor, textColor and activeTextColor read the theme by default. orientation="column" stacks the options and fullWidth shares the width between them. An option can be { value, label, icon, ariaLabel }: the icon shows before the label, and an icon with label "" is icon-only and needs ariaLabel. iconOnlyBelow={316} shows only the icons of options that have one when its container is narrower than that, with each label as a tooltip. It is a radio group: Tab reaches the chosen option, the arrow keys, Home and End move it.',
   thumb: {
     props: {
       height: 64,
@@ -30,7 +30,7 @@ export default {
     ],
   },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['tooltip'],
   files: [
     {
       source: 'segmented-control.tsx',
@@ -276,6 +276,13 @@ export default {
       description: 'Stretches the control to its container and shares the width between the options.',
       default: false,
       control: { type: 'switch' },
+    },
+    {
+      name: 'iconOnlyBelow',
+      type: 'number',
+      optional: true,
+      description: 'Below this container width in px, options with an icon show only the icon, and their label becomes a tooltip.',
+      control: { type: 'slider', min: 120, max: 600, step: 10, unit: 'px' },
     },
     {
       name: 'disabled',

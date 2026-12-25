@@ -1,10 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ElementType, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 
 export type SiteNavbarLink = {
   label: string;
   href?: string;
+  /** A small icon before the label. */
+  icon?: ReactNode;
+  /** A quieter line under the label. */
+  description?: string;
 };
 
 export type SiteNavbarItem = {
@@ -18,14 +22,16 @@ export type SiteNavbarItem = {
 };
 
 export type SiteNavbarProps = {
-  /** Brand name at the left. */
-  brand?: string;
+  /** The brand at the left: a name, or a mark and a name. */
+  brand?: ReactNode;
   /** Where the brand links to. */
   brandHref?: string;
   /** Small tag beside the brand. Leave empty for none. */
   badge?: string;
   /** The links. A sample set shows when left out. */
   items?: SiteNavbarItem[];
+  /** What the links render as, such as a framework's Link. Plain clicks then navigate through it, and `onNavigate` is still called. */
+  linkComponent?: ElementType;
   /** Label of the current page, when you hold it. */
   active?: string;
   /** Label of the current page at first. */
@@ -96,7 +102,10 @@ const S = {
   marker: 'pointer-events-none absolute -bottom-px left-0 rounded-full motion-reduce:transition-none',
   drop: 'invisible absolute left-1/2 top-full z-10 -translate-x-1/2 opacity-0 [transition:opacity_350ms_cubic-bezier(0.16,1,0.3,1),transform_350ms_cubic-bezier(0.16,1,0.3,1),visibility_0s_350ms] data-[open=true]:visible data-[open=true]:opacity-100 data-[open=true]:[transition:opacity_350ms_cubic-bezier(0.16,1,0.3,1),transform_350ms_cubic-bezier(0.16,1,0.3,1),visibility_0s] motion-reduce:[transition:none]',
   panel: 'flex flex-col border-2 border-solid bg-[color-mix(in_srgb,var(--pk-sn-bg)_80%,transparent)] py-2.5 backdrop-blur-[10px]',
-  sub: 'flex h-10 items-center whitespace-nowrap px-5 text-inherit no-underline opacity-[var(--pk-sn-dim)] outline-none transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none',
+  glyph: 'inline-flex size-5 shrink-0 items-center justify-center [&>svg]:size-full',
+  words: 'flex min-w-0 flex-col gap-0.5',
+  note: 'text-[0.8em] leading-snug opacity-70',
+  sub: 'flex h-10 items-center whitespace-nowrap px-5 data-[rich=true]:h-auto data-[rich=true]:min-h-10 data-[rich=true]:items-start data-[rich=true]:gap-3 data-[rich=true]:whitespace-normal data-[rich=true]:py-2 text-inherit no-underline opacity-[var(--pk-sn-dim)] outline-none transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none',
   actions: 'flex items-center gap-1.5 pr-5',
   primary: 'inline-flex h-[46px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[25px] border-0 bg-[var(--pk-sn-text)] px-[25px] text-[15px] leading-none text-[color:var(--pk-sn-bg)] no-underline outline-none transition-[opacity,transform] duration-300 hover:opacity-85 focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 active:scale-[0.97] motion-reduce:transition-none',
   secondary: 'inline-flex h-[46px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[25px] border-2 border-solid border-[var(--pk-sn-line)] bg-transparent px-[25px] text-[15px] leading-none text-inherit no-underline outline-none transition-[border-color,transform] duration-300 hover:border-[var(--pk-sn-text)] focus-visible:border-[var(--pk-sn-text)] active:scale-[0.97] motion-reduce:transition-none',
@@ -104,7 +113,7 @@ const S = {
   line: 'block h-0.5 rounded-full bg-current transition-[transform,opacity] duration-300 motion-reduce:transition-none',
   menu: 'absolute inset-x-0 top-full flex flex-col overflow-auto border-0 border-b border-solid p-[15px]',
   row: 'flex gap-1.5 py-2.5 [&>*]:flex-1',
-  mlink: 'flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] border-0 bg-transparent px-5 text-left font-[inherit] text-inherit no-underline outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[on=true]:bg-[var(--muted)]',
+  mlink: 'flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] border-0 bg-transparent px-5 text-left font-[inherit] text-inherit no-underline outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[on=true]:bg-[var(--muted)] data-[rich=true]:justify-start data-[rich=true]:gap-3',
   fold: 'grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none',
   inner: 'min-h-0 overflow-hidden pl-4',
   plus: 'relative size-3 shrink-0 before:absolute before:left-0 before:top-1/2 before:h-0.5 before:w-full before:-translate-y-1/2 before:rounded-full before:bg-current after:absolute after:left-1/2 after:top-0 after:h-full after:w-0.5 after:-translate-x-1/2 after:rounded-full after:bg-current after:transition-transform after:duration-300 data-[open=true]:after:rotate-90 motion-reduce:after:transition-none',
@@ -130,6 +139,7 @@ export function SiteNavbar({
   brandHref = '#',
   badge = 'Beta',
   items = SAMPLE,
+  linkComponent,
   active,
   defaultActive,
   onNavigate,
@@ -161,6 +171,7 @@ export function SiteNavbar({
   style,
 }: SiteNavbarProps) {
   const id = useId();
+  const Anchor: ElementType = linkComponent ?? 'a';
   const [inner, setInner] = useState(defaultActive ?? items[0]?.label ?? '');
   const current = active ?? inner;
   const [openDrop, setOpenDrop] = useState(-1);
@@ -250,18 +261,35 @@ export function SiteNavbar({
     }
   };
 
+  const childBody = (child: SiteNavbarLink) =>
+    child.icon || child.description ? (
+      <>
+        {child.icon && (
+          <span aria-hidden="true" className={S.glyph}>
+            {child.icon}
+          </span>
+        )}
+        <span className={S.words}>
+          <span>{child.label}</span>
+          {child.description && <span className={S.note}>{child.description}</span>}
+        </span>
+      </>
+    ) : (
+      child.label
+    );
+
   const linkStyle = { padding: `0 ${itemPaddingX}px 4px`, fontSize };
   const buttons = actions ?? (
     <>
       {primaryLabel && (
-        <a href={primaryHref} className={S.primary}>
+        <Anchor href={primaryHref} className={S.primary}>
           {primaryLabel}
-        </a>
+        </Anchor>
       )}
       {secondaryLabel && (
-        <a href={secondaryHref} className={S.secondary}>
+        <Anchor href={secondaryHref} className={S.secondary}>
           {secondaryLabel}
-        </a>
+        </Anchor>
       )}
     </>
   );
@@ -288,10 +316,10 @@ export function SiteNavbar({
       }
     >
       <div className={S.bar}>
-        <a href={brandHref} className={S.brand}>
+        <Anchor href={brandHref} className={S.brand}>
           {brand}
           {badge && <span className={S.badge}>{badge}</span>}
-        </a>
+        </Anchor>
         {compact ? (
           <span />
         ) : (
@@ -307,7 +335,7 @@ export function SiteNavbar({
                   onBlur={(event) => !event.currentTarget.contains(event.relatedTarget as Node | null) && setOpenDrop((open) => (open === index ? -1 : open))}
                 >
                   <button
-                    ref={(node) => {
+                    ref={(node: HTMLElement | null) => {
                       links.current[index] = node;
                     }}
                     type="button"
@@ -329,37 +357,38 @@ export function SiteNavbar({
                   <div id={`${id}-d${index}`} data-open={openDrop === index} className={S.drop} style={{ paddingTop: 10, width: dropdownWidth, transform: openDrop === index ? 'translateY(0px)' : 'translateY(-20px)' }}>
                     <div className={S.panel} style={{ borderRadius: dropdownRadius, borderColor, fontSize }}>
                       {item.children.map((child) => (
-                        <a
+                        <Anchor
                           key={child.label}
                           data-sub=""
                           href={child.href ?? '#'}
                           tabIndex={openDrop === index ? 0 : -1}
                           aria-current={child.label === current ? 'page' : undefined}
-                          onClick={(event) => go(child.label, child.href, event)}
+                          data-rich={Boolean(child.icon || child.description)}
+                          onClick={(event: MouseEvent<HTMLElement>) => go(child.label, child.href, event)}
                           className={S.sub}
                         >
-                          {child.label}
-                        </a>
+                          {childBody(child)}
+                        </Anchor>
                       ))}
                     </div>
                   </div>
                 </div>
               ) : (
-                <a
+                <Anchor
                   key={item.label}
-                  ref={(node) => {
+                  ref={(node: HTMLElement | null) => {
                     links.current[index] = node;
                   }}
                   href={item.href ?? '#'}
                   aria-current={index === activeIndex ? 'page' : undefined}
                   data-on={index === activeIndex}
-                  onClick={(event) => go(item.label, item.href, event)}
+                  onClick={(event: MouseEvent<HTMLElement>) => go(item.label, item.href, event)}
                   className={S.link}
                   style={linkStyle}
                 >
                   {item.label}
                   {item.badge && <span className={S.tag}>{item.badge}</span>}
-                </a>
+                </Anchor>
               ),
             )}
             <span
@@ -410,25 +439,32 @@ export function SiteNavbar({
                   <div className={S.fold} style={{ gridTemplateRows: folded === index ? '1fr' : '0fr' }}>
                     <div className={S.inner} style={{ visibility: folded === index ? 'visible' : 'hidden' }}>
                       {item.children.map((child) => (
-                        <a key={child.label} href={child.href ?? '#'} data-on={child.label === current} onClick={(event) => go(child.label, child.href, event)} className={S.mlink}>
-                          {child.label}
-                        </a>
+                        <Anchor
+                          key={child.label}
+                          href={child.href ?? '#'}
+                          data-on={child.label === current}
+                          data-rich={Boolean(child.icon || child.description)}
+                          onClick={(event: MouseEvent<HTMLElement>) => go(child.label, child.href, event)}
+                          className={S.mlink}
+                        >
+                          {childBody(child)}
+                        </Anchor>
                       ))}
                     </div>
                   </div>
                 </div>
               ) : (
-                <a
+                <Anchor
                   key={item.label}
                   href={item.href ?? '#'}
                   aria-current={index === activeIndex ? 'page' : undefined}
                   data-on={index === activeIndex}
-                  onClick={(event) => go(item.label, item.href, event)}
+                  onClick={(event: MouseEvent<HTMLElement>) => go(item.label, item.href, event)}
                   className={S.mlink}
                 >
                   <span>{item.label}</span>
                   {item.badge && <span className={S.tag}>{item.badge}</span>}
-                </a>
+                </Anchor>
               ),
             )}
           </nav>

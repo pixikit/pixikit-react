@@ -9,7 +9,7 @@ export default {
   categories: ['feedback'],
   access: 'free',
   order: 2,
-  prompt: "Use <BlankSlate kind=\"empty|no-results|error|offline|done\" action={{ label, onClick }} /> where a list, search or page has nothing to show. Each kind has its own drawing and default title and description; override them with title and description, or replace the drawing with illustration. Pass suggestions to show starting points as a list or a grid. surface is plain, dashed or card; size is sm or md.",
+  prompt: "Use <BlankSlate kind=\"empty|no-results|error|offline|done\" action={{ label, onClick }} /> where a list, search or page has nothing to show. Each kind has its own drawing and default title and description; override them with title and description, replace the drawing with illustration, or pass illustration={null} (or false) to leave it out. description={null} or {false} shows no text under the title. Pass suggestions to show starting points as a list or a grid. surface is plain, dashed or card; size is sm or md.",
   showcase: {
     category: 'feedback',
     order: 2,
@@ -34,7 +34,7 @@ export default {
       name: 'illustration',
       type: 'ReactNode',
       optional: true,
-      description: 'Replaces the drawing.',
+      description: 'Replaces the drawing; `null` or `false` leaves it out.',
       control: null,
     },
     {
@@ -46,9 +46,9 @@ export default {
     },
     {
       name: 'description',
-      type: 'string',
+      type: 'string | null | false',
       optional: true,
-      description: 'The text under the heading; each kind has a default.',
+      description: 'The text under the heading; each kind has a default. `null`, `false` or an empty string shows no text.',
       control: { type: 'text' },
     },
     {

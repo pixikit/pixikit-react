@@ -47,7 +47,12 @@ export type StackIndicator = {
   description?: string;
 };
 
-export type StackBadge = { label: string; tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info' };
+export type StackBadge = {
+  label: string;
+  tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info';
+  /** `soft` tints the badge, `outline` draws a border, `solid` fills it; as for the Badge. Without it the tinted look with a border. */
+  variant?: 'soft' | 'outline' | 'solid';
+};
 
 export type StackItem = {
   id: string;
@@ -111,6 +116,12 @@ export type StackListProps = {
   grouped?: boolean;
   /** With `grouped`, a slim rail of the group names on the end edge that scrolls to a group. */
   jumpRail?: boolean;
+  /** The shape of the image or initials at the start of a row; `tile` is a tall photo, 60 by 72 px at the default size. */
+  leadingShape?: 'circle' | 'square' | 'tile';
+  /** The width in px of the image or initials at the start of a row; a `tile` is 1.2 times as tall. Without it the size follows `density`. */
+  leadingSize?: number;
+  /** `tile` puts an item's `icon` in a 40px rounded tinted tile; `plain` is a bare muted icon. */
+  iconStyle?: 'plain' | 'tile';
   /** What sits at the end of a row. */
   trailing?: 'chevron' | 'menu' | 'none';
   /** Keeps titles and subtitles to one line. */
@@ -140,8 +151,8 @@ const S = {
   item: 'relative m-0 list-none data-[leaving=true]:pointer-events-none data-[leaving=true]:overflow-hidden',
   row: 'group/row relative flex items-center gap-3 px-4 py-3 data-[density=compact]:gap-2.5 data-[density=compact]:py-2 data-[divided=true]:border-t data-[divided=true]:border-solid data-[divided=true]:border-[var(--border)] data-[first=true]:border-t-0 data-[clickable=true]:cursor-pointer data-[clickable=true]:transition-colors data-[clickable=true]:hover:bg-[color-mix(in_oklab,var(--muted)_55%,transparent)] data-[selected=true]:bg-[color-mix(in_oklab,var(--muted)_80%,transparent)] data-[selected=true]:data-[clickable=true]:hover:bg-[color-mix(in_oklab,var(--muted)_80%,transparent)] has-[[data-row-focus]:focus-visible]:shadow-[inset_0_0_0_2px_var(--ring)]',
   avatar: 'relative inline-flex size-9 shrink-0 data-[density=compact]:size-7',
-  glyph: 'inline-flex size-9 shrink-0 items-center justify-center text-[color:var(--muted-foreground)] data-[density=compact]:size-7 [&>svg]:size-5 data-[density=compact]:[&>svg]:size-4',
-  face: 'relative inline-flex size-full items-center justify-center overflow-hidden rounded-full bg-[var(--muted)] text-xs font-medium text-[color:var(--muted-foreground)]',
+  glyph: 'inline-flex size-9 shrink-0 items-center justify-center text-[color:var(--muted-foreground)] data-[density=compact]:size-7 [&>svg]:size-5 data-[density=compact]:[&>svg]:size-4 data-[tile=true]:size-10 data-[tile=true]:rounded-[10px] data-[tile=true]:bg-[color-mix(in_oklab,var(--primary)_12%,transparent)] data-[tile=true]:text-[color:var(--primary)]',
+  face: 'relative inline-flex size-full items-center justify-center overflow-hidden rounded-full data-[shape=square]:rounded-lg data-[shape=tile]:rounded-lg bg-[var(--muted)] text-xs font-medium text-[color:var(--muted-foreground)]',
   image: 'absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 data-[loaded=true]:opacity-100 motion-reduce:transition-none',
   dot: 'absolute -bottom-px -end-px size-2.5 rounded-full border-2 border-solid border-[var(--pk-sl-bg)] bg-[var(--pk-sl-dot,var(--muted-foreground))] data-[density=compact]:size-2 data-[status=online]:[--pk-sl-dot:var(--success,oklch(0.6_0.15_155))] data-[status=success]:[--pk-sl-dot:var(--success,oklch(0.6_0.15_155))] data-[status=away]:[--pk-sl-dot:var(--warning,oklch(0.72_0.16_70))] data-[status=warning]:[--pk-sl-dot:var(--warning,oklch(0.72_0.16_70))] data-[status=danger]:[--pk-sl-dot:var(--destructive,oklch(0.58_0.2_27))]',
   body: 'flex min-w-0 flex-1 flex-col gap-0.5',
@@ -150,7 +161,7 @@ const S = {
     'block min-w-0 max-w-full cursor-[inherit] border-0 bg-transparent p-0 text-start font-[inherit] text-sm font-medium leading-5 text-[color:var(--foreground)] no-underline outline-none data-[truncate=true]:truncate data-[unread=true]:font-semibold',
   subtitle: 'm-0 text-sm leading-5 text-[color:var(--muted-foreground)] data-[density=compact]:text-xs data-[truncate=true]:truncate data-[strong=true]:font-semibold data-[strong=true]:text-[color:var(--foreground)]',
   badge:
-    'inline-flex shrink-0 items-center rounded-full border border-solid border-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_28%,transparent)] bg-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_12%,transparent)] px-2 text-xs font-medium leading-5 text-[color:var(--pk-sl-tone,var(--foreground))] data-[tone=success]:[--pk-sl-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=warning]:[--pk-sl-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-sl-tone:var(--destructive,oklch(0.58_0.2_27))] data-[tone=info]:[--pk-sl-tone:var(--info,oklch(0.6_0.15_250))]',
+    'inline-flex shrink-0 items-center rounded-full border border-solid border-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_28%,transparent)] bg-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_12%,transparent)] px-2 text-xs font-medium leading-5 text-[color:var(--pk-sl-tone,var(--foreground))] data-[tone=success]:[--pk-sl-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=warning]:[--pk-sl-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-sl-tone:var(--destructive,oklch(0.58_0.2_27))] data-[tone=info]:[--pk-sl-tone:var(--info,oklch(0.6_0.15_250))] data-[tone=success]:[--pk-sl-ink:oklch(0.985_0_0)] data-[tone=danger]:[--pk-sl-ink:oklch(0.985_0_0)] data-[tone=info]:[--pk-sl-ink:oklch(0.985_0_0)] data-[tone=warning]:[--pk-sl-ink:oklch(0.2_0.02_70)] data-[variant=soft]:border-transparent data-[variant=outline]:border-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_40%,var(--border))] data-[variant=outline]:bg-transparent data-[variant=solid]:border-transparent data-[variant=solid]:bg-[var(--pk-sl-tone,var(--foreground))] data-[variant=solid]:text-[color:var(--pk-sl-ink,var(--background))]',
   unread: 'size-2 shrink-0 rounded-full bg-[var(--primary)]',
   people: 'flex shrink-0 items-center',
   person:
@@ -263,6 +274,13 @@ const Chevron = ({ className }: { className: string }) => (
   </svg>
 );
 
+/** The width and height of the leading slot when the shape or size is set; none keeps the default. */
+const leadBox = (shape: 'circle' | 'square' | 'tile', size?: number): CSSProperties | undefined => {
+  if (size === undefined && shape !== 'tile') return undefined;
+  const width = size ?? 60;
+  return { width, height: shape === 'tile' ? Math.round(width * 1.2) : width };
+};
+
 const initialsOf = (title: string) =>
   title
     .split(/\s+/)
@@ -271,7 +289,7 @@ const initialsOf = (title: string) =>
     .map((word) => word[0]?.toUpperCase())
     .join('');
 
-function Face({ src, label, className, imageClass }: { src?: string; label: string; className: string; imageClass: string }) {
+function Face({ src, label, className, imageClass, shape }: { src?: string; label: string; className: string; imageClass: string; shape?: string }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const img = useRef<HTMLImageElement>(null);
@@ -282,7 +300,7 @@ function Face({ src, label, className, imageClass }: { src?: string; label: stri
     return () => cancelAnimationFrame(frame);
   }, []);
   return (
-    <span aria-hidden="true" className={className}>
+    <span aria-hidden="true" data-shape={shape} className={className}>
       {label}
       {src && !failed && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -422,12 +440,15 @@ type RowProps = {
   trailing: 'chevron' | 'menu' | 'none';
   truncate: boolean;
   narrow: boolean;
+  shape: 'circle' | 'square' | 'tile';
+  lead?: number;
+  iconStyle: 'plain' | 'tile';
   selected: boolean;
   onSelect?: (itemId: string) => void;
   onAction?: (itemId: string, actionId: string) => void;
 };
 
-function Row({ item, leaving, index, first, settled, flip, density, divided, trailing, truncate, narrow, selected, onSelect, onAction }: RowProps) {
+function Row({ item, leaving, index, first, settled, flip, density, divided, trailing, truncate, narrow, shape, lead, iconStyle, selected, onSelect, onAction }: RowProps) {
   const el = useRef<HTMLLIElement>(null);
   const { id } = item;
 
@@ -496,12 +517,12 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
     <li ref={el} data-row="" data-leaving={leaving} aria-hidden={leaving || undefined} className={S.item}>
       <div data-density={density} data-divided={divided} data-first={first} data-clickable={clickable} data-selected={selected} className={S.row} onClick={onRowClick}>
         {item.icon ? (
-          <span aria-hidden="true" data-density={density} className={S.glyph}>
+          <span aria-hidden="true" data-density={density} data-tile={iconStyle === 'tile'} className={S.glyph}>
             {item.icon}
           </span>
         ) : (
-          <span data-density={density} className={S.avatar}>
-            <Face src={item.avatar} label={label} className={S.face} imageClass={S.image} />
+          <span data-density={density} className={S.avatar} style={leadBox(shape, lead)}>
+            <Face src={item.avatar} label={label} className={S.face} imageClass={S.image} shape={shape} />
             {item.status && (
               <span data-status={item.status} data-density={density} className={S.dot}>
                 <span className={S.hidden}>{item.status}</span>
@@ -518,12 +539,12 @@ function Row({ item, leaving, index, first, settled, flip, density, divided, tra
               </span>
             )}
             {item.badge && (
-              <span data-tone={item.badge.tone ?? 'neutral'} className={S.badge}>
+              <span data-tone={item.badge.tone ?? 'neutral'} data-variant={item.badge.variant} className={S.badge}>
                 {item.badge.label}
               </span>
             )}
             {item.badges?.map((extra, at) => (
-              <span key={`${extra.label}-${at}`} data-tone={extra.tone ?? 'neutral'} className={S.badge}>
+              <span key={`${extra.label}-${at}`} data-tone={extra.tone ?? 'neutral'} data-variant={extra.variant} className={S.badge}>
                 {extra.label}
               </span>
             ))}
@@ -601,6 +622,9 @@ export function StackList({
   divided = true,
   grouped = false,
   jumpRail = false,
+  leadingShape = 'circle',
+  iconStyle = 'plain',
+  leadingSize,
   trailing = 'chevron',
   truncate = true,
   narrowAt = 420,
@@ -718,6 +742,9 @@ export function StackList({
           trailing={trailing}
           truncate={truncate}
           narrow={narrow}
+          shape={leadingShape}
+          lead={leadingSize}
+          iconStyle={iconStyle}
           selected={entry.item.id === selectedId}
           onSelect={onSelect}
           onAction={onAction}
@@ -732,7 +759,7 @@ export function StackList({
       <ul className={S.list} aria-hidden="true">
         {[62, 48, 70, 54, 66, 44].map((width, index) => (
           <li key={width} data-density={density} data-divided={divided} data-first={index === 0} className={S.placeholder}>
-            <span className={S.ghost} style={{ width: density === 'compact' ? 28 : 36, height: density === 'compact' ? 28 : 36, borderRadius: 999 }} />
+            <span className={S.ghost} style={{ width: density === 'compact' ? 28 : 36, height: density === 'compact' ? 28 : 36, borderRadius: 999, ...leadBox(leadingShape, leadingSize), ...(leadingShape === 'circle' ? null : { borderRadius: 8 }) }} />
             <span className={S.lines}>
               <span className={S.ghost} style={{ width: `${width}%`, height: 12 }} />
               <span className={S.ghost} style={{ width: `${width - 22}%`, height: 10 }} />

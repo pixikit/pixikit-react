@@ -47,6 +47,7 @@ export default function Demo() {
         action={{ label: kind === 'error' ? 'Try again' : 'Create a project', onClick: () => setNote('Primary action') }}
         secondaryAction={{ label: 'Learn more', onClick: () => setNote('Secondary action') }}
       />
+      <BlankSlate kind="empty" size="sm" surface="dashed" illustration={false} description={null} title="No files yet" />
       <BlankSlate
         kind="empty"
         title="Start your first project"

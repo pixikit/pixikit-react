@@ -36,6 +36,30 @@
     list-style: none;
   }
 
+  .pk-meter-list__item[data-tone='primary'] {
+    --pk-ml-tone: var(--primary);
+  }
+
+  .pk-meter-list__item[data-tone='neutral'] {
+    --pk-ml-tone: var(--foreground);
+  }
+
+  .pk-meter-list__item[data-tone='success'] {
+    --pk-ml-tone: var(--success, oklch(0.6 0.15 155));
+  }
+
+  .pk-meter-list__item[data-tone='info'] {
+    --pk-ml-tone: var(--info, oklch(0.6 0.15 250));
+  }
+
+  .pk-meter-list__item[data-tone='warning'] {
+    --pk-ml-tone: var(--warning, oklch(0.72 0.16 70));
+  }
+
+  .pk-meter-list__item[data-tone='danger'] {
+    --pk-ml-tone: var(--destructive, oklch(0.58 0.2 27));
+  }
+
   .pk-meter-list__item {
     display: grid;
     grid-column: 1 / -1;

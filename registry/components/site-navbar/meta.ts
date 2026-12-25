@@ -9,7 +9,7 @@ export default {
   categories: ['navigation'],
   access: 'free',
   order: 311,
-  prompt: 'Use <SiteNavbar brand="..." items={[{ label, href, badge, children: [{ label, href }] }]} /> at the top of a page. active marks the current page (or let it track clicks with defaultActive); the marker slides to it. An item with children becomes a dropdown: it opens on hover or click, and by keyboard with Enter, the arrow keys and Escape. primaryLabel and secondaryLabel are the two buttons at the right, or pass your own through actions. position is static, sticky or fixed; give backgroundColor some transparency and set blur for a frosted bar. Under mobileBreakpoint (measured on the bar itself) the links fold behind a menu button.',
+  prompt: 'Use <SiteNavbar brand="..." items={[{ label, href, badge, children: [{ label, href, icon?, description? }] }]} /> at the top of a page. brand takes a name or any node, such as a mark and a name, and linkComponent={Link} renders every link through a framework Link. active marks the current page (or let it track clicks with defaultActive); the marker slides to it. An item with children becomes a dropdown: it opens on hover or click, and by keyboard with Enter, the arrow keys and Escape. primaryLabel and secondaryLabel are the two buttons at the right, or pass your own through actions. position is static, sticky or fixed; give backgroundColor some transparency and set blur for a frosted bar. Under mobileBreakpoint (measured on the bar itself) the links fold behind a menu button.',
   thumb: {
     props: {
       position: 'static',
@@ -36,9 +36,9 @@ export default {
   props: [
     {
       name: 'brand',
-      type: 'string',
+      type: 'ReactNode',
       optional: true,
-      description: 'Brand name at the left.',
+      description: 'The brand at the left: a name, or a mark and a name.',
       default: 'Northwind',
       control: { type: 'text' },
     },
@@ -64,6 +64,13 @@ export default {
       optional: true,
       description: 'The links. A sample set shows when left out.',
       defaultCode: 'SAMPLE',
+      control: null,
+    },
+    {
+      name: 'linkComponent',
+      type: 'ElementType',
+      optional: true,
+      description: "What the links render as, such as a framework's Link. Plain clicks then navigate through it, and `onNavigate` is still called.",
       control: null,
     },
     {

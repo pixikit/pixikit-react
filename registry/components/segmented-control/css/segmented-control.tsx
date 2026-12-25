@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { Tooltip } from '@/components/pixikit/tooltip';
 import './segmented-control.css';
 
 export type SegmentedControlProps = {
@@ -50,6 +51,8 @@ export type SegmentedControlProps = {
   activeTextColor?: string;
   /** Stretches the control to its container and shares the width between the options. */
   fullWidth?: boolean;
+  /** Below this container width in px, options with an icon show only the icon, and their label becomes a tooltip. */
+  iconOnlyBelow?: number;
   /** Turns the whole control off. */
   disabled?: boolean;
   /** Name for the group, read by screen readers. */
@@ -61,6 +64,7 @@ export type SegmentedControlProps = {
 const S = {
   root: 'pk-segmented-control',
   pill: 'pk-segmented-control__pill',
+  hidden: 'pk-segmented-control__sr',
   icon: 'pk-segmented-control__icon',
   item: 'pk-segmented-control__item',
 };
@@ -105,6 +109,7 @@ export function SegmentedControl({
   textColor = 'var(--muted-foreground)',
   activeTextColor = 'var(--foreground)',
   fullWidth = false,
+  iconOnlyBelow,
   disabled = false,
   ariaLabel = 'Options',
   className = '',
@@ -118,6 +123,8 @@ export function SegmentedControl({
   const items = useRef<(HTMLButtonElement | null)[]>([]);
   const [box, setBox] = useState<Box | null>(null);
   const [moving, setMoving] = useState(false);
+  const [narrow, setNarrow] = useState(false);
+  const compact = iconOnlyBelow !== undefined && narrow;
   const index = Math.max(0, values.indexOf(chosen));
   const optionKey = entries.map((entry) => `${entry.value}:${entry.label}:${entry.icon ? 1 : 0}`).join('\u0001');
 
@@ -144,7 +151,20 @@ export function SegmentedControl({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [measure, optionKey, orientation, height, padding, itemPaddingX, gap, fontSize, fontWeight, fullWidth, borderWidth]);
+  }, [measure, compact, optionKey, orientation, height, padding, itemPaddingX, gap, fontSize, fontWeight, fullWidth, borderWidth]);
+
+  useEffect(() => {
+    const parent = root.current?.parentElement;
+    if (iconOnlyBelow === undefined || !parent) {
+      setNarrow(false);
+      return;
+    }
+    const check = () => setNarrow(parent.clientWidth < iconOnlyBelow);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(parent);
+    return () => observer.disconnect();
+  }, [iconOnlyBelow]);
 
   const pick = (option: string) => {
     if (disabled || disabledOptions.includes(option) || option === chosen) return;
@@ -211,7 +231,9 @@ export function SegmentedControl({
           transition: moving ? `transform ${duration}s ${CURVES[easing]}, width ${duration}s ${CURVES[easing]}, height ${duration}s ${CURVES[easing]}, background-color 0.25s` : 'none',
         }}
       />
-      {entries.map((entry, i) => (
+      {entries.map((entry, i) => {
+        const iconOnly = compact && Boolean(entry.icon) && Boolean(entry.label);
+        const button = (
         <button
           key={entry.value}
           ref={(node) => {
@@ -234,9 +256,17 @@ export function SegmentedControl({
               {entry.icon}
             </span>
           )}
-          {entry.label}
+          {iconOnly ? <span className={S.hidden}>{entry.label}</span> : entry.label}
         </button>
-      ))}
+        );
+        return iconOnlyBelow === undefined ? (
+          button
+        ) : (
+          <Tooltip key={entry.value} content={entry.label} disabled={!iconOnly}>
+            {button}
+          </Tooltip>
+        );
+      })}
     </div>
   );
 }

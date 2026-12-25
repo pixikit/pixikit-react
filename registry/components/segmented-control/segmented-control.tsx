@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { Tooltip } from '@/components/pixikit/tooltip';
 
 export type SegmentedControlProps = {
   /** The choices, in order. An object adds an icon and an ariaLabel; an icon with an empty label is icon-only and needs the ariaLabel. */
@@ -49,6 +50,8 @@ export type SegmentedControlProps = {
   activeTextColor?: string;
   /** Stretches the control to its container and shares the width between the options. */
   fullWidth?: boolean;
+  /** Below this container width in px, options with an icon show only the icon, and their label becomes a tooltip. */
+  iconOnlyBelow?: number;
   /** Turns the whole control off. */
   disabled?: boolean;
   /** Name for the group, read by screen readers. */
@@ -60,6 +63,7 @@ export type SegmentedControlProps = {
 const S = {
   root: 'relative inline-flex items-stretch border-solid align-middle data-[orientation=column]:flex-col data-[full=true]:flex data-[full=true]:w-full data-[disabled=true]:opacity-50',
   pill: 'pointer-events-none absolute left-0 top-0 motion-reduce:transition-none',
+  hidden: 'sr-only',
   icon: 'inline-flex size-[1.25em] shrink-0 items-center justify-center [&>svg]:size-full',
   item: 'relative inline-flex cursor-pointer select-none items-center justify-center gap-[0.5em] whitespace-nowrap border-0 bg-transparent font-[inherit] leading-none text-[color:var(--pk-sc-text)] outline-none transition-colors duration-[250ms] hover:text-[color:var(--pk-sc-active)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-[color:var(--pk-sc-text)] data-[active=true]:text-[color:var(--pk-sc-active)] data-[full=true]:flex-1 motion-reduce:transition-none',
 };
@@ -104,6 +108,7 @@ export function SegmentedControl({
   textColor = 'var(--muted-foreground)',
   activeTextColor = 'var(--foreground)',
   fullWidth = false,
+  iconOnlyBelow,
   disabled = false,
   ariaLabel = 'Options',
   className = '',
@@ -117,6 +122,8 @@ export function SegmentedControl({
   const items = useRef<(HTMLButtonElement | null)[]>([]);
   const [box, setBox] = useState<Box | null>(null);
   const [moving, setMoving] = useState(false);
+  const [narrow, setNarrow] = useState(false);
+  const compact = iconOnlyBelow !== undefined && narrow;
   const index = Math.max(0, values.indexOf(chosen));
   const optionKey = entries.map((entry) => `${entry.value}:${entry.label}:${entry.icon ? 1 : 0}`).join('\u0001');
 
@@ -143,7 +150,20 @@ export function SegmentedControl({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [measure, optionKey, orientation, height, padding, itemPaddingX, gap, fontSize, fontWeight, fullWidth, borderWidth]);
+  }, [measure, compact, optionKey, orientation, height, padding, itemPaddingX, gap, fontSize, fontWeight, fullWidth, borderWidth]);
+
+  useEffect(() => {
+    const parent = root.current?.parentElement;
+    if (iconOnlyBelow === undefined || !parent) {
+      setNarrow(false);
+      return;
+    }
+    const check = () => setNarrow(parent.clientWidth < iconOnlyBelow);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(parent);
+    return () => observer.disconnect();
+  }, [iconOnlyBelow]);
 
   const pick = (option: string) => {
     if (disabled || disabledOptions.includes(option) || option === chosen) return;
@@ -210,7 +230,9 @@ export function SegmentedControl({
           transition: moving ? `transform ${duration}s ${CURVES[easing]}, width ${duration}s ${CURVES[easing]}, height ${duration}s ${CURVES[easing]}, background-color 0.25s` : 'none',
         }}
       />
-      {entries.map((entry, i) => (
+      {entries.map((entry, i) => {
+        const iconOnly = compact && Boolean(entry.icon) && Boolean(entry.label);
+        const button = (
         <button
           key={entry.value}
           ref={(node) => {
@@ -233,9 +255,17 @@ export function SegmentedControl({
               {entry.icon}
             </span>
           )}
-          {entry.label}
+          {iconOnly ? <span className={S.hidden}>{entry.label}</span> : entry.label}
         </button>
-      ))}
+        );
+        return iconOnlyBelow === undefined ? (
+          button
+        ) : (
+          <Tooltip key={entry.value} content={entry.label} disabled={!iconOnly}>
+            {button}
+          </Tooltip>
+        );
+      })}
     </div>
   );
 }

@@ -111,6 +111,8 @@ export type RailShellProps = {
   persistKey?: string;
   /** Adds a top bar for the search, the actions and the user menu; without it the user sits at the bottom of the sidebar. */
   header?: boolean;
+  /** With `header`, `side` keeps the person at the bottom of the sidebar while the top bar holds the title, search and actions. */
+  userPlace?: 'header' | 'side';
   /** The sidebar surface: the page colour, muted, or inverted. */
   tone?: 'plain' | 'muted' | 'inverted';
   /** Centres the page in a maximum width. */
@@ -860,6 +862,7 @@ export function RailShell({
   onCollapsedChange,
   persistKey,
   header = false,
+  userPlace = 'header',
   tone = 'plain',
   contentWidth = 'full',
   contentPadding = 'default',
@@ -1012,6 +1015,8 @@ export function RailShell({
   };
 
   const ownMenu = (userMenu ?? []).filter(isRow);
+  const footTools = !header && Boolean(actions);
+  const footUser = user && (!header || userPlace === 'side') ? user : undefined;
 
   const topBar = narrow ? (
     <div data-compact="true" className={S.bar}>
@@ -1040,7 +1045,7 @@ export function RailShell({
       <span className={S.crumb}>{title ?? label}</span>
       {search && <Find place="bar" contained={contained} hint={hint} onSearch={onSearch} />}
       {actions}
-      {user && <Who user={user} menu={userMenu} place="bar" collapsed={false} contained={contained} />}
+      {user && userPlace === 'header' && <Who user={user} menu={userMenu} place="bar" collapsed={false} contained={contained} />}
     </div>
   ) : null;
 
@@ -1091,14 +1096,14 @@ export function RailShell({
               onToggle={toggle}
               link={linkComponent}
             />
-            {!header && (actions || user) && (
+            {(footTools || footUser) && (
               <div className={S.foot}>
-                {actions && (
+                {footTools && (
                   <div data-collapsed={collapsed} className={S.tools}>
                     {actions}
                   </div>
                 )}
-                {user && <Who user={user} menu={userMenu} place="foot" collapsed={collapsed} contained={contained} />}
+                {footUser && <Who user={footUser} menu={userMenu} place="foot" collapsed={collapsed} contained={contained} />}
               </div>
             )}
           </div>

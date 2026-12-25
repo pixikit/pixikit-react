@@ -16,6 +16,8 @@ export type MeterItem = {
   valueText?: string;
   /** The row's share in percent, from 0 to 100, shown after the value. */
   share?: number;
+  /** The colour of this row's bar; it replaces the list's `tone` for the row. */
+  tone?: 'primary' | 'neutral' | 'success' | 'info' | 'warning' | 'danger';
   /** Makes the whole row a link. */
   href?: string;
   /** Called when the row is clicked. */
@@ -60,7 +62,7 @@ const DEFAULT_ITEMS: MeterItem[] = [
 const S = {
   root: 'min-w-0 text-sm text-[color:var(--foreground)] [--pk-ml-tone:var(--primary)] data-[tone=neutral]:[--pk-ml-tone:var(--foreground)] data-[tone=success]:[--pk-ml-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=info]:[--pk-ml-tone:var(--info,oklch(0.6_0.15_250))] data-[tone=warning]:[--pk-ml-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-ml-tone:var(--destructive,oklch(0.58_0.2_27))]',
   list: 'm-0 grid list-none gap-x-3 gap-y-0.5 p-0 [grid-template-columns:var(--pk-ml-cols)]',
-  item: 'col-span-full m-0 grid list-none grid-cols-subgrid p-0',
+  item: 'col-span-full m-0 grid list-none grid-cols-subgrid p-0 data-[tone=primary]:[--pk-ml-tone:var(--primary)] data-[tone=neutral]:[--pk-ml-tone:var(--foreground)] data-[tone=success]:[--pk-ml-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=info]:[--pk-ml-tone:var(--info,oklch(0.6_0.15_250))] data-[tone=warning]:[--pk-ml-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-ml-tone:var(--destructive,oklch(0.58_0.2_27))]',
   hit: 'col-span-full grid w-full grid-cols-subgrid items-center rounded-lg border-0 bg-transparent px-2 py-1.5 text-start font-[inherit] text-[length:inherit] leading-[inherit] text-[color:inherit] no-underline outline-none data-[interactive=true]:cursor-pointer data-[interactive=true]:transition-colors data-[interactive=true]:hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
   lead: 'inline-flex shrink-0 items-center justify-center text-[color:var(--muted-foreground)]',
   text: 'flex min-w-0 flex-col',
@@ -127,7 +129,7 @@ function Row({
 
   const interactive = Boolean(item.href || item.onSelect);
   return (
-    <li className={S.item}>
+    <li data-tone={item.tone} className={S.item}>
       {item.href ? (
         <a href={item.href} data-interactive="true" className={S.hit} onClick={item.onSelect}>
           {content}

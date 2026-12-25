@@ -9,7 +9,7 @@ export default {
   categories: ['data'],
   access: 'free',
   order: 1,
-  prompt: "Use <PulseStats stats={[{ id, label, value, previous?, trend?, format?, better?, note?, change?, icon?, hint?, tag? }]} /> at the top of a dashboard. value is a number or a text (a text is shown as it is, with no count up), previous a number: the change and its direction are worked out, and better: \"down\" marks a fall as good news. format takes Intl.NumberFormat options for currency and percent. note is a quiet line under the figure; change is { value, label?, tone? } for a change you give yourself, such as +612 in 30 days, and a number there is written with format and a sign. Pass new stats to count from the old numbers to the new, and loading while they are fetched. icon is a small glyph before the label, hint a tooltip on the label (keyboard focusable) and tag a { label, tone: good | bad | flat } chip beside it. surface is cards, joined or plain.",
+  prompt: "Use <PulseStats stats={[{ id, label, value, previous?, trend?, format?, better?, note?, change?, icon?, hint?, tag? }]} /> at the top of a dashboard. value is a number or a text (a text is shown as it is, with no count up), previous a number: the change and its direction are worked out, and better: \"down\" marks a fall as good news. format takes Intl.NumberFormat options for currency and percent. note is a quiet line under the figure; change is { value, label?, tone? } for a change you give yourself, such as +612 in 30 days, and a number there is written with format and a sign. Pass new stats to count from the old numbers to the new, and loading while they are fetched. icon is a small glyph before the label, hint a tooltip on the label (keyboard focusable) and tag a { label, tone: good | bad | flat } chip beside it. surface is cards, joined or plain. size=lg enlarges the figure and iconStyle=tile puts each icon in a small tinted square.",
   showcase: {
     category: 'data',
     order: 1,
@@ -85,6 +85,22 @@ export default {
       description: 'Lets long labels take more lines; without it they are cut to one.',
       default: false,
       control: { type: 'switch' },
+    },
+    {
+      name: 'size',
+      type: "'md' | 'lg'",
+      optional: true,
+      description: 'The size of the figure: `lg` is larger.',
+      default: 'md',
+      control: { type: 'select', options: ['md', 'lg'] },
+    },
+    {
+      name: 'iconStyle',
+      type: "'plain' | 'tile'",
+      optional: true,
+      description: '`tile` puts each icon in a small tinted square.',
+      default: 'plain',
+      control: { type: 'select', options: ['plain', 'tile'] },
     },
     {
       name: 'compareLabel',

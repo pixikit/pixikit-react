@@ -26,6 +26,10 @@ export type ButtonProps = {
   rel?: string;
   /** Makes a link download its target; a string names the file. */
   download?: string | boolean;
+  /** Any CSS background for the fill, such as a gradient; hover, pressed, focus and disabled keep working over it. */
+  background?: string;
+  /** The text colour, any CSS colour. */
+  color?: string;
   /** The component to render instead of the button or the plain link, such as a framework's `Link`, so navigation stays client-side. It receives `href` and the button's props. */
   render?: ElementType;
   /** The label. */
@@ -68,6 +72,9 @@ export function Button({
   rel,
   download,
   render,
+  background,
+  color,
+  style,
   disabled,
   ...rest
 }: ButtonProps) {
@@ -94,6 +101,8 @@ export function Button({
       data-shape={shape}
       data-loading={loading}
       data-full={fullWidth}
+      data-tint={background ? true : undefined}
+      style={background || color ? { ...(background ? { background, backgroundOrigin: 'border-box' } : null), ...(color ? { color } : null), ...style } : style}
       aria-busy={loading || undefined}
       onClick={block}
       className={[S.root, className].filter(Boolean).join(' ')}

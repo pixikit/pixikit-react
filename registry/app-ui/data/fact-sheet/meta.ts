@@ -9,7 +9,7 @@ export default {
   categories: ['data'],
   access: 'free',
   order: 2,
-  prompt: "Use <FactSheet title items={[{ id, label, value, type?, format?, href?, tone?, editable?, copyable?, files?, description?, emphasis? }]} /> for the details of one record. type is text, long, date, number, money, badge, link or files; format takes Intl options. Pass onChange to let rows marked editable be edited in place (Enter saves, Escape cancels), and onFileAction for file buttons. description adds a second line under the value and emphasis sets a row in bold, for a total; layout is rows, columns or compact; surface is plain or card.",
+  prompt: "Use <FactSheet title items={[{ id, label, value, type?, format?, href?, tone?, editable?, copyable?, files?, description?, badge?, emphasis? }]} /> for the details of one record. type is text, long, date, number, money, badge, link or files; format takes Intl options. Pass onChange to let rows marked editable be edited in place (Enter saves, Escape cancels), and onFileAction for file buttons. description adds a second line under the value and emphasis sets a row in bold, for a total; layout is rows, columns or compact; surface is plain or card. A row badge sits after the label, and a long description goes under the whole row.",
   showcase: {
     category: 'data',
     order: 2,

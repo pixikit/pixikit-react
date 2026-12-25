@@ -5,10 +5,10 @@ import { FactSheet, type FactItem } from '@/components/blocks/fact-sheet';
 
 const INITIAL: FactItem[] = [
   { id: 'name', label: 'Name', value: 'Maple Street Bakery', editable: true },
-  { id: 'ref', label: 'Customer ID', value: 'cus_4F7Q2M9K', copyable: true },
+  { id: 'ref', label: 'Customer ID', value: 'cus_4F7Q2M9K', copyable: true, badge: 'New' },
   { id: 'since', label: 'Customer since', value: new Date(2024, 2, 14), type: 'date', format: { dateStyle: 'long' } },
   { id: 'mrr', label: 'Monthly spend', value: 1840, type: 'money', format: { currency: 'USD' } },
-  { id: 'status', label: 'Status', value: 'Active', type: 'badge', tone: 'success' },
+  { id: 'status', label: 'Status', value: 'Active', type: 'badge', tone: 'success', description: 'Active accounts are billed on the first of the month and can be paused at any time from the plan page.' },
   { id: 'site', label: 'Website', value: 'maplestreet.example', type: 'link', href: 'https://maplestreet.example' },
   {
     id: 'notes',
@@ -32,7 +32,7 @@ const INITIAL: FactItem[] = [
 
 const COSTS: FactItem[] = [
   { id: 'rent', label: 'Rent', value: 1200, type: 'money', description: 'Due on the first of the month' },
-  { id: 'power', label: 'Power', value: 86, type: 'money', description: 'Average of the last three bills' },
+  { id: 'power', label: 'Power', value: 86, type: 'money', description: 'Average of the last three bills, with the winter months counted at their real cost.' },
   { id: 'total', label: 'Total each month', value: 1286, type: 'money', emphasis: true },
 ];
 
@@ -58,7 +58,7 @@ export default function Demo() {
         loading={false}
       />
       <p className="m-0 min-h-5 text-xs text-muted-foreground">{last}</p>
-      <FactSheet title="Monthly costs" items={COSTS} surface="card" />
+      <FactSheet title="Monthly costs" items={COSTS} surface="card" align="end" />
     </div>
   );
 }

@@ -60,6 +60,21 @@ export default function Demo() {
         borderWidth={1}
         ariaLabel="Plan type"
       />
+      <div className="w-full max-w-[316px] overflow-hidden rounded-lg border border-dashed border-border p-2">
+        <SegmentedControl
+          fullWidth
+          iconOnlyBelow={380}
+          options={[
+            { value: 'personal', label: 'Personal', icon: USER },
+            { value: 'team', label: 'Team', icon: USERS },
+            { value: 'studio', label: 'Studio', icon: BUILDING },
+            { value: 'list', label: 'List', icon: LIST },
+            { value: 'grid', label: 'Grid', icon: GRID },
+          ]}
+          defaultValue="personal"
+          ariaLabel="Scope"
+        />
+      </div>
       <SegmentedControl
         options={[
           { value: 'list', label: '', icon: LIST, ariaLabel: 'List view' },

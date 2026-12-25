@@ -11,6 +11,8 @@ export type ProgressProps = {
   label?: string;
   /** Shows the percent, counting along with the bar. */
   showValue?: boolean;
+  /** Text shown in place of the percent, and read as the value by screen readers, such as "3 of 5 steps". */
+  valueText?: string;
   /** How thick the bar is. */
   size?: 'sm' | 'md' | 'lg';
   /** The colour of the fill. */
@@ -63,6 +65,7 @@ export function Progress({
   max = 100,
   label,
   showValue = false,
+  valueText,
   size = 'md',
   tone = 'neutral',
   color,
@@ -94,16 +97,16 @@ export function Progress({
 
   return (
     <div data-slot="progress" className={[S.root, className].filter(Boolean).join(' ')}>
-      {(label || (showValue && !indeterminate)) && (
+      {(label || valueText || (showValue && !indeterminate)) && (
         <div className={S.head}>
           {label && (
             <span id={labelId} className={S.label}>
               {label}
             </span>
           )}
-          {showValue && !indeterminate && (
+          {(valueText || (showValue && !indeterminate)) && (
             <span aria-hidden="true" className={S.value}>
-              {Math.round(percent)}%
+              {valueText ?? `${Math.round(percent)}%`}
             </span>
           )}
         </div>
@@ -115,7 +118,7 @@ export function Progress({
         aria-valuemin={0}
         aria-valuemax={top}
         aria-valuenow={indeterminate ? undefined : target}
-        aria-valuetext={indeterminate ? undefined : `${Math.round((target / top) * 100)}%`}
+        aria-valuetext={valueText ?? (indeterminate ? undefined : `${Math.round((target / top) * 100)}%`)}
         data-size={size}
         className={S.track}
       >

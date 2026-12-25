@@ -25,8 +25,10 @@ export type FactItem = {
   href?: string;
   /** The colour of a `badge`. */
   tone?: FactTone;
-  /** A second line under the value, such as a note or a unit. */
+  /** A second line under the value, such as a note or a unit. A long one goes under the whole row. */
   description?: string;
+  /** A small badge after the label, such as "New". */
+  badge?: string | { label: string; tone?: FactTone };
   /** Sets the row in bold, for a total. */
   emphasis?: boolean;
   /** Lets the value be edited in place when the sheet has `onChange`. */
@@ -71,8 +73,9 @@ const S = {
   title: 'm-0 text-sm font-semibold text-[color:var(--foreground)]',
   description: 'm-0 text-sm text-[color:var(--muted-foreground)]',
   list: 'm-0 grid p-0',
-  row: 'group relative grid min-w-0 grid-cols-[minmax(0,1fr)] items-baseline rounded-lg py-3 data-[inset=true]:px-3 data-[layout=rows]:gap-x-6 data-[layout=rows]:gap-y-1 data-[split=true]:grid-cols-[minmax(7rem,11rem)_minmax(0,1fr)] data-[line=true]:border-b data-[line=true]:border-solid data-[line=true]:border-[var(--border)] data-[line=true]:last:border-b-0 data-[layout=columns]:content-start data-[layout=columns]:gap-1 data-[layout=compact]:grid-cols-[minmax(5.5rem,9rem)_minmax(0,1fr)] data-[layout=compact]:gap-x-3 data-[layout=compact]:py-1.5 data-[striped=true]:even:bg-[color-mix(in_oklab,var(--muted)_55%,transparent)] data-[align=end]:!grid-cols-[minmax(0,1fr)_minmax(0,auto)]',
-  label: 'm-0 truncate text-sm text-[color:var(--muted-foreground)] group-data-[emphasis=true]:font-semibold group-data-[emphasis=true]:text-[color:var(--foreground)]',
+  row: 'group relative grid min-w-0 grid-cols-[minmax(0,1fr)] items-baseline rounded-lg py-3 data-[inset=true]:px-3 data-[layout=rows]:gap-x-6 data-[layout=rows]:gap-y-1 data-[split=true]:grid-cols-[minmax(7rem,11rem)_minmax(0,1fr)] data-[line=true]:border-b data-[line=true]:border-solid data-[line=true]:border-[var(--border)] data-[line=true]:last:border-b-0 data-[layout=columns]:content-start data-[layout=columns]:gap-1 data-[layout=compact]:grid-cols-[minmax(5.5rem,9rem)_minmax(0,1fr)] data-[layout=compact]:gap-x-3 data-[layout=compact]:py-1.5 data-[striped=true]:even:bg-[color-mix(in_oklab,var(--muted)_55%,transparent)] data-[align=end]:!grid-cols-[fit-content(60%)_minmax(0,1fr)]',
+  label: 'm-0 min-w-0 text-sm [overflow-wrap:anywhere] text-[color:var(--muted-foreground)] group-data-[emphasis=true]:font-semibold group-data-[emphasis=true]:text-[color:var(--foreground)]',
+  under: 'col-span-full m-0 w-0 min-w-full text-xs leading-5 text-[color:var(--muted-foreground)]',
   sub: 'm-0 mt-0.5 text-xs leading-4 text-[color:var(--muted-foreground)]',
   value: 'm-0 flex min-w-0 items-start gap-2 text-sm text-[color:var(--foreground)] group-data-[emphasis=true]:font-semibold',
   body: 'min-w-0 flex-1 [overflow-wrap:anywhere] group-data-[align=end]:text-end',
@@ -87,7 +90,7 @@ const S = {
     'h-8 w-full min-w-0 rounded-md border border-solid border-[var(--border)] bg-[var(--background)] px-2 text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] focus-visible:border-[var(--ring)] focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[multiline=true]:h-auto data-[multiline=true]:min-h-20 data-[multiline=true]:resize-y data-[multiline=true]:py-1.5 data-[multiline=true]:leading-5 motion-reduce:transition-none',
   badges: 'flex flex-wrap gap-1.5',
   badge:
-    'inline-flex items-center rounded-full bg-[var(--muted)] px-2 py-0.5 text-xs font-medium text-[color:var(--muted-foreground)] data-[tone=success]:bg-[color-mix(in_oklab,var(--pk-fs-success)_14%,transparent)] data-[tone=success]:text-[color:var(--pk-fs-success)] data-[tone=info]:bg-[color-mix(in_oklab,var(--pk-fs-info)_14%,transparent)] data-[tone=info]:text-[color:var(--pk-fs-info)] data-[tone=warning]:bg-[color-mix(in_oklab,var(--pk-fs-warning)_16%,transparent)] data-[tone=warning]:text-[color:var(--pk-fs-warning)] data-[tone=danger]:bg-[color-mix(in_oklab,var(--pk-fs-danger)_14%,transparent)] data-[tone=danger]:text-[color:var(--pk-fs-danger)]',
+    'inline-flex items-center rounded-full bg-[var(--muted)] px-2 py-0.5 text-xs font-medium text-[color:var(--muted-foreground)] data-[inline=true]:ml-2 data-[inline=true]:align-middle data-[tone=success]:bg-[color-mix(in_oklab,var(--pk-fs-success)_14%,transparent)] data-[tone=success]:text-[color:var(--pk-fs-success)] data-[tone=info]:bg-[color-mix(in_oklab,var(--pk-fs-info)_14%,transparent)] data-[tone=info]:text-[color:var(--pk-fs-info)] data-[tone=warning]:bg-[color-mix(in_oklab,var(--pk-fs-warning)_16%,transparent)] data-[tone=warning]:text-[color:var(--pk-fs-warning)] data-[tone=danger]:bg-[color-mix(in_oklab,var(--pk-fs-danger)_14%,transparent)] data-[tone=danger]:text-[color:var(--pk-fs-danger)]',
   link: 'inline-flex items-center gap-1 rounded-sm text-[color:var(--foreground)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:decoration-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] motion-reduce:transition-none',
   clip: 'overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
   text: 'm-0 whitespace-pre-line leading-5',
@@ -106,6 +109,8 @@ const DEFAULT_ITEMS: FactItem[] = [
   { id: 'plan', label: 'Plan', value: 'Studio', type: 'badge', tone: 'info' },
   { id: 'since', label: 'Customer since', value: new Date(2024, 2, 14) },
 ];
+
+const LONG_NOTE = 48;
 
 const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -285,6 +290,7 @@ function Row({
   const canEdit = !!item.editable && !!onChange && kind !== 'files';
   const canCopy = !!item.copyable && text !== null && kind !== 'files';
   const multiline = kind === 'long';
+  const under = (item.description?.length ?? 0) > LONG_NOTE;
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -430,7 +436,14 @@ function Row({
       data-emphasis={item.emphasis || undefined}
       className={S.row}
     >
-      <dt className={S.label}>{item.label}</dt>
+      <dt className={S.label}>
+        {item.label}
+        {item.badge && (
+          <span data-tone={typeof item.badge === 'string' ? 'neutral' : (item.badge.tone ?? 'neutral')} data-inline="true" className={S.badge}>
+            {typeof item.badge === 'string' ? item.badge : item.badge.label}
+          </span>
+        )}
+      </dt>
       <dd className={S.value}>
         {editing ? (
           <div className={S.body}>{editor}</div>
@@ -438,7 +451,7 @@ function Row({
           <>
             <div className={S.body}>
               {body}
-              {item.description && <p className={S.sub}>{item.description}</p>}
+              {item.description && !under && <p className={S.sub}>{item.description}</p>}
             </div>
             {(canEdit || canCopy) && (
               <div data-copied={copied} className={S.actions}>
@@ -459,6 +472,7 @@ function Row({
           </>
         )}
       </dd>
+      {item.description && under && <dd className={S.under}>{item.description}</dd>}
     </div>
   );
 }
