@@ -11,7 +11,7 @@ export default {
   ],
   "access": "free",
   "order": 701,
-  "prompt": "Use <Badge tone variant>Label</Badge> for statuses and tags. dot adds a leading dot and pulse makes it ping for live states. Pass onRemove to show a remove button: the badge shrinks away, then onRemove runs, so drop the item from your state there. Set removeLabel to say what is removed.",
+  "prompt": "Use <Badge tone variant>Label</Badge> for statuses and tags. icon puts an icon before the label. dot adds a leading dot and pulse makes it ping for live states. Pass onRemove to show a remove button: the badge shrinks away, then onRemove runs, so drop the item from your state there. Set removeLabel to say what is removed.",
   "thumb": { "demo": true },
   "dependencies": [],
   "registryDependencies": [],
@@ -101,6 +101,13 @@ export default {
       "control": {
         "type": "switch"
       }
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "description": "An icon before the label.",
+      "optional": true,
+      "control": null
     },
     {
       "name": "pulse",
