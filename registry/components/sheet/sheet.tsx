@@ -34,6 +34,8 @@ export type SheetProps = {
   ariaLabel?: string;
   /** The body content; it scrolls when it is long. */
   children?: ReactNode;
+  /** Gives the body its full height and no padding, for content that scrolls by itself, such as a chat. */
+  fill?: boolean;
   /** Sticks to the bottom of the panel; a shadow shows above it while the body has more to scroll. */
   footer?: ReactNode;
   /** Dims the page and closes on a click outside. Without it the page stays usable and focus is not trapped. */
@@ -71,7 +73,7 @@ const S = {
   description: 'm-0 mt-1 text-sm leading-5 text-[color:var(--muted-foreground)]',
   body: 'min-h-0 flex-1 text-sm',
   bodyView: 'px-5 py-2',
-  content: 'min-w-0',
+  content: 'min-w-0 data-[fill=true]:flex data-[fill=true]:h-full data-[fill=true]:flex-col',
   footer:
     'relative z-[1] flex shrink-0 flex-wrap items-center justify-end gap-2 bg-[var(--popover,var(--card))] px-5 py-4 transition-shadow duration-200 data-[raised=true]:shadow-[0_-10px_16px_-10px_rgb(0_0_0/0.18)] motion-reduce:transition-none',
   close:
@@ -110,6 +112,7 @@ export function Sheet({
   draggable = true,
   onCloseRequest,
   portal = true,
+  fill = false,
   className,
 }: SheetProps) {
   const uid = useId();
@@ -259,8 +262,8 @@ export function Sheet({
                     )}
                   </div>
                 )}
-                <ScrollArea className={S.body} viewportClassName={S.bodyView} viewportRef={body}>
-                  <div ref={content} className={S.content}>
+                <ScrollArea className={S.body} viewportClassName={fill ? undefined : S.bodyView} viewportRef={body}>
+                  <div ref={content} data-fill={fill} className={S.content}>
                     {children}
                   </div>
                 </ScrollArea>

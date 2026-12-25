@@ -35,6 +35,8 @@ export type SheetProps = {
   ariaLabel?: string;
   /** The body content; it scrolls when it is long. */
   children?: ReactNode;
+  /** Gives the body its full height and no padding, for content that scrolls by itself, such as a chat. */
+  fill?: boolean;
   /** Sticks to the bottom of the panel; a shadow shows above it while the body has more to scroll. */
   footer?: ReactNode;
   /** Dims the page and closes on a click outside. Without it the page stays usable and focus is not trapped. */
@@ -105,6 +107,7 @@ export function Sheet({
   draggable = true,
   onCloseRequest,
   portal = true,
+  fill = false,
   className,
 }: SheetProps) {
   const uid = useId();
@@ -254,8 +257,8 @@ export function Sheet({
                     )}
                   </div>
                 )}
-                <ScrollArea className={S.body} viewportClassName={S.bodyView} viewportRef={body}>
-                  <div ref={content} className={S.content}>
+                <ScrollArea className={S.body} viewportClassName={fill ? undefined : S.bodyView} viewportRef={body}>
+                  <div ref={content} data-fill={fill} className={S.content}>
                     {children}
                   </div>
                 </ScrollArea>

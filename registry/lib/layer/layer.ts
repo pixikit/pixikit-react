@@ -177,6 +177,8 @@ export type PositionOptions = {
   shift?: boolean;
   /** Give the floating element the anchor's width. Default false. */
   matchWidth?: boolean;
+  /** With `matchWidth`, the narrowest the floating element may get in px. Default 0. */
+  minWidth?: number;
   /** Smallest gap in px kept to the viewport edge. Default 8. */
   padding?: number;
 };
@@ -228,7 +230,7 @@ function fixedOrigin(el: HTMLElement): { x: number; y: number } {
 
 /** Positions `floating` next to `anchor` with `position: fixed`; flips, shifts, and follows scroll, resize and size changes while open. */
 export function usePosition(anchor: Ref, floating: Ref, options: PositionOptions): Position {
-  const { open, placement = 'bottom', offset = 8, flip = true, shift = true, matchWidth = false, padding = 8 } = options;
+  const { open, placement = 'bottom', offset = 8, flip = true, shift = true, matchWidth = false, minWidth = 0, padding = 8 } = options;
   const [spot, setSpot] = useState<Spot | null>(null);
 
   useEffect(() => {
@@ -238,9 +240,9 @@ export function usePosition(anchor: Ref, floating: Ref, options: PositionOptions
       const f = floating.current;
       if (!a || !f) return;
       const rect = a.getBoundingClientRect();
-      const fw = matchWidth ? rect.width : f.offsetWidth;
-      const fh = f.offsetHeight;
       const vw = document.documentElement.clientWidth;
+      const fw = matchWidth ? Math.max(rect.width, Math.min(minWidth, vw - padding * 2)) : f.offsetWidth;
+      const fh = f.offsetHeight;
       const vh = window.innerHeight;
       const [want, align = 'center'] = placement.split('-') as [Side, string?];
       const room: Record<Side, number> = {
@@ -271,7 +273,7 @@ export function usePosition(anchor: Ref, floating: Ref, options: PositionOptions
       const next: Spot = {
         x: Math.round(x - origin.x),
         y: Math.round(y - origin.y),
-        width: matchWidth ? Math.round(rect.width) : undefined,
+        width: matchWidth ? Math.round(fw) : undefined,
         placement: (align === 'center' ? side : `${side}-${align}`) as Placement,
         arrow: Math.round(Math.max(14, Math.min(arrow, limit))),
       };
@@ -293,7 +295,7 @@ export function usePosition(anchor: Ref, floating: Ref, options: PositionOptions
       window.removeEventListener('resize', update);
       window.removeEventListener('scroll', update, true);
     };
-  }, [open, anchor, floating, placement, offset, flip, shift, matchWidth, padding]);
+  }, [open, anchor, floating, placement, offset, flip, shift, matchWidth, minWidth, padding]);
 
   return {
     style: { position: 'fixed', left: spot?.x ?? 0, top: spot?.y ?? 0, width: spot?.width },
