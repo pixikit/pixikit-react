@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { originFor, usePortal, usePosition, usePresence, useDismiss } from '@/lib/pixikit/layer';
 import { Command } from '@/components/pixikit/command';
 import { Field } from '@/components/pixikit/field';
@@ -25,6 +25,8 @@ export type MoneyFieldProps = {
   max?: number;
   /** The ISO 4217 codes to offer. With one code the picker becomes plain text. Default: every currency. */
   currencies?: string[];
+  /** A picture for each currency, such as its country's flag, shown in the picker and in the list. */
+  currencyIcon?: (currency: string) => ReactNode;
   /** Lets the amount go below zero. */
   allowNegative?: boolean;
   /** A BCP 47 tag for the digits, the separators and the currency names, such as `de-DE`. Default: the browser's. */
@@ -47,11 +49,12 @@ export type MoneyFieldProps = {
 
 const S = {
   trigger:
-    'inline-flex h-6 cursor-pointer select-none items-center gap-1 rounded-md border-0 bg-transparent px-1.5 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)] data-[open=true]:bg-[var(--muted)] disabled:cursor-not-allowed motion-reduce:transition-none',
-  fixed: 'inline-flex h-6 select-none items-center px-1.5 text-sm font-medium text-[color:var(--muted-foreground)]',
+    'inline-flex h-6 cursor-pointer select-none items-center gap-1.5 rounded-md border-0 bg-transparent px-1.5 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)] data-[open=true]:bg-[var(--muted)] disabled:cursor-not-allowed motion-reduce:transition-none',
+  icon: 'inline-flex w-5 shrink-0 items-center justify-center [&_svg]:!h-3.5 [&_svg]:!w-auto',
+  fixed: 'inline-flex h-6 select-none items-center gap-1.5 px-1.5 text-sm font-medium text-[color:var(--muted-foreground)]',
   chevron: 'size-4 shrink-0 text-[color:var(--muted-foreground)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:rotate-180 motion-reduce:transition-none',
   panel:
-    'z-[60] box-border w-80 max-w-[calc(100vw-1rem)] overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] outline-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[200ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[130ms] data-[state=closed]:[transform:scale(0.95)] motion-reduce:transition-none [&>[data-slot=command]]:rounded-none [&>[data-slot=command]]:border-0 [&>[data-slot=command]]:shadow-none',
+    'z-[60] box-border max-w-[calc(100vw-1rem)] overflow-hidden rounded-lg border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] outline-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[200ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[130ms] data-[state=closed]:[transform:scale(0.95)] motion-reduce:transition-none [&>[data-slot=command]]:rounded-none [&>[data-slot=command]]:border-0 [&>[data-slot=command]]:shadow-none [&_[data-slot=command-icon]]:w-5 [&_[data-slot=command-icon]]:opacity-100 [&_[data-slot=command-icon]_svg]:h-3.5 [&_[data-slot=command-icon]_svg]:w-auto',
 };
 
 type Draft = { neg: boolean; int: string; frac: string; dec: boolean };
@@ -117,6 +120,7 @@ export function MoneyField({
   min,
   max,
   currencies,
+  currencyIcon,
   allowNegative = false,
   locale: localeProp,
   label,
@@ -140,11 +144,12 @@ export function MoneyField({
   const [open, setOpen] = useState(false);
   const input = useRef<HTMLInputElement | null>(null);
   const anchor = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLElement | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const caret = useRef<number | null>(null);
   const { mounted, state } = usePresence(open, 130);
   const place = usePortal(true);
-  const pos = usePosition(anchor, panel, { open: mounted, placement: 'bottom-start', offset: 8 });
+  const pos = usePosition(box, panel, { open: mounted, placement: 'bottom-start', offset: 6, matchWidth: true, minWidth: 240 });
 
   if (amountOf(draft) !== amount) setDraft(draftOf(amount, pieces));
   const text = show(draft, pieces);
@@ -241,8 +246,17 @@ export function MoneyField({
     close();
   };
 
+  const icon = currencyIcon && (
+    <span aria-hidden="true" className={S.icon}>
+      {currencyIcon(currency.toUpperCase())}
+    </span>
+  );
+
   const picker = codes.length === 1 ? (
-    <span className={S.fixed}>{codes[0]}</span>
+    <span className={S.fixed}>
+      {icon}
+      {codes[0]}
+    </span>
   ) : (
     <button
       ref={anchor}
@@ -253,9 +267,14 @@ export function MoneyField({
       aria-label={`Currency ${currency}`}
       disabled={disabled}
       data-open={open}
-      onClick={() => (open ? close() : setOpen(true))}
+      onClick={(event) => {
+        box.current = event.currentTarget.closest<HTMLElement>('[data-slot="field-box"]');
+        if (open) close();
+        else setOpen(true);
+      }}
       className={S.trigger}
     >
+      {icon}
       {currency.toUpperCase()}
       <svg {...svg} data-open={open} className={S.chevron}>
         <path d="M4 6.25l4 4 4-4" />
@@ -304,6 +323,7 @@ export function MoneyField({
                     id: code,
                     label: code,
                     description: names.of(code) ?? undefined,
+                    icon: currencyIcon?.(code),
                     keywords: [names.of(code) ?? ''],
                     onSelect: () => choose(code),
                   })),

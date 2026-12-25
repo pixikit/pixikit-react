@@ -57,7 +57,7 @@ const S = {
   icon: 'size-4 shrink-0 text-[color:var(--muted-foreground)]',
   text: 'min-w-0 flex-1 truncate data-[empty=true]:text-[color:var(--muted-foreground)]',
   panel:
-    'z-[60] box-border max-w-[calc(100vw-1rem)] rounded-xl border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] p-3 text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] outline-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[200ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[130ms] data-[state=closed]:[transform:scale(0.95)] motion-reduce:transition-none',
+    'z-[60] box-border max-w-[calc(100vw-1rem)] rounded-lg border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] p-3 text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] outline-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[200ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[130ms] data-[state=closed]:[transform:scale(0.95)] motion-reduce:transition-none',
   body: 'grid justify-items-center gap-3',
   time: 'flex items-center justify-center gap-1.5',
   seg: 'm-0 box-border h-9 w-12 rounded-md border border-solid border-[var(--border)] bg-[var(--background)] p-0 text-center font-[inherit] text-sm tabular-nums text-[color:var(--foreground)] outline-none focus:border-[var(--ring)] focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)]',

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { originFor, usePortal, usePosition, usePresence, useDismiss } from '@/lib/pixikit/layer';
 import { Command } from '@/components/pixikit/command';
 import { Field } from '@/components/pixikit/field';
@@ -26,6 +26,8 @@ export type MoneyFieldProps = {
   max?: number;
   /** The ISO 4217 codes to offer. With one code the picker becomes plain text. Default: every currency. */
   currencies?: string[];
+  /** A picture for each currency, such as its country's flag, shown in the picker and in the list. */
+  currencyIcon?: (currency: string) => ReactNode;
   /** Lets the amount go below zero. */
   allowNegative?: boolean;
   /** A BCP 47 tag for the digits, the separators and the currency names, such as `de-DE`. Default: the browser's. */
@@ -48,6 +50,7 @@ export type MoneyFieldProps = {
 
 const S = {
   trigger: 'pk-money-field__trigger',
+  icon: 'pk-money-field__icon',
   fixed: 'pk-money-field__fixed',
   chevron: 'pk-money-field__chevron',
   panel: 'pk-money-field__panel',
@@ -116,6 +119,7 @@ export function MoneyField({
   min,
   max,
   currencies,
+  currencyIcon,
   allowNegative = false,
   locale: localeProp,
   label,
@@ -139,11 +143,12 @@ export function MoneyField({
   const [open, setOpen] = useState(false);
   const input = useRef<HTMLInputElement | null>(null);
   const anchor = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLElement | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const caret = useRef<number | null>(null);
   const { mounted, state } = usePresence(open, 130);
   const place = usePortal(true);
-  const pos = usePosition(anchor, panel, { open: mounted, placement: 'bottom-start', offset: 8 });
+  const pos = usePosition(box, panel, { open: mounted, placement: 'bottom-start', offset: 6, matchWidth: true, minWidth: 240 });
 
   if (amountOf(draft) !== amount) setDraft(draftOf(amount, pieces));
   const text = show(draft, pieces);
@@ -240,8 +245,17 @@ export function MoneyField({
     close();
   };
 
+  const icon = currencyIcon && (
+    <span aria-hidden="true" className={S.icon}>
+      {currencyIcon(currency.toUpperCase())}
+    </span>
+  );
+
   const picker = codes.length === 1 ? (
-    <span className={S.fixed}>{codes[0]}</span>
+    <span className={S.fixed}>
+      {icon}
+      {codes[0]}
+    </span>
   ) : (
     <button
       ref={anchor}
@@ -252,9 +266,14 @@ export function MoneyField({
       aria-label={`Currency ${currency}`}
       disabled={disabled}
       data-open={open}
-      onClick={() => (open ? close() : setOpen(true))}
+      onClick={(event) => {
+        box.current = event.currentTarget.closest<HTMLElement>('[data-slot="field-box"]');
+        if (open) close();
+        else setOpen(true);
+      }}
       className={S.trigger}
     >
+      {icon}
       {currency.toUpperCase()}
       <svg {...svg} data-open={open} className={S.chevron}>
         <path d="M4 6.25l4 4 4-4" />
@@ -303,6 +322,7 @@ export function MoneyField({
                     id: code,
                     label: code,
                     description: names.of(code) ?? undefined,
+                    icon: currencyIcon?.(code),
                     keywords: [names.of(code) ?? ''],
                     onSelect: () => choose(code),
                   })),

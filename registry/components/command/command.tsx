@@ -222,7 +222,7 @@ export function Command({
                     className={S.option}
                   >
                     {flat.some((entry) => entry.icon) && (
-                      <span aria-hidden="true" className={S.icon}>
+                      <span aria-hidden="true" data-slot="command-icon" className={S.icon}>
                         {item.icon}
                       </span>
                     )}
