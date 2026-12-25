@@ -190,7 +190,7 @@
     max-width: calc(100vw - 1rem);
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-lg, 0.5rem);
     background-color: var(--popover, var(--card));
     color: var(--popover-foreground, var(--foreground));
     font-size: 0.875rem;

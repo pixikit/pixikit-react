@@ -9,7 +9,7 @@ export default {
   categories: ['forms'],
   access: 'free',
   order: 845,
-  prompt: 'Use <MoneyField label="Amount" value={money} onChange={setMoney} /> where money is { amount: number | null, currency: "EUR" }; amount is null while the box is empty and currency is an ISO 4217 code chosen from a searchable list. It formats for the locale as you type and keeps the cursor in place, pastes in either locale or plain digits, and limits decimals to what the currency uses. min and max clamp the amount when the box loses focus or Enter is pressed; allowNegative lets it go below zero. locale sets digits, separators and currency names. label, hint, error, size, placeholder and disabled work as on Field; defaultValue makes it uncontrolled.',
+  prompt: 'Use <MoneyField label="Amount" value={money} onChange={setMoney} /> where money is { amount: number | null, currency: "EUR" }; amount is null while the box is empty and currency is an ISO 4217 code chosen from a searchable list. It formats for the locale as you type and keeps the cursor in place, pastes in either locale or plain digits, and limits decimals to what the currency uses. min and max clamp the amount when the box loses focus or Enter is pressed; allowNegative lets it go below zero. currencyIcon returns a picture for a code, such as a flag, for the picker and the list. locale sets digits, separators and currency names. label, hint, error, size, placeholder and disabled work as on Field; defaultValue makes it uncontrolled.',
   thumb: { demo: true },
   dependencies: [],
   registryDependencies: ['command', 'field', 'layer'],
@@ -117,6 +117,13 @@ export default {
       optional: true,
       description: 'The ISO 4217 codes to offer. With one code the picker becomes plain text. Default: every currency.',
       control: null
+    },
+    {
+      name: 'currencyIcon',
+      type: '(currency: string) => ReactNode',
+      optional: true,
+      description: "A picture for each currency, such as its country's flag, shown in the picker and in the list.",
+      control: null,
     },
     { name: 'className', type: 'string', optional: true, control: null },
     { name: 'id', type: 'string', optional: true, control: { type: 'text' } },

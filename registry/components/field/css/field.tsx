@@ -183,6 +183,7 @@ export function Field({
         </div>
       )}
       <div
+        data-slot="field-box"
         data-variant={variant}
         data-shape={shape}
         data-size={size}
