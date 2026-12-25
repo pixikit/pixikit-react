@@ -46,6 +46,8 @@ export type SelectProps = {
   name?: string;
   /** Uses a styled native select with the same look, for simple forms and phones. */
   native?: boolean;
+  /** The narrowest the list may get in px, for a small box with long choices. It is never narrower than the box. */
+  menuWidth?: number;
   className?: string;
   id?: string;
 };
@@ -103,6 +105,7 @@ export function Select({
   disabled = false,
   name,
   native = false,
+  menuWidth,
   className,
   id: idProp,
 }: SelectProps) {
@@ -126,7 +129,7 @@ export function Select({
   const message = useRef<HTMLDivElement>(null);
   const { mounted, state } = usePresence(open, 130);
   const place = usePortal(true);
-  const pos = usePosition(anchor, panel, { open: mounted, placement: 'bottom-start', offset: 6, matchWidth: true });
+  const pos = usePosition(anchor, panel, { open: mounted, placement: 'bottom-start', offset: 6, matchWidth: true, minWidth: menuWidth });
   const tone = error ? 'error' : 'none';
 
   const sections = useMemo(() => {

@@ -9,7 +9,7 @@ export default {
   categories: ['interaction'],
   access: 'free',
   order: 724,
-  prompt: 'Use <Sheet trigger="Edit" side="right" size="md" title="..." footer={<>buttons</>}>body</Sheet>, or hold the state with open and onOpenChange and omit trigger. The body scrolls and the footer stays at the bottom with a shadow while there is more to scroll. onCloseRequest returns false to refuse a close (Escape, backdrop, close button or drag), for example with unsaved changes. header replaces the title block with your own node (pass title or ariaLabel so it keeps a name); backdrop={false} keeps the page usable; closePlacement is inside, outside or none; size is px, sm, md, lg or full.',
+  prompt: 'Use <Sheet trigger="Edit" side="right" size="md" title="..." footer={<>buttons</>}>body</Sheet>, or hold the state with open and onOpenChange and omit trigger. The body scrolls and the footer stays at the bottom with a shadow while there is more to scroll. onCloseRequest returns false to refuse a close (Escape, backdrop, close button or drag), for example with unsaved changes. header replaces the title block with your own node (pass title or ariaLabel so it keeps a name); backdrop={false} keeps the page usable; closePlacement is inside, outside or none; size is px, sm, md, lg or full. fill gives the body its full height and no padding, for content that scrolls by itself, such as a chat.',
   thumb: { demo: true },
   dependencies: [],
   registryDependencies: ['layer', 'scroll-area'],
@@ -140,6 +140,16 @@ export default {
       description: 'Renders in a portal on the page body and locks page scroll; turn off to fill the nearest positioned parent instead.',
       default: true,
       control: { type: 'switch' },
+    },
+    {
+      name: 'fill',
+      type: 'boolean',
+      optional: true,
+      description: 'Gives the body its full height and no padding, for content that scrolls by itself, such as a chat.',
+      default: false,
+      control: {
+        type: 'switch'
+      }
     },
     {
       name: 'className',
