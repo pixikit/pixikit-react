@@ -23,6 +23,8 @@ export type MoneyFieldProps = {
   min?: number;
   /** The largest amount; a higher one is lowered to it when the box loses focus or Enter is pressed. */
   max?: number;
+  /** The ISO 4217 codes to offer. With one code the picker becomes plain text. Default: every currency. */
+  currencies?: string[];
   /** Lets the amount go below zero. */
   allowNegative?: boolean;
   /** A BCP 47 tag for the digits, the separators and the currency names, such as `de-DE`. Default: the browser's. */
@@ -46,6 +48,7 @@ export type MoneyFieldProps = {
 const S = {
   trigger:
     'inline-flex h-6 cursor-pointer select-none items-center gap-1 rounded-md border-0 bg-transparent px-1.5 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)] data-[open=true]:bg-[var(--muted)] disabled:cursor-not-allowed motion-reduce:transition-none',
+  fixed: 'inline-flex h-6 select-none items-center px-1.5 text-sm font-medium text-[color:var(--muted-foreground)]',
   chevron: 'size-4 shrink-0 text-[color:var(--muted-foreground)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:rotate-180 motion-reduce:transition-none',
   panel:
     'z-[60] box-border w-80 max-w-[calc(100vw-1rem)] overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] outline-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[200ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[130ms] data-[state=closed]:[transform:scale(0.95)] motion-reduce:transition-none [&>[data-slot=command]]:rounded-none [&>[data-slot=command]]:border-0 [&>[data-slot=command]]:shadow-none',
@@ -113,6 +116,7 @@ export function MoneyField({
   onChange,
   min,
   max,
+  currencies,
   allowNegative = false,
   locale: localeProp,
   label,
@@ -147,10 +151,10 @@ export function MoneyField({
 
   const names = useMemo(() => new Intl.DisplayNames(locale, { type: 'currency' }), [locale]);
   const codes = useMemo(() => {
-    const all = Intl.supportedValuesOf('currency');
+    const all = currencies?.length ? currencies.map((code) => code.toUpperCase()) : Intl.supportedValuesOf('currency');
     if (!all.includes(currency.toUpperCase())) all.push(currency.toUpperCase());
     return all;
-  }, [currency]);
+  }, [currency, currencies]);
 
   const emit = (next: MoneyValue) => {
     if (valueProp === undefined) setInner(next);
@@ -237,7 +241,9 @@ export function MoneyField({
     close();
   };
 
-  const picker = (
+  const picker = codes.length === 1 ? (
+    <span className={S.fixed}>{codes[0]}</span>
+  ) : (
     <button
       ref={anchor}
       type="button"
