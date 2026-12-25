@@ -9,7 +9,7 @@ export default {
   categories: ['forms'],
   access: 'free',
   order: 933,
-  prompt: 'Use <NumberStepper /> for a small exact number, such as seats, guests or a quantity. Set min, max and step, and read it with onValueChange (or control it with value). Name it with ariaLabel, and name the buttons in decreaseLabel and increaseLabel, e.g. "One account fewer". Pass id to tie it to a label element. Page Up and Page Down move ten steps. For a wide range, put a BandSlider with the same value below it.',
+  prompt: 'Use <NumberStepper /> for a small exact number, such as seats, guests or a quantity. Set min, max and step, and read it with onValueChange (or control it with value). Name it with ariaLabel, and name the buttons in decreaseLabel and increaseLabel, e.g. "One account fewer". Set digits when min or max change, to keep one width. Pass id to tie it to a label element. Page Up and Page Down move ten steps. For a wide range, put a BandSlider with the same value below it.',
   thumb: {
     demo: true,
     script: [
@@ -74,6 +74,14 @@ export default {
       description: '`sm` is 32px tall, `md` 40px.',
       default: 'md',
       control: { type: 'select', options: ['sm', 'md'] },
+    },
+    {
+      name: 'digits',
+      type: 'number',
+      optional: true,
+      description: 'Room for this many digits at least, so the width stays when min or max change.',
+      default: 1,
+      control: { type: 'slider', min: 1, max: 6, step: 1 },
     },
     {
       name: 'disabled',

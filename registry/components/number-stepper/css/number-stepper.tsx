@@ -18,6 +18,8 @@ export type NumberStepperProps = {
   step?: number;
   /** `sm` is 32px tall, `md` 40px. */
   size?: 'sm' | 'md';
+  /** Room for this many digits at least, so the width stays when min or max change. */
+  digits?: number;
   /** Turns the whole stepper off. */
   disabled?: boolean;
   /** The id of the text box, for a `label` of your own. */
@@ -51,6 +53,7 @@ export function NumberStepper({
   max = 100,
   step = 1,
   size = 'md',
+  digits = 1,
   disabled = false,
   id,
   ariaLabel = 'Quantity',
@@ -103,7 +106,7 @@ export function NumberStepper({
     } else if (event.key === 'Enter') setDraft(null);
   };
 
-  const chars = Math.max(String(min).length, String(max).length) + (places ? places + 1 : 0);
+  const chars = Math.max(digits, String(min).length, String(max).length) + (places ? places + 1 : 0);
   const style = {
     '--ns-size': size === 'sm' ? '2rem' : '2.5rem',
     '--ns-width': `calc(${chars}ch + 1.75rem)`,

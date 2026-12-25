@@ -3,6 +3,7 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { Button } from '@/components/pixikit/button';
 import { Field } from '@/components/pixikit/field';
+import { Popover } from '@/components/pixikit/popover';
 import './split-bar.css';
 
 export type SplitPart = {
@@ -18,6 +19,8 @@ export type SplitPart = {
   max?: number;
   /** A second line under the label in the legend. */
   description?: string;
+  /** Explains the part behind a question mark beside its label, on hover, focus or tap. */
+  help?: string;
 };
 
 export type SplitBarProps = {
@@ -69,6 +72,7 @@ const S = {
   legend: 'pk-split-bar__legend',
   row: 'pk-split-bar__row',
   text: 'pk-split-bar__text',
+  title: 'pk-split-bar__title',
   note: 'pk-split-bar__note',
   figure: 'pk-split-bar__figure',
   swatch: 'pk-split-bar__swatch',
@@ -323,7 +327,26 @@ export function SplitBar({
             <li key={p.id} className={S.row} style={{ gridTemplateColumns: columns }}>
               <span aria-hidden className={S.swatch} style={{ '--swatch': p.color } as CSSProperties} />
               <span className={S.text}>
-                <span className={S.name}>{p.label}</span>
+                <span className={S.title}>
+                  <span className={S.name}>{p.label}</span>
+                  {p.help && (
+                    <Popover
+                      openOn="hover"
+                      placement="top"
+                      width={240}
+                      triggerLook="icon"
+                      triggerLabel={`What is ${p.label}?`}
+                      trigger={
+                        <svg {...svg}>
+                          <circle cx="12" cy="12" r="9" />
+                          <path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.8M12 17h.01" />
+                        </svg>
+                      }
+                    >
+                      {p.help}
+                    </Popover>
+                  )}
+                </span>
                 {p.description && <span className={S.note}>{p.description}</span>}
               </span>
               {showShare && <span className={S.share}>{share}%</span>}
