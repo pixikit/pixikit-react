@@ -137,6 +137,14 @@
     height: 1.75rem;
   }
 
+  .pk-stack-list__glyph[data-tile='true'] {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+    color: var(--primary);
+  }
+
   .pk-stack-list__glyph > svg {
     width: 1.25rem;
     height: 1.25rem;
@@ -344,6 +352,36 @@
     font-weight: 500;
     line-height: 1.25rem;
     color: var(--pk-sl-tone, var(--foreground));
+  }
+
+  .pk-stack-list__face[data-shape='square'],
+  .pk-stack-list__face[data-shape='tile'] {
+    border-radius: 0.5rem;
+  }
+
+  .pk-stack-list__badge[data-variant='soft'] {
+    border-color: transparent;
+  }
+
+  .pk-stack-list__badge[data-variant='outline'] {
+    border-color: color-mix(in oklab, var(--pk-sl-tone, var(--muted-foreground)) 40%, var(--border));
+    background-color: transparent;
+  }
+
+  .pk-stack-list__badge[data-variant='solid'] {
+    border-color: transparent;
+    background-color: var(--pk-sl-tone, var(--foreground));
+    color: var(--pk-sl-ink, var(--background));
+  }
+
+  .pk-stack-list__badge[data-tone='success'],
+  .pk-stack-list__badge[data-tone='danger'],
+  .pk-stack-list__badge[data-tone='info'] {
+    --pk-sl-ink: oklch(0.985 0 0);
+  }
+
+  .pk-stack-list__badge[data-tone='warning'] {
+    --pk-sl-ink: oklch(0.2 0.02 70);
   }
 
   .pk-stack-list__badge[data-tone='success'] {

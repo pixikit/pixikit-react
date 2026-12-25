@@ -46,6 +46,44 @@
     box-shadow: 0 6px 18px -8px color-mix(in oklab, var(--foreground) 28%, transparent);
   }
 
+  .pk-card[data-full='true'] {
+    height: 100%;
+  }
+
+  .pk-card__card[data-full='true'] {
+    height: 100%;
+  }
+
+  .pk-card__card[data-action='true'] {
+    position: relative;
+  }
+
+  .pk-card__card[data-action='true'] a:not([data-slot='card-hit']),
+  .pk-card__card[data-action='true'] button:not([data-slot='card-hit']) {
+    position: relative;
+    z-index: 10;
+  }
+
+  .pk-card__hit {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .pk-card__body[data-full='true'] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pk-card__card[data-interactive='true']:has(button:focus-visible),
   .pk-card__card[data-interactive='true']:has(a:focus-visible) {
     outline: 2px solid var(--ring);
     outline-offset: 2px;

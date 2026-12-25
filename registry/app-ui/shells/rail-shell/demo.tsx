@@ -145,6 +145,7 @@ export default function Demo() {
       height={640}
       defaultCollapsed={false}
       header={false}
+      userPlace="header"
       tone="plain"
       contentWidth="contained"
       contentPadding="default"

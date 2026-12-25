@@ -1,11 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ElementType, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import './site-navbar.css';
 
 export type SiteNavbarLink = {
   label: string;
   href?: string;
+  /** A small icon before the label. */
+  icon?: ReactNode;
+  /** A quieter line under the label. */
+  description?: string;
 };
 
 export type SiteNavbarItem = {
@@ -19,14 +23,16 @@ export type SiteNavbarItem = {
 };
 
 export type SiteNavbarProps = {
-  /** Brand name at the left. */
-  brand?: string;
+  /** The brand at the left: a name, or a mark and a name. */
+  brand?: ReactNode;
   /** Where the brand links to. */
   brandHref?: string;
   /** Small tag beside the brand. Leave empty for none. */
   badge?: string;
   /** The links. A sample set shows when left out. */
   items?: SiteNavbarItem[];
+  /** What the links render as, such as a framework's Link. Plain clicks then navigate through it, and `onNavigate` is still called. */
+  linkComponent?: ElementType;
   /** Label of the current page, when you hold it. */
   active?: string;
   /** Label of the current page at first. */
@@ -98,6 +104,9 @@ const S = {
   drop: 'pk-site-navbar__drop',
   panel: 'pk-site-navbar__panel',
   sub: 'pk-site-navbar__sub',
+  glyph: 'pk-site-navbar__glyph',
+  words: 'pk-site-navbar__words',
+  note: 'pk-site-navbar__note',
   actions: 'pk-site-navbar__actions',
   primary: 'pk-site-navbar__primary',
   secondary: 'pk-site-navbar__secondary',
@@ -131,6 +140,7 @@ export function SiteNavbar({
   brandHref = '#',
   badge = 'Beta',
   items = SAMPLE,
+  linkComponent,
   active,
   defaultActive,
   onNavigate,
@@ -162,6 +172,7 @@ export function SiteNavbar({
   style,
 }: SiteNavbarProps) {
   const id = useId();
+  const Anchor: ElementType = linkComponent ?? 'a';
   const [inner, setInner] = useState(defaultActive ?? items[0]?.label ?? '');
   const current = active ?? inner;
   const [openDrop, setOpenDrop] = useState(-1);
@@ -251,18 +262,35 @@ export function SiteNavbar({
     }
   };
 
+  const childBody = (child: SiteNavbarLink) =>
+    child.icon || child.description ? (
+      <>
+        {child.icon && (
+          <span aria-hidden="true" className={S.glyph}>
+            {child.icon}
+          </span>
+        )}
+        <span className={S.words}>
+          <span>{child.label}</span>
+          {child.description && <span className={S.note}>{child.description}</span>}
+        </span>
+      </>
+    ) : (
+      child.label
+    );
+
   const linkStyle = { padding: `0 ${itemPaddingX}px 4px`, fontSize };
   const buttons = actions ?? (
     <>
       {primaryLabel && (
-        <a href={primaryHref} className={S.primary}>
+        <Anchor href={primaryHref} className={S.primary}>
           {primaryLabel}
-        </a>
+        </Anchor>
       )}
       {secondaryLabel && (
-        <a href={secondaryHref} className={S.secondary}>
+        <Anchor href={secondaryHref} className={S.secondary}>
           {secondaryLabel}
-        </a>
+        </Anchor>
       )}
     </>
   );
@@ -289,10 +317,10 @@ export function SiteNavbar({
       }
     >
       <div className={S.bar}>
-        <a href={brandHref} className={S.brand}>
+        <Anchor href={brandHref} className={S.brand}>
           {brand}
           {badge && <span className={S.badge}>{badge}</span>}
-        </a>
+        </Anchor>
         {compact ? (
           <span />
         ) : (
@@ -308,7 +336,7 @@ export function SiteNavbar({
                   onBlur={(event) => !event.currentTarget.contains(event.relatedTarget as Node | null) && setOpenDrop((open) => (open === index ? -1 : open))}
                 >
                   <button
-                    ref={(node) => {
+                    ref={(node: HTMLElement | null) => {
                       links.current[index] = node;
                     }}
                     type="button"
@@ -330,37 +358,38 @@ export function SiteNavbar({
                   <div id={`${id}-d${index}`} data-open={openDrop === index} className={S.drop} style={{ paddingTop: 10, width: dropdownWidth, transform: openDrop === index ? 'translateY(0px)' : 'translateY(-20px)' }}>
                     <div className={S.panel} style={{ borderRadius: dropdownRadius, borderColor, fontSize }}>
                       {item.children.map((child) => (
-                        <a
+                        <Anchor
                           key={child.label}
                           data-sub=""
                           href={child.href ?? '#'}
                           tabIndex={openDrop === index ? 0 : -1}
                           aria-current={child.label === current ? 'page' : undefined}
-                          onClick={(event) => go(child.label, child.href, event)}
+                          data-rich={Boolean(child.icon || child.description)}
+                          onClick={(event: MouseEvent<HTMLElement>) => go(child.label, child.href, event)}
                           className={S.sub}
                         >
-                          {child.label}
-                        </a>
+                          {childBody(child)}
+                        </Anchor>
                       ))}
                     </div>
                   </div>
                 </div>
               ) : (
-                <a
+                <Anchor
                   key={item.label}
-                  ref={(node) => {
+                  ref={(node: HTMLElement | null) => {
                     links.current[index] = node;
                   }}
                   href={item.href ?? '#'}
                   aria-current={index === activeIndex ? 'page' : undefined}
                   data-on={index === activeIndex}
-                  onClick={(event) => go(item.label, item.href, event)}
+                  onClick={(event: MouseEvent<HTMLElement>) => go(item.label, item.href, event)}
                   className={S.link}
                   style={linkStyle}
                 >
                   {item.label}
                   {item.badge && <span className={S.tag}>{item.badge}</span>}
-                </a>
+                </Anchor>
               ),
             )}
             <span
@@ -411,25 +440,32 @@ export function SiteNavbar({
                   <div className={S.fold} style={{ gridTemplateRows: folded === index ? '1fr' : '0fr' }}>
                     <div className={S.inner} style={{ visibility: folded === index ? 'visible' : 'hidden' }}>
                       {item.children.map((child) => (
-                        <a key={child.label} href={child.href ?? '#'} data-on={child.label === current} onClick={(event) => go(child.label, child.href, event)} className={S.mlink}>
-                          {child.label}
-                        </a>
+                        <Anchor
+                          key={child.label}
+                          href={child.href ?? '#'}
+                          data-on={child.label === current}
+                          data-rich={Boolean(child.icon || child.description)}
+                          onClick={(event: MouseEvent<HTMLElement>) => go(child.label, child.href, event)}
+                          className={S.mlink}
+                        >
+                          {childBody(child)}
+                        </Anchor>
                       ))}
                     </div>
                   </div>
                 </div>
               ) : (
-                <a
+                <Anchor
                   key={item.label}
                   href={item.href ?? '#'}
                   aria-current={index === activeIndex ? 'page' : undefined}
                   data-on={index === activeIndex}
-                  onClick={(event) => go(item.label, item.href, event)}
+                  onClick={(event: MouseEvent<HTMLElement>) => go(item.label, item.href, event)}
                   className={S.mlink}
                 >
                   <span>{item.label}</span>
                   {item.badge && <span className={S.tag}>{item.badge}</span>}
-                </a>
+                </Anchor>
               ),
             )}
           </nav>

@@ -44,6 +44,10 @@ export type PulseStatsProps = {
   showTrend?: boolean;
   /** Shows placeholders while the figures load. */
   loading?: boolean;
+  /** The size of the figure: `lg` is larger. */
+  size?: 'md' | 'lg';
+  /** `tile` puts each icon in a small tinted square. */
+  iconStyle?: 'plain' | 'tile';
   /** Lets long labels take more lines, with the figures of a row kept level; without it they are cut to one. */
   wrapLabels?: boolean;
   /** The words after a change, for screen readers, e.g. "from last month". */
@@ -184,6 +188,8 @@ function Stat({
   showTrend,
   compareLabel,
   wrapLabels,
+  size,
+  iconStyle,
 }: {
   stat: PulseStat;
   surface: string;
@@ -192,6 +198,8 @@ function Stat({
   showTrend: boolean;
   compareLabel: string;
   wrapLabels: boolean;
+  size: string;
+  iconStyle: string;
 }) {
   const numeric = typeof stat.value === 'number';
   const count = typeof stat.value === 'number' ? stat.value : 0;
@@ -220,7 +228,7 @@ function Stat({
       <div data-wrap={wrapLabels || undefined} className={S.head}>
         <dt data-rich={stat.icon || stat.hint ? true : undefined} data-wrap={wrapLabels || undefined} className={S.label}>
           {stat.icon && (
-            <span aria-hidden="true" className={S.labelIcon}>
+            <span aria-hidden="true" data-style={iconStyle} className={S.labelIcon}>
               {stat.icon}
             </span>
           )}
@@ -262,9 +270,11 @@ function Stat({
         )}
       </div>
       {typeof stat.value === 'string' ? (
-        <dd className={S.value}>{stat.value}</dd>
+        <dd data-size={size} className={S.value}>
+          {stat.value}
+        </dd>
       ) : (
-        <dd className={S.value}>
+        <dd data-size={size} className={S.value}>
           <span aria-hidden="true">{formatter.format(rounded)}</span>
           <span className={S.hidden}>{formatter.format(stat.value)}</span>
         </dd>
@@ -299,6 +309,8 @@ export function PulseStats({
   loading = false,
   compareLabel = 'from the period before',
   wrapLabels = false,
+  size = 'md',
+  iconStyle = 'plain',
   className,
 }: PulseStatsProps) {
   return (
@@ -322,7 +334,7 @@ export function PulseStats({
             </div>
           ))
         : stats.map((stat) => (
-            <Stat key={stat.id} stat={stat} surface={surface} locale={locale} duration={duration} showTrend={showTrend} compareLabel={compareLabel} wrapLabels={wrapLabels} />
+            <Stat key={stat.id} stat={stat} surface={surface} locale={locale} duration={duration} showTrend={showTrend} compareLabel={compareLabel} wrapLabels={wrapLabels} size={size} iconStyle={iconStyle} />
           ))}
     </dl>
   );

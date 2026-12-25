@@ -17,6 +17,8 @@ export type MeterItem = {
   valueText?: string;
   /** The row's share in percent, from 0 to 100, shown after the value. */
   share?: number;
+  /** The colour of this row's bar; it replaces the list's `tone` for the row. */
+  tone?: 'primary' | 'neutral' | 'success' | 'info' | 'warning' | 'danger';
   /** Makes the whole row a link. */
   href?: string;
   /** Called when the row is clicked. */
@@ -128,7 +130,7 @@ function Row({
 
   const interactive = Boolean(item.href || item.onSelect);
   return (
-    <li className={S.item}>
+    <li data-tone={item.tone} className={S.item}>
       {item.href ? (
         <a href={item.href} data-interactive="true" className={S.hit} onClick={item.onSelect}>
           {content}

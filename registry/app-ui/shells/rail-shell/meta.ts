@@ -9,7 +9,7 @@ export default {
   categories: ['shells'],
   access: 'free',
   order: 1,
-  prompt: 'Use <RailShell nav={[{ id, label, href?, exact?, icon?, count?, badge?: dot, children?: [{ id, label, href?, exact?, icon?, count?, badge?, children? }] }]} groups={[{ title, items: [{ id, label, initial? }] }]} brand={<>mark and name</>} user={{ name, detail? }} userMenu={[...Menu items]} current onNavigate>page</RailShell> as the frame of a whole app. It fills a height you give it (default 640), never the window, so set height or give it a sized parent. header moves the search, actions and user menu into a top bar; tone is plain, muted or inverted; collapsed or defaultCollapsed narrows the sidebar (Cmd or Ctrl plus B), and persistKey remembers it. An item with children is a section: it opens and closes (expanded, defaultExpanded, onExpandedChange; a section with the current page in it opens itself), a closed section shows the sum of the counts below it, and on the narrow sidebar it shows its children in a flyout on hover and focus. current takes an item id or a path: an item with an href matches the path and every path below it, unless exact is set; the longest match wins. Below breakpoint px the sidebar becomes a drawer; pass bottomBar (a TabBar) to show that bar under the page instead of the menu button and drawer. sideAction puts a main action under the brand (its wrapper has data-collapsed on the narrow sidebar), and linkComponent={Link} renders item links through a framework Link, which then navigates by itself. The top bar (header, or always below breakpoint) shows the label of the current item as its title; title replaces it, back={{ label, href?, onClick? }} adds a back link before it, and actions sits at its end. Pass contained when the shell sits inside a frame so the drawer, menus and tooltips stay inside it.',
+  prompt: 'Use <RailShell nav={[{ id, label, href?, exact?, icon?, count?, badge?: dot, children?: [{ id, label, href?, exact?, icon?, count?, badge?, children? }] }]} groups={[{ title, items: [{ id, label, initial? }] }]} brand={<>mark and name</>} user={{ name, detail? }} userMenu={[...Menu items]} current onNavigate>page</RailShell> as the frame of a whole app. It fills a height you give it (default 640), never the window, so set height or give it a sized parent. header moves the search, actions and user menu into a top bar (userPlace="side" keeps the user at the bottom of the sidebar instead); tone is plain, muted or inverted; collapsed or defaultCollapsed narrows the sidebar (Cmd or Ctrl plus B), and persistKey remembers it. An item with children is a section: it opens and closes (expanded, defaultExpanded, onExpandedChange; a section with the current page in it opens itself), a closed section shows the sum of the counts below it, and on the narrow sidebar it shows its children in a flyout on hover and focus. current takes an item id or a path: an item with an href matches the path and every path below it, unless exact is set; the longest match wins. Below breakpoint px the sidebar becomes a drawer; pass bottomBar (a TabBar) to show that bar under the page instead of the menu button and drawer. sideAction puts a main action under the brand (its wrapper has data-collapsed on the narrow sidebar), and linkComponent={Link} renders item links through a framework Link, which then navigates by itself. The top bar (header, or always below breakpoint) shows the label of the current item as its title; title replaces it, back={{ label, href?, onClick? }} adds a back link before it, and actions sits at its end. Pass contained when the shell sits inside a frame so the drawer, menus and tooltips stay inside it.',
   showcase: {
     category: 'shells',
     order: 1,
@@ -190,6 +190,14 @@ export default {
       description: 'Adds a top bar for the search, the actions and the user menu; without it the user sits at the bottom of the sidebar.',
       default: false,
       control: { type: 'switch' },
+    },
+    {
+      name: 'userPlace',
+      type: "'header' | 'side'",
+      optional: true,
+      description: 'With `header`, `side` keeps the person at the bottom of the sidebar while the top bar holds the title, search and actions.',
+      default: 'header',
+      control: { type: 'select', options: ['header', 'side'] },
     },
     {
       name: 'tone',

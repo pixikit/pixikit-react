@@ -1,0 +1,24 @@
+@layer components {
+  .pk-shot-frame {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    contain: paint;
+  }
+
+  .pk-shot-frame__stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+  }
+
+  .pk-shot-frame__stage[data-picture='true'] {
+    pointer-events: none;
+    user-select: none;
+  }
+}

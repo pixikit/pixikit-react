@@ -11,7 +11,7 @@ export default {
   ],
   "access": "free",
   "order": 700,
-  "prompt": "Use <Button variant size shape leading trailing loading>Label</Button> for every action. Pass loading while a request runs: it shows a spinner, keeps the width and ignores clicks. Use shape=\"square\" with a leading icon and an aria-label for icon-only buttons. It accepts every native button prop. Pass href (and target, rel, download) to render a link with the same look, or render={Link} to use a framework link.",
+  "prompt": "Use <Button variant size shape leading trailing loading>Label</Button> for every action. Pass loading while a request runs: it shows a spinner, keeps the width and ignores clicks. Use shape=\"square\" with a leading icon and an aria-label for icon-only buttons. It accepts every native button prop. Pass href (and target, rel, download) to render a link with the same look, or render={Link} to use a framework link. background takes any CSS background (a gradient too) and color the text colour; hover, pressed, focus and disabled still work.",
   "thumb": { "demo": true },
   "dependencies": [],
   "registryDependencies": [],
@@ -142,6 +142,24 @@ export default {
       "description": "The component to render instead of the button or the plain link, such as a framework's `Link`, so navigation stays client-side. It receives `href` and the button's props.",
       "optional": true,
       "control": null
+    },
+    {
+      "name": "background",
+      "type": "string",
+      "description": "Any CSS background for the fill, such as a gradient; hover, pressed, focus and disabled keep working over it.",
+      "optional": true,
+      "control": {
+        "type": "text"
+      }
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "description": "The text colour, any CSS colour.",
+      "optional": true,
+      "control": {
+        "type": "color"
+      }
     },
     {
       "name": "children",

@@ -10,7 +10,7 @@
 
 ### Components, effects and blocks for shadcn/ui.
 
-323 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
+324 free items, light and dark, styled with Tailwind CSS or plain CSS.<br>
 Install them with the shadcn CLI, or hand them to your agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/pixikit/pixikit-react?style=flat&logo=github&label=Stars&color=171717)](https://github.com/pixikit/pixikit-react)
@@ -37,7 +37,7 @@ Every item has a live preview with controls at [pixikit.com](https://pixikit.com
 | Kind | Free | What you'll find |
 | :-- | --: | :-- |
 | [Effects](https://pixikit.com/docs/effects) | 158 | Text, numbers, light and motion that make one section stand out |
-| [Components](https://pixikit.com/docs/components) | 117 | Menus, sliders, cards, galleries, dialogs and tooltips |
+| [Components](https://pixikit.com/docs/components) | 118 | Menus, sliders, cards, galleries, dialogs and tooltips |
 | [Application blocks](https://pixikit.com/docs/app-ui) | 18 | Shells, lists, forms, overlays and data for the product itself |
 | [Marketing blocks](https://pixikit.com/docs/blocks) | 30 | The first two blocks of every category: pricing, FAQs, calls to action and more |
 
@@ -242,7 +242,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Components</strong> (117)</summary>
+<summary><strong>Components</strong> (118)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -363,6 +363,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Year Chart](https://pixikit.com/r/year-chart.json) | A year of days as a grid of weeks, shaded by count. Months and weekdays are labelled, a tooltip gives the count and the full date, chosen days can carry a node such as a gem, and a narrow container shows only the last weeks. | `year-chart` |
 | [Tab Bar](https://pixikit.com/r/tab-bar.json) | The bottom bar of a phone layout: destinations with a bar that glides to the open one, number badges, a blurred background that respects the safe area, and an optional raised round action in the middle. | `tab-bar` |
 | [Forecast Chart](https://pixikit.com/r/forecast-chart.json) | A line of what happened up to today and a dashed line after it, with a shaded range that widens, a Today marker, labelled points and a tooltip that follows the pointer or the arrow keys. A narrow container draws it shorter with fewer labels. | `forecast-chart` |
+| [Shot frame](https://pixikit.com/r/shot-frame.json) | Real UI shown as a scaled picture inside a box: choose the part with zoom and offset, and it never adds page width. | `shot-frame` |
 
 </details>
 

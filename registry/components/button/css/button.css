@@ -37,6 +37,25 @@
     outline: none;
   }
 
+  .pk-button[data-tint='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+  }
+
+  .pk-button[data-tint='true']:hover::after {
+    opacity: 0.14;
+  }
+
+  .pk-button[data-tint='true']:active::after {
+    opacity: 0.24;
+  }
+
   .pk-button[data-loading='true'] {
     cursor: progress;
   }
@@ -172,6 +191,10 @@
 
   @media (prefers-reduced-motion: reduce) {
     .pk-button {
+      transition: none;
+    }
+
+    .pk-button[data-tint='true']::after {
       transition: none;
     }
 

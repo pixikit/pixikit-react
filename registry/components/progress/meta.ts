@@ -11,7 +11,7 @@ export default {
   ],
   "access": "free",
   "order": 705,
-  "prompt": "Use <Progress value label showValue /> for known progress and omit value for an indeterminate bar. max defaults to 100. Pass stages as an array of names to label the steps under the bar; the ones the value has reached are emphasised. tone colours the fill (color takes any CSS colour instead) and duration sets how long it takes to move.",
+  "prompt": "Use <Progress value label showValue /> for known progress and omit value for an indeterminate bar. valueText replaces the percent with your own text (and is the spoken value). max defaults to 100. Pass stages as an array of names to label the steps under the bar; the ones the value has reached are emphasised. tone colours the fill (color takes any CSS colour instead) and duration sets how long it takes to move.",
   "thumb": { "demo": true },
   "dependencies": [],
   "registryDependencies": [],
@@ -65,6 +65,15 @@ export default {
       "optional": true,
       "control": {
         "type": "switch"
+      }
+    },
+    {
+      "name": "valueText",
+      "type": "string",
+      "description": "Text shown in place of the percent, and read as the value by screen readers, such as \"3 of 5 steps\".",
+      "optional": true,
+      "control": {
+        "type": "text"
       }
     },
     {

@@ -10,7 +10,7 @@ export default {
   access: 'free',
   order: 931,
   thumb: { demo: true },
-  prompt: 'Use <MeterList items={[{ id, label, detail?, leading?, value, valueText?, share?, href?, onSelect? }]} /> for ranked breakdowns such as countries, sources or languages. Bars are drawn from value against max, which defaults to the largest value. share is a percent from 0 to 100 shown after the value; format takes Intl.NumberFormat options for value. limit folds the list behind a Show all button, tone and size style the bars, and empty replaces the list when there are no rows. A row with href or onSelect is interactive. Each bar is a meter named by its label.',
+  prompt: 'Use <MeterList items={[{ id, label, detail?, leading?, value, valueText?, share?, tone?, href?, onSelect? }]} /> for ranked breakdowns such as countries, sources or languages. Bars are drawn from value against max, which defaults to the largest value. share is a percent from 0 to 100 shown after the value; format takes Intl.NumberFormat options for value. limit folds the list behind a Show all button, tone and size style the bars (a row can set its own tone), and empty replaces the list when there are no rows. A row with href or onSelect is interactive. Each bar is a meter named by its label.',
   dependencies: [],
   registryDependencies: ['button'],
   files: [{ source: 'meter-list.tsx', target: 'components/pixikit/meter-list.tsx' }],

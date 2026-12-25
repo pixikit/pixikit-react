@@ -24,6 +24,7 @@ export default function Demo() {
         </div>
       </div>
       <Progress label="Preparing your export" size="sm" tone="neutral" />
+      <Progress label="Posts scheduled" value={60} valueText="3 of 5 posts" tone="success" />
       <Progress label="Storage used" value={64} showValue color="oklch(0.7 0.14 300)" />
       <div className="grid gap-3">
         <Progress label="Order 4821" value={(step / (STAGES.length - 1)) * 100} stages={STAGES} tone="success" size="lg" duration={600} />

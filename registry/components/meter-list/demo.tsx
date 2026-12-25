@@ -20,8 +20,8 @@ const COUNTRIES: MeterItem[] = [
 const LANGUAGES: MeterItem[] = [
   { id: 'en', label: 'English', detail: 'en', value: 9120, share: 53.7 },
   { id: 'de', label: 'German', detail: 'de', value: 4210, share: 24.8 },
-  { id: 'fr', label: 'French', detail: 'fr', value: 1960, share: 11.5 },
-  { id: 'es', label: 'Spanish', detail: 'es', value: 1690, share: 9.9 },
+  { id: 'fr', label: 'French', detail: 'fr', value: 1960, share: 11.5, tone: 'warning' },
+  { id: 'es', label: 'Spanish', detail: 'es', value: 1690, share: 9.9, tone: 'danger' },
 ];
 
 const SOURCES: MeterItem[] = [

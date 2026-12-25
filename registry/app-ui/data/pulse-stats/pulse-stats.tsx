@@ -43,6 +43,10 @@ export type PulseStatsProps = {
   showTrend?: boolean;
   /** Shows placeholders while the figures load. */
   loading?: boolean;
+  /** The size of the figure: `lg` is larger. */
+  size?: 'md' | 'lg';
+  /** `tile` puts each icon in a small tinted square. */
+  iconStyle?: 'plain' | 'tile';
   /** Lets long labels take more lines, with the figures of a row kept level; without it they are cut to one. */
   wrapLabels?: boolean;
   /** The words after a change, for screen readers, e.g. "from last month". */
@@ -55,12 +59,12 @@ const S = {
   cell: 'relative flex min-w-0 flex-col gap-1 data-[surface=cards]:rounded-xl data-[surface=cards]:border data-[surface=cards]:border-solid data-[surface=cards]:border-[var(--border)] data-[surface=cards]:bg-[var(--card)] data-[surface=cards]:p-5 data-[surface=joined]:p-5 data-[surface=joined]:shadow-[1px_0_0_0_var(--border),0_1px_0_0_var(--border)]',
   head: 'flex items-center justify-between gap-3 data-[wrap=true]:flex-1 data-[wrap=true]:items-start',
   label: 'm-0 truncate text-sm text-[color:var(--muted-foreground)] data-[rich=true]:flex data-[rich=true]:items-center data-[rich=true]:gap-1.5 data-[wrap=true]:whitespace-normal',
-  labelIcon: 'inline-flex size-4 shrink-0 items-center justify-center [&_svg]:size-4',
+  labelIcon: 'inline-flex size-4 shrink-0 items-center justify-center data-[style=tile]:size-8 data-[style=tile]:rounded-lg data-[style=tile]:bg-[color-mix(in_oklab,var(--primary)_12%,transparent)] data-[style=tile]:text-[color:var(--primary)] [&_svg]:size-4',
   labelText: 'min-w-0 truncate data-[wrap=true]:whitespace-normal',
   hint: 'cursor-help rounded-sm underline decoration-dotted decoration-[color-mix(in_oklab,var(--muted-foreground)_55%,transparent)] underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
   chips: 'flex shrink-0 items-center gap-1.5',
   value:
-    'm-0 text-[1.75rem] font-semibold leading-9 tracking-tight tabular-nums text-[color:var(--foreground)]',
+    'm-0 text-[1.75rem] font-semibold leading-9 tracking-tight tabular-nums text-[color:var(--foreground)] data-[size=lg]:text-[2.25rem] data-[size=lg]:leading-[2.75rem]',
   delta:
     'm-0 inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium tabular-nums data-[tone=good]:bg-[color-mix(in_oklab,var(--pk-ps-good)_12%,transparent)] data-[tone=good]:text-[color:var(--pk-ps-good)] data-[tone=bad]:bg-[color-mix(in_oklab,var(--pk-ps-bad)_12%,transparent)] data-[tone=bad]:text-[color:var(--pk-ps-bad)] data-[tone=flat]:bg-[var(--muted)] data-[tone=flat]:text-[color:var(--muted-foreground)]',
   arrow: 'size-3 transition-transform duration-300 data-[direction=down]:rotate-180 data-[direction=flat]:rotate-90 motion-reduce:transition-none',
@@ -186,6 +190,8 @@ function Stat({
   showTrend,
   compareLabel,
   wrapLabels,
+  size,
+  iconStyle,
 }: {
   stat: PulseStat;
   surface: string;
@@ -194,6 +200,8 @@ function Stat({
   showTrend: boolean;
   compareLabel: string;
   wrapLabels: boolean;
+  size: string;
+  iconStyle: string;
 }) {
   const numeric = typeof stat.value === 'number';
   const count = typeof stat.value === 'number' ? stat.value : 0;
@@ -222,7 +230,7 @@ function Stat({
       <div data-wrap={wrapLabels || undefined} className={S.head}>
         <dt data-rich={stat.icon || stat.hint ? true : undefined} data-wrap={wrapLabels || undefined} className={S.label}>
           {stat.icon && (
-            <span aria-hidden="true" className={S.labelIcon}>
+            <span aria-hidden="true" data-style={iconStyle} className={S.labelIcon}>
               {stat.icon}
             </span>
           )}
@@ -264,9 +272,11 @@ function Stat({
         )}
       </div>
       {typeof stat.value === 'string' ? (
-        <dd className={S.value}>{stat.value}</dd>
+        <dd data-size={size} className={S.value}>
+          {stat.value}
+        </dd>
       ) : (
-        <dd className={S.value}>
+        <dd data-size={size} className={S.value}>
           <span aria-hidden="true">{formatter.format(rounded)}</span>
           <span className={S.hidden}>{formatter.format(stat.value)}</span>
         </dd>
@@ -301,6 +311,8 @@ export function PulseStats({
   loading = false,
   compareLabel = 'from the period before',
   wrapLabels = false,
+  size = 'md',
+  iconStyle = 'plain',
   className,
 }: PulseStatsProps) {
   return (
@@ -324,7 +336,7 @@ export function PulseStats({
             </div>
           ))
         : stats.map((stat) => (
-            <Stat key={stat.id} stat={stat} surface={surface} locale={locale} duration={duration} showTrend={showTrend} compareLabel={compareLabel} wrapLabels={wrapLabels} />
+            <Stat key={stat.id} stat={stat} surface={surface} locale={locale} duration={duration} showTrend={showTrend} compareLabel={compareLabel} wrapLabels={wrapLabels} size={size} iconStyle={iconStyle} />
           ))}
     </dl>
   );

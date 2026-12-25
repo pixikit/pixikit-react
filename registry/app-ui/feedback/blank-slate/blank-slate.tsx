@@ -18,12 +18,12 @@ export type BlankSlateSuggestion = {
 export type BlankSlateProps = {
   /** Which situation it describes; each has its own drawing and default words. */
   kind?: BlankSlateKind;
-  /** Replaces the drawing. */
+  /** Replaces the drawing; `null` or `false` leaves it out. */
   illustration?: ReactNode;
   /** The heading; each kind has a default. */
   title?: string;
-  /** The text under the heading; each kind has a default. */
-  description?: string;
+  /** The text under the heading; each kind has a default. `null`, `false` or an empty string shows no text. */
+  description?: string | null | false;
   /** The main button. */
   action?: { label: string; onClick: () => void };
   /** A second, quieter button. */
@@ -220,6 +220,7 @@ export function BlankSlate({
 }: BlankSlateProps) {
   const uid = useId();
   const words = WORDS[kind];
+  const text = description === undefined ? words.description : description;
 
   return (
     <section
@@ -229,13 +230,15 @@ export function BlankSlate({
       aria-labelledby={`${uid}-title`}
       className={[S.root, className].filter(Boolean).join(' ')}
     >
-      <div data-size={size} className={S.art}>
-        {illustration ?? <Drawn key={kind} kind={kind} />}
-      </div>
+      {illustration !== false && illustration !== null && (
+        <div data-size={size} className={S.art}>
+          {illustration ?? <Drawn key={kind} kind={kind} />}
+        </div>
+      )}
       <h2 id={`${uid}-title`} data-size={size} className={S.title}>
         {title ?? words.title}
       </h2>
-      <p className={S.text}>{description ?? words.description}</p>
+      {text !== null && text !== false && text !== '' && <p className={S.text}>{text}</p>}
       {(action || secondaryAction) && (
         <div className={S.buttons}>
           {action && (

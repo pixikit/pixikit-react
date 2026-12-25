@@ -9,7 +9,7 @@ export default {
   categories: ['lists'],
   access: 'free',
   order: 1,
-  prompt: "Use <StackList items={[{ id, title, subtitle?, avatar?, initials?, icon?, status?, meta?, badge?, badges?, end?, children?, people?, unread?, group?, actions? }]} /> for people, projects or conversations. Pass new items to animate adds, moves and removals; handle onAction(itemId, actionId) to remove or change a row, and onSelect(itemId) or an href per item for the row click. grouped with height gives sticky headings, and jumpRail adds an A to Z style rail. trailing is chevron, menu or none. On an item, end is a node at the row end (an amount or buttons), children a node under the text (chips or a progress bar) and badges more badges after badge.",
+  prompt: "Use <StackList items={[{ id, title, subtitle?, avatar?, initials?, icon?, status?, meta?, badge?, badges?, end?, children?, people?, unread?, group?, actions? }]} /> for people, projects or conversations. Pass new items to animate adds, moves and removals; handle onAction(itemId, actionId) to remove or change a row, and onSelect(itemId) or an href per item for the row click. grouped with height gives sticky headings, and jumpRail adds an A to Z style rail. trailing is chevron, menu or none. iconStyle tile puts an item icon in a 40px tinted tile. leadingShape is circle, square or tile (a tall photo, 60 by 72 px) and leadingSize its width in px; a badge can set variant soft, outline or solid. On an item, end is a node at the row end (an amount or buttons), children a node under the text (chips or a progress bar) and badges more badges after badge.",
   showcase: {
     category: 'lists',
     order: 1,
@@ -95,6 +95,29 @@ export default {
       description: 'With `grouped`, a slim rail of the group names on the end edge that scrolls to a group.',
       default: false,
       control: { type: 'switch' },
+    },
+    {
+      name: 'leadingShape',
+      type: "'circle' | 'square' | 'tile'",
+      optional: true,
+      description: 'The shape of the image or initials at the start of a row; `tile` is a tall photo, 60 by 72 px at the default size.',
+      default: 'circle',
+      control: { type: 'select', options: ['circle', 'square', 'tile'] },
+    },
+    {
+      name: 'leadingSize',
+      type: 'number',
+      optional: true,
+      description: 'The width in px of the image or initials at the start of a row; a `tile` is 1.2 times as tall. Without it the size follows `density`.',
+      control: { type: 'slider', min: 24, max: 96, step: 4, unit: 'px' },
+    },
+    {
+      name: 'iconStyle',
+      type: "'plain' | 'tile'",
+      optional: true,
+      description: "`tile` puts an item's `icon` in a 40px rounded tinted tile; `plain` is a bare muted icon.",
+      default: 'plain',
+      control: { type: 'select', options: ['plain', 'tile'] },
     },
     {
       name: 'trailing',

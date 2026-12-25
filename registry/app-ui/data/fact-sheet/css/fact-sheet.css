@@ -94,7 +94,7 @@
   }
 
   .pk-fact-sheet__row[data-align='end'] {
-    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    grid-template-columns: fit-content(60%) minmax(0, 1fr);
   }
 
   .pk-fact-sheet__row[data-align='end'] .pk-fact-sheet__body {
@@ -103,12 +103,26 @@
 
   .pk-fact-sheet__label {
     margin: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: 0.875rem;
     line-height: 1.25rem;
     color: var(--muted-foreground);
+  }
+
+  .pk-fact-sheet__under {
+    grid-column: 1 / -1;
+    width: 0;
+    min-width: 100%;
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-fact-sheet__badge[data-inline='true'] {
+    margin-left: 0.5rem;
+    vertical-align: middle;
   }
 
   .pk-fact-sheet__value {

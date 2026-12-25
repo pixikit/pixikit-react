@@ -26,8 +26,10 @@ export type FactItem = {
   href?: string;
   /** The colour of a `badge`. */
   tone?: FactTone;
-  /** A second line under the value, such as a note or a unit. */
+  /** A second line under the value, such as a note or a unit. A long one goes under the whole row. */
   description?: string;
+  /** A small badge after the label, such as "New". */
+  badge?: string | { label: string; tone?: FactTone };
   /** Sets the row in bold, for a total. */
   emphasis?: boolean;
   /** Lets the value be edited in place when the sheet has `onChange`. */
@@ -75,6 +77,7 @@ const S = {
   row: 'pk-fact-sheet__row',
   label: 'pk-fact-sheet__label',
   sub: 'pk-fact-sheet__sub',
+  under: 'pk-fact-sheet__under',
   value: 'pk-fact-sheet__value',
   body: 'pk-fact-sheet__body',
   actions: 'pk-fact-sheet__actions',
@@ -104,6 +107,8 @@ const DEFAULT_ITEMS: FactItem[] = [
   { id: 'plan', label: 'Plan', value: 'Studio', type: 'badge', tone: 'info' },
   { id: 'since', label: 'Customer since', value: new Date(2024, 2, 14) },
 ];
+
+const LONG_NOTE = 48;
 
 const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -283,6 +288,7 @@ function Row({
   const canEdit = !!item.editable && !!onChange && kind !== 'files';
   const canCopy = !!item.copyable && text !== null && kind !== 'files';
   const multiline = kind === 'long';
+  const under = (item.description?.length ?? 0) > LONG_NOTE;
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -428,7 +434,14 @@ function Row({
       data-emphasis={item.emphasis || undefined}
       className={S.row}
     >
-      <dt className={S.label}>{item.label}</dt>
+      <dt className={S.label}>
+        {item.label}
+        {item.badge && (
+          <span data-tone={typeof item.badge === 'string' ? 'neutral' : (item.badge.tone ?? 'neutral')} data-inline="true" className={S.badge}>
+            {typeof item.badge === 'string' ? item.badge : item.badge.label}
+          </span>
+        )}
+      </dt>
       <dd className={S.value}>
         {editing ? (
           <div className={S.body}>{editor}</div>
@@ -436,7 +449,7 @@ function Row({
           <>
             <div className={S.body}>
               {body}
-              {item.description && <p className={S.sub}>{item.description}</p>}
+              {item.description && !under && <p className={S.sub}>{item.description}</p>}
             </div>
             {(canEdit || canCopy) && (
               <div data-copied={copied} className={S.actions}>
@@ -457,6 +470,7 @@ function Row({
           </>
         )}
       </dd>
+      {item.description && under && <dd className={S.under}>{item.description}</dd>}
     </div>
   );
 }

@@ -57,6 +57,7 @@ export default function Demo() {
     <div className="mx-auto grid w-full max-w-2xl gap-5 p-8">
       <PulseStats stats={NETWORKS} surface="joined" minColumnWidth={200} />
       <PulseStats stats={CHECKS} surface="plain" minColumnWidth={180} />
+      <PulseStats stats={CHECKS} surface="cards" size="lg" iconStyle="tile" minColumnWidth={200} showTrend={false} />
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm font-medium text-foreground">Shop overview</p>
         <div className="flex gap-1">

@@ -31,6 +31,14 @@ export default function Demo() {
         <Button variant="danger">Delete</Button>
       </div>
       <div className="flex flex-wrap items-center gap-3">
+        <Button background="linear-gradient(135deg, oklch(0.62 0.2 290), oklch(0.62 0.18 340))" color="white">
+          Gradient
+        </Button>
+        <Button background="linear-gradient(135deg, oklch(0.62 0.2 290), oklch(0.62 0.18 340))" color="white" disabled>
+          Disabled
+        </Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
         <Button size="xs">Extra small</Button>
         <Button size="sm">Small</Button>
         <Button size="md">Medium</Button>

@@ -21,6 +21,12 @@ const TEAM: StackItem[] = [
   { id: 'kenji', title: 'Kenji Volkov', subtitle: 'Support specialist', group: 'Operations', status: 'offline', meta: 'Fri', metaDetail: '16:11', actions: MENU },
 ];
 
+const PRODUCTS: StackItem[] = [
+  { id: 'p1', title: 'Market basket', subtitle: 'Seasonal, five items', avatar: '/media/photos/market.webp', badge: { label: 'In stock', tone: 'success', variant: 'solid' }, meta: '$24' },
+  { id: 'p2', title: 'Pond print', subtitle: 'A3, matte paper', avatar: '/media/photos/pond.webp', badge: { label: 'Low', tone: 'warning', variant: 'outline' }, meta: '$38' },
+  { id: 'p3', title: 'Temple print', subtitle: 'A3, matte paper', avatar: '/media/photos/temple.webp', badge: { label: 'Sold out', tone: 'danger', variant: 'soft' }, meta: '$38' },
+];
+
 const PLANS: StackItem[] = [
   {
     id: 'bike',
@@ -68,9 +74,9 @@ const glyph = (path: string) => (
 );
 
 const NEEDS: StackItem[] = [
-  { id: 'reviews', title: 'Posts waiting for approval', icon: glyph('M5 12l5 5L20 7'), meta: '12' },
-  { id: 'failed', title: 'Posts that failed to publish', icon: glyph('M12 8v5M12 17h.01M10.3 4.2L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 4.2a2 2 0 00-3.4 0z'), meta: '3' },
-  { id: 'inbox', title: 'Unanswered messages', icon: glyph('M4 6h16v12H4zM4 7l8 6 8-6'), meta: '27' },
+  { id: 'reviews', title: 'Posts waiting for approval', icon: glyph('M5 12l5 5L20 7'), meta: '12', actions: [{ id: 'open', label: 'Open' }, { id: 'dismiss', label: 'Dismiss' }] },
+  { id: 'failed', title: 'Posts that failed to publish', icon: glyph('M12 8v5M12 17h.01M10.3 4.2L2.8 17a2 2 0 001.7 3h15a2 2 0 001.7-3L13.7 4.2a2 2 0 00-3.4 0z'), meta: '3', actions: [{ id: 'open', label: 'Open' }, { id: 'dismiss', label: 'Dismiss' }] },
+  { id: 'inbox', title: 'Unanswered messages', icon: glyph('M4 6h16v12H4zM4 7l8 6 8-6'), meta: '27', actions: [{ id: 'open', label: 'Open' }, { id: 'dismiss', label: 'Dismiss' }] },
 ];
 
 const BUTTON =
@@ -100,7 +106,8 @@ export default function Demo() {
         </span>
       </div>
       <StackList items={PLANS} surface="card" trailing="none" ariaLabel="Plans" />
-      <StackList items={NEEDS} surface="card" divided trailing="chevron" narrowAt={0} ariaLabel="Needs you" onSelect={(id) => setNote(`Opened ${NEEDS.find((item) => item.id === id)?.title ?? id}`)} />
+      <StackList items={PRODUCTS} surface="card" leadingShape="tile" trailing="none" ariaLabel="Products" />
+      <StackList items={NEEDS} surface="card" divided iconStyle="tile" trailing="menu" onAction={(id, action) => setNote(`${action} ${id}`)} narrowAt={0} ariaLabel="Needs you" onSelect={(id) => setNote(`Opened ${NEEDS.find((item) => item.id === id)?.title ?? id}`)} />
       <StackList
         items={MAIL}
         surface="card"

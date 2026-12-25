@@ -177,6 +177,47 @@
     transition: opacity 300ms;
   }
 
+  .pk-site-navbar__sub[data-rich='true'] {
+    height: auto;
+    min-height: 2.5rem;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    white-space: normal;
+  }
+
+  .pk-site-navbar__mlink[data-rich='true'] {
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+
+  .pk-site-navbar__glyph {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .pk-site-navbar__glyph > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pk-site-navbar__words {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .pk-site-navbar__note {
+    font-size: 0.8em;
+    line-height: 1.375;
+    opacity: 0.7;
+  }
+
   .pk-site-navbar__actions {
     display: flex;
     align-items: center;
