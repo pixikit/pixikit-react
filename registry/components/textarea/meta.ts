@@ -9,7 +9,7 @@ export default {
   categories: ['forms'],
   access: 'free',
   order: 732,
-  prompt: 'Use <Textarea label="Message" /> for multi-line text. It looks like Field: pick labelStyle (above, floating, inset, hidden), variant (outline, filled) and size; add hint, error or success. showCount with maxLength shows a count; autoResize grows it from minRows (default 3) up to maxRows; resize is vertical or none. It works controlled (value, onChange) or uncontrolled (defaultValue), and every other prop goes to the textarea.',
+  prompt: 'Use <Textarea label="Message" /> for multi-line text. It looks like Field: pick labelStyle (above, floating, inset, hidden), variant (outline, filled) and size; add hint, error or success. showCount with maxLength shows a count; autoResize grows it from minRows (default 3) up to maxRows; resize is vertical or none. It works controlled (value, onChange) or uncontrolled (defaultValue), and every other prop goes to the textarea. The fill is --field, or --card when a theme or a surface does not set it.',
   thumb: { demo: true },
   dependencies: [],
   registryDependencies: [],

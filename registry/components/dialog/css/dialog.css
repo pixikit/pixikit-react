@@ -68,6 +68,7 @@
   }
 
   .pk-dialog__panel {
+    --field: var(--background);
     position: relative;
     display: flex;
     box-sizing: border-box;

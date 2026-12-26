@@ -51,7 +51,7 @@ export type SettingRowProps = {
 };
 
 const S = {
-  root: 'relative flex min-w-0 flex-col text-sm [--pk-sr-danger:var(--destructive,oklch(0.58_0.2_27))] [--pk-sr-success:var(--success,oklch(0.6_0.15_155))] data-[surface=plain]:py-3 data-[surface=card]:rounded-xl data-[surface=card]:border data-[surface=card]:border-solid data-[surface=card]:border-[var(--border)] data-[surface=card]:bg-[var(--card)] data-[surface=card]:p-4 data-[surface=well]:rounded-xl data-[surface=well]:bg-[color-mix(in_oklab,var(--muted)_60%,transparent)] data-[surface=well]:p-4',
+  root: 'relative flex min-w-0 flex-col text-sm [--pk-sr-danger:var(--destructive,oklch(0.58_0.2_27))] [--pk-sr-success:var(--success,oklch(0.6_0.15_155))] data-[surface=plain]:py-3 data-[surface=card]:rounded-xl data-[surface=card]:border data-[surface=card]:border-solid data-[surface=card]:border-[var(--border)] data-[surface=card]:bg-[var(--card)] data-[surface=card]:[--field:var(--background)] data-[surface=card]:p-4 data-[surface=well]:rounded-xl data-[surface=well]:bg-[color-mix(in_oklab,var(--muted)_60%,transparent)] data-[surface=well]:p-4',
   main: 'flex min-w-0 data-[layout=inline]:flex-row data-[layout=inline]:items-center data-[layout=inline]:justify-between data-[layout=inline]:gap-4 data-[layout=stacked]:flex-col data-[layout=stacked]:items-stretch data-[layout=stacked]:gap-3',
   text: 'flex min-w-0 flex-1 flex-col gap-0.5',
   head: 'flex min-w-0 items-center gap-2',
@@ -68,7 +68,7 @@ const S = {
   confirm: 'inline-flex flex-wrap items-center gap-2',
   ask: 'text-sm font-medium text-[color:var(--foreground)]',
   field: 'flex min-w-0 items-center gap-2 data-[layout=inline]:w-[min(20rem,100%)] data-[layout=stacked]:w-full',
-  input: 'h-9 min-w-0 flex-1 rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[color:var(--foreground)] placeholder:text-[color:var(--muted-foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50',
+  input: 'h-9 min-w-0 flex-1 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-3 text-sm text-[color:var(--foreground)] placeholder:text-[color:var(--muted-foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50',
   detail: 'mt-3 min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))] px-3 py-2.5 text-sm text-[color:var(--foreground)]',
   extra: 'grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 motion-reduce:transition-none',
   inner: 'min-h-0 overflow-hidden',

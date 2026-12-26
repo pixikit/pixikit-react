@@ -11,6 +11,7 @@
   }
 
   .pk-side-sheet__tabs {
+    --field: var(--background);
     position: sticky;
     top: 0;
     z-index: 2;

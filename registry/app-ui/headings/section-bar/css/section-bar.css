@@ -11,6 +11,7 @@
   }
 
   .pk-section-bar[data-surface='card'] {
+    --field: var(--background);
     padding: 1rem;
     border: 1px solid var(--border);
     border-radius: 0.75rem;
@@ -118,7 +119,7 @@
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 0.375rem;
-    background-color: var(--background);
+    background-color: var(--field, var(--card));
     color: var(--muted-foreground);
     transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }

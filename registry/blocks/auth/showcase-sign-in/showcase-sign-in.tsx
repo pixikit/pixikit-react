@@ -96,7 +96,7 @@ export type ShowcaseSignInProps = {
 const S = {
   root: '@container relative block w-full min-w-0 text-[color:var(--foreground)] [overflow-x:clip]',
   inner: 'mx-auto w-full max-w-6xl px-4 py-6 @[860px]:px-8 @[860px]:py-10',
-  card: 'grid min-h-[560px] w-full grid-cols-1 overflow-hidden rounded-2xl border border-solid border-[var(--border)] bg-[var(--card)] @[860px]:grid-cols-2',
+  card: 'grid min-h-[560px] w-full grid-cols-1 overflow-hidden rounded-2xl border border-solid border-[var(--border)] bg-[var(--card)] [--field:var(--background)] @[860px]:grid-cols-2',
   formside: 'flex min-w-0 flex-col gap-10 p-6 @[860px]:p-12',
   brand: 'flex items-center gap-2 text-base font-semibold leading-6',
   mark: 'inline-flex size-7 items-center justify-center rounded-lg bg-[var(--primary)] text-[color:var(--primary-foreground)] [&_svg]:size-4',
@@ -110,7 +110,7 @@ const S = {
   label: 'text-sm font-medium leading-5',
   control: 'relative flex items-center',
   input:
-    'h-10 w-full min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[color:var(--muted-foreground)] data-[pad=true]:pr-10 data-[invalid=false]:focus-visible:border-[var(--ring)] data-[invalid=false]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[invalid=true]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[invalid=true]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] motion-reduce:transition-none',
+    'h-10 w-full min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-3 font-[inherit] text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[color:var(--muted-foreground)] data-[pad=true]:pr-10 data-[invalid=false]:focus-visible:border-[var(--ring)] data-[invalid=false]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[invalid=true]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[invalid=true]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] motion-reduce:transition-none',
   reveal:
     'absolute right-1 inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-4',
   error: 'm-0 text-sm leading-5 text-[color:var(--destructive,oklch(0.58_0.2_27))]',

@@ -145,7 +145,7 @@ type Marks = { bold: boolean; italic: boolean; underline: boolean; strikethrough
 const INSERT_IMAGE_COMMAND = createCommand<{ src: string; alt: string }>('PIXIKIT_INSERT_IMAGE');
 
 const S = {
-  root: 'relative box-border w-full rounded-xl border border-solid border-[var(--border)] bg-[var(--background)] text-[color:var(--foreground)] transition-shadow duration-150 focus-within:ring-2 focus-within:ring-[var(--ring)] data-[readonly=true]:focus-within:ring-0 motion-reduce:transition-none',
+  root: 'relative box-border w-full rounded-xl border border-solid border-[var(--border)] bg-[var(--field,var(--card))] text-[color:var(--foreground)] transition-shadow duration-150 focus-within:ring-2 focus-within:ring-[var(--ring)] data-[readonly=true]:focus-within:ring-0 motion-reduce:transition-none',
   frame: 'relative',
   content:
     'relative box-border block w-full min-w-0 py-3 ps-10 pe-4 text-[15px] leading-7 outline-none [&_[data-slot=rich-text-image]]:my-3 [&_[data-slot=rich-text-image]_img]:block [&_[data-slot=rich-text-image]_img]:max-w-full [&_[data-slot=rich-text-image]_img]:rounded-lg [&_[data-slot=rich-text-image][data-selected]_img]:ring-2 [&_[data-slot=rich-text-image][data-selected]_img]:ring-[var(--ring)]',
@@ -179,13 +179,13 @@ const S = {
   picked: 'bg-[color-mix(in_srgb,var(--ring)_16%,transparent)]',
   rule: 'my-6 h-0 cursor-pointer border-0 border-t border-solid border-[var(--border)]',
   ruleOn: 'border-[var(--ring)]',
-  bar: 'z-[60] box-border max-w-[calc(100vw-1rem)] overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] p-1 text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[180ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[120ms] data-[state=closed]:[transform:translateY(4px)] motion-reduce:transition-none',
+  bar: 'z-[60] box-border max-w-[calc(100vw-1rem)] overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] [--field:var(--background)] p-1 text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[180ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[120ms] data-[state=closed]:[transform:translateY(4px)] motion-reduce:transition-none',
   barScroll: 'min-w-0',
   barView: 'flex items-center gap-0.5',
   split: 'mx-1 h-5 w-px shrink-0 bg-[var(--border)]',
-  field: 'm-0 h-8 w-56 min-w-0 flex-1 rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-2.5 text-sm text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)] focus:border-[var(--ring)] [@media(pointer:coarse)]:text-[16px]',
+  field: 'm-0 h-8 w-56 min-w-0 flex-1 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-2.5 text-sm text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)] focus:border-[var(--ring)] [@media(pointer:coarse)]:text-[16px]',
   anchor: 'z-[60]',
-  menu: 'box-border max-h-80 w-72 max-w-[calc(100vw-1rem)] overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)]',
+  menu: 'box-border max-h-80 w-72 max-w-[calc(100vw-1rem)] overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] [--field:var(--background)] text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)]',
   menuView: 'overscroll-contain p-1',
   group: 'px-2 pb-1 pt-2 text-xs font-medium text-[color:var(--muted-foreground)]',
   item: 'm-0 flex w-full cursor-pointer select-none items-center gap-3 rounded-lg border-0 bg-transparent p-1.5 text-start font-[inherit] text-sm text-[color:var(--foreground)] outline-none data-[selected=true]:bg-[var(--muted)]',

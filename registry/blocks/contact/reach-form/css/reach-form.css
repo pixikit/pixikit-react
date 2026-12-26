@@ -91,6 +91,7 @@
   }
 
   .pk-contact-reach-form__route {
+    --field: var(--background);
     position: relative;
     display: flex;
     gap: 1rem;
@@ -186,6 +187,7 @@
   }
 
   .pk-contact-reach-form__panel {
+    --field: var(--background);
     position: relative;
     min-width: 0;
     padding: 1.25rem;
@@ -323,7 +325,7 @@
     resize: none;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
-    background-color: var(--background);
+    background-color: var(--field, var(--card));
     font-size: 0.875rem;
     line-height: 1.25rem;
     color: var(--foreground);

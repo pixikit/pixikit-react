@@ -49,7 +49,7 @@ export type SectionBarProps = {
 };
 
 const S = {
-  root: 'relative box-border flex w-full min-w-0 flex-col gap-3 text-[color:var(--foreground)] data-[surface=card]:rounded-xl data-[surface=card]:border data-[surface=card]:border-solid data-[surface=card]:border-[var(--border)] data-[surface=card]:bg-[var(--card)] data-[surface=card]:p-4 data-[surface=plain]:data-[divider=true]:border-b data-[surface=plain]:data-[divider=true]:border-solid data-[surface=plain]:data-[divider=true]:border-b-[var(--border)] data-[surface=plain]:data-[divider=true]:pb-3 data-[surface=plain]:data-[divider=true]:data-[tabs=below]:pb-0',
+  root: 'relative box-border flex w-full min-w-0 flex-col gap-3 text-[color:var(--foreground)] data-[surface=card]:rounded-xl data-[surface=card]:border data-[surface=card]:border-solid data-[surface=card]:border-[var(--border)] data-[surface=card]:bg-[var(--card)] data-[surface=card]:[--field:var(--background)] data-[surface=card]:p-4 data-[surface=plain]:data-[divider=true]:border-b data-[surface=plain]:data-[divider=true]:border-solid data-[surface=plain]:data-[divider=true]:border-b-[var(--border)] data-[surface=plain]:data-[divider=true]:pb-3 data-[surface=plain]:data-[divider=true]:data-[tabs=below]:pb-0',
   row: 'flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3',
   head: 'flex min-w-0 flex-[1_1_14rem] flex-col gap-0.5',
   line: 'flex min-w-0 items-center gap-2',
@@ -61,7 +61,7 @@ const S = {
   description: 'm-0 text-sm leading-5 text-[color:var(--muted-foreground)]',
   tools: 'flex min-w-0 shrink-0 flex-wrap items-center gap-2 data-[narrow=true]:w-full data-[narrow=true]:shrink',
   search:
-    'relative h-8 max-w-full overflow-hidden rounded-md border border-solid border-[var(--border)] bg-[var(--background)] text-[color:var(--muted-foreground)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:ring-2 focus-within:ring-[var(--ring)] data-[compact=true]:w-8 data-[compact=false]:w-56 data-[narrow=true]:data-[compact=false]:flex-1 data-[narrow=true]:data-[compact=false]:basis-40 motion-reduce:transition-none',
+    'relative h-8 max-w-full overflow-hidden rounded-md border border-solid border-[var(--border)] bg-[var(--field,var(--card))] text-[color:var(--muted-foreground)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:ring-2 focus-within:ring-[var(--ring)] data-[compact=true]:w-8 data-[compact=false]:w-56 data-[narrow=true]:data-[compact=false]:flex-1 data-[narrow=true]:data-[compact=false]:basis-40 motion-reduce:transition-none',
   glass: 'pointer-events-none absolute left-2 top-1/2 -translate-y-1/2',
   field:
     'absolute inset-0 box-border h-full w-full border-0 bg-transparent py-0 pl-8 pr-2 font-[inherit] text-sm text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)] data-[compact=true]:cursor-pointer data-[compact=true]:text-transparent data-[compact=true]:placeholder:text-transparent [&::-webkit-search-cancel-button]:hidden',

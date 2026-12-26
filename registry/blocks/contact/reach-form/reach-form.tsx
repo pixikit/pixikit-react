@@ -104,7 +104,7 @@ const S = {
   lead: 'm-0 text-pretty text-base text-[color:var(--muted-foreground)]',
   routes: 'relative z-[1] m-0 flex list-none flex-col gap-3 p-0',
   route:
-    'group relative flex cursor-pointer gap-4 rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] p-4 transition-[background-color,border-color] duration-200 hover:border-[color-mix(in_oklab,var(--primary)_40%,var(--border))] hover:bg-[color-mix(in_oklab,var(--primary)_6%,var(--card))] has-[:focus-visible]:border-[color-mix(in_oklab,var(--primary)_40%,var(--border))] has-[:focus-visible]:bg-[color-mix(in_oklab,var(--primary)_6%,var(--card))] motion-reduce:transition-none',
+    'group relative flex cursor-pointer gap-4 rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] [--field:var(--background)] p-4 transition-[background-color,border-color] duration-200 hover:border-[color-mix(in_oklab,var(--primary)_40%,var(--border))] hover:bg-[color-mix(in_oklab,var(--primary)_6%,var(--card))] has-[:focus-visible]:border-[color-mix(in_oklab,var(--primary)_40%,var(--border))] has-[:focus-visible]:bg-[color-mix(in_oklab,var(--primary)_6%,var(--card))] motion-reduce:transition-none',
   ico: 'grid size-10 shrink-0 place-items-center rounded-lg bg-[color-mix(in_oklab,var(--primary)_10%,transparent)] text-[color:var(--primary)] [&>svg]:size-5',
   body: 'flex min-w-0 flex-1 flex-col gap-1',
   rtitle: 'm-0 text-sm font-semibold',
@@ -113,7 +113,7 @@ const S = {
   arrow:
     'size-4 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-has-[:focus-visible]:translate-x-1 motion-reduce:transition-none [fill:none] [stroke:currentColor] [stroke-width:1.75] [stroke-linecap:round] [stroke-linejoin:round]',
   panel:
-    'relative min-w-0 rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_6%,transparent),0_14px_32px_-14px_color-mix(in_oklab,var(--foreground)_16%,transparent)] @[860px]:p-7 data-[side=left]:@[860px]:order-first',
+    'relative min-w-0 rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] [--field:var(--background)] p-5 shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_6%,transparent),0_14px_32px_-14px_color-mix(in_oklab,var(--foreground)_16%,transparent)] @[860px]:p-7 data-[side=left]:@[860px]:order-first',
   fold: 'grid grid-rows-[0fr] transition-[grid-template-rows] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:grid-rows-[1fr] motion-reduce:transition-none',
   clip: '-m-1 min-h-0 overflow-hidden p-1',
   form: 'flex flex-col gap-5',
@@ -126,7 +126,7 @@ const S = {
   radio: 'absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-full opacity-0',
   area: 'flex flex-col',
   label: 'mb-1.5 text-sm font-medium leading-5',
-  text: 'm-0 block max-h-56 min-h-28 w-full resize-none overflow-y-auto rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-sm leading-5 text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] duration-200 data-[invalid=false]:focus:border-[var(--ring)] data-[invalid=false]:focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[invalid=true]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[invalid=true]:focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] motion-reduce:transition-none [@media(pointer:coarse)]:text-[16px]',
+  text: 'm-0 block max-h-56 min-h-28 w-full resize-none overflow-y-auto rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-3 py-2.5 text-sm leading-5 text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] duration-200 data-[invalid=false]:focus:border-[var(--ring)] data-[invalid=false]:focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[invalid=true]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[invalid=true]:focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] motion-reduce:transition-none [@media(pointer:coarse)]:text-[16px]',
   foot: 'mt-1.5 flex items-start justify-between gap-3',
   message: 'm-0 min-w-0 flex-1 text-sm leading-5 text-[color:var(--destructive,oklch(0.58_0.2_27))]',
   count: 'ml-auto shrink-0 text-xs leading-5 tabular-nums text-[color:var(--muted-foreground)] transition-colors duration-200 data-[low=true]:text-[color:var(--destructive,oklch(0.58_0.2_27))] motion-reduce:transition-none',

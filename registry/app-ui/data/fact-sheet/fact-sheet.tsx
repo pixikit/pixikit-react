@@ -70,7 +70,7 @@ export type FactSheetProps = {
 };
 
 const S = {
-  root: 'relative flex min-w-0 flex-col gap-1 data-[surface=card]:rounded-xl data-[surface=card]:border data-[surface=card]:border-solid data-[surface=card]:border-[var(--border)] data-[surface=card]:bg-[var(--card)] data-[surface=card]:p-2',
+  root: 'relative flex min-w-0 flex-col gap-1 data-[surface=card]:rounded-xl data-[surface=card]:border data-[surface=card]:border-solid data-[surface=card]:border-[var(--border)] data-[surface=card]:bg-[var(--card)] data-[surface=card]:[--field:var(--background)] data-[surface=card]:p-2',
   head: 'flex flex-col gap-0.5 pb-1 data-[inset=true]:px-3 data-[inset=true]:pt-2',
   title: 'm-0 text-sm font-semibold text-[color:var(--foreground)]',
   description: 'm-0 text-sm text-[color:var(--muted-foreground)]',
@@ -90,7 +90,7 @@ const S = {
   glyph: 'transition-opacity duration-150 data-[copied=true]:opacity-0 motion-reduce:transition-none',
   tick: 'opacity-0 [stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[copied=true]:opacity-100 data-[copied=true]:[stroke-dashoffset:0] motion-reduce:transition-none',
   input:
-    'h-8 w-full min-w-0 rounded-md border border-solid border-[var(--border)] bg-[var(--background)] px-2 text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] focus-visible:border-[var(--ring)] focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[multiline=true]:h-auto data-[multiline=true]:min-h-20 data-[multiline=true]:resize-y data-[multiline=true]:py-1.5 data-[multiline=true]:leading-5 motion-reduce:transition-none',
+    'h-8 w-full min-w-0 rounded-md border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-2 text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] focus-visible:border-[var(--ring)] focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[multiline=true]:h-auto data-[multiline=true]:min-h-20 data-[multiline=true]:resize-y data-[multiline=true]:py-1.5 data-[multiline=true]:leading-5 motion-reduce:transition-none',
   badges: 'flex flex-wrap gap-1.5',
   badge:
     'inline-flex items-center rounded-full bg-[var(--muted)] px-2 py-0.5 text-xs font-medium text-[color:var(--muted-foreground)] data-[inline=true]:ml-2 data-[inline=true]:align-middle data-[tone=success]:bg-[color-mix(in_oklab,var(--pk-fs-success)_14%,transparent)] data-[tone=success]:text-[color:var(--pk-fs-success)] data-[tone=info]:bg-[color-mix(in_oklab,var(--pk-fs-info)_14%,transparent)] data-[tone=info]:text-[color:var(--pk-fs-info)] data-[tone=warning]:bg-[color-mix(in_oklab,var(--pk-fs-warning)_16%,transparent)] data-[tone=warning]:text-[color:var(--pk-fs-warning)] data-[tone=danger]:bg-[color-mix(in_oklab,var(--pk-fs-danger)_14%,transparent)] data-[tone=danger]:text-[color:var(--pk-fs-danger)]',

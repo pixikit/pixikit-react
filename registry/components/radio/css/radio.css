@@ -101,7 +101,7 @@
     height: 100%;
     border: 1px solid var(--border);
     border-radius: calc(infinity * 1px);
-    background-color: var(--background);
+    background-color: var(--field, var(--card));
     pointer-events: none;
     transition:
       border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),

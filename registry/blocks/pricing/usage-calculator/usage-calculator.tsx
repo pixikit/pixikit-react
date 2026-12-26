@@ -449,7 +449,7 @@ export function UsageCalculator({
         <div className="@container">
           <div className="grid gap-4 @3xl:grid-cols-[minmax(0,1fr)_22rem]">
             {detailed ? (
-              <div className="divide-y divide-border rounded-2xl border border-border bg-card @3xl:self-start">
+              <div className="divide-y divide-border rounded-2xl border border-border bg-card [--field:var(--background)] @3xl:self-start">
                 {lines.map(({ meter, value, cost }) => (
                   <DetailedMeter
                     key={meter.id}
@@ -468,7 +468,7 @@ export function UsageCalculator({
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col gap-8 rounded-2xl border border-border bg-card p-5 sm:p-7">
+              <div className="flex flex-col gap-8 rounded-2xl border border-border bg-card p-5 [--field:var(--background)] sm:p-7">
                 {lines.map(({ meter, value }) => (
                   <CompactMeter
                     key={meter.id}
@@ -484,7 +484,7 @@ export function UsageCalculator({
             )}
             <div
               className={cn(
-                'flex flex-col rounded-2xl border border-border bg-card p-5 sm:p-7',
+                'flex flex-col rounded-2xl border border-border bg-card p-5 [--field:var(--background)] sm:p-7',
                 detailed && '@3xl:sticky @3xl:top-24 @3xl:self-start',
               )}
             >

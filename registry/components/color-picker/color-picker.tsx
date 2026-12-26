@@ -40,7 +40,7 @@ const PRESETS = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#14b8a6', '#3b82f6
 const CHECK = 'repeating-conic-gradient(#8884 0% 25%, transparent 0% 50%) 50% / 10px 10px';
 
 const BOX =
-  'box-border flex w-full items-center rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow,background-color] duration-200 data-[size=sm]:h-8 data-[size=md]:h-10 data-[size=lg]:h-12 data-[tone=error]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[tone=none]:focus-visible:border-[var(--ring)] data-[tone=none]:data-[open=true]:border-[var(--ring)] focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[open=true]:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[tone=error]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] data-[tone=error]:data-[open=true]:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none';
+  'box-border flex w-full items-center rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow,background-color] duration-200 data-[size=sm]:h-8 data-[size=md]:h-10 data-[size=lg]:h-12 data-[tone=error]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[tone=none]:focus-visible:border-[var(--ring)] data-[tone=none]:data-[open=true]:border-[var(--ring)] focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[open=true]:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[tone=error]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] data-[tone=error]:data-[open=true]:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none';
 
 const THUMB = 'pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-solid border-white shadow-[0_0_0_1px_rgb(0_0_0/0.3),0_1px_3px_rgb(0_0_0/0.4)]';
 const FOCUS = 'outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]';
@@ -48,13 +48,13 @@ const FOCUS = 'outline-none focus-visible:outline-solid focus-visible:outline-2 
 const S = {
   root: 'flex w-full min-w-0 flex-col',
   label: 'mb-1.5 text-sm font-medium leading-5 text-[color:var(--foreground)] data-[disabled=true]:opacity-60',
-  trigger: `${BOX} cursor-pointer select-none gap-2 px-3 text-start font-[inherit] hover:bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))]`,
+  trigger: `${BOX} cursor-pointer select-none gap-2 px-3 text-start font-[inherit] hover:bg-[color-mix(in_oklab,var(--muted)_50%,var(--field,var(--card)))]`,
   swatch: 'relative inline-block size-5 shrink-0 overflow-hidden rounded-md border border-solid border-[var(--border)]',
   fill: 'block size-full',
   value: 'min-w-0 flex-1 truncate font-mono text-[13px] uppercase',
   chevron: 'size-4 shrink-0 text-[color:var(--muted-foreground)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:rotate-180 motion-reduce:transition-none',
   panel:
-    'z-[60] box-border w-64 max-w-[calc(100vw-1rem)] rounded-lg border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] p-3 text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] outline-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[200ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[130ms] data-[state=closed]:[transform:scale(0.95)] motion-reduce:transition-none',
+    'z-[60] box-border w-64 max-w-[calc(100vw-1rem)] rounded-lg border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] [--field:var(--background)] p-3 text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] outline-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[200ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[130ms] data-[state=closed]:[transform:scale(0.95)] motion-reduce:transition-none',
   body: 'grid gap-3',
   area: `relative h-36 w-full cursor-crosshair touch-none rounded-lg ${FOCUS}`,
   areaThumb: THUMB,
@@ -63,7 +63,7 @@ const S = {
   barFill: 'block size-full',
   trackThumb: `${THUMB} top-1/2`,
   hexRow: 'flex items-center gap-2',
-  hexBox: 'box-border flex h-8 min-w-0 flex-1 items-center rounded-md border border-solid border-[var(--border)] bg-[var(--background)] ps-2 data-[invalid=true]:border-[var(--destructive,oklch(0.58_0.2_27))] focus-within:border-[var(--ring)] focus-within:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)]',
+  hexBox: 'box-border flex h-8 min-w-0 flex-1 items-center rounded-md border border-solid border-[var(--border)] bg-[var(--field,var(--card))] ps-2 data-[invalid=true]:border-[var(--destructive,oklch(0.58_0.2_27))] focus-within:border-[var(--ring)] focus-within:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)]',
   hash: 'select-none text-[color:var(--muted-foreground)]',
   hex: 'm-0 h-full w-full min-w-0 border-0 bg-transparent px-1 font-mono text-[13px] uppercase text-[color:var(--foreground)] outline-none',
   presets: 'grid grid-cols-6 gap-1.5',

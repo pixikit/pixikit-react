@@ -66,7 +66,7 @@ export type SideSheetProps = {
 const S = {
   root: '[&:has([data-header=filled])>div>div:has(>h2)]:border-0 [&:has([data-header=filled])>div>div:has(>h2)]:border-b [&:has([data-header=filled])>div>div:has(>h2)]:border-solid [&:has([data-header=filled])>div>div:has(>h2)]:border-[var(--border)] [&:has([data-header=filled])>div>div:has(>h2)]:bg-[color-mix(in_oklab,var(--muted)_70%,transparent)] [&:has([data-header=filled])>div>div:has(>h2)]:pb-4',
   content: 'min-w-0',
-  tabs: 'sticky top-0 z-[2] -mx-5 mb-3 flex gap-1 border-0 border-b border-solid border-[var(--border)] bg-[var(--popover,var(--card))] px-5',
+  tabs: 'sticky top-0 z-[2] -mx-5 mb-3 flex gap-1 border-0 border-b border-solid border-[var(--border)] bg-[var(--popover,var(--card))] [--field:var(--background)] px-5',
   tab: 'relative inline-flex h-10 cursor-pointer items-center border-0 bg-transparent px-3 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--foreground)] motion-reduce:transition-none',
   marker:
     'pointer-events-none absolute -bottom-px left-0 h-0.5 rounded-full bg-[var(--foreground)] data-[ready=true]:transition-[transform,width] data-[ready=true]:duration-300 data-[ready=true]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
