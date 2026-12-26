@@ -3,13 +3,13 @@ import type { ItemMeta } from '../../../types';
 export default {
   name: 'glide-tabs',
   title: 'Glide Tabs',
-  description: "Tabs with a marker that glides to the open one. Arrow keys move between them, a long row scrolls with faded edges, and each panel slides in from the side its tab is on.",
+  description: "Tabs with a marker that glides to the open one. Arrow keys move between them, a long row scrolls with faded edges or folds into a More menu, and each panel slides in from the side its tab is on.",
   kind: 'app-ui',
   category: 'navigation',
   categories: ['navigation'],
   access: 'free',
   order: 1,
-  prompt: "Use <GlideTabs tabs={[{ id, label, icon?, count?, href? }]} renderPanel={(id) => ...} /> for the sections of one page. Pass value and onValueChange to hold the state yourself (for example from the route), or defaultValue to let it hold its own. variant is underline, pill or bar; fullWidth shares the width. Give a tab an icon to show it before the label. Give every tab an href and the list becomes a nav of links (aria-current marks the open one, no arrow-key roving); pass linkComponent={Link} to render a framework's Link. Leave renderPanel out when the tabs only drive navigation. A count pops when its number changes.",
+  prompt: "Use <GlideTabs tabs={[{ id, label, icon?, count?, href? }]} renderPanel={(id) => ...} /> for the sections of one page. Pass value and onValueChange to hold the state yourself (for example from the route), or defaultValue to let it hold its own. variant is underline, pill or bar; fullWidth shares the width. overflow='menu' puts the tabs that do not fit in a More menu instead of scrolling the row. Give a tab an icon to show it before the label. Give every tab an href and the list becomes a nav of links (aria-current marks the open one, no arrow-key roving); pass linkComponent={Link} to render a framework's Link. Leave renderPanel out when the tabs only drive navigation. A count pops when its number changes.",
   showcase: {
     category: 'navigation',
     order: 1,
@@ -18,7 +18,7 @@ export default {
     exports: ['GlideTabs'],
   },
   dependencies: [],
-  registryDependencies: ['scroll-area'],
+  registryDependencies: ['menu', 'scroll-area'],
   files: [{ source: 'glide-tabs.tsx', target: 'components/blocks/glide-tabs.tsx' }],
   component: 'GlideTabs',
   props: [
@@ -81,6 +81,22 @@ export default {
       description: 'Shares the full width between the tabs.',
       default: false,
       control: { type: 'switch' },
+    },
+    {
+      name: 'overflow',
+      type: "'scroll' | 'menu'",
+      optional: true,
+      description: 'What a row that is too long does: `scroll` moves sideways, `menu` puts the tabs that do not fit in a menu at the end.',
+      default: 'scroll',
+      control: { type: 'select', options: ['scroll', 'menu'] },
+    },
+    {
+      name: 'moreLabel',
+      type: 'string',
+      optional: true,
+      description: 'The label of that menu.',
+      default: 'More',
+      control: { type: 'text' },
     },
     {
       name: 'duration',
