@@ -60,18 +60,18 @@ const DEFAULT_ITEMS: MeterItem[] = [
 ];
 
 const S = {
-  root: 'min-w-0 text-sm text-[color:var(--foreground)] [--pk-ml-tone:var(--primary)] data-[tone=neutral]:[--pk-ml-tone:var(--foreground)] data-[tone=success]:[--pk-ml-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=info]:[--pk-ml-tone:var(--info,oklch(0.6_0.15_250))] data-[tone=warning]:[--pk-ml-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-ml-tone:var(--destructive,oklch(0.58_0.2_27))]',
-  list: 'm-0 grid list-none gap-x-3 gap-y-0.5 p-0 [grid-template-columns:var(--pk-ml-cols)]',
+  root: '@container w-full min-w-0 text-sm text-[color:var(--foreground)] [--pk-ml-tone:var(--primary)] data-[tone=neutral]:[--pk-ml-tone:var(--foreground)] data-[tone=success]:[--pk-ml-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=info]:[--pk-ml-tone:var(--info,oklch(0.6_0.15_250))] data-[tone=warning]:[--pk-ml-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-ml-tone:var(--destructive,oklch(0.58_0.2_27))]',
+  list: 'm-0 grid list-none [--pk-ml-label:minmax(6rem,1.3fr)] @max-md:[--pk-ml-label:minmax(6rem,max-content)] gap-x-3 gap-y-0.5 p-0 @max-md:gap-x-2 [grid-template-columns:var(--pk-ml-cols)]',
   item: 'col-span-full m-0 grid list-none grid-cols-subgrid p-0 data-[tone=primary]:[--pk-ml-tone:var(--primary)] data-[tone=neutral]:[--pk-ml-tone:var(--foreground)] data-[tone=success]:[--pk-ml-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=info]:[--pk-ml-tone:var(--info,oklch(0.6_0.15_250))] data-[tone=warning]:[--pk-ml-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-ml-tone:var(--destructive,oklch(0.58_0.2_27))]',
-  hit: 'col-span-full grid w-full grid-cols-subgrid items-center rounded-lg border-0 bg-transparent px-2 py-1.5 text-start font-[inherit] text-[length:inherit] leading-[inherit] text-[color:inherit] no-underline outline-none data-[interactive=true]:cursor-pointer data-[interactive=true]:transition-colors data-[interactive=true]:hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
+  hit: 'col-span-full grid w-full grid-cols-subgrid items-center rounded-lg border-0 bg-transparent px-2 py-1.5 text-start font-[inherit] text-[length:inherit] leading-[inherit] text-[color:inherit] no-underline outline-none data-[interactive=true]:cursor-pointer data-[interactive=true]:transition-colors data-[interactive=true]:hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   lead: 'inline-flex shrink-0 items-center justify-center text-[color:var(--muted-foreground)]',
   text: 'flex min-w-0 flex-col',
-  label: 'truncate font-medium leading-5',
-  detail: 'truncate text-xs leading-4 text-[color:var(--muted-foreground)]',
+  label: 'min-w-0 break-words font-medium leading-5',
+  detail: 'min-w-0 break-words text-xs leading-4 text-[color:var(--muted-foreground)]',
   track: 'relative h-2 w-full overflow-hidden rounded-full bg-[var(--muted)] data-[size=sm]:h-1.5 data-[size=lg]:h-3',
   fill: 'absolute inset-y-0 left-0 rounded-full bg-[var(--pk-ml-tone)] transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
   value: 'text-end font-medium leading-5 tabular-nums',
-  share: 'min-w-10 text-end text-xs tabular-nums text-[color:var(--muted-foreground)]',
+  share: 'min-w-10 @max-md:min-w-7 text-end text-xs tabular-nums text-[color:var(--muted-foreground)]',
   more: 'mt-1 flex',
   empty: 'm-0 px-2 py-6 text-center text-sm text-[color:var(--muted-foreground)]',
 };
@@ -173,7 +173,7 @@ export function MeterList({
   const top = max !== undefined && max > 0 ? max : Math.max(1, ...items.map((item) => item.value));
   const columns = [
     items.some((item) => item.leading) ? 'auto' : '',
-    'minmax(6rem, 1.3fr)',
+    'var(--pk-ml-label)',
     'minmax(2rem, 1fr)',
     'auto',
     items.some((item) => item.share !== undefined) ? 'auto' : '',

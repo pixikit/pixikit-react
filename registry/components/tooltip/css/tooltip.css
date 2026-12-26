@@ -64,7 +64,7 @@
     border-radius: 0.25rem;
     background-color: color-mix(in oklab, var(--background) 22%, transparent);
     font-family: inherit;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1rem;
     opacity: 0.8;
   }

@@ -1,8 +1,7 @@
 'use client';
 
 import './table.css';
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { ScrollArea } from '@/components/pixikit/scroll-area';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 export type TableRow = Record<string, unknown>;
 
@@ -49,20 +48,24 @@ const S = {
   root: 'pk-table',
   caption: 'pk-table__caption',
   frame: 'pk-table__frame',
-  view: 'pk-table__view',
-  fadeLeft: 'pk-table__frame--fade-left',
-  fadeRight: 'pk-table__frame--fade-right',
   table: 'pk-table__table',
   head: 'pk-table__head',
   th: 'pk-table__th',
+  body: 'pk-table__body',
+  foot: 'pk-table__foot',
   row: 'pk-table__row',
+  open: 'pk-table__open',
   td: 'pk-table__td',
+  label: 'pk-table__label',
+  value: 'pk-table__value',
   note: 'pk-table__note',
   total: 'pk-table__total',
   empty: 'pk-table__empty',
 };
 
-/** A semantic data table with fixed columns, two densities, a sticky header and clickable rows; it scrolls sideways with faded edges when it is wider than its frame. */
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+/** A semantic data table with fixed columns, two densities, a sticky header and clickable rows; rows stack into labelled lines when the columns do not fit. */
 export function Table({
   columns,
   rows,
@@ -75,32 +78,32 @@ export function Table({
   caption,
   className,
 }: TableProps) {
-  const captionId = useId();
   const frame = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLTableSectionElement>(null);
-  const [edges, setEdges] = useState({ left: false, right: false });
   const [stuck, setStuck] = useState(false);
 
-  const measure = useCallback(() => {
+  const fit = useCallback(() => {
     const el = frame.current;
-    if (!el) return;
-    const rtl = getComputedStyle(el).direction === 'rtl';
-    const travel = Math.abs(el.scrollLeft);
-    const hasStart = travel > 1;
-    const hasEnd = travel + el.clientWidth < el.scrollWidth - 1;
-    const next = { left: rtl ? hasEnd : hasStart, right: rtl ? hasStart : hasEnd };
-    setEdges((prev) => (prev.left === next.left && prev.right === next.right ? prev : next));
+    const table = el?.firstElementChild;
+    if (!el || !(table instanceof HTMLElement)) return;
+    el.dataset.stack = 'false';
+    el.dataset.stack = String(table.offsetWidth > el.clientWidth + 1);
   }, []);
+
+  useIsoLayoutEffect(fit, [fit, columns, rows, totalRow, density]);
 
   useEffect(() => {
     const el = frame.current;
     if (!el) return;
-    const ro = new ResizeObserver(measure);
+    let width = -1;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth === width) return;
+      width = el.clientWidth;
+      fit();
+    });
     ro.observe(el);
-    if (el.firstElementChild) ro.observe(el.firstElementChild);
-    measure();
     return () => ro.disconnect();
-  }, [measure, columns, rows]);
+  }, [fit]);
 
   useEffect(() => {
     const el = frame.current;
@@ -133,50 +136,38 @@ export function Table({
   const keyOf = (row: TableRow, index: number) =>
     typeof rowKey === 'function' ? rowKey(row, index) : rowKey ? String(row[rowKey]) : String(index);
 
-  const onKey = (event: KeyboardEvent<HTMLTableRowElement>, row: TableRow, index: number) => {
-    if (event.target !== event.currentTarget) return;
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      onRowClick?.(row, index);
-    }
+  const nameOf = (row: TableRow, index: number) => {
+    const value = row[columns[0]?.key ?? ''];
+    return typeof value === 'string' || typeof value === 'number' ? String(value) : String(index + 1);
   };
 
-  const scrollable = edges.left || edges.right;
-
-  const hasCaption = !!caption;
-
-  useEffect(() => {
-    const el = frame.current;
-    if (!el) return;
-    if (scrollable) {
-      el.setAttribute('role', 'region');
-      el.tabIndex = 0;
-    }
-    if (scrollable && hasCaption) el.setAttribute('aria-labelledby', captionId);
-    return () => {
-      el.removeAttribute('role');
-      el.removeAttribute('tabindex');
-      el.removeAttribute('aria-labelledby');
-    };
-  }, [scrollable, hasCaption, captionId]);
-
-  const frameClass = [S.frame, edges.left && S.fadeLeft, edges.right && S.fadeRight].filter(Boolean).join(' ');
+  const cell = (column: TableColumn, row: TableRow, place: number) => {
+    const note = column.note?.(row);
+    return (
+      <>
+        {place > 0 && <span className={S.label}>{column.header}</span>}
+        <div className={S.value}>
+          {column.render ? column.render(row) : (row[column.key] as ReactNode)}
+          {note != null && <span className={S.note}>{note}</span>}
+        </div>
+      </>
+    );
+  };
 
   return (
     <div data-slot="table" className={[S.root, className].filter(Boolean).join(' ')}>
-      <ScrollArea orientation="horizontal" className={frameClass} viewportClassName={S.view} viewportRef={frame} onScroll={measure}>
-        <table className={S.table}>
+      <div ref={frame} className={S.frame}>
+        <table role="table" className={S.table}>
           {caption != null && (
-            <caption id={captionId} className={S.caption}>
-              {caption}
-            </caption>
+            <caption className={S.caption}>{caption}</caption>
           )}
-          <thead ref={head} className={S.head}>
-            <tr>
+          <thead ref={head} role="rowgroup" className={S.head}>
+            <tr role="row">
               {columns.map((column) => (
                 <th
                   key={column.key}
                   scope="col"
+                  role="columnheader"
                   data-align={column.align ?? 'start'}
                   data-density={density}
                   data-stuck={stuck}
@@ -189,20 +180,19 @@ export function Table({
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup" className={S.body}>
             {rows.map((row, index) => (
               <tr
                 key={keyOf(row, index)}
+                role="row"
                 data-action={onRowClick ? true : undefined}
-                tabIndex={onRowClick ? 0 : undefined}
                 onClick={onRowClick ? () => onRowClick(row, index) : undefined}
-                onKeyDown={onRowClick ? (event) => onKey(event, row, index) : undefined}
                 className={S.row}
               >
-                {columns.map((column) => (
-                  <td key={column.key} data-align={column.align ?? 'start'} data-density={density} data-highlight={column.highlight || undefined} className={S.td}>
-                    {column.render ? column.render(row) : (row[column.key] as ReactNode)}
-                    {column.note?.(row) != null && <span className={S.note}>{column.note(row)}</span>}
+                {columns.map((column, place) => (
+                  <td key={column.key} role="cell" data-align={column.align ?? 'start'} data-density={density} data-highlight={column.highlight || undefined} className={S.td}>
+                    {onRowClick && place === 0 && <button type="button" data-open-row="" aria-label={nameOf(row, index)} className={S.open} />}
+                    {cell(column, row, place)}
                   </td>
                 ))}
               </tr>
@@ -216,19 +206,18 @@ export function Table({
             )}
           </tbody>
           {totalRow && (
-            <tfoot>
-              <tr className={S.total}>
-                {columns.map((column) => (
-                  <td key={column.key} data-align={column.align ?? 'start'} data-density={density} data-highlight={column.highlight || undefined} className={S.td}>
-                    {column.render ? column.render(totalRow) : (totalRow[column.key] as ReactNode)}
-                    {column.note?.(totalRow) != null && <span className={S.note}>{column.note(totalRow)}</span>}
+            <tfoot role="rowgroup" className={S.foot}>
+              <tr role="row" className={S.total}>
+                {columns.map((column, place) => (
+                  <td key={column.key} role="cell" data-align={column.align ?? 'start'} data-density={density} data-highlight={column.highlight || undefined} className={S.td}>
+                    {cell(column, totalRow, place)}
                   </td>
                 ))}
               </tr>
             </tfoot>
           )}
         </table>
-      </ScrollArea>
+      </div>
     </div>
   );
 }

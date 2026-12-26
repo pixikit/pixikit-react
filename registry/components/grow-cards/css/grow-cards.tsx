@@ -3,6 +3,8 @@
 import './grow-cards.css';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
+import { useScrollLock } from '@/lib/pixikit/layer';
 
 export type GrowCardData = { id: string; imageUrl: string; title: string; description: string; gradientColor?: string };
 
@@ -76,6 +78,8 @@ const S = {
   cardTitle: 'pk-grow-cards__card-title',
   plus: 'pk-grow-cards__plus',
   backdrop: 'pk-grow-cards__backdrop',
+  scroll: 'pk-grow-cards__scroll',
+  place: 'pk-grow-cards__place',
   modal: 'pk-grow-cards__modal',
   hero: 'pk-grow-cards__hero',
   heroImage: 'pk-grow-cards__hero-image',
@@ -166,10 +170,10 @@ export function GrowCards({
     a.onfinish = done;
   };
 
+  useScrollLock(openId !== null);
+
   useEffect(() => {
     if (!openId) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key === 'Escape' && closeOnEscape) {
         e.preventDefault();
@@ -178,7 +182,6 @@ export function GrowCards({
     };
     document.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prev;
       document.removeEventListener('keydown', onKey);
     };
   });
@@ -220,25 +223,26 @@ export function GrowCards({
               data-slot="grow-cards-backdrop"
               className={[S.backdrop, backdropClassName].filter(Boolean).join(' ')}
               style={{ background: `radial-gradient(125% 125% at ${backdropGradientPosition}, var(--background) 40%, color-mix(in srgb, ${tint} 40%, var(--background)) 100%)` }}
-              onClick={(e) => {
-                if (closeOnBackdropClick && e.target === e.currentTarget) close();
-              }}
             >
-              <div ref={modalRef} role="dialog" aria-modal="true" aria-label={ariaLabel} tabIndex={-1} data-slot="grow-cards-modal" data-variant={animationVariant} className={[S.modal, modalClassName].filter(Boolean).join(' ')} onKeyDown={trap}>
-                <span className={S.hero}>
-                  <img src={card.imageUrl} alt="" draggable={false} className={S.heroImage} />
-                  <span className={S.cardShade} />
-                  <span className={S.heroTitle}>{card.title}</span>
-                  {showCloseButton ? (
-                    <button type="button" aria-label="Close" className={S.close} onClick={close}>
-                      <Icon plus={false} />
-                    </button>
-                  ) : null}
-                </span>
-                <span ref={bodyRef} className={S.body}>
-                  {card.description}
-                </span>
-              </div>
+              <ScrollArea className={S.scroll}>
+                <div className={S.place} onClick={(e) => closeOnBackdropClick && e.target === e.currentTarget && close()}>
+                  <div ref={modalRef} role="dialog" aria-modal="true" aria-label={ariaLabel} tabIndex={-1} data-slot="grow-cards-modal" data-variant={animationVariant} className={[S.modal, modalClassName].filter(Boolean).join(' ')} onKeyDown={trap}>
+                    <span className={S.hero}>
+                      <img src={card.imageUrl} alt="" draggable={false} className={S.heroImage} />
+                      <span className={S.cardShade} />
+                      <span className={S.heroTitle}>{card.title}</span>
+                      {showCloseButton ? (
+                        <button type="button" aria-label="Close" className={S.close} onClick={close}>
+                          <Icon plus={false} />
+                        </button>
+                      ) : null}
+                    </span>
+                    <span ref={bodyRef} className={S.body}>
+                      {card.description}
+                    </span>
+                  </div>
+                </div>
+              </ScrollArea>
             </div>,
             document.body,
           )

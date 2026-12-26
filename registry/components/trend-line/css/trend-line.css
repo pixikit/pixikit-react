@@ -54,4 +54,13 @@
     margin-left: 6px;
     color: var(--muted-foreground);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-trend-line__line,
+    .pk-trend-line__glow,
+    .pk-trend-line__area,
+    .pk-trend-line__dot {
+      transition: none !important;
+    }
+  }
 }

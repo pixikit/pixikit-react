@@ -62,7 +62,7 @@ const AFTERGLOW = `data:image/svg+xml,${encodeURIComponent(
 
 const SAMPLE = (
   <div style={{ padding: '0 0 26px 30px', color: '#fff', textShadow: '0 1px 8px rgba(0,0,0,0.25)' }}>
-    <div style={{ fontSize: 11, opacity: 0.85 }}>No. 01</div>
+    <div style={{ fontSize: 12, opacity: 0.85 }}>No. 01</div>
     <div style={{ marginTop: 4, fontSize: 22, fontWeight: 600 }}>Afterglow</div>
   </div>
 );

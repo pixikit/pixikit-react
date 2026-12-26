@@ -7,7 +7,6 @@ export default function Demo() {
     <div className="flex min-h-[520px] w-full items-center">
       <div className="w-full">
         <ReachForm
-          eyebrow="Contact"
           heading="Tell us what you need"
           lead="Choose a route that fits, or send a note using the form."
           topics={['General', 'Sales', 'Support', 'Press']}

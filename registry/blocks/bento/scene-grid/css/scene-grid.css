@@ -376,7 +376,7 @@
   }
 
   .pk-bento-scene-grid__cap[data-done='true'] {
-    color: var(--success, oklch(0.6 0.15 155));
+    color: color-mix(in oklab, var(--success, oklch(0.6 0.15 155)) 75%, var(--foreground));
   }
 
   .pk-bento-scene-grid__doc {

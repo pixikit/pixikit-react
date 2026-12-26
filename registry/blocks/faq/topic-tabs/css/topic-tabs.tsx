@@ -10,6 +10,8 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
+import { Menu } from '@/components/pixikit/menu';
+import { useTabFit } from '@/lib/pixikit/tab-fit';
 import './topic-tabs.css';
 
 export type TopicTabsItem = {
@@ -63,6 +65,8 @@ const S = {
   side: 'pk-faq-topic-tabs__side',
   rail: 'pk-faq-topic-tabs__rail',
   fill: 'pk-faq-topic-tabs__fill',
+  bar: 'pk-faq-topic-tabs__bar',
+  more: 'pk-faq-topic-tabs__more',
   tabs: 'pk-faq-topic-tabs__tabs',
   marker: 'pk-faq-topic-tabs__marker',
   tab: 'pk-faq-topic-tabs__tab',
@@ -79,7 +83,6 @@ const S = {
   list: 'pk-faq-topic-tabs__list',
   item: 'pk-faq-topic-tabs__item',
   row: 'pk-faq-topic-tabs__row',
-  bar: 'pk-faq-topic-tabs__bar',
   q: 'pk-faq-topic-tabs__q',
   button: 'pk-faq-topic-tabs__button',
   label: 'pk-faq-topic-tabs__label',
@@ -200,6 +203,7 @@ export function TopicTabs({
   const [narrow, setNarrow] = useState(false);
 
   const root = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   const tabsEl = useRef<HTMLDivElement>(null);
   const marker = useRef<HTMLSpanElement>(null);
   const fill = useRef<HTMLSpanElement>(null);
@@ -214,6 +218,9 @@ export function TopicTabs({
   const framePlayer = useRef<Animation | null>(null);
 
   const current = topics[topic];
+  const shape = topics.map((item) => `${item.title}:${item.items.length}`).join('\u0001');
+  const fit = useTabFit({ row: bar, list: tabsEl, count: topics.length, active: topic, shape, enabled: narrow });
+  const layout = fit.shown.join();
 
   useEffect(() => {
     const el = root.current;
@@ -251,14 +258,7 @@ export function TopicTabs({
       cancelAnimationFrame(frameId);
       observer.disconnect();
     };
-  }, [topic, topics.length]);
-
-  useEffect(() => {
-    const list = tabsEl.current;
-    const tab = tabEls.current[topic];
-    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
-    list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
-  }, [topic, narrow, calm]);
+  }, [topic, topics.length, layout]);
 
   useLayoutEffect(() => {
     const from = fromHeight.current;
@@ -321,12 +321,15 @@ export function TopicTabs({
   };
 
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    let next = index;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
-    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = last;
+    const row = fit.shown;
+    const at = row.indexOf(index);
+    let to = at;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') to = (at + 1) % row.length;
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') to = (at - 1 + row.length) % row.length;
+    else if (event.key === 'Home') to = 0;
+    else if (event.key === 'End') to = row.length - 1;
     else return;
+    const next = row[to];
     event.preventDefault();
     select(next);
     tabEls.current[next]?.focus();
@@ -362,41 +365,60 @@ export function TopicTabs({
             <span aria-hidden="true" className={S.rail}>
               <span ref={fill} className={S.fill} />
             </span>
-            <div
-              ref={tabsEl}
-              role="tablist"
-              aria-label={heading || undefined}
-              aria-orientation={narrow ? 'horizontal' : 'vertical'}
-              className={S.tabs}
-            >
-              <span ref={marker} aria-hidden="true" className={S.marker} />
-              {topics.map((item, index) => {
-                const on = index === topic;
-                return (
-                  <button
-                    key={index}
-                    ref={(el) => {
-                      tabEls.current[index] = el;
-                    }}
-                    id={`${uid}-tab${index}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={on}
-                    aria-controls={panelId}
-                    tabIndex={on ? 0 : -1}
-                    data-active={on}
-                    className={S.tab}
-                    onClick={() => select(index)}
-                    onKeyDown={(event) => onTabKey(event, index)}
-                  >
-                    {item.icon ? <span aria-hidden="true" className={S.glyph}>{item.icon}</span> : null}
-                    <span className={S.name}>{item.title}</span>
-                    <span aria-hidden="true" data-active={on} className={S.badge}>
-                      {item.items.length}
-                    </span>
-                  </button>
-                );
-              })}
+            <div ref={bar} className={S.bar}>
+              <div
+                ref={tabsEl}
+                role="tablist"
+                aria-label={heading || undefined}
+                aria-orientation={narrow ? 'horizontal' : 'vertical'}
+                className={S.tabs}
+              >
+                <span ref={marker} aria-hidden="true" className={S.marker} />
+                {fit.shown.map((index) => {
+                  const item = topics[index];
+                  const on = index === topic;
+                  return (
+                    <button
+                      key={index}
+                      ref={(el) => {
+                        tabEls.current[index] = el;
+                      }}
+                      id={`${uid}-tab${index}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={on}
+                      aria-controls={panelId}
+                      tabIndex={on ? 0 : -1}
+                      data-active={on}
+                      className={S.tab}
+                      onClick={() => select(index)}
+                      onKeyDown={(event) => onTabKey(event, index)}
+                    >
+                      {item.icon ? <span aria-hidden="true" className={S.glyph}>{item.icon}</span> : null}
+                      <span className={S.name}>{item.title}</span>
+                      <span aria-hidden="true" data-active={on} className={S.badge}>
+                        {item.items.length}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              {fit.rest.length > 0 && (
+                <Menu
+                  placement="bottom-end"
+                  width={200}
+                  triggerClassName={S.more}
+                  trigger={
+                    <>
+                      More
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M4.5 6.5L8 10l3.5-3.5" />
+                      </svg>
+                    </>
+                  }
+                  items={fit.rest.map((i) => ({ id: String(i), label: topics[i].title, onSelect: () => select(i) }))}
+                />
+              )}
             </div>
           </div>
           <div id={panelId} role="tabpanel" aria-labelledby={`${uid}-tab${topic}`} className={S.stage}>
@@ -411,7 +433,6 @@ export function TopicTabs({
                     return (
                       <li key={i} className={S.item}>
                         <div data-open={on} className={S.row}>
-                          <span aria-hidden="true" data-open={on} className={S.bar} />
                           <h3 className={S.q}>
                             <button
                               ref={(el) => {

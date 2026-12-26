@@ -50,14 +50,14 @@ export type DialogProps = {
 
 const S = {
   trigger:
-    'inline-flex h-9 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
+    'inline-flex h-9 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   root: 'z-50 box-border flex items-center justify-center overflow-hidden p-4 data-[portal=true]:fixed data-[portal=true]:inset-0 data-[portal=false]:absolute data-[portal=false]:inset-0 data-[sheet=true]:items-end data-[sheet=true]:p-0',
   backdrop:
     'absolute inset-0 bg-[color-mix(in_oklab,var(--foreground)_40%,transparent)] transition-opacity ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[240ms] data-[state=closed]:opacity-0 data-[state=closed]:duration-[160ms] motion-reduce:transition-none',
   panel:
     '[--field:var(--background)] relative box-border flex max-h-full w-full flex-col overflow-hidden rounded-2xl border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_24px_64px_-12px_rgb(0_0_0/0.35),0_4px_12px_-4px_rgb(0_0_0/0.12)] outline-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[size=sm]:max-w-sm data-[size=md]:max-w-md data-[size=lg]:max-w-xl data-[sheet=true]:max-w-none data-[sheet=true]:rounded-b-none data-[sheet=true]:border-b-0 data-[state=open]:duration-[260ms] data-[state=closed]:duration-[160ms] data-[state=closed]:data-[sheet=false]:opacity-0 data-[state=closed]:data-[sheet=false]:[transform:scale(0.95)] data-[state=closed]:data-[sheet=true]:[transform:translateY(100%)] motion-reduce:transition-none',
   head: 'flex shrink-0 items-start gap-3 px-5 pt-5 data-[close=true]:pr-12',
-  icon: 'inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--muted)] text-[color:var(--foreground)] data-[tone=danger]:bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_14%,transparent)] data-[tone=danger]:text-[color:var(--destructive,oklch(0.58_0.2_27))] [&_svg]:size-5',
+  icon: 'inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--muted)] text-[color:var(--foreground)] data-[tone=danger]:bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_14%,transparent)] data-[tone=danger]:text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))] [&_svg]:size-5',
   text: 'grid min-w-0 gap-1 pt-0.5',
   title: 'm-0 text-base font-semibold leading-6 text-[color:var(--foreground)]',
   description: 'm-0 text-sm leading-5 text-[color:var(--muted-foreground)]',
@@ -66,7 +66,7 @@ const S = {
   footer:
     'flex shrink-0 flex-wrap items-center justify-end gap-2 px-5 pb-5 pt-5 data-[sheet=true]:flex-col-reverse data-[sheet=true]:items-stretch data-[sheet=true]:[&>*]:w-full',
   close:
-    'absolute right-3 top-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
+    'absolute right-3 top-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-y-[6px] [@media(pointer:coarse)]:after:-inset-x-[6px] [@media(pointer:coarse)]:after:content-[""]',
   hidden: 'sr-only',
 };
 
@@ -166,7 +166,7 @@ export function Dialog({
                 </div>
               )}
               {children && (
-                <ScrollArea className={S.body} viewportClassName={S.bodyView}>
+                <ScrollArea className={S.body} viewportClassName={`${S.bodyView} ${footer ? '' : 'pb-5'}`}>
                   {children}
                 </ScrollArea>
               )}

@@ -44,6 +44,11 @@
     scrollbar-width: none;
   }
 
+  .pk-pin-stack--contained:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
   .pk-pin-stack__cover {
     position: absolute;
     inset: 0;

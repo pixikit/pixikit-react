@@ -38,9 +38,9 @@ const PAGE = 10;
 const S = {
   root: 'inline-flex items-center gap-1 text-foreground',
   button:
-    'inline-flex size-[var(--ns-size)] shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-lg border border-border bg-card p-0 text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card',
+    'inline-flex size-[var(--ns-size)] shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-lg border border-border bg-card p-0 text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11',
   input:
-    'm-0 h-[var(--ns-size)] w-[var(--ns-width)] rounded-lg border border-border bg-[var(--field,var(--card))] p-0 text-center text-base font-semibold tabular-nums text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm',
+    'm-0 h-[var(--ns-size)] w-[var(--ns-width)] rounded-lg border border-border bg-[var(--field,var(--card))] p-0 text-center text-base font-semibold tabular-nums text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm [@media(pointer:coarse)]:min-h-11',
 };
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));

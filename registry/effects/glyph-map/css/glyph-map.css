@@ -108,4 +108,18 @@
       transition: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-glyph-map-hotspot {
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2.75rem;
+        height: 2.75rem;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
 }

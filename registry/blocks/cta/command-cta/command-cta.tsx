@@ -61,16 +61,16 @@ const S = {
   lead: 'm-0 text-pretty text-base text-[color:var(--muted-foreground)]',
   actions: 'mt-2 flex flex-wrap items-center gap-3',
   primary:
-    'inline-flex h-10 items-center justify-center rounded-lg bg-[var(--primary)] px-5 text-sm font-medium text-[color:var(--primary-foreground)] no-underline outline-none transition-[opacity,transform] duration-200 hover:opacity-90 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 motion-reduce:transition-none',
+    'inline-flex h-10 items-center justify-center rounded-lg bg-[var(--primary)] px-5 text-sm font-medium text-[color:var(--primary-foreground)] no-underline outline-none transition-[opacity,transform] duration-200 hover:opacity-90 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   secondary:
-    'inline-flex h-10 items-center justify-center rounded-lg border border-solid border-[var(--border)] bg-transparent px-5 text-sm font-medium text-[color:var(--foreground)] no-underline outline-none transition-colors duration-200 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
+    'inline-flex h-10 items-center justify-center rounded-lg border border-solid border-[var(--border)] bg-transparent px-5 text-sm font-medium text-[color:var(--foreground)] no-underline outline-none transition-colors duration-200 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   stage: 'flex min-w-0 flex-col gap-3 data-[side=left]:@[760px]:order-first',
   box: 'relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--foreground)] text-[color:var(--background)] shadow-[0_1px_2px_rgb(0_0_0/0.05),0_12px_32px_-12px_rgb(0_0_0/0.25)]',
   top: 'flex items-stretch border-0 border-b border-solid border-[color-mix(in_oklab,var(--background)_16%,transparent)]',
   tabs: 'relative flex min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]',
   marker:
     'pointer-events-none absolute bottom-0 left-0 h-0.5 rounded-full bg-[var(--background)] opacity-0 data-[ready=true]:opacity-100 data-[ready=true]:transition-[transform,width] data-[ready=true]:duration-300 data-[ready=true]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none',
-  tab: 'relative shrink-0 cursor-pointer whitespace-nowrap border-0 bg-transparent px-4 py-3 font-mono text-[13px] font-medium text-[color:color-mix(in_oklab,var(--background)_55%,transparent)] outline-none transition-colors duration-200 hover:text-[color:var(--background)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--background)] motion-reduce:transition-none',
+  tab: 'relative shrink-0 cursor-pointer whitespace-nowrap border-0 bg-transparent px-4 py-3 font-mono text-[13px] font-medium text-[color:color-mix(in_oklab,var(--background)_66%,transparent)] outline-none transition-colors duration-200 hover:text-[color:var(--background)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--background)] motion-reduce:transition-none',
   row: 'flex items-center gap-2 py-4 pl-5 pr-3',
   field:
     'flex min-w-0 flex-1 cursor-text items-center gap-3 rounded-md py-1 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
@@ -78,8 +78,8 @@ const S = {
     'size-4 shrink-0 text-[color:color-mix(in_oklab,var(--background)_50%,transparent)] [fill:none] [stroke:currentColor] [stroke-width:2] [stroke-linecap:round] [stroke-linejoin:round]',
   code: 'min-w-0 flex-1 overflow-x-auto whitespace-pre font-mono text-sm leading-6 [scrollbar-width:none]',
   caret:
-    'ml-px inline-block h-[1.1em] w-0.5 translate-y-[0.2em] rounded-full bg-[var(--background)] data-[busy=false]:animate-pulse',
-  copy: 'inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border-0 bg-transparent px-2.5 font-[inherit] text-xs font-medium text-[color:color-mix(in_oklab,var(--background)_75%,transparent)] outline-none transition-colors duration-200 hover:bg-[color-mix(in_oklab,var(--background)_14%,transparent)] hover:text-[color:var(--background)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[copied=true]:text-[color:var(--background)] motion-reduce:transition-none',
+    'ml-px inline-block h-[1.1em] w-0.5 translate-y-[0.2em] rounded-full bg-[var(--background)] data-[busy=false]:animate-pulse motion-reduce:!animate-none',
+  copy: 'inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border-0 bg-transparent px-2.5 font-[inherit] text-xs font-medium text-[color:color-mix(in_oklab,var(--background)_75%,transparent)] outline-none transition-colors duration-200 hover:bg-[color-mix(in_oklab,var(--background)_14%,transparent)] hover:text-[color:var(--background)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[copied=true]:text-[color:var(--background)] motion-reduce:transition-none relative [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:content-[""] [@media(pointer:coarse)]:after:inset-x-0 [@media(pointer:coarse)]:after:-inset-y-1.5',
   icon: 'size-4 shrink-0 overflow-visible [fill:none] [stroke:currentColor] [stroke-width:2] [stroke-linecap:round] [stroke-linejoin:round]',
   swap: 'transition-opacity duration-200 data-[on=false]:opacity-0 motion-reduce:transition-none',
   draw: '[stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[on=true]:[stroke-dashoffset:0] motion-reduce:transition-none',
@@ -125,7 +125,7 @@ function commonSuffix(a: string, b: string) {
 
 /** A call to action with a copyable install command: package-manager tabs, a command that types itself and a copy button. */
 export function CommandCta({
-  eyebrow = 'Get started',
+  eyebrow = '',
   heading = 'Start building in one command',
   text = 'Install the package, import it and ship. It works with the tools you already use.',
   commands = DEFAULT_COMMANDS,

@@ -48,6 +48,8 @@ export type RingDotCursorProps = {
   children?: ReactNode;
 };
 
+const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const S = {
   root: 'pk-ring-dot-cursor',
   circle: 'pk-ring-dot-cursor__circle',
@@ -119,6 +121,7 @@ export function RingDotCursor({
     let shown = false;
     let placed = false;
 
+    const still = calm();
     const loop = createLoop((dt) => {
       const c = cfg.current;
       const box = el.getBoundingClientRect();
@@ -147,6 +150,12 @@ export function RingDotCursor({
         step(sr, tr, c.circleStiffness, c.circleDamping, h);
         step(dx, aim.x, c.dotStiffness, c.dotDamping, h);
         step(dy, aim.y, c.dotStiffness, c.dotDamping, h);
+      }
+      if (still) {
+        for (const [s, to] of [[sx, tx], [sy, ty], [sw, tw], [sh, th], [sr, tr], [dx, aim.x], [dy, aim.y]] as const) {
+          s.p = to;
+          s.v = 0;
+        }
       }
       let transform = `translate3d(${sx.p - sw.p / 2}px, ${sy.p - sh.p / 2}px, 0)`;
       if (c.elastic && !target) {

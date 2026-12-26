@@ -181,7 +181,7 @@ const idOf = (index: number) => String(index);
 
 /** A team section: a grid of people cards with team chips that reveal a bio and links on hover or focus. */
 export function FaceGrid({
-  eyebrow = 'The team',
+  eyebrow = '',
   heading = 'The people behind the product',
   lead = 'A small group that likes making things simple. Hover a card to learn more.',
   people = DEFAULT_PEOPLE,

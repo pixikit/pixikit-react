@@ -55,7 +55,7 @@ const S = {
     'relative flex max-w-full flex-wrap gap-1 self-center rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] p-1',
   marker:
     'pointer-events-none absolute left-0 top-0 rounded-lg bg-[color-mix(in_oklab,var(--primary)_12%,var(--background))] opacity-0 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_30%,var(--border))] data-[ready=true]:opacity-100 data-[ready=true]:transition-[transform,width,height] data-[ready=true]:duration-300 data-[ready=true]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none',
-  chip: 'relative z-[1] cursor-pointer rounded-lg border-0 bg-transparent px-3 py-1.5 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--primary)] motion-reduce:transition-none',
+  chip: 'relative z-[1] cursor-pointer rounded-lg border-0 bg-transparent px-3 py-1.5 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--primary)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   grid: 'group/grid relative grid grid-cols-2 gap-3 @[900px]:grid-cols-[repeat(var(--fg-cols),minmax(0,1fr))] @[900px]:gap-4',
   spot: 'pointer-events-none absolute inset-0 rounded-xl bg-[radial-gradient(260px_circle_at_var(--fg-x,50%)_var(--fg-y,50%),color-mix(in_oklab,var(--primary)_9%,transparent),transparent_70%)] opacity-0 transition-opacity duration-300 group-data-[lit=true]/grid:opacity-100 motion-reduce:transition-none',
   card: 'group/card relative block min-w-0 [overflow:clip] rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] outline-none transition-colors duration-300 hover:border-[color-mix(in_oklab,var(--primary)_35%,var(--border))] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[shape=portrait]:aspect-[3/4] data-[shape=square]:aspect-square data-[in=false]:opacity-0 data-[leaving=true]:pointer-events-none data-[leaving=true]:absolute motion-reduce:transition-none',
@@ -182,7 +182,7 @@ const idOf = (index: number) => String(index);
 
 /** A team section: a grid of people cards with team chips that reveal a bio and links on hover or focus. */
 export function FaceGrid({
-  eyebrow = 'The team',
+  eyebrow = '',
   heading = 'The people behind the product',
   lead = 'A small group that likes making things simple. Hover a card to learn more.',
   people = DEFAULT_PEOPLE,

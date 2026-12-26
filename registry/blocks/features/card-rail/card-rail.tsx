@@ -117,7 +117,7 @@ export function CardRail({
   };
 
   const button =
-    'inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-card text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card';
+    'inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-card text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card [@media(pointer:coarse)]:size-11';
 
   return (
     <section
@@ -170,7 +170,7 @@ export function CardRail({
               <h3 className="m-0 mt-1 text-lg font-semibold tracking-tight">{card.title}</h3>
               <p className="m-0 text-sm leading-relaxed text-muted-foreground">{card.description}</p>
               {card.screen && card.screen.length > 0 && (
-                <div className="relative mt-auto overflow-hidden rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2.5 font-mono text-[11px] leading-[1.8] text-[#d4d4d4]">
+                <div className="relative mt-auto overflow-hidden rounded-lg border border-white/10 bg-[#0a0a0a] px-3 py-2.5 font-mono text-[12px] leading-[1.8] text-[#d4d4d4]">
                   {card.screen.map((line, n) => (
                     <div key={`${line}-${n}`} className="truncate">
                       {line}

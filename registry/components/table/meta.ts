@@ -3,15 +3,15 @@ import type { ItemMeta } from '../../types';
 export default {
   name: 'table',
   title: 'Table',
-  description: 'A semantic data table: columns and rows, two densities, a header that stays in view, clickable rows with keyboard focus and sideways scrolling with faded edges on narrow screens.',
+  description: 'A semantic data table: columns and rows, two densities, a header that stays in view, clickable rows with keyboard focus and rows that stack on narrow screens.',
   kind: 'component',
   category: 'data',
   categories: ['data'],
   access: 'free',
   order: 840,
-  prompt: 'Use <Table columns={[{ key, header, align, width, render, note, highlight }]} rows={[...]} rowKey="id" /> to show rows of data. density is compact or normal. stickyHeader keeps the header in view while the page scrolls (it follows the --sticky-top offset a Banner writes). onRowClick makes rows clickable and keyboard focusable. highlight on a column tints it, note(row) adds a small line under each value and totalRow adds a bold closing row. empty fills the table when there are no rows and caption titles it. It is a real table element and scrolls sideways with faded edges when it is wider than its frame. No sorting, search or paging.',
+  prompt: 'Use <Table columns={[{ key, header, align, width, render, note, highlight }]} rows={[...]} rowKey="id" /> to show rows of data. density is compact or normal. stickyHeader keeps the header in view while the page scrolls (it follows the --sticky-top offset a Banner writes). onRowClick makes rows clickable and keyboard focusable. highlight on a column tints it, note(row) adds a small line under each value and totalRow adds a bold closing row. empty fills the table when there are no rows and caption titles it. It is a real table element; when the columns do not fit, each row stacks: the first column is its title and the others follow with their header as the label. No sorting, search or paging.',
   dependencies: [],
-  registryDependencies: ['scroll-area'],
+  registryDependencies: [],
   files: [{ source: 'table.tsx', target: 'components/pixikit/table.tsx' }],
   component: 'Table',
   props: [

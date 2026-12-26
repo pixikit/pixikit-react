@@ -92,7 +92,7 @@ const S = {
   drawer: 'grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[on=true]:grid-rows-[1fr] motion-reduce:transition-none',
   clip: 'min-h-0 overflow-hidden',
   note: 'm-0 pt-2 text-sm text-[color:var(--muted-foreground)] opacity-0 transition-opacity duration-300 data-[on=true]:opacity-100 motion-reduce:transition-none',
-  action: 'disabled:pointer-events-none disabled:!border-[var(--border)] disabled:!bg-[var(--muted)] disabled:!text-[color:var(--muted-foreground)] cursor-pointer font-[inherit] inline-flex items-center justify-center rounded-lg border border-solid border-[var(--border)] bg-transparent px-4 py-2.5 text-sm font-medium text-[color:var(--foreground)] no-underline outline-none transition-[background-color,color,border-color] duration-300 group-hover:border-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-[color:var(--primary-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[featured=true]:border-[var(--primary)] data-[featured=true]:bg-[var(--primary)] data-[featured=true]:text-[color:var(--primary-foreground)] motion-reduce:transition-none',
+  action: 'disabled:pointer-events-none disabled:!border-[var(--border)] disabled:!bg-[var(--muted)] disabled:!text-[color:var(--muted-foreground)] cursor-pointer font-[inherit] inline-flex items-center justify-center rounded-lg border border-solid border-[var(--border)] bg-transparent px-4 py-2.5 text-sm font-medium text-[color:var(--foreground)] no-underline outline-none transition-[background-color,color,border-color] duration-300 group-hover:border-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-[color:var(--primary-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[featured=true]:border-[var(--primary)] data-[featured=true]:bg-[var(--primary)] data-[featured=true]:text-[color:var(--primary-foreground)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   features: 'm-0 flex list-none flex-col gap-3 border-0 border-t border-solid border-[var(--border)] p-0 pt-5',
   feature: 'flex items-start gap-3 text-sm',
   tick: 'mt-0.5 size-4 shrink-0 fill-none stroke-[var(--primary)] stroke-[2.5] [stroke-linecap:round] [stroke-linejoin:round]',
@@ -280,7 +280,7 @@ function Card({ plan, index, period, currency, locale, currencyCode, perLabel, b
 
 /** Pricing cards with a monthly or yearly switch: a gliding thumb, rolling prices and a featured card with a slow sheen. */
 export function PlanSwitch({
-  eyebrow = 'Pricing',
+  eyebrow = '',
   heading = 'Simple plans that grow with you',
   lead = 'Pay monthly, or switch to yearly and pay less each month.',
   plans = DEFAULT_PLANS,

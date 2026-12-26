@@ -124,4 +124,10 @@
       transition: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-money-field__trigger {
+      min-height: 2.625rem;
+    }
+  }
 }

@@ -62,7 +62,7 @@ const S = {
   root: 'mx-auto block w-full',
   row: 'border-0 border-solid data-[divided=true]:border-b',
   heading: 'm-0 text-[length:inherit] font-[inherit]',
-  trigger: 'group/pa flex w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent p-0 text-left font-[inherit] leading-[1.25] text-inherit outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[side=left]:flex-row-reverse data-[side=left]:justify-end',
+  trigger: 'group/pa flex w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent p-0 text-left font-[inherit] leading-[1.25] text-inherit outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[side=left]:flex-row-reverse data-[side=left]:justify-end [@media(pointer:coarse)]:min-h-11',
   title: 'min-w-0 transition-opacity duration-200 group-hover/pa:opacity-[var(--pk-pa-hover)] motion-reduce:transition-none',
   icon: 'relative shrink-0 transition-transform ease-out motion-reduce:transition-none',
   bar: 'absolute left-0 top-1/2 w-full rounded-full bg-current transition-[transform,opacity] ease-out motion-reduce:transition-none',

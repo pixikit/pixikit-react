@@ -51,7 +51,7 @@ export default {
       type: 'BeamBannerLink | null',
       optional: true,
       description: 'The main button. Null hides it.',
-      defaultCode: "{ label: 'Get started', href: '#' }",
+      defaultCode: "{ label: 'Create your workspace', href: '#' }",
       control: null,
     },
     {

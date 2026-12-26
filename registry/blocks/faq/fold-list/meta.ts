@@ -4,7 +4,7 @@ export default {
   name: 'faq-fold-list',
   title: 'Fold List',
   label: 'Fold List',
-  description: 'A question and answer accordion with a smooth fold, a plus that turns into a minus, a tinted open row with an accent bar, and a search field that highlights matches and opens the rows they appear in.',
+  description: 'A question and answer accordion with a smooth fold, a plus that turns into a minus, a tinted open row, and a search field that highlights matches and opens the rows they appear in.',
   kind: 'block',
   category: 'faq',
   categories: ['faq'],
@@ -39,7 +39,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'Small label above the heading. Leave empty for none.',
-      default: 'FAQ',
+      default: '',
       control: { type: 'text' },
     },
     {

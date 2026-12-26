@@ -10,10 +10,25 @@
     position:relative;
     display:flex;
     flex-direction:column;
-    overflow-y:auto;
-    overscroll-behavior:contain;
     padding:0.375rem;
     outline:none;
+  }
+
+  .pk-live-list__area {
+    border-radius:var(--al-round);
+  }
+
+  .pk-live-list__area:has([role='listbox']:focus-visible) {
+    box-shadow:0 0 0 2px var(--al-accent);
+  }
+
+  .pk-live-list__area--bare > [aria-hidden] {
+    display:none;
+  }
+
+  .pk-live-list__view {
+    overscroll-behavior:contain;
+    border-radius:inherit;
   }
 
   .pk-live-list__row {

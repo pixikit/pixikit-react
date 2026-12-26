@@ -8,4 +8,11 @@
     position: absolute;
     inset: 0;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-blur-ramp,
+    .pk-blur-ramp__layer {
+      transition: none !important;
+    }
+  }
 }

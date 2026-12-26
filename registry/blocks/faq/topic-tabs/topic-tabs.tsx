@@ -10,6 +10,8 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
+import { Menu } from '@/components/pixikit/menu';
+import { useTabFit } from '@/lib/pixikit/tab-fit';
 
 export type TopicTabsItem = {
   /** The question, shown on the row. */
@@ -62,10 +64,12 @@ const S = {
   side: 'relative min-w-0 @[720px]:col-start-1 @[720px]:row-start-1 @[720px]:pl-4',
   rail: 'pointer-events-none absolute inset-y-0 left-0 hidden w-0.5 overflow-hidden rounded-full bg-[color-mix(in_oklab,var(--foreground)_12%,transparent)] @[720px]:block',
   fill: 'block h-0 w-full rounded-full bg-[var(--primary)] transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none',
-  tabs: 'relative flex gap-1 overflow-x-auto [scroll-snap-type:x_proximity] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden @[720px]:flex-col @[720px]:overflow-visible',
+  bar: 'flex min-w-0 items-center gap-1',
+  more: '!h-auto min-h-10 !gap-1 !rounded-sm !border-0 !bg-transparent !px-1 !text-[0.875rem] !text-[color:var(--muted-foreground)] hover:!text-[color:var(--foreground)] data-[state=open]:!text-[color:var(--foreground)] [@media(pointer:coarse)]:!min-h-11',
+  tabs: 'relative flex min-w-0 flex-1 gap-1 @[720px]:flex-col',
   marker:
     'pointer-events-none absolute left-0 top-0 rounded-lg bg-[color-mix(in_oklab,var(--primary)_12%,var(--background))] opacity-0 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_30%,var(--border))] data-[ready=true]:opacity-100 data-[ready=true]:transition-[transform,width,height] data-[ready=true]:duration-300 data-[ready=true]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none',
-  tab: 'relative z-[1] flex shrink-0 cursor-pointer snap-start items-center gap-2.5 rounded-lg border-0 bg-transparent px-3 py-2.5 text-left font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--primary)] motion-reduce:transition-none @[720px]:w-full',
+  tab: 'relative z-[1] flex shrink-0 cursor-pointer items-center gap-2.5 rounded-lg border-0 bg-transparent px-3 py-2.5 text-left font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--primary)] motion-reduce:transition-none @[720px]:w-full [@media(pointer:coarse)]:min-h-11',
   glyph: 'inline-flex size-5 shrink-0 items-center justify-center [&>svg]:size-5',
   name: 'whitespace-nowrap',
   badge:
@@ -81,7 +85,6 @@ const S = {
   list: 'm-0 flex list-none flex-col gap-2 p-0',
   item: 'm-0 list-none',
   row: 'relative overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] transition-[background-color,border-color] duration-300 hover:border-[color-mix(in_oklab,var(--foreground)_22%,var(--border))] data-[open=true]:border-[color-mix(in_oklab,var(--primary)_28%,var(--border))] data-[open=true]:bg-[color-mix(in_oklab,var(--primary)_5%,var(--card))] motion-reduce:transition-none',
-  bar: 'pointer-events-none absolute inset-y-0 left-0 w-[3px] origin-center scale-y-0 bg-[var(--primary)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:scale-y-100 motion-reduce:transition-none',
   q: 'm-0 text-base font-medium',
   button:
     'flex w-full cursor-pointer items-center gap-3 border-0 bg-transparent px-4 py-3.5 text-left font-[inherit] text-base font-medium text-[color:var(--foreground)] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]',
@@ -203,6 +206,7 @@ export function TopicTabs({
   const [narrow, setNarrow] = useState(false);
 
   const root = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   const tabsEl = useRef<HTMLDivElement>(null);
   const marker = useRef<HTMLSpanElement>(null);
   const fill = useRef<HTMLSpanElement>(null);
@@ -217,6 +221,9 @@ export function TopicTabs({
   const framePlayer = useRef<Animation | null>(null);
 
   const current = topics[topic];
+  const shape = topics.map((item) => `${item.title}:${item.items.length}`).join('\u0001');
+  const fit = useTabFit({ row: bar, list: tabsEl, count: topics.length, active: topic, shape, enabled: narrow });
+  const layout = fit.shown.join();
 
   useEffect(() => {
     const el = root.current;
@@ -254,14 +261,7 @@ export function TopicTabs({
       cancelAnimationFrame(frameId);
       observer.disconnect();
     };
-  }, [topic, topics.length]);
-
-  useEffect(() => {
-    const list = tabsEl.current;
-    const tab = tabEls.current[topic];
-    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
-    list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
-  }, [topic, narrow, calm]);
+  }, [topic, topics.length, layout]);
 
   useLayoutEffect(() => {
     const from = fromHeight.current;
@@ -324,12 +324,15 @@ export function TopicTabs({
   };
 
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    let next = index;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
-    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = last;
+    const row = fit.shown;
+    const at = row.indexOf(index);
+    let to = at;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') to = (at + 1) % row.length;
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') to = (at - 1 + row.length) % row.length;
+    else if (event.key === 'Home') to = 0;
+    else if (event.key === 'End') to = row.length - 1;
     else return;
+    const next = row[to];
     event.preventDefault();
     select(next);
     tabEls.current[next]?.focus();
@@ -365,41 +368,60 @@ export function TopicTabs({
             <span aria-hidden="true" className={S.rail}>
               <span ref={fill} className={S.fill} />
             </span>
-            <div
-              ref={tabsEl}
-              role="tablist"
-              aria-label={heading || undefined}
-              aria-orientation={narrow ? 'horizontal' : 'vertical'}
-              className={S.tabs}
-            >
-              <span ref={marker} aria-hidden="true" className={S.marker} />
-              {topics.map((item, index) => {
-                const on = index === topic;
-                return (
-                  <button
-                    key={index}
-                    ref={(el) => {
-                      tabEls.current[index] = el;
-                    }}
-                    id={`${uid}-tab${index}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={on}
-                    aria-controls={panelId}
-                    tabIndex={on ? 0 : -1}
-                    data-active={on}
-                    className={S.tab}
-                    onClick={() => select(index)}
-                    onKeyDown={(event) => onTabKey(event, index)}
-                  >
-                    {item.icon ? <span aria-hidden="true" className={S.glyph}>{item.icon}</span> : null}
-                    <span className={S.name}>{item.title}</span>
-                    <span aria-hidden="true" data-active={on} className={S.badge}>
-                      {item.items.length}
-                    </span>
-                  </button>
-                );
-              })}
+            <div ref={bar} className={S.bar}>
+              <div
+                ref={tabsEl}
+                role="tablist"
+                aria-label={heading || undefined}
+                aria-orientation={narrow ? 'horizontal' : 'vertical'}
+                className={S.tabs}
+              >
+                <span ref={marker} aria-hidden="true" className={S.marker} />
+                {fit.shown.map((index) => {
+                  const item = topics[index];
+                  const on = index === topic;
+                  return (
+                    <button
+                      key={index}
+                      ref={(el) => {
+                        tabEls.current[index] = el;
+                      }}
+                      id={`${uid}-tab${index}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={on}
+                      aria-controls={panelId}
+                      tabIndex={on ? 0 : -1}
+                      data-active={on}
+                      className={S.tab}
+                      onClick={() => select(index)}
+                      onKeyDown={(event) => onTabKey(event, index)}
+                    >
+                      {item.icon ? <span aria-hidden="true" className={S.glyph}>{item.icon}</span> : null}
+                      <span className={S.name}>{item.title}</span>
+                      <span aria-hidden="true" data-active={on} className={S.badge}>
+                        {item.items.length}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              {fit.rest.length > 0 && (
+                <Menu
+                  placement="bottom-end"
+                  width={200}
+                  triggerClassName={S.more}
+                  trigger={
+                    <>
+                      More
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M4.5 6.5L8 10l3.5-3.5" />
+                      </svg>
+                    </>
+                  }
+                  items={fit.rest.map((i) => ({ id: String(i), label: topics[i].title, onSelect: () => select(i) }))}
+                />
+              )}
             </div>
           </div>
           <div id={panelId} role="tabpanel" aria-labelledby={`${uid}-tab${topic}`} className={S.stage}>
@@ -414,7 +436,6 @@ export function TopicTabs({
                     return (
                       <li key={i} className={S.item}>
                         <div data-open={on} className={S.row}>
-                          <span aria-hidden="true" data-open={on} className={S.bar} />
                           <h3 className={S.q}>
                             <button
                               ref={(el) => {

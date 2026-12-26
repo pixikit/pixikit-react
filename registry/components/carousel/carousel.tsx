@@ -364,7 +364,7 @@ export function Carousel({
       aria-label={dir < 0 ? 'Previous slide' : 'Next slide'}
       disabled={dir < 0 ? atStart : atEnd}
       onClick={() => step(dir)}
-      className={'grid size-8 shrink-0 cursor-pointer place-items-center rounded-full bg-[var(--cr-soft)] text-[var(--cr-fg)] outline-none transition-opacity hover:bg-[var(--cr-line)] focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:opacity-35'}
+      className={'grid size-8 shrink-0 cursor-pointer [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 place-items-center rounded-full bg-[var(--cr-soft)] text-[var(--cr-fg)] outline-none transition-opacity hover:bg-[var(--cr-line)] focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:opacity-35'}
     >
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d={dir < 0 ? 'm14.5 6-6 6 6 6' : 'm9.5 6 6 6-6 6'} />
@@ -386,7 +386,7 @@ export function Carousel({
               aria-label={`Go to slide ${i + 1}`}
               aria-current={i === active ? 'true' : undefined}
               onClick={() => dotTo(i)}
-              className={'grid size-5 cursor-pointer place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring'}
+              className={'grid size-5 cursor-pointer [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-6 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring'}
             >
               <span
                 className={'block size-1.5 rounded-full bg-[var(--cr-fg)] transition-[opacity,transform] duration-200 motion-reduce:transition-none'}
@@ -405,7 +405,7 @@ export function Carousel({
               aria-label={`Go to slide ${i + 1}`}
               aria-current={i === active ? 'true' : undefined}
               onClick={() => dotTo(i)}
-              className={'h-5 min-w-0 flex-1 cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring'}
+              className={'h-5 min-w-0 flex-1 [@media(pointer:coarse)]:h-11 cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring'}
             >
               <span className={'block h-1 overflow-hidden rounded-full bg-[var(--cr-line)]'}>
                 <span

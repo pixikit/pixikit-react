@@ -70,7 +70,6 @@ const S = {
   item: 'pk-company-role-board__item',
   cell: 'pk-company-role-board__cell',
   row: 'pk-company-role-board__row',
-  bar: 'pk-company-role-board__bar',
   top: 'pk-company-role-board__top',
   name: 'pk-company-role-board__name',
   fresh: 'pk-company-role-board__fresh',
@@ -297,7 +296,6 @@ export function RoleBoard({
                         <li key={role.title} data-gone={off} aria-hidden={off || undefined} inert={off} className={S.item}>
                           <div data-gone={off} className={S.cell}>
                             <a href={role.href} data-row className={S.row}>
-                              <span aria-hidden="true" className={S.bar} />
                               <span className={S.top}>
                                 <span className={S.name}>{role.title}</span>
                                 {role.fresh ? <span className={S.fresh}>{freshLabel}</span> : null}

@@ -276,9 +276,9 @@ export function TourTabs({
               onClick={() => select(i)}
               onKeyDown={(event) => onKeyDown(event, i)}
               className={cn(
-                'relative cursor-pointer rounded-md px-[0.9em] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+                'relative cursor-pointer rounded-md [@media(pointer:coarse)]:min-h-11 px-[0.9em] whitespace-nowrap font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
                 vertical ? 'h-[2.4em] text-start' : 'h-[2.75em] flex-1',
-                on ? 'font-medium text-foreground' : 'text-muted-foreground hover:text-foreground',
+                on ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
               )}
             >
               {tab.label}

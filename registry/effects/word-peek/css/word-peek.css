@@ -73,4 +73,12 @@
   .pk-word-peek__image[data-active='true'] {
     opacity: 1;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-word-peek__anchor,
+    .pk-word-peek__pop,
+    .pk-word-peek__tilt {
+      transition: none !important;
+    }
+  }
 }

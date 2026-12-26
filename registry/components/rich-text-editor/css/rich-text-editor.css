@@ -107,7 +107,7 @@
     padding: 0;
     padding-inline-start: 1rem;
     border: 0;
-    border-inline-start: 3px solid var(--border);
+    border-inline-start: 1px solid var(--border);
     color: var(--muted-foreground);
   }
 
@@ -444,17 +444,15 @@
   }
 
   .pk-rich-text-editor__title {
-    overflow: hidden;
+    min-width: 0;
+    overflow-wrap: break-word;
     font-weight: 500;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .pk-rich-text-editor__hint {
-    overflow: hidden;
+    min-width: 0;
+    overflow-wrap: break-word;
     font-size: 0.75rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
     color: var(--muted-foreground);
   }
 
@@ -510,6 +508,12 @@
     .pk-rich-text-editor__unchecked::before,
     .pk-rich-text-editor__checked::before {
       transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-rich-text-editor__field {
+      min-height: 2.75rem;
     }
   }
 }

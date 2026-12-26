@@ -411,7 +411,7 @@ export function Masonry({
                     style={{ opacity: captions === 'always' || lit ? 1 : 0 }}
                   >
                     {item.title && <span className={'text-xs font-semibold leading-tight'}>{item.title}</span>}
-                    {item.description && <span className={'text-[11px] leading-tight opacity-80'}>{item.description}</span>}
+                    {item.description && <span className={'text-[12px] leading-tight opacity-80'}>{item.description}</span>}
                   </span>
                 )}
               </div>
@@ -443,7 +443,7 @@ export function Masonry({
                   Open ↗
                 </a>
               )}
-              <button type="button" autoFocus onClick={close} className={'cursor-pointer rounded-md px-2 py-1 font-semibold text-white outline-none ring-1 ring-white/30 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white'}>
+              <button type="button" autoFocus onClick={close} className={'cursor-pointer rounded-md px-2 py-1 [@media(pointer:coarse)]:min-h-11 font-semibold text-white outline-none ring-1 ring-white/30 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white'}>
                 Close
               </button>
             </div>

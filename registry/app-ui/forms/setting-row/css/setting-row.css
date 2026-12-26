@@ -67,11 +67,16 @@
     color: var(--foreground);
   }
 
+  .pk-setting-row__title[data-toggle='true'] {
+    cursor: pointer;
+    user-select: none;
+  }
+
   .pk-setting-row__check {
     flex-shrink: 0;
     width: 1rem;
     height: 1rem;
-    color: var(--pk-sr-success);
+    color: color-mix(in oklab, var(--pk-sr-success) 75%, var(--foreground));
     opacity: 0;
     transition: opacity 500ms;
   }
@@ -215,7 +220,7 @@
 
   .pk-setting-row__button[data-tone='danger'] {
     border-color: color-mix(in oklab, var(--pk-sr-danger) 45%, var(--border));
-    color: var(--pk-sr-danger);
+    color: color-mix(in oklab, var(--pk-sr-danger) 80%, var(--foreground));
   }
 
   .pk-setting-row__button[data-tone='danger']:hover {
@@ -248,6 +253,7 @@
     text-underline-offset: 4px;
     cursor: pointer;
     transition: text-decoration-color 150ms;
+    min-height: 1.5rem;
   }
 
   .pk-setting-row__link:hover {
@@ -265,7 +271,7 @@
   }
 
   .pk-setting-row__link[data-tone='danger'] {
-    color: var(--pk-sr-danger);
+    color: color-mix(in oklab, var(--pk-sr-danger) 80%, var(--foreground));
   }
 
   .pk-setting-row__confirm {
@@ -364,7 +370,7 @@
   }
 
   .pk-setting-row__message[data-tone='error'] {
-    color: var(--pk-sr-danger);
+    color: color-mix(in oklab, var(--pk-sr-danger) 80%, var(--foreground));
   }
 
   .pk-setting-row__retry {
@@ -378,6 +384,7 @@
     text-decoration: underline;
     text-underline-offset: 4px;
     cursor: pointer;
+    min-height: 1.5rem;
   }
 
   .pk-setting-row__retry:focus-visible {
@@ -413,6 +420,21 @@
 
     .pk-setting-row__button:active {
       transform: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-setting-row__button,
+    .pk-setting-row__link,
+    .pk-setting-row__retry,
+    .pk-setting-row__input {
+      min-height: 2.75rem;
+    }
+
+    .pk-setting-row__switch::after {
+      position: absolute;
+      inset: -0.625rem -0.125rem;
+      content: '';
     }
   }
 }

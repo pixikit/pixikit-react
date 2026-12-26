@@ -150,7 +150,7 @@ function Screen({ screen }: { screen: ProductTourScreen }) {
             {row.badge && (
               <span
                 className={cn(
-                  'shrink-0 rounded-[5px] px-2 text-[10.5px] font-semibold uppercase leading-[20px] tracking-[0.05em] animate-[pk-demos-product-tour-pop_0.35s_cubic-bezier(0.2,1.4,0.4,1)_backwards] motion-reduce:animate-none',
+                  'shrink-0 rounded-[5px] px-2 text-[12px] font-semibold uppercase leading-[20px] tracking-[0.05em] animate-[pk-demos-product-tour-pop_0.35s_cubic-bezier(0.2,1.4,0.4,1)_backwards] motion-reduce:animate-none',
                   TONES[row.tone ?? 'neutral'],
                 )}
                 style={delay(i, 0.6)}
@@ -387,7 +387,7 @@ export function ProductTour({
                 <i className="size-[9px] rounded-full bg-white/15" />
                 <i className="size-[9px] rounded-full bg-white/15" />
                 <i className="size-[9px] rounded-full bg-white/15" />
-                <span className="ml-2 min-w-0 truncate font-mono text-[11.5px] text-[#737373]">{windowTitle}</span>
+                <span className="ml-2 min-w-0 truncate font-mono text-[12px] text-[#737373]">{windowTitle}</span>
               </div>
               <div
                 key={`${index}-${run}`}

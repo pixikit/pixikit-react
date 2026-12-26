@@ -16,4 +16,10 @@
   .pk-card-stack__card:focus-visible {
     box-shadow: 0 0 0 2px var(--ring);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-card-stack__card {
+      transition: none !important;
+    }
+  }
 }

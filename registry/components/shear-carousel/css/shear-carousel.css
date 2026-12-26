@@ -134,4 +134,30 @@
       background:var(--foreground);
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-shear-carousel__title,
+    .pk-shear-carousel__arrow,
+    .pk-shear-carousel__dot,
+    .pk-shear-carousel__strip,
+    .pk-shear-carousel__card {
+      transition: none !important;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-shear-carousel__arrow {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    .pk-shear-carousel__dot {
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -21px -2px;
+      }
+    }
+  }
 }

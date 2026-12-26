@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { PageMasthead } from '@/components/blocks/page-masthead';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 const Svg = ({ d }: { d: string }) => (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -23,7 +24,7 @@ export default function Demo() {
   const [note, setNote] = useState('');
 
   return (
-    <div ref={box} className="mx-auto h-[28rem] w-full max-w-3xl overflow-y-auto rounded-xl border border-border bg-background">
+    <ScrollArea viewportRef={box} height="28rem" className="mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-border bg-background">
       <PageMasthead
         title="Order #1042"
         subtitle="Placed from the spring catalogue"
@@ -94,6 +95,6 @@ export default function Demo() {
           ))}
         <div className="h-64" aria-hidden="true" />
       </div>
-    </div>
+    </ScrollArea>
   );
 }

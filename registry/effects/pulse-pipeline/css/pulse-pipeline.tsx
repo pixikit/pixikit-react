@@ -321,7 +321,7 @@ export function PulsePipeline({
         ctx.lineWidth = 1;
         ctx.strokeStyle = active ? '#52525b' : '#3f3f46';
         ctx.stroke();
-        ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.font = '600 12px ui-monospace, SFMono-Regular, Menlo, monospace';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = active || (progress >= 1 && fade > 0.5) ? '#f4f4f5' : '#a1a1aa';
         ctx.fillText(stage.title, p.x + PAD, p.y + PAD / 2 + TITLE / 2);

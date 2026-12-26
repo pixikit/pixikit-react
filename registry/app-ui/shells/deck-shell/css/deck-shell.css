@@ -202,7 +202,7 @@
     box-sizing: border-box;
     border-radius: calc(infinity * 1px);
     background-color: color-mix(in oklab, var(--pk-fg) 12%, transparent);
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 500;
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -321,7 +321,7 @@
     border: 1px solid var(--pk-line);
     border-radius: 0.25rem;
     font: inherit;
-    font-size: 11px;
+    font-size: 0.75rem;
     line-height: 1rem;
     font-variant-numeric: tabular-nums;
   }
@@ -612,7 +612,7 @@
     height: 18px;
     border-radius: 0.25rem;
     background-color: color-mix(in oklab, var(--pk-fg) 12%, transparent);
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1;
     color: var(--pk-fg);
@@ -733,6 +733,20 @@
 
     .pk-deck-shell__mark {
       transition: none !important;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-deck-shell__item,
+    .pk-deck-shell__search,
+    .pk-deck-shell__subitem,
+    .pk-deck-shell__row {
+      min-height: 2.75rem;
+    }
+
+    .pk-deck-shell__burger {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
     }
   }
 }

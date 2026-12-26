@@ -30,4 +30,11 @@
   .pk-arc-input__button {
     cursor: pointer;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-arc-input__halo,
+    .pk-arc-input__press {
+      transition: none !important;
+    }
+  }
 }

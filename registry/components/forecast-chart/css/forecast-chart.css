@@ -26,12 +26,12 @@
 
   .pk-forecast-chart__tick {
     fill: var(--muted-foreground);
-    font-size: 11px;
+    font-size: 12px;
     font-variant-numeric: tabular-nums;
   }
 
   .pk-forecast-chart__mark {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
   }

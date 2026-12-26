@@ -94,7 +94,7 @@ export default {
       type: '{ label: string; href: string }',
       optional: true,
       description: 'The button under the total.',
-      defaultCode: "{ label: 'Get started', href: '#' }",
+      defaultCode: "{ label: 'Choose this plan', href: '#' }",
       control: null,
     },
     {

@@ -36,7 +36,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'Small label above the heading. Leave empty for none.',
-      default: 'Integrations',
+      default: '',
       control: { type: 'text' },
     },
     {

@@ -514,4 +514,10 @@
       transform: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-pricing-plan-switch__action {
+      min-height: 2.75rem;
+    }
+  }
 }

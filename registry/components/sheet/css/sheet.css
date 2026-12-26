@@ -343,4 +343,26 @@
   .pk-sheet__outside {
     transition: none;
   }
+
+  @media (pointer: coarse) {
+    .pk-sheet__trigger {
+      min-height: 2.75rem;
+    }
+
+    .pk-sheet__close {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -6px -6px;
+      }
+    }
+
+    .pk-sheet__outside {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -4px -4px;
+      }
+    }
+  }
 }

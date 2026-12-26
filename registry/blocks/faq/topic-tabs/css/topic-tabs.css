@@ -82,17 +82,42 @@
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .pk-faq-topic-tabs__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .pk-faq-topic-tabs__more.pk-faq-topic-tabs__more {
+    height: auto;
+    min-height: 2.5rem;
+    gap: 0.25rem;
+    padding: 0 0.25rem;
+    border: 0;
+    border-radius: 0.125rem;
+    background: transparent;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  .pk-faq-topic-tabs__more.pk-faq-topic-tabs__more:hover,
+  .pk-faq-topic-tabs__more.pk-faq-topic-tabs__more[data-state='open'] {
+    color: var(--foreground);
+  }
+
+  @media (pointer: coarse) {
+    .pk-faq-topic-tabs__more.pk-faq-topic-tabs__more {
+      min-height: 2.75rem;
+    }
+  }
+
   .pk-faq-topic-tabs__tabs {
     position: relative;
     display: flex;
+    flex: 1 1 0%;
     gap: 0.25rem;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .pk-faq-topic-tabs__tabs::-webkit-scrollbar {
-    display: none;
+    min-width: 0;
   }
 
   .pk-faq-topic-tabs__marker {
@@ -282,25 +307,6 @@
     background-color: color-mix(in oklab, var(--primary) 5%, var(--card));
   }
 
-  .pk-faq-topic-tabs__bar {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 3px;
-    pointer-events: none;
-    background-color: var(--primary);
-    transform-origin: center;
-    transform: scaleY(0);
-    transition-property: transform;
-    transition-duration: 300ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .pk-faq-topic-tabs__bar[data-open='true'] {
-    transform: scaleY(1);
-  }
-
   .pk-faq-topic-tabs__q {
     margin: 0;
     font-size: 1rem;
@@ -437,7 +443,7 @@
 
     .pk-faq-topic-tabs__tabs {
       flex-direction: column;
-      overflow: visible;
+      flex-wrap: nowrap;
     }
 
     .pk-faq-topic-tabs__tab {
@@ -471,10 +477,15 @@
     .pk-faq-topic-tabs__tab,
     .pk-faq-topic-tabs__badge,
     .pk-faq-topic-tabs__row,
-    .pk-faq-topic-tabs__bar,
     .pk-faq-topic-tabs__plus,
     .pk-faq-topic-tabs__vert {
       transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-faq-topic-tabs__tab {
+      min-height: 2.75rem;
     }
   }
 }

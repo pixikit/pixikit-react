@@ -59,18 +59,8 @@
   }
 
   .pk-signal-alert__box[data-variant='accent'] {
-    padding-left: 1.25rem;
     border-color: var(--border);
     background-color: var(--card);
-  }
-
-  .pk-signal-alert__edge {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 0.25rem;
-    background-color: var(--pk-sa-tone, var(--foreground));
   }
 
   .pk-signal-alert__icon {
@@ -79,7 +69,23 @@
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 1px;
-    color: var(--pk-sa-tone, var(--foreground));
+    color: color-mix(in oklab, var(--pk-sa-tone, var(--foreground)) 62%, var(--foreground));
+  }
+
+  .pk-signal-alert__icon[data-variant='accent'] {
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-block: -0.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--pk-sa-tone, var(--foreground));
+    color: var(--background);
+  }
+
+  .pk-signal-alert__icon[data-variant='accent'] > svg {
+    width: 1rem;
+    height: 1rem;
   }
 
   .pk-signal-alert__glyph {
@@ -193,6 +199,7 @@
     text-decoration-color: color-mix(in oklab, var(--foreground) 30%, transparent);
     text-underline-offset: 4px;
     outline: none;
+    min-height: 1.5rem;
   }
 
   .pk-signal-alert__link:hover {
@@ -260,6 +267,18 @@
     .pk-signal-alert,
     .pk-signal-alert__trace {
       transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-signal-alert__button,
+    .pk-signal-alert__link {
+      min-height: 2.75rem;
+    }
+
+    .pk-signal-alert__close {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
     }
   }
 }

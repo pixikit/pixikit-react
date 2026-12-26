@@ -60,7 +60,7 @@ export default function Demo() {
         borderWidth={1}
         ariaLabel="Plan type"
       />
-      <div className="w-full max-w-[316px] overflow-hidden rounded-lg border border-dashed border-border p-2">
+      <div className="w-full max-w-[316px] overflow-hidden rounded-lg border border-dashed border-border bg-background p-2">
         <SegmentedControl
           fullWidth
           iconOnlyBelow={380}

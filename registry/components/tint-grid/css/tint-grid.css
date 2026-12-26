@@ -75,4 +75,11 @@
   .pk-tint-grid__card:focus-visible {
     box-shadow: 0 0 0 2px var(--cg-fg);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-tint-grid__image,
+    .pk-tint-grid__border {
+      transition: none !important;
+    }
+  }
 }

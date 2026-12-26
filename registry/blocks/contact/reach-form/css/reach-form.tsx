@@ -220,7 +220,7 @@ function problems(values: ReachFormValues, text: ReachFormLabels): Errors {
 
 /** A contact section: a short pitch with contact routes beside a form with topic chips, validation, a busy button and a sent panel. */
 export function ReachForm({
-  eyebrow = 'Contact',
+  eyebrow = '',
   heading = 'Tell us what you need',
   lead = 'Choose a route that fits, or send a note using the form.',
   routes = DEFAULT_ROUTES,

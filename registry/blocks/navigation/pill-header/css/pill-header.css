@@ -447,4 +447,31 @@
       transition: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-navigation-pill-header__link {
+      min-height: 2.75rem;
+    }
+
+    .pk-navigation-pill-header__secondary {
+      min-height: 2.75rem;
+    }
+
+    .pk-navigation-pill-header__cta {
+      min-height: 2.75rem;
+    }
+
+    .pk-navigation-pill-header__burger {
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+    }
+
+    .pk-navigation-pill-header__ghost {
+      min-height: 2.75rem;
+    }
+
+    .pk-navigation-pill-header__solid {
+      min-height: 2.75rem;
+    }
+  }
 }

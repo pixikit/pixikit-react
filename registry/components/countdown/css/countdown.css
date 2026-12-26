@@ -51,7 +51,7 @@
 
   .pk-countdown__label {
     color: var(--muted-foreground);
-    font-size: max(11px, 0.27em);
+    font-size: max(12px, 0.27em);
     line-height: 1.25;
   }
 }

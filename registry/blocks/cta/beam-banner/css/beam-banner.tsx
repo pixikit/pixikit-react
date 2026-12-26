@@ -59,7 +59,7 @@ const BOOST = 3;
 export function BeamBanner({
   heading = 'Ready to ship your next release?',
   text = 'Start free today and bring the whole team along in minutes.',
-  primary = { label: 'Get started', href: '#' },
+  primary = { label: 'Create your workspace', href: '#' },
   secondary = { label: 'Talk to us', href: '#' },
   align = 'center',
   beam = true,

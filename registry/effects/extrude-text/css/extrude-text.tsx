@@ -48,7 +48,7 @@ export type ExtrudeTextProps = {
 
 /** Extruded 3D type built from stacked layers that turns toward the pointer, orbits when idle and presses in on hover. */
 export function ExtrudeText({
-  text = 'Elevate',
+  text = 'Depth',
   layers = 34,
   depth = 2.4,
   faceColor = 'currentColor',

@@ -5,7 +5,6 @@ export default function Demo() {
     <div className="flex min-h-[520px] w-full items-center">
       <div className="w-full">
         <PlanSwitch
-          eyebrow="Pricing"
           heading="FoPost plans for every team"
           lead="Pay monthly, or pay for ten months and get twelve."
           plans={[

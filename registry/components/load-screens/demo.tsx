@@ -14,7 +14,7 @@ export default function Demo() {
   }, [loading, round]);
 
   return (
-    <div className="h-[500px] w-full overflow-hidden rounded-xl border">
+    <div className="h-[500px] w-full overflow-hidden rounded-xl border bg-background">
       <LoadScreens
         loading={loading}
         bgColor="#B19EEF"

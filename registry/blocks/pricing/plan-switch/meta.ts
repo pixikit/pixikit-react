@@ -36,7 +36,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'A small line above the heading. Leave empty for none.',
-      default: 'Pricing',
+      default: '',
       control: { type: 'text' },
     },
     {

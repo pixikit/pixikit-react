@@ -16,7 +16,7 @@ export default function Demo() {
       <p className="m-0 text-sm text-foreground">
         Saving your changes <Spinner size="sm" label="Saving" />
       </p>
-      <div className="flex items-center gap-3 rounded-lg border border-border px-3 py-2 text-sm text-muted-foreground">
+      <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground">
         <Spinner size="sm" label="Syncing" />
         Syncing with Harbor Labs
       </div>

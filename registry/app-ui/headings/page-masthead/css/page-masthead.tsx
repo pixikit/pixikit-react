@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Menu, type MenuEntry } from '@/components/pixikit/menu';
 import { GlideTabs } from '@/components/blocks/glide-tabs';
+import { Skeleton } from '@/components/pixikit/skeleton';
 import './page-masthead.css';
 
 export type MastheadCrumb = {
@@ -127,7 +128,9 @@ const S = {
   slimtrail: 'pk-page-masthead__slimtrail',
   compact: 'pk-page-masthead__compact',
   tabs: 'pk-page-masthead__tabs',
-  skel: 'pk-page-masthead__skel',
+  boneTitle: 'pk-page-masthead__bone-title',
+  boneText: 'pk-page-masthead__bone-text',
+  boneButton: 'pk-page-masthead__bone-button',
 };
 
 const NARROW = 560;
@@ -425,8 +428,8 @@ export function PageMasthead({
                 <div data-narrow={narrow} className={S.text}>
                   {loading ? (
                     <>
-                      <span className={S.skel} style={{ width: '14rem', height: '1.75rem' }} />
-                      <span className={S.skel} style={{ width: '9rem', height: '1rem' }} />
+                      <Skeleton width="14rem" height={size === 'lg' ? '2.25rem' : '1.5rem'} className={S.boneTitle} />
+                      <Skeleton width="9rem" className={S.boneText} />
                     </>
                   ) : (
                     <>
@@ -446,8 +449,8 @@ export function PageMasthead({
                 {loading
                   ? hasActions && (
                       <div data-narrow={narrow} data-ready="true" className={S.actions}>
-                        <span className={S.skel} style={{ width: '5.5rem', height: '2.25rem' }} />
-                        <span className={S.skel} style={{ width: '6.5rem', height: '2.25rem' }} />
+                        <Skeleton shape="block" width="5.5rem" height="2.25rem" className={S.boneButton} />
+                        <Skeleton shape="block" width="6.5rem" height="2.25rem" className={S.boneButton} />
                       </div>
                     )
                   : hasActions && <Actions actions={actions} mode={mode} budget={budget} widths={widths} narrow={narrow} portal={portal} />}
@@ -471,9 +474,9 @@ export function PageMasthead({
               </div>
               {loading ? (
                 <div className={S.facts}>
-                  <span className={S.skel} style={{ width: '7rem', height: '1rem' }} />
-                  <span className={S.skel} style={{ width: '5rem', height: '1rem' }} />
-                  <span className={S.skel} style={{ width: '6rem', height: '1rem' }} />
+                  <Skeleton width="7rem" className={S.boneText} />
+                  <Skeleton width="5rem" className={S.boneText} />
+                  <Skeleton width="6rem" className={S.boneText} />
                 </div>
               ) : (
                 meta.length > 0 && (

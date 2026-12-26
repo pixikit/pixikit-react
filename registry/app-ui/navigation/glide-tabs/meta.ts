@@ -87,7 +87,7 @@ export default {
       type: "'scroll' | 'menu'",
       optional: true,
       description: 'What a row that is too long does: `scroll` moves sideways, `menu` puts the tabs that do not fit in a menu at the end.',
-      default: 'scroll',
+      default: 'menu',
       control: { type: 'select', options: ['scroll', 'menu'] },
     },
     {

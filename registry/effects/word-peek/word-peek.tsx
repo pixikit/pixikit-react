@@ -41,10 +41,10 @@ const S = {
   root: 'relative text-balance text-2xl leading-relaxed text-foreground',
   target:
     'cursor-default rounded-sm font-medium text-primary outline-none data-[clickable=true]:cursor-pointer focus-visible:ring-2 focus-visible:ring-ring',
-  anchor: 'pointer-events-none absolute z-20 data-[slide=true]:transition-[left,top] data-[slide=true]:duration-150',
-  pop: 'transition-[opacity,transform] ease-out data-[open=false]:opacity-0',
+  anchor: 'pointer-events-none absolute z-20 data-[slide=true]:transition-[left,top] data-[slide=true]:duration-150 motion-reduce:!transition-none',
+  pop: 'transition-[opacity,transform] ease-out data-[open=false]:opacity-0 motion-reduce:transition-none',
   popScale: 'data-[open=false]:scale-90',
-  tilt: 'transition-transform duration-100 ease-out',
+  tilt: 'transition-transform duration-100 ease-out motion-reduce:transition-none',
   card: 'relative overflow-hidden bg-muted data-[shadow=true]:shadow-2xl',
   image: 'absolute inset-0 size-full object-cover opacity-0 data-[active=true]:opacity-100',
 };

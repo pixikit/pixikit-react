@@ -18,7 +18,7 @@ export default {
     exports: ['PulseStats'],
   },
   dependencies: [],
-  registryDependencies: ['tooltip'],
+  registryDependencies: ['skeleton', 'tooltip'],
   files: [{ source: 'pulse-stats.tsx', target: 'components/blocks/pulse-stats.tsx' }],
   component: 'PulseStats',
   props: [
@@ -83,7 +83,7 @@ export default {
       type: 'boolean',
       optional: true,
       description: 'Lets long labels take more lines; without it they are cut to one.',
-      default: false,
+      default: true,
       control: { type: 'switch' },
     },
     {

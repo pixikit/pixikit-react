@@ -155,12 +155,12 @@
 
   .pk-pulse-stats__delta[data-tone='good'] {
     background-color: color-mix(in oklab, var(--pk-ps-good) 12%, transparent);
-    color: var(--pk-ps-good);
+    color: color-mix(in oklab, var(--pk-ps-good) 75%, var(--foreground));
   }
 
   .pk-pulse-stats__delta[data-tone='bad'] {
     background-color: color-mix(in oklab, var(--pk-ps-bad) 12%, transparent);
-    color: var(--pk-ps-bad);
+    color: color-mix(in oklab, var(--pk-ps-bad) 80%, var(--foreground));
   }
 
   .pk-pulse-stats__delta[data-tone='flat'] {
@@ -185,12 +185,10 @@
 
   .pk-pulse-stats__note {
     margin: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
     font-size: 0.75rem;
     line-height: 1.25rem;
     color: var(--muted-foreground);
+    overflow-wrap: anywhere;
   }
 
   .pk-pulse-stats__arrow {
@@ -216,11 +214,11 @@
   }
 
   .pk-pulse-stats__chart[data-tone='good'] {
-    color: var(--pk-ps-good);
+    color: color-mix(in oklab, var(--pk-ps-good) 75%, var(--foreground));
   }
 
   .pk-pulse-stats__chart[data-tone='bad'] {
-    color: var(--pk-ps-bad);
+    color: color-mix(in oklab, var(--pk-ps-bad) 80%, var(--foreground));
   }
 
   .pk-pulse-stats__chart[data-tone='flat'] {
@@ -267,7 +265,7 @@
     padding: 0.125rem 0.375rem;
     border-radius: 0.375rem;
     background-color: var(--foreground);
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 500;
     line-height: 1rem;
     font-variant-numeric: tabular-nums;
@@ -277,10 +275,17 @@
     pointer-events: none;
   }
 
-  .pk-pulse-stats__ghost {
+  .pk-pulse-stats__bone-label {
+    margin-block: 3px;
+  }
+
+  .pk-pulse-stats__bone-value {
+    margin-block: 0.25rem;
+  }
+
+  .pk-pulse-stats__bone-chart[data-slot='skeleton'][data-shape] {
+    margin-top: 0.75rem;
     border-radius: 0.375rem;
-    background-color: var(--muted);
-    animation: pk-pulse-stats-wait 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
 
   .pk-pulse-stats__hidden {
@@ -299,15 +304,5 @@
     .pk-pulse-stats__arrow {
       transition: none;
     }
-
-    .pk-pulse-stats__ghost {
-      animation: none;
-    }
-  }
-}
-
-@keyframes pk-pulse-stats-wait {
-  50% {
-    opacity: 0.5;
   }
 }

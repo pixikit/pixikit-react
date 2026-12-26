@@ -157,7 +157,7 @@ type Hot = { i: number; flip: boolean };
 
 /** An integrations section: text on one side and, on the other, chips orbiting a hub that beams run to. */
 export function OrbitHub({
-  eyebrow = 'Integrations',
+  eyebrow = '',
   heading = 'Works with the tools your team already uses',
   lead = 'Bring your work together in one place. Hover a name to see where it connects.',
   action = null,

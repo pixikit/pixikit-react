@@ -39,7 +39,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'Small label above the heading. Leave empty for none.',
-      default: 'Get started',
+      default: '',
       control: { type: 'text' },
     },
     {

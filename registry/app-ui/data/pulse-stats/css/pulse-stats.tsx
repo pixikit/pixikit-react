@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { Tooltip } from '@/components/pixikit/tooltip';
+import { Skeleton } from '@/components/pixikit/skeleton';
 import './pulse-stats.css';
 
 export type PulseStat = {
@@ -76,7 +77,9 @@ const S = {
   dot: 'pk-pulse-stats__dot',
   guide: 'pk-pulse-stats__guide',
   tip: 'pk-pulse-stats__tip',
-  ghost: 'pk-pulse-stats__ghost',
+  boneLabel: 'pk-pulse-stats__bone-label',
+  boneValue: 'pk-pulse-stats__bone-value',
+  boneChart: 'pk-pulse-stats__bone-chart',
   hidden: 'pk-pulse-stats__hidden',
 };
 
@@ -308,7 +311,7 @@ export function PulseStats({
   showTrend = true,
   loading = false,
   compareLabel = 'from the period before',
-  wrapLabels = false,
+  wrapLabels = true,
   size = 'md',
   iconStyle = 'plain',
   className,
@@ -328,9 +331,9 @@ export function PulseStats({
       {loading
         ? stats.map((stat) => (
             <div key={stat.id} data-surface={surface} className={S.cell}>
-              <span className={S.ghost} style={{ width: '45%', height: 14, marginBlock: 3 }} />
-              <span className={S.ghost} style={{ width: '70%', height: 28, marginBlock: 4 }} />
-              {showTrend && <span className={S.ghost} style={{ width: '100%', height: 40, marginTop: 12 }} />}
+              <Skeleton width="45%" height={14} className={S.boneLabel} />
+              <Skeleton width="70%" height={size === 'lg' ? 36 : 28} className={S.boneValue} />
+              {showTrend && stat.trend && stat.trend.length > 1 && <Skeleton shape="block" height={40} className={S.boneChart} />}
             </div>
           ))
         : stats.map((stat) => (

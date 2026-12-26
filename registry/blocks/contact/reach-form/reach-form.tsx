@@ -122,15 +122,15 @@ const S = {
   chips: 'relative flex flex-wrap gap-2',
   marker:
     'pointer-events-none absolute left-0 top-0 rounded-full bg-[var(--primary)] opacity-0 data-[ready=true]:opacity-100 data-[ready=true]:transition-[transform,width,height] data-[ready=true]:duration-300 data-[ready=true]:ease-[cubic-bezier(0.34,1.4,0.5,1)] motion-reduce:!transition-none',
-  chip: 'relative z-[1] inline-flex cursor-pointer items-center rounded-full border border-solid border-[var(--border)] bg-transparent px-3.5 py-1.5 text-sm font-medium text-[color:var(--muted-foreground)] transition-colors duration-200 data-[checked=false]:hover:text-[color:var(--foreground)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ring)] has-[:focus-visible]:ring-offset-2 data-[checked=true]:border-transparent data-[checked=true]:text-[color:var(--primary-foreground)] motion-reduce:transition-none',
+  chip: 'relative z-[1] inline-flex cursor-pointer items-center rounded-full border border-solid border-[var(--border)] bg-transparent px-3.5 py-1.5 text-sm font-medium text-[color:var(--muted-foreground)] transition-colors duration-200 data-[checked=false]:hover:text-[color:var(--foreground)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ring)] has-[:focus-visible]:ring-offset-2 data-[checked=true]:border-transparent data-[checked=true]:text-[color:var(--primary-foreground)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   radio: 'absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-full opacity-0',
   area: 'flex flex-col',
   label: 'mb-1.5 text-sm font-medium leading-5',
-  text: 'm-0 block max-h-56 min-h-28 w-full resize-none overflow-y-auto rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-3 py-2.5 text-sm leading-5 text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] duration-200 data-[invalid=false]:focus:border-[var(--ring)] data-[invalid=false]:focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[invalid=true]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[invalid=true]:focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] motion-reduce:transition-none [@media(pointer:coarse)]:text-[16px]',
+  text: 'm-0 block min-h-28 w-full resize-none overflow-hidden rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-3 py-2.5 text-sm leading-5 text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] duration-200 data-[invalid=false]:focus:border-[var(--ring)] data-[invalid=false]:focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[invalid=true]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[invalid=true]:focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] motion-reduce:transition-none [@media(pointer:coarse)]:text-[16px]',
   foot: 'mt-1.5 flex items-start justify-between gap-3',
-  message: 'm-0 min-w-0 flex-1 text-sm leading-5 text-[color:var(--destructive,oklch(0.58_0.2_27))]',
-  count: 'ml-auto shrink-0 text-xs leading-5 tabular-nums text-[color:var(--muted-foreground)] transition-colors duration-200 data-[low=true]:text-[color:var(--destructive,oklch(0.58_0.2_27))] motion-reduce:transition-none',
-  fail: 'm-0 rounded-lg border border-solid border-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_40%,var(--border))] bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_8%,transparent)] px-3 py-2 text-sm text-[color:var(--destructive,oklch(0.58_0.2_27))] empty:hidden',
+  message: 'm-0 min-w-0 flex-1 text-sm leading-5 text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))]',
+  count: 'ml-auto shrink-0 text-xs leading-5 tabular-nums text-[color:var(--muted-foreground)] transition-colors duration-200 data-[low=true]:text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))] motion-reduce:transition-none',
+  fail: 'm-0 rounded-lg border border-solid border-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_40%,var(--border))] bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_8%,transparent)] px-3 py-2 text-sm text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))] empty:hidden',
   submit:
     'inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border-0 bg-[var(--primary)] px-5 font-[inherit] text-sm font-medium text-[color:var(--primary-foreground)] outline-none transition-[opacity,transform] duration-200 data-[busy=false]:hover:opacity-90 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 data-[busy=true]:cursor-progress data-[busy=true]:opacity-80 motion-reduce:transition-none',
   spin: 'size-4 animate-spin [fill:none] [stroke:currentColor] [stroke-width:2] [stroke-linecap:round]',
@@ -141,7 +141,7 @@ const S = {
   done: 'm-0 text-lg font-semibold',
   note: 'm-0 max-w-sm text-sm text-[color:var(--muted-foreground)]',
   again:
-    'mt-2 inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-solid border-[var(--border)] bg-transparent px-5 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-200 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
+    'mt-2 inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-solid border-[var(--border)] bg-transparent px-5 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-200 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   hidden: 'sr-only',
 };
 
@@ -226,7 +226,7 @@ function problems(values: ReachFormValues, text: ReachFormLabels): Errors {
 
 /** A contact section: a short pitch with contact routes beside a form with topic chips, validation, a busy button and a sent panel. */
 export function ReachForm({
-  eyebrow = 'Contact',
+  eyebrow = '',
   heading = 'Tell us what you need',
   lead = 'Choose a route that fits, or send a note using the form.',
   routes = DEFAULT_ROUTES,

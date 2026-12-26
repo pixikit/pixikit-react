@@ -48,11 +48,13 @@ export type RingDotCursorProps = {
   children?: ReactNode;
 };
 
+const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const S = {
   root: 'pointer-events-none absolute inset-0 overflow-hidden',
   circle:
-    'absolute top-0 left-0 box-border flex items-center justify-center overflow-hidden rounded-full border-solid opacity-0 will-change-transform transition-opacity duration-200 data-[visible=true]:opacity-100',
-  dot: 'absolute top-0 left-0 rounded-full opacity-0 will-change-transform transition-opacity duration-150 data-[visible=true]:opacity-100',
+    'absolute top-0 left-0 box-border flex items-center justify-center overflow-hidden rounded-full border-solid opacity-0 will-change-transform transition-opacity duration-200 data-[visible=true]:opacity-100 motion-reduce:transition-none',
+  dot: 'absolute top-0 left-0 rounded-full opacity-0 will-change-transform transition-opacity duration-150 data-[visible=true]:opacity-100 motion-reduce:transition-none',
   image: 'absolute inset-0 size-full object-cover opacity-0 ease-out data-[active=true]:opacity-100',
   content: 'relative z-[1] flex items-center justify-center',
 };
@@ -118,6 +120,7 @@ export function RingDotCursor({
     let shown = false;
     let placed = false;
 
+    const still = calm();
     const loop = createLoop((dt) => {
       const c = cfg.current;
       const box = el.getBoundingClientRect();
@@ -146,6 +149,12 @@ export function RingDotCursor({
         step(sr, tr, c.circleStiffness, c.circleDamping, h);
         step(dx, aim.x, c.dotStiffness, c.dotDamping, h);
         step(dy, aim.y, c.dotStiffness, c.dotDamping, h);
+      }
+      if (still) {
+        for (const [s, to] of [[sx, tx], [sy, ty], [sw, tw], [sh, th], [sr, tr], [dx, aim.x], [dy, aim.y]] as const) {
+          s.p = to;
+          s.v = 0;
+        }
       }
       let transform = `translate3d(${sx.p - sw.p / 2}px, ${sy.p - sh.p / 2}px, 0)`;
       if (c.elastic && !target) {

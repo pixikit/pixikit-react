@@ -12,7 +12,7 @@ export default {
   prompt:
     'Use <Terminal lines={[...]} /> to show what a CLI does. Each line is a string: "$ " starts a command that gets typed, "✓ " a success line with a check, "# " a muted line, anything else plain output ({ text, type } objects work too). Keep it short, four to eight lines, and set title to the folder it runs in. Pick a theme: auto follows the page\'s light or dark colours, light and dark are neutral, amber and green are retro phosphor screens, solarized, dracula, gruvbox and nord are editor palettes. accent overrides the theme\'s prompt and caret colour. width is the largest width in pixels (it still shrinks with its container) and fontSize scales the whole window. Leave loop on in a hero and turn it off inside docs.',
   dependencies: [],
-  registryDependencies: ['copy-button'],
+  registryDependencies: ['copy-button', 'scroll-area'],
   files: [{ source: 'terminal.tsx', target: 'components/pixikit/terminal.tsx' }],
   component: 'Terminal',
   props: [

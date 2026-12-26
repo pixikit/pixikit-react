@@ -61,4 +61,11 @@
     align-items: center;
     justify-content: center;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-ring-dot-cursor__circle,
+    .pk-ring-dot-cursor__dot {
+      transition: none !important;
+    }
+  }
 }

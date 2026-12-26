@@ -58,4 +58,17 @@
     width: 1.1em;
     height: 1.1em;
   }
+
+  @media (pointer: coarse) {
+    .pk-goo-tabs__link {
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        top: 50%;
+        height: 2.75rem;
+        transform: translateY(-50%);
+      }
+    }
+  }
 }

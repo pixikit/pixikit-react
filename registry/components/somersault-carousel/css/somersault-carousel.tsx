@@ -64,6 +64,8 @@ const scene = (i: number) => {
 const NAMES = ['Tilted Roof', 'Blue Curve', 'Quiet Line', 'Glass Fold', 'Cut Sky', 'Cobalt Face', 'Concrete Court', 'City Motion', 'Water Wall', 'Vanishing Point'];
 const DEFAULT_ITEMS: SomersaultCarouselItem[] = NAMES.map((title, i) => ({ src: scene(i), alt: `${title}, a drawn building`, title }));
 
+const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const S = {
   root: 'pk-somersault-carousel',
   stage: 'pk-somersault-carousel__stage',
@@ -125,7 +127,7 @@ export function SomersaultCarousel({
   const step = (delta: number) => setView((v) => settle(v, Math.round(v.pos) + delta, n, loop));
 
   useEffect(() => {
-    if (!autoplay || n < 2) return;
+    if (!autoplay || n < 2 || calm()) return;
     const id = window.setInterval(() => setView((v) => (!loop && Math.round(v.pos) >= n - 1 ? settle(v, 0, n, false) : settle(v, Math.round(v.pos) + 1, n, loop))), Math.max(autoplayDelay, 300));
     return () => window.clearInterval(id);
   }, [autoplay, autoplayDelay, loop, n]);

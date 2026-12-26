@@ -205,7 +205,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'Fill color of the notification badges.',
-      default: '#ff453a',
+      default: '#d92d20',
       control: { type: 'color' },
     },
     {

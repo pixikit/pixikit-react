@@ -524,4 +524,10 @@
       transition: none !important;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-content-release-feed__chip {
+      min-height: 2.75rem;
+    }
+  }
 }

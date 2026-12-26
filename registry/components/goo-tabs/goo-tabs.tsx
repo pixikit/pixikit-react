@@ -61,7 +61,7 @@ const S = {
   goo: 'pointer-events-none absolute',
   pill: 'absolute left-0 top-0 rounded-full will-change-transform',
   list: 'relative m-0 flex list-none items-center gap-1 p-0',
-  link: 'relative flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent font-medium no-underline outline-none transition-[color,background-color] duration-200 focus-visible:ring-2 focus-visible:ring-current [&>svg]:size-[1.1em]',
+  link: 'relative flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent font-medium no-underline outline-none transition-[color,background-color] duration-200 focus-visible:ring-2 focus-visible:ring-current [&>svg]:size-[1.1em] [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:inset-x-0 [@media(pointer:coarse)]:after:top-1/2 [@media(pointer:coarse)]:after:h-11 [@media(pointer:coarse)]:after:-translate-y-1/2 [@media(pointer:coarse)]:after:content-[""]',
 };
 
 const SIZES = {

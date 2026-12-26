@@ -15,13 +15,15 @@
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  .pk-copy-command__scroll {
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875em;
+  }
+
   .pk-copy-command__tabs {
     display: flex;
     gap: 0.15em;
-    overflow-x: auto;
     padding: 0 0.45em;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.875em;
   }
 
   .pk-copy-command__tab {
@@ -41,6 +43,11 @@
   .pk-copy-command__tab:hover,
   .pk-copy-command__tab:focus-visible {
     color: var(--foreground);
+  }
+
+  .pk-copy-command__tab:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
   }
 
   .pk-copy-command__tab--active {
@@ -111,6 +118,25 @@
   @media (prefers-reduced-motion: reduce) {
     .pk-copy-command__icon {
       transition-property: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-copy-command__tab {
+      min-height: 2.75rem;
+    }
+
+    .pk-copy-command__button {
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2.75rem;
+        height: 2.75rem;
+        transform: translate(-50%, -50%);
+      }
     }
   }
 }

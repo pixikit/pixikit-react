@@ -14,6 +14,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { ScrollArea } from '@/components/pixikit/scroll-area';
+import { Skeleton } from '@/components/pixikit/skeleton';
 import './stack-list.css';
 
 export type StackStatus = 'online' | 'away' | 'offline' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -178,7 +179,10 @@ const S = {
   empty: 'pk-stack-list__empty',
   placeholder: 'pk-stack-list__placeholder',
   lines: 'pk-stack-list__lines',
-  ghost: 'pk-stack-list__ghost',
+  boneLead: 'pk-stack-list__bone-lead',
+  boneTitle: 'pk-stack-list__bone-title',
+  boneText: 'pk-stack-list__bone-text',
+  boneTight: 'pk-stack-list__bone-tight',
   hidden: 'pk-stack-list__hidden',
   indicator: 'pk-stack-list__indicator',
   preview: 'pk-stack-list__preview',
@@ -750,16 +754,24 @@ export function StackList({
 
   let content: ReactNode;
   if (loading) {
+    const round = leadingShape === 'circle';
+    const tight = density === 'compact';
+    const lead = leadBox(leadingShape, leadingSize);
     content = (
       <ul className={S.list} aria-hidden="true">
         {[62, 48, 70, 54, 66, 44].map((width, index) => (
           <li key={width} data-density={density} data-divided={divided} data-first={index === 0} className={S.placeholder}>
-            <span className={S.ghost} style={{ width: density === 'compact' ? 28 : 36, height: density === 'compact' ? 28 : 36, borderRadius: 999, ...leadBox(leadingShape, leadingSize), ...(leadingShape === 'circle' ? null : { borderRadius: 8 }) }} />
+            <Skeleton
+              shape={round ? 'circle' : 'block'}
+              width={lead?.width ?? (tight ? 28 : 36)}
+              height={lead?.height ?? (tight ? 28 : 36)}
+              className={round ? undefined : S.boneLead}
+            />
             <span className={S.lines}>
-              <span className={S.ghost} style={{ width: `${width}%`, height: 12 }} />
-              <span className={S.ghost} style={{ width: `${width - 22}%`, height: 10 }} />
+              <Skeleton width={`${width}%`} height={12} className={S.boneTitle} />
+              <Skeleton width={`${width - 22}%`} height={10} className={tight ? S.boneTight : S.boneText} />
             </span>
-            <span className={S.ghost} style={{ width: 40, height: 10 }} />
+            <Skeleton width={40} height={10} />
           </li>
         ))}
       </ul>

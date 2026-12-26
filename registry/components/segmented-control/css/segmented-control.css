@@ -90,6 +90,21 @@
     color: var(--pk-sc-text);
   }
 
+  @media (pointer: coarse) {
+    .pk-segmented-control[data-orientation='row'] .pk-segmented-control__item::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: 2.75rem;
+      transform: translateY(-50%);
+    }
+
+    .pk-segmented-control[data-orientation='column'] .pk-segmented-control__item {
+      min-height: 2.75rem !important;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .pk-segmented-control__pill {
       transition: none !important;

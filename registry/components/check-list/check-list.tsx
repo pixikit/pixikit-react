@@ -44,7 +44,7 @@ const S = {
   root: 'min-w-0 text-[color:var(--foreground)] data-[size=sm]:text-[0.8125rem] data-[size=sm]:leading-[1.125rem] data-[size=md]:text-sm data-[size=md]:leading-5 data-[size=lg]:text-base data-[size=lg]:leading-6',
   list: 'm-0 grid list-none p-0 [column-gap:1.5rem] [grid-template-columns:var(--pk-cl-cols)] [row-gap:var(--pk-cl-gap)]',
   item: 'm-0 flex min-w-0 items-start gap-3 p-0',
-  mark: 'mt-px inline-flex size-5 shrink-0 items-center justify-center rounded-full data-[size=sm]:size-4 data-[size=lg]:size-6 data-[state=yes]:bg-[color-mix(in_oklab,var(--success,oklch(0.6_0.15_155))_16%,transparent)] data-[state=yes]:text-[color:var(--success,oklch(0.6_0.15_155))] data-[state=no]:bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_14%,transparent)] data-[state=no]:text-[color:var(--destructive,oklch(0.58_0.2_27))] data-[state=neutral]:text-[color:var(--muted-foreground)]',
+  mark: 'mt-px inline-flex size-5 shrink-0 items-center justify-center rounded-full data-[size=sm]:size-4 data-[size=lg]:size-6 data-[state=yes]:bg-[color-mix(in_oklab,var(--success,oklch(0.6_0.15_155))_16%,transparent)] data-[state=yes]:text-[color:color-mix(in_oklab,var(--success,oklch(0.6_0.15_155))_75%,var(--foreground))] data-[state=no]:bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_14%,transparent)] data-[state=no]:text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))] data-[state=neutral]:text-[color:var(--muted-foreground)]',
   glyph: 'size-[70%]',
   icon: 'inline-flex shrink-0 items-center justify-center text-[color:var(--muted-foreground)] [&>svg]:size-[1.15em]',
   text: 'flex min-w-0 flex-col',

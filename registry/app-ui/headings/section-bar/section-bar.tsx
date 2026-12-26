@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { Menu } from '@/components/pixikit/menu';
+import { useTabFit } from '@/lib/pixikit/tab-fit';
 
 export type SectionTab = {
   /** What `tab` and `onTabChange` name the tab by. */
@@ -53,7 +55,7 @@ const S = {
   row: 'flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3',
   head: 'flex min-w-0 flex-[1_1_14rem] flex-col gap-0.5',
   line: 'flex min-w-0 items-center gap-2',
-  title: 'm-0 min-w-0 truncate text-base font-semibold leading-6 tracking-tight',
+  title: 'm-0 min-w-0 text-base font-semibold leading-6 tracking-tight [overflow-wrap:anywhere]',
   count:
     'relative inline-flex h-5 shrink-0 items-center overflow-hidden text-sm tabular-nums leading-5 text-[color:var(--muted-foreground)]',
   badge:
@@ -61,15 +63,15 @@ const S = {
   description: 'm-0 text-sm leading-5 text-[color:var(--muted-foreground)]',
   tools: 'flex min-w-0 shrink-0 flex-wrap items-center gap-2 data-[narrow=true]:w-full data-[narrow=true]:shrink',
   search:
-    'relative h-8 max-w-full overflow-hidden rounded-md border border-solid border-[var(--border)] bg-[var(--field,var(--card))] text-[color:var(--muted-foreground)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:ring-2 focus-within:ring-[var(--ring)] data-[compact=true]:w-8 data-[compact=false]:w-56 data-[narrow=true]:data-[compact=false]:flex-1 data-[narrow=true]:data-[compact=false]:basis-40 motion-reduce:transition-none',
+    'relative h-8 max-w-full overflow-hidden rounded-md border border-solid border-[var(--border)] bg-[var(--field,var(--card))] text-[color:var(--muted-foreground)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:ring-2 focus-within:ring-[var(--ring)] data-[compact=true]:w-8 data-[compact=false]:w-56 data-[narrow=true]:data-[compact=false]:flex-1 data-[narrow=true]:data-[compact=false]:basis-40 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   glass: 'pointer-events-none absolute left-2 top-1/2 -translate-y-1/2',
   field:
     'absolute inset-0 box-border h-full w-full border-0 bg-transparent py-0 pl-8 pr-2 font-[inherit] text-sm text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)] data-[compact=true]:cursor-pointer data-[compact=true]:text-transparent data-[compact=true]:placeholder:text-transparent [&::-webkit-search-cancel-button]:hidden',
-  strip:
-    'relative min-w-0 overflow-x-auto [scrollbar-width:none] data-[line=true]:shadow-[inset_0_-1px_0_var(--border)] data-[tabs=below]:data-[divider=true]:-mb-px data-[tabs=inline]:flex-[0_1_auto] [&::-webkit-scrollbar]:hidden',
-  list: 'relative inline-flex min-w-full items-stretch gap-5 align-top',
+  strip: 'relative flex min-w-0 items-stretch gap-3 data-[line=true]:shadow-[inset_0_-1px_0_var(--border)] data-[tabs=below]:data-[divider=true]:-mb-px data-[tabs=inline]:flex-[0_1_auto]',
+  list: 'relative flex min-w-0 flex-1 items-stretch gap-x-5',
   mark: 'pointer-events-none absolute left-0 top-0 rounded-full bg-[var(--foreground)] motion-reduce:!transition-none',
-  tab: 'relative z-[1] inline-flex h-10 shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border-0 bg-transparent px-0.5 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--foreground)] motion-reduce:transition-none',
+  tab: 'relative z-[1] inline-flex h-10 shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border-0 bg-transparent px-0.5 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--foreground)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
+  more: '!h-auto min-h-10 !gap-1 !rounded-sm !border-0 !bg-transparent !px-1 !text-[0.875rem] !text-[color:var(--muted-foreground)] hover:!text-[color:var(--foreground)] data-[state=open]:!text-[color:var(--foreground)] [@media(pointer:coarse)]:!min-h-11',
   quiet: 'text-xs font-normal tabular-nums text-[color:var(--muted-foreground)]',
 };
 
@@ -146,6 +148,8 @@ export function SectionBar({
   const text = searchValue ?? typed;
   const compact = narrow && !focused && text === '';
   const shape = all.map((item) => `${item.id}:${item.label}:${item.count ?? ''}`).join('\u0001');
+  const fit = useTabFit({ row: strip, list, count: all.length, active: index, shape: `${placement}\u0001${shape}` });
+  const layout = fit.shown.join();
 
   const measure = useCallback(() => {
     const el = items.current[index];
@@ -174,17 +178,7 @@ export function SectionBar({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [measure, shape, placement]);
-
-  useEffect(() => {
-    const el = items.current[index];
-    const outer = strip.current;
-    if (!el || !outer) return;
-    const left = el.offsetLeft - 24;
-    const right = el.offsetLeft + el.offsetWidth + 24;
-    const to = left < outer.scrollLeft ? left : right > outer.scrollLeft + outer.clientWidth ? right - outer.clientWidth : null;
-    if (to !== null) outer.scrollTo({ left: to, behavior: calm() ? 'auto' : 'smooth' });
-  }, [index]);
+  }, [measure, shape, placement, layout]);
 
   const pick = (id: string) => {
     if (id === open) return;
@@ -194,10 +188,11 @@ export function SectionBar({
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    const edge = event.key === 'Home' ? 0 : event.key === 'End' ? all.length - 1 : -1;
+    const row = fit.shown;
+    const edge = event.key === 'Home' ? 0 : event.key === 'End' ? row.length - 1 : -1;
     if (!step && edge < 0) return;
     event.preventDefault();
-    const next = edge >= 0 ? edge : (index + step + all.length) % all.length;
+    const next = row[edge >= 0 ? edge : (row.indexOf(index) + step + row.length) % row.length];
     pick(all[next].id);
     items.current[next]?.focus();
   };
@@ -222,6 +217,7 @@ export function SectionBar({
       data-divider={divider}
       data-line={!divider && placement === 'below'}
       className={S.strip}
+      style={{ flexBasis: placement === 'inline' && fit.full ? fit.full : undefined }}
     >
       <div ref={list} role="tablist" aria-label={`${title} sections`} onKeyDown={onKeyDown} className={S.list}>
         <span
@@ -235,25 +231,44 @@ export function SectionBar({
             transition: moving ? `transform 320ms ${SMOOTH}, width 320ms ${SMOOTH}` : 'none',
           }}
         />
-        {all.map((item, i) => (
-          <button
-            key={item.id}
-            ref={(node) => {
-              items.current[i] = node;
-            }}
-            type="button"
-            role="tab"
-            aria-selected={i === index}
-            tabIndex={i === index ? 0 : -1}
-            data-active={i === index}
-            onClick={() => pick(item.id)}
-            className={S.tab}
-          >
-            {item.label}
-            {item.count !== undefined && <Roll value={item.count} className={S.quiet} />}
-          </button>
-        ))}
+        {fit.shown.map((i) => {
+          const item = all[i];
+          return (
+            <button
+              key={item.id}
+              ref={(node) => {
+                items.current[i] = node;
+              }}
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              tabIndex={i === index ? 0 : -1}
+              data-active={i === index}
+              onClick={() => pick(item.id)}
+              className={S.tab}
+            >
+              {item.label}
+              {item.count !== undefined && <Roll value={item.count} className={S.quiet} />}
+            </button>
+          );
+        })}
       </div>
+      {fit.rest.length > 0 && (
+        <Menu
+          placement="bottom-end"
+          width={200}
+          triggerClassName={S.more}
+          trigger={
+            <>
+              More
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4.5 6.5L8 10l3.5-3.5" />
+              </svg>
+            </>
+          }
+          items={fit.rest.map((i) => ({ id: all[i].id, label: all[i].count === undefined ? all[i].label : `${all[i].label} ${all[i].count}`, onSelect: () => pick(all[i].id) }))}
+        />
+      )}
     </div>
   );
 

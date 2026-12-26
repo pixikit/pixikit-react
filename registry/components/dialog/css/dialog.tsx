@@ -61,6 +61,7 @@ const S = {
   description: 'pk-dialog__description',
   body: 'pk-dialog__body',
   bodyView: 'pk-dialog__body-view',
+  bodyEnd: 'pk-dialog__body-view--end',
   footer: 'pk-dialog__footer',
   close: 'pk-dialog__close',
   hidden: 'pk-dialog__hidden',
@@ -162,7 +163,7 @@ export function Dialog({
                 </div>
               )}
               {children && (
-                <ScrollArea className={S.body} viewportClassName={S.bodyView}>
+                <ScrollArea className={S.body} viewportClassName={`${S.bodyView} ${footer ? '' : S.bodyEnd}`}>
                   {children}
                 </ScrollArea>
               )}

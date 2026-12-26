@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 /** One tab: its name and the command it shows. */
 export type CopyCommandTab = { label: string; command: string };
@@ -81,24 +82,26 @@ export function CopyCommand({
       style={style}
     >
       {tabs && (
-        <div role="group" aria-label="Variant" className="flex gap-[0.15em] overflow-x-auto border-b border-border px-[0.45em] text-[0.875em]">
-          {tabs.map((item, i) => (
-            <button
-              key={item.label}
-              type="button"
-              aria-pressed={i === tab}
-              onClick={() => setTab(i)}
-              className={cn(
-                '-mb-px cursor-pointer border-b-2 px-[0.85em] pt-[0.65em] pb-[0.5em] whitespace-nowrap transition-colors focus-visible:text-foreground focus-visible:outline-none',
-                i === tab
-                  ? 'border-foreground text-foreground'
-                  : 'border-transparent text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        <ScrollArea orientation="horizontal" size={4} inset={1} className="border-b border-border text-[0.875em]">
+          <div role="group" aria-label="Variant" className="flex gap-[0.15em] px-[0.45em]">
+            {tabs.map((item, i) => (
+              <button
+                key={item.label}
+                type="button"
+                aria-pressed={i === tab}
+                onClick={() => setTab(i)}
+                className={cn(
+                  '-mb-px cursor-pointer [@media(pointer:coarse)]:min-h-11 border-b-2 px-[0.85em] pt-[0.65em] pb-[0.5em] whitespace-nowrap transition-colors focus-visible:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring',
+                  i === tab
+                    ? 'border-foreground text-foreground'
+                    : 'border-transparent text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </ScrollArea>
       )}
       <div className="flex items-center gap-[0.7em] py-[0.4em] pr-[0.4em] pl-[1em]">
         <code className="min-w-0 flex-1 overflow-x-auto py-[0.4em] whitespace-nowrap [scrollbar-width:none]">
@@ -109,7 +112,7 @@ export function CopyCommand({
           type="button"
           aria-label={copied ? 'Copied' : 'Copy command'}
           onClick={copy}
-          className="grid size-[2.25em] shrink-0 cursor-pointer place-items-center rounded-[0.55em] bg-muted text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="grid size-[2.25em] shrink-0 [@media(pointer:coarse)]:relative [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:left-1/2 [@media(pointer:coarse)]:after:top-1/2 [@media(pointer:coarse)]:after:size-11 [@media(pointer:coarse)]:after:-translate-x-1/2 [@media(pointer:coarse)]:after:-translate-y-1/2 [@media(pointer:coarse)]:after:content-[''] cursor-pointer place-items-center rounded-[0.55em] bg-muted text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <svg
             aria-hidden

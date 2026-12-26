@@ -10,4 +10,11 @@
     &:focus-visible{box-shadow:inset 0 0 0 2px var(--ring);}}
   .pk-glide-grid__image{pointer-events:none;display:block;width:100%;height:100%;max-width:none;object-fit:cover;transition:scale .3s ease-in-out;}
   .pk-glide-grid__item:hover > .pk-glide-grid__image{scale:1.05;}
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-glide-grid__image,
+    .pk-glide-grid__item {
+      transition: none !important;
+    }
+  }
 }

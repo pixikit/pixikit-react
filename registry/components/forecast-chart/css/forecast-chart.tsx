@@ -164,7 +164,7 @@ export function ForecastChart({
     const ticks = niceTicks(Math.min(...all), Math.max(...all), narrow ? 4 : 5);
     const lo = ticks[0];
     const max = ticks[ticks.length - 1];
-    const left = Math.max(...ticks.map((t) => tickFmt(t).length)) * 6.6 + 16;
+    const left = Math.max(...ticks.map((t) => tickFmt(t).length)) * 7.2 + 16;
     const iw = Math.max(1, w - left - RIGHT);
     const ih = Math.max(1, H - TOP - BOTTOM);
     const bw = iw / N;

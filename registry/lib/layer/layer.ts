@@ -151,6 +151,8 @@ export function useScrollLock(active: boolean) {
       saved = { overflow: body.style.overflow, paddingRight: body.style.paddingRight };
       const bar = window.innerWidth - document.documentElement.clientWidth;
       if (bar > 0) body.style.paddingRight = `${(parseFloat(getComputedStyle(body).paddingRight) || 0) + bar}px`;
+      // The width Radix publishes too: fixed elements add it to `right` to stay in place.
+      body.style.setProperty('--removed-body-scroll-bar-size', `${bar}px`);
       body.style.overflow = 'hidden';
     }
     locks += 1;
@@ -159,6 +161,7 @@ export function useScrollLock(active: boolean) {
       if (locks === 0) {
         body.style.overflow = saved.overflow;
         body.style.paddingRight = saved.paddingRight;
+        body.style.removeProperty('--removed-body-scroll-bar-size');
       }
     };
   }, [active]);

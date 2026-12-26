@@ -55,7 +55,7 @@ const S = {
   root: 'pointer-events-none z-[70] box-border flex max-w-[min(20rem,calc(100vw-1rem))] items-center gap-2 rounded-md bg-[var(--foreground)] px-2 py-1 text-xs font-medium leading-4 text-[color:var(--background)] shadow-[0_4px_12px_-2px_rgb(0_0_0/0.2)] data-[titled]:flex-col data-[titled]:items-start data-[titled]:gap-0.5 data-[variant=card]:border data-[variant=card]:border-solid data-[variant=card]:border-[var(--border)] data-[variant=card]:bg-[var(--popover,var(--card))] data-[variant=card]:px-3 data-[variant=card]:py-2 data-[variant=card]:text-[13px] data-[variant=card]:font-normal data-[variant=card]:leading-[18px] data-[variant=card]:text-[color:var(--popover-foreground,var(--foreground))] data-[variant=card]:shadow-[0_12px_32px_-8px_rgb(0_0_0/0.25)] transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[180ms] data-[state=closed]:opacity-0 data-[state=closed]:duration-[100ms] data-[state=closed]:[transform:scale(0.96)] motion-reduce:transition-none',
   title: 'font-semibold',
   body: 'opacity-80 [[data-variant=card]_&]:text-[color:var(--muted-foreground)] [[data-variant=card]_&]:opacity-100',
-  keys: 'rounded bg-[color-mix(in_oklab,var(--background)_22%,transparent)] px-1 font-[inherit] text-[11px] leading-4 opacity-80',
+  keys: 'rounded bg-[color-mix(in_oklab,var(--background)_22%,transparent)] px-1 font-[inherit] text-[12px] leading-4 opacity-80',
 };
 
 let showing = 0;

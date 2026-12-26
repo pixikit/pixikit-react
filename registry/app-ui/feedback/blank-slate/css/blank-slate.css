@@ -23,6 +23,7 @@
   .pk-blank-slate[data-surface='dashed'] {
     border: 1px dashed var(--border);
     border-radius: 0.75rem;
+    background-color: var(--card);
   }
 
   .pk-blank-slate[data-surface='card'] {
@@ -243,6 +244,12 @@
 
     .pk-blank-slate__row:hover {
       transform: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-blank-slate__button {
+      min-height: 2.75rem;
     }
   }
 }

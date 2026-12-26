@@ -14,6 +14,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { ScrollArea } from '@/components/pixikit/scroll-area';
+import { Skeleton } from '@/components/pixikit/skeleton';
 
 export type StackStatus = 'online' | 'away' | 'offline' | 'success' | 'warning' | 'danger' | 'neutral';
 
@@ -162,31 +163,34 @@ const S = {
     'block min-w-0 max-w-full cursor-[inherit] border-0 bg-transparent p-0 text-start font-[inherit] text-sm font-medium leading-5 text-[color:var(--foreground)] no-underline outline-none data-[truncate=true]:truncate data-[unread=true]:font-semibold',
   subtitle: 'm-0 text-sm leading-5 text-[color:var(--muted-foreground)] data-[density=compact]:text-xs data-[truncate=true]:truncate data-[strong=true]:font-semibold data-[strong=true]:text-[color:var(--foreground)]',
   badge:
-    'inline-flex shrink-0 items-center rounded-full border border-solid border-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_28%,transparent)] bg-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_12%,transparent)] px-2 text-xs font-medium leading-5 text-[color:var(--pk-sl-tone,var(--foreground))] data-[tone=success]:[--pk-sl-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=warning]:[--pk-sl-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-sl-tone:var(--destructive,oklch(0.58_0.2_27))] data-[tone=info]:[--pk-sl-tone:var(--info,oklch(0.6_0.15_250))] data-[tone=success]:[--pk-sl-ink:oklch(0.985_0_0)] data-[tone=danger]:[--pk-sl-ink:oklch(0.985_0_0)] data-[tone=info]:[--pk-sl-ink:oklch(0.985_0_0)] data-[tone=warning]:[--pk-sl-ink:oklch(0.2_0.02_70)] data-[variant=soft]:border-transparent data-[variant=outline]:border-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_40%,var(--border))] data-[variant=outline]:bg-transparent data-[variant=solid]:border-transparent data-[variant=solid]:bg-[var(--pk-sl-tone,var(--foreground))] data-[variant=solid]:text-[color:var(--pk-sl-ink,var(--background))]',
+    'inline-flex shrink-0 items-center rounded-full border border-solid border-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_28%,transparent)] bg-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_12%,transparent)] px-2 text-xs font-medium leading-5 text-[color:color-mix(in_oklab,var(--pk-sl-tone,var(--foreground))_62%,var(--foreground))] data-[tone=success]:[--pk-sl-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=warning]:[--pk-sl-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-sl-tone:var(--destructive,oklch(0.58_0.2_27))] data-[tone=info]:[--pk-sl-tone:var(--info,oklch(0.6_0.15_250))] data-[tone=success]:[--pk-sl-ink:oklch(0.985_0_0)] data-[tone=danger]:[--pk-sl-ink:oklch(0.985_0_0)] data-[tone=info]:[--pk-sl-ink:oklch(0.985_0_0)] data-[tone=warning]:[--pk-sl-ink:oklch(0.2_0.02_70)] data-[variant=soft]:border-transparent data-[variant=outline]:border-[color-mix(in_oklab,var(--pk-sl-tone,var(--muted-foreground))_40%,var(--border))] data-[variant=outline]:bg-transparent data-[variant=solid]:border-transparent data-[variant=solid]:bg-[var(--pk-sl-tone,var(--foreground))] data-[variant=solid]:text-[color:var(--pk-sl-ink,var(--background))]',
   unread: 'size-2 shrink-0 rounded-full bg-[var(--primary)]',
   people: 'flex shrink-0 items-center',
   person:
-    'relative -ms-2 inline-flex size-6 items-center justify-center overflow-hidden rounded-full border-2 border-solid border-[var(--pk-sl-bg)] bg-[var(--muted)] text-[10px] font-medium leading-none text-[color:var(--muted-foreground)] first:ms-0',
+    'relative -ms-2 inline-flex size-6 items-center justify-center overflow-hidden rounded-full border-2 border-solid border-[var(--pk-sl-bg)] bg-[var(--muted)] text-[12px] font-medium leading-none text-[color:var(--muted-foreground)] first:ms-0',
   aside: 'flex shrink-0 flex-col items-end gap-0.5 text-end',
   meta: 'text-sm leading-5 text-[color:var(--foreground)]',
   detail: 'text-xs leading-4 text-[color:var(--muted-foreground)]',
   narrow: 'm-0 flex flex-wrap gap-x-2 text-xs leading-4 text-[color:var(--muted-foreground)]',
   chevron: 'size-4 shrink-0 text-[color:var(--muted-foreground)] transition-transform duration-200 group-hover/row:translate-x-0.5 rtl:-scale-x-100 motion-reduce:transition-none',
   trigger:
-    'relative -me-1 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[color:var(--muted-foreground)] outline-none transition-colors hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[open=true]:bg-[var(--muted)] data-[open=true]:text-[color:var(--foreground)]',
+    'relative -me-1 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[color:var(--muted-foreground)] outline-none transition-colors hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[open=true]:bg-[var(--muted)] data-[open=true]:text-[color:var(--foreground)] [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11',
   menu: 'fixed left-0 top-0 z-[200] box-border min-w-[10rem] overflow-hidden rounded-lg border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] p-1 text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_8px_24px_-6px_rgb(0_0_0/0.16),0_2px_6px_-2px_rgb(0_0_0/0.08)]',
   option:
-    'flex w-full cursor-pointer items-center rounded-md border-0 bg-transparent px-2.5 py-1.5 text-start font-[inherit] text-sm text-[color:inherit] outline-none transition-colors hover:bg-[var(--muted)] focus-visible:bg-[var(--muted)] data-[tone=danger]:text-[color:var(--destructive,oklch(0.58_0.2_27))]',
-  rail: 'absolute inset-y-0 end-0 z-[3] flex w-5 touch-none select-none flex-col items-center justify-center py-2',
-  ticks: 'flex flex-col items-center',
-  tick: 'inline-flex h-4 w-5 cursor-pointer items-center justify-center border-0 bg-transparent p-0 font-[inherit] text-[10px] font-medium leading-none text-[color:var(--muted-foreground)] outline-none transition-colors hover:text-[color:var(--foreground)] focus-visible:text-[color:var(--foreground)] focus-visible:ring-1 focus-visible:ring-[var(--ring)] data-[active=true]:font-bold data-[active=true]:text-[color:var(--primary)]',
+    'flex w-full cursor-pointer items-center rounded-md border-0 bg-transparent px-2.5 py-1.5 text-start font-[inherit] text-sm text-[color:inherit] outline-none transition-colors hover:bg-[var(--muted)] focus-visible:bg-[var(--muted)] data-[tone=danger]:text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))] [@media(pointer:coarse)]:min-h-11',
+  rail: 'absolute inset-y-0 end-0 z-[3] flex w-6 touch-none select-none flex-col items-center justify-center py-2',
+  ticks: 'flex flex-col items-center min-h-0',
+  tick: 'inline-flex h-6 w-6 cursor-pointer items-center justify-center border-0 bg-transparent p-0 font-[inherit] text-[12px] font-medium leading-none text-[color:var(--muted-foreground)] outline-none transition-colors hover:text-[color:var(--foreground)] focus-visible:text-[color:var(--foreground)] focus-visible:ring-1 focus-visible:ring-[var(--ring)] data-[active=true]:font-bold data-[active=true]:text-[color:var(--primary)] min-h-4 [@media(pointer:coarse)]:h-11',
   empty: 'flex flex-col items-center justify-center gap-1 px-4 py-10 text-center text-sm text-[color:var(--muted-foreground)]',
   placeholder:
     'flex items-center gap-3 px-4 py-3 data-[density=compact]:py-2 data-[divided=true]:border-t data-[divided=true]:border-solid data-[divided=true]:border-[var(--border)] data-[first=true]:border-t-0',
-  lines: 'flex min-w-0 flex-1 flex-col gap-1.5',
-  ghost: 'animate-pulse rounded-md bg-[var(--muted)] motion-reduce:animate-none',
+  lines: 'flex min-w-0 flex-1 flex-col gap-0.5',
+  boneLead: 'rounded-lg',
+  boneTitle: 'my-1',
+  boneText: 'my-[5px]',
+  boneTight: 'my-[3px]',
   hidden: 'sr-only',
-  indicator: 'inline-flex shrink-0 items-center gap-0.5 text-xs leading-4 text-[color:var(--muted-foreground)] data-[tone=danger]:text-[color:var(--destructive,oklch(0.58_0.2_27))] [&_svg]:size-3.5',
+  indicator: 'inline-flex shrink-0 items-center gap-0.5 text-xs leading-4 text-[color:var(--muted-foreground)] data-[tone=danger]:text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))] [&_svg]:size-3.5',
   preview: 'm-0 text-xs leading-4 text-[color:var(--muted-foreground)] data-[truncate=true]:truncate',
   tags: 'mt-0.5 flex flex-wrap gap-1',
   extra: 'mt-1 min-w-0',
@@ -756,16 +760,24 @@ export function StackList({
 
   let content: ReactNode;
   if (loading) {
+    const round = leadingShape === 'circle';
+    const tight = density === 'compact';
+    const lead = leadBox(leadingShape, leadingSize);
     content = (
       <ul className={S.list} aria-hidden="true">
         {[62, 48, 70, 54, 66, 44].map((width, index) => (
           <li key={width} data-density={density} data-divided={divided} data-first={index === 0} className={S.placeholder}>
-            <span className={S.ghost} style={{ width: density === 'compact' ? 28 : 36, height: density === 'compact' ? 28 : 36, borderRadius: 999, ...leadBox(leadingShape, leadingSize), ...(leadingShape === 'circle' ? null : { borderRadius: 8 }) }} />
+            <Skeleton
+              shape={round ? 'circle' : 'block'}
+              width={lead?.width ?? (tight ? 28 : 36)}
+              height={lead?.height ?? (tight ? 28 : 36)}
+              className={round ? undefined : S.boneLead}
+            />
             <span className={S.lines}>
-              <span className={S.ghost} style={{ width: `${width}%`, height: 12 }} />
-              <span className={S.ghost} style={{ width: `${width - 22}%`, height: 10 }} />
+              <Skeleton width={`${width}%`} height={12} className={S.boneTitle} />
+              <Skeleton width={`${width - 22}%`} height={10} className={tight ? S.boneTight : S.boneText} />
             </span>
-            <span className={S.ghost} style={{ width: 40, height: 10 }} />
+            <Skeleton width={40} height={10} />
           </li>
         ))}
       </ul>

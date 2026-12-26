@@ -28,7 +28,7 @@ export default {
     ],
   },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['scroll-area'],
   files: [
     { source: 'site-navbar.tsx', target: 'components/pixikit/site-navbar.tsx' },
   ],

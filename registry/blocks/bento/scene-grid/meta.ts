@@ -35,7 +35,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'The small label above the title. Leave empty for none.',
-      default: 'Platform',
+      default: '',
       control: { type: 'text' },
     },
     {

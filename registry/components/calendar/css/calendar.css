@@ -258,4 +258,22 @@
       transform: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-calendar__month {
+      width: 19.25rem;
+    }
+
+    .pk-calendar__day {
+      min-height: 2.75rem;
+    }
+
+    .pk-calendar__nav {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -6px -6px;
+      }
+    }
+  }
 }

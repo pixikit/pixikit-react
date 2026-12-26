@@ -8,7 +8,7 @@
     padding: 0.5rem;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: color-mix(in oklab, var(--muted) 40%, transparent);
+    background: color-mix(in oklab, var(--muted) 40%, var(--background));
   }
 
   .pk-prop-controls__slot {
@@ -152,7 +152,7 @@
   .pk-prop-controls__count {
     flex-shrink: 0;
     font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted-foreground);
   }
 
@@ -198,48 +198,8 @@
   }
 
   .pk-prop-controls__select {
-    position: relative;
-    display: flex;
-    align-items: center;
     min-width: 0;
     margin-inline-start: auto;
-  }
-
-  .pk-prop-controls__native {
-    min-width: 0;
-    height: 30px;
-    padding-inline: 0.5rem 1.5rem;
-    overflow: hidden;
-    border: 0;
-    border-radius: 7px;
-    background: transparent;
-    font: inherit;
-    font-size: 13px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--foreground);
-    cursor: pointer;
-    outline: none;
-    -webkit-appearance: none;
-    appearance: none;
-  }
-
-  .pk-prop-controls__native:hover {
-    background: var(--muted);
-  }
-
-  .pk-prop-controls__option {
-    background: var(--background);
-    color: var(--foreground);
-  }
-
-  .pk-prop-controls__chevron {
-    position: absolute;
-    inset-inline-end: 0.375rem;
-    width: 0.875rem;
-    height: 0.875rem;
-    color: var(--muted-foreground);
-    pointer-events: none;
   }
 
   .pk-prop-controls__switch {
@@ -297,5 +257,41 @@
 
   .pk-prop-controls__text:focus {
     background: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-prop-controls__cell,
+    .pk-prop-controls__switch,
+    .pk-prop-controls__knob {
+      transition: none !important;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-prop-controls__cell {
+      height: 3rem;
+    }
+
+    .pk-prop-controls__icon-button {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .pk-prop-controls__swatch {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    .pk-prop-controls__switch {
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2.75rem;
+        height: 2.75rem;
+        transform: translate(-50%, -50%);
+      }
+    }
   }
 }

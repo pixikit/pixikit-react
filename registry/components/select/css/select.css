@@ -287,9 +287,8 @@
   }
 
   .pk-select__description {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: break-word;
     color: var(--muted-foreground);
     font-size: 0.75rem;
     line-height: 1rem;
@@ -323,7 +322,7 @@
   }
 
   .pk-select__message[data-tone='error'] {
-    color: var(--destructive, oklch(0.58 0.2 27));
+    color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 80%, var(--foreground));
   }
 }
 
@@ -339,5 +338,19 @@
   .pk-select__mark,
   .pk-select__mark[data-glide='true'] {
     transition: none;
+  }
+
+  @media (pointer: coarse) {
+    .pk-select__trigger {
+      min-height: 2.75rem;
+    }
+
+    .pk-select__native {
+      min-height: 2.75rem;
+    }
+
+    .pk-select__option {
+      min-height: 2.75rem;
+    }
   }
 }

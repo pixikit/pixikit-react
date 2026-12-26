@@ -18,7 +18,7 @@ export default {
     exports: ['TileGrid'],
   },
   dependencies: [],
-  registryDependencies: ['progress'],
+  registryDependencies: ['progress', 'skeleton'],
   files: [{ source: 'tile-grid.tsx', target: 'components/blocks/tile-grid.tsx' }],
   component: 'TileGrid',
   props: [

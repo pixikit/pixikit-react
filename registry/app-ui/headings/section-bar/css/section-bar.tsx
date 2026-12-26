@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { Menu } from '@/components/pixikit/menu';
+import { useTabFit } from '@/lib/pixikit/tab-fit';
 import './section-bar.css';
 
 export type SectionTab = {
@@ -66,6 +68,7 @@ const S = {
   list: 'pk-section-bar__list',
   mark: 'pk-section-bar__mark',
   tab: 'pk-section-bar__tab',
+  more: 'pk-section-bar__more',
   quiet: 'pk-section-bar__quiet',
 };
 
@@ -142,6 +145,8 @@ export function SectionBar({
   const text = searchValue ?? typed;
   const compact = narrow && !focused && text === '';
   const shape = all.map((item) => `${item.id}:${item.label}:${item.count ?? ''}`).join('\u0001');
+  const fit = useTabFit({ row: strip, list, count: all.length, active: index, shape: `${placement}\u0001${shape}` });
+  const layout = fit.shown.join();
 
   const measure = useCallback(() => {
     const el = items.current[index];
@@ -170,17 +175,7 @@ export function SectionBar({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [measure, shape, placement]);
-
-  useEffect(() => {
-    const el = items.current[index];
-    const outer = strip.current;
-    if (!el || !outer) return;
-    const left = el.offsetLeft - 24;
-    const right = el.offsetLeft + el.offsetWidth + 24;
-    const to = left < outer.scrollLeft ? left : right > outer.scrollLeft + outer.clientWidth ? right - outer.clientWidth : null;
-    if (to !== null) outer.scrollTo({ left: to, behavior: calm() ? 'auto' : 'smooth' });
-  }, [index]);
+  }, [measure, shape, placement, layout]);
 
   const pick = (id: string) => {
     if (id === open) return;
@@ -190,10 +185,11 @@ export function SectionBar({
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    const edge = event.key === 'Home' ? 0 : event.key === 'End' ? all.length - 1 : -1;
+    const row = fit.shown;
+    const edge = event.key === 'Home' ? 0 : event.key === 'End' ? row.length - 1 : -1;
     if (!step && edge < 0) return;
     event.preventDefault();
-    const next = edge >= 0 ? edge : (index + step + all.length) % all.length;
+    const next = row[edge >= 0 ? edge : (row.indexOf(index) + step + row.length) % row.length];
     pick(all[next].id);
     items.current[next]?.focus();
   };
@@ -218,6 +214,7 @@ export function SectionBar({
       data-divider={divider}
       data-line={!divider && placement === 'below'}
       className={S.strip}
+      style={{ flexBasis: placement === 'inline' && fit.full ? fit.full : undefined }}
     >
       <div ref={list} role="tablist" aria-label={`${title} sections`} onKeyDown={onKeyDown} className={S.list}>
         <span
@@ -231,25 +228,44 @@ export function SectionBar({
             transition: moving ? `transform 320ms ${SMOOTH}, width 320ms ${SMOOTH}` : 'none',
           }}
         />
-        {all.map((item, i) => (
-          <button
-            key={item.id}
-            ref={(node) => {
-              items.current[i] = node;
-            }}
-            type="button"
-            role="tab"
-            aria-selected={i === index}
-            tabIndex={i === index ? 0 : -1}
-            data-active={i === index}
-            onClick={() => pick(item.id)}
-            className={S.tab}
-          >
-            {item.label}
-            {item.count !== undefined && <Roll value={item.count} className={S.quiet} />}
-          </button>
-        ))}
+        {fit.shown.map((i) => {
+          const item = all[i];
+          return (
+            <button
+              key={item.id}
+              ref={(node) => {
+                items.current[i] = node;
+              }}
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              tabIndex={i === index ? 0 : -1}
+              data-active={i === index}
+              onClick={() => pick(item.id)}
+              className={S.tab}
+            >
+              {item.label}
+              {item.count !== undefined && <Roll value={item.count} className={S.quiet} />}
+            </button>
+          );
+        })}
       </div>
+      {fit.rest.length > 0 && (
+        <Menu
+          placement="bottom-end"
+          width={200}
+          triggerClassName={S.more}
+          trigger={
+            <>
+              More
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4.5 6.5L8 10l3.5-3.5" />
+              </svg>
+            </>
+          }
+          items={fit.rest.map((i) => ({ id: all[i].id, label: all[i].count === undefined ? all[i].label : `${all[i].label} ${all[i].count}`, onSelect: () => pick(all[i].id) }))}
+        />
+      )}
     </div>
   );
 

@@ -68,7 +68,7 @@ const DEFAULT_RESULTS: DocConverterResult[] = [
   { label: 'Invoice', color: '#6b7a2c' },
   { label: 'Contract', color: '#a3286f' },
   { label: 'Receipt', color: '#2b6395' },
-  { label: 'Report', color: '#b5651d' },
+  { label: 'Report', color: '#a35a19' },
   { label: 'Summary', color: '#2d1b4e' },
 ];
 

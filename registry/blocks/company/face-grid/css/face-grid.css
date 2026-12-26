@@ -428,4 +428,10 @@
       transition: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-company-face-grid__chip {
+      min-height: 2.75rem;
+    }
+  }
 }

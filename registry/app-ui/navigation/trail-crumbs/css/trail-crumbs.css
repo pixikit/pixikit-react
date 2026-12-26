@@ -256,4 +256,16 @@
       transition: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-trail-crumbs__link,
+    .pk-trail-crumbs__option {
+      min-height: 2.75rem;
+    }
+
+    .pk-trail-crumbs__more {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
 }

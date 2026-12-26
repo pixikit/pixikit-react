@@ -117,7 +117,7 @@ function commonSuffix(a: string, b: string) {
 
 /** A call to action with a copyable install command: package-manager tabs, a command that types itself and a copy button. */
 export function CommandCta({
-  eyebrow = 'Get started',
+  eyebrow = '',
   heading = 'Start building in one command',
   text = 'Install the package, import it and ship. It works with the tools you already use.',
   commands = DEFAULT_COMMANDS,

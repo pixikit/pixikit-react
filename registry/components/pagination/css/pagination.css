@@ -148,4 +148,11 @@
       transform: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-pagination__btn {
+      min-width: 2.75rem !important;
+      min-height: 2.75rem;
+    }
+  }
 }

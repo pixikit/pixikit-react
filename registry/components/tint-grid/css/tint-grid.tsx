@@ -68,6 +68,8 @@ const THEME = {
   light: { '--cg-card': '#ffffff', '--cg-card2': '#f3f2f6', '--cg-line': 'rgb(20 16 30 / 0.12)', '--cg-fg': '#17151f', '--cg-dim': 'rgb(23 21 31 / 0.6)', '--cg-frame': 'rgb(20 16 30 / 0.04)' },
 };
 
+const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /** A grid of image cards drained of color: a spotlight that trails the cursor brings the color back and lights each card's border and glow in its accent. */
 export function TintGrid({
   items = DEFAULT_ITEMS,
@@ -103,6 +105,7 @@ export function TintGrid({
     if (!el) return;
     const s = { x: 0, y: 0, tx: 0, ty: 0, on: 0, inside: false, hover: -1, raf: 0, last: 0, placed: false };
 
+    const still = calm();
     const paint = () => {
       const each = cfg.current.reveal === 'card';
       for (let i = 0; i < cards.current.length; i++) {
@@ -116,14 +119,14 @@ export function TintGrid({
     const frameLoop = (t: number) => {
       const dt = Math.min(0.05, (t - s.last) / 1000 || 0.016);
       s.last = t;
-      const k = cfg.current.damping <= 0 ? 1 : 1 - Math.exp(-dt / (0.02 + cfg.current.damping * 0.22));
+      const k = still || cfg.current.damping <= 0 ? 1 : 1 - Math.exp(-dt / (0.02 + cfg.current.damping * 0.22));
       s.x += (s.tx - s.x) * k;
       s.y += (s.ty - s.y) * k;
-      const rate = dt / Math.max(0.05, s.inside ? 0.2 : cfg.current.fadeOut);
+      const rate = still ? 1 : dt / Math.max(0.05, s.inside ? 0.2 : cfg.current.fadeOut);
       s.on = Math.min(1, Math.max(0, s.on + (s.inside ? rate : -rate)));
       paint();
-      const still = Math.abs(s.tx - s.x) < 0.2 && Math.abs(s.ty - s.y) < 0.2 && (s.inside ? s.on >= 1 : s.on <= 0);
-      s.raf = still ? 0 : requestAnimationFrame(frameLoop);
+      const settled = Math.abs(s.tx - s.x) < 0.2 && Math.abs(s.ty - s.y) < 0.2 && (s.inside ? s.on >= 1 : s.on <= 0);
+      s.raf = settled ? 0 : requestAnimationFrame(frameLoop);
     };
     const wake = () => {
       if (s.raf) return;

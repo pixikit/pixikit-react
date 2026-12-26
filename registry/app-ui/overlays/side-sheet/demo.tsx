@@ -1,6 +1,7 @@
 'use client';
 
 import { SideSheet } from '@/components/blocks/side-sheet';
+import { Textarea } from '@/components/pixikit/textarea';
 
 const FIELD =
   'w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-[var(--ring)]';
@@ -25,7 +26,6 @@ export default function Demo() {
             side="right"
             size="md"
             title="New project"
-            description="Give it a name and decide who can see it."
             header="filled"
             submitLabel="Create project"
             cancelLabel="Cancel"
@@ -38,10 +38,7 @@ export default function Demo() {
                 Name
                 <input name="name" required placeholder="Harbor notes" autoComplete="off" className={`${FIELD} h-9`} />
               </label>
-              <label className="grid gap-1.5 text-sm font-medium text-foreground">
-                Description
-                <textarea name="description" rows={3} placeholder="What is this project for?" className={`${FIELD} resize-none py-2`} />
-              </label>
+              <Textarea label="Description" name="description" autoResize placeholder="What is this project for?" />
               <fieldset className="m-0 grid min-w-0 gap-2 border-0 p-0">
                 <legend className="mb-1.5 p-0 text-sm font-medium text-foreground">Visibility</legend>
                 {CHOICES.map((choice) => (

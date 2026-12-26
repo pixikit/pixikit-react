@@ -3,7 +3,6 @@ import { StepTrack } from '@/components/marketing/steps/step-track';
 export default function Demo() {
   return (
     <StepTrack
-      eyebrow="How it works"
       heading="Go from idea to live in three steps"
       lead="Connect your tools, tune the details and publish when you are ready."
       steps={[

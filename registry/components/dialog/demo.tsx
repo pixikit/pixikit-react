@@ -38,7 +38,7 @@ export default function Demo() {
                 setRemoved(true);
                 setOpen(false);
               }}
-              className={`${BTN} border-transparent bg-[var(--destructive,oklch(0.58_0.2_27))] text-white`}
+              className={`${BTN} border-transparent bg-[var(--destructive,oklch(0.58_0.2_27))] text-[color:var(--destructive-foreground,white)]`}
             >
               Delete project
             </button>

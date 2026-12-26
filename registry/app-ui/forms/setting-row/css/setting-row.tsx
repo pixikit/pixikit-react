@@ -242,6 +242,7 @@ export function SettingRow({
     control_ = (
       <button
         type="button"
+        id={`${uid}-switch`}
         role="switch"
         aria-checked={on}
         aria-labelledby={titleId}
@@ -327,9 +328,15 @@ export function SettingRow({
       <div data-layout={placed} className={S.main}>
         <div className={S.text}>
           <div className={S.head}>
-            <span id={titleId} className={S.title}>
-              {title}
-            </span>
+            {control === 'switch' ? (
+              <label id={titleId} htmlFor={`${uid}-switch`} data-toggle={!off && !busy} className={S.title}>
+                {title}
+              </label>
+            ) : (
+              <span id={titleId} className={S.title}>
+                {title}
+              </span>
+            )}
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" data-show={flash} className={S.check}>
               <path
                 d="M3.5 8.5 6.5 11.5 12.5 4.5"

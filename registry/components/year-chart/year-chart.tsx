@@ -50,8 +50,8 @@ const S = {
   root: '@container relative flex w-full min-w-0 flex-col gap-3.5 text-[color:var(--foreground)]',
   wide: 'grid w-fit max-w-full select-none items-center @max-[600px]:hidden',
   narrow: 'hidden w-fit max-w-full select-none items-center @max-[600px]:grid',
-  colLabel: 'h-3.5 min-w-0 overflow-visible whitespace-nowrap text-left text-[11px] font-semibold leading-none text-[color:var(--muted-foreground)]',
-  rowLabel: 'pr-1.5 text-left text-[11px] font-semibold leading-none text-[color:var(--muted-foreground)]',
+  colLabel: 'h-3.5 min-w-0 overflow-visible whitespace-nowrap text-left text-[12px] font-semibold leading-none text-[color:var(--muted-foreground)]',
+  rowLabel: 'pr-1.5 text-left text-[12px] font-semibold leading-none text-[color:var(--muted-foreground)]',
   day: 'relative block aspect-square min-w-0 cursor-default appearance-none rounded-[24%] border-0 p-0 outline-none hover:z-[5] hover:outline hover:outline-2 hover:outline-offset-1 hover:outline-[var(--foreground)] focus-visible:z-[5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)] data-[mark=true]:z-[4] data-[state]:before:pointer-events-none data-[state]:before:absolute data-[state]:before:inset-0 data-[state]:before:rounded-[inherit] data-[state]:before:border-2 data-[state]:before:border-solid data-[state]:before:border-[var(--pk-yc-color)] data-[state]:before:content-[\'\'] data-[state=dashed]:before:border-dashed',
   future: 'invisible',
   node: 'pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center',
@@ -59,7 +59,7 @@ const S = {
   tipTitle: 'font-semibold',
   tipBody: 'text-[color:var(--muted-foreground)]',
   foot: 'flex flex-wrap items-center justify-end gap-3',
-  legend: 'flex items-center gap-1.5 text-[11px] font-semibold text-[color:var(--muted-foreground)]',
+  legend: 'flex items-center gap-1.5 text-[12px] font-semibold text-[color:var(--muted-foreground)]',
   swatch: 'size-3.5 rounded-[4px]',
 };
 

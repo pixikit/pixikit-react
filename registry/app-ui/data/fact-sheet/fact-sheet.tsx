@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { Skeleton } from '@/components/pixikit/skeleton';
 
 export type FactType = 'text' | 'long' | 'date' | 'number' | 'money' | 'badge' | 'link' | 'files';
 export type FactValue = string | number | Date | string[] | null;
@@ -84,26 +85,25 @@ const S = {
   aside: 'shrink-0 text-end text-sm font-normal text-[color:var(--muted-foreground)]',
   actions:
     'flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 data-[copied=true]:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none',
-  tool: 'inline-grid size-6 shrink-0 cursor-pointer place-items-center rounded-md border-0 bg-transparent p-0 text-[color:var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--ring)] motion-reduce:transition-none',
+  tool: 'inline-grid size-6 shrink-0 cursor-pointer place-items-center rounded-md border-0 bg-transparent p-0 text-[color:var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11',
   icon: 'size-4 overflow-visible',
   mini: 'size-3 shrink-0',
   glyph: 'transition-opacity duration-150 data-[copied=true]:opacity-0 motion-reduce:transition-none',
   tick: 'opacity-0 [stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[copied=true]:opacity-100 data-[copied=true]:[stroke-dashoffset:0] motion-reduce:transition-none',
-  input:
-    'h-8 w-full min-w-0 rounded-md border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-2 text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] focus-visible:border-[var(--ring)] focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[multiline=true]:h-auto data-[multiline=true]:min-h-20 data-[multiline=true]:resize-y data-[multiline=true]:py-1.5 data-[multiline=true]:leading-5 motion-reduce:transition-none',
+  input: 'h-8 w-full min-w-0 rounded-md border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-2 text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] focus-visible:border-[var(--ring)] focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[multiline=true]:h-auto data-[multiline=true]:min-h-20 data-[multiline=true]:resize-none data-[multiline=true]:[field-sizing:content] data-[multiline=true]:py-1.5 data-[multiline=true]:leading-5 motion-reduce:transition-none',
   badges: 'flex flex-wrap gap-1.5',
   badge:
-    'inline-flex items-center rounded-full bg-[var(--muted)] px-2 py-0.5 text-xs font-medium text-[color:var(--muted-foreground)] data-[inline=true]:ml-2 data-[inline=true]:align-middle data-[tone=success]:bg-[color-mix(in_oklab,var(--pk-fs-success)_14%,transparent)] data-[tone=success]:text-[color:var(--pk-fs-success)] data-[tone=info]:bg-[color-mix(in_oklab,var(--pk-fs-info)_14%,transparent)] data-[tone=info]:text-[color:var(--pk-fs-info)] data-[tone=warning]:bg-[color-mix(in_oklab,var(--pk-fs-warning)_16%,transparent)] data-[tone=warning]:text-[color:var(--pk-fs-warning)] data-[tone=danger]:bg-[color-mix(in_oklab,var(--pk-fs-danger)_14%,transparent)] data-[tone=danger]:text-[color:var(--pk-fs-danger)]',
+    'inline-flex items-center rounded-full bg-[var(--muted)] px-2 py-0.5 text-xs font-medium text-[color:var(--muted-foreground)] data-[inline=true]:ml-2 data-[inline=true]:align-middle data-[tone=success]:bg-[color-mix(in_oklab,var(--pk-fs-success)_14%,transparent)] data-[tone=success]:text-[color:color-mix(in_oklab,var(--pk-fs-success)_75%,var(--foreground))] data-[tone=info]:bg-[color-mix(in_oklab,var(--pk-fs-info)_14%,transparent)] data-[tone=info]:text-[color:color-mix(in_oklab,var(--pk-fs-info)_75%,var(--foreground))] data-[tone=warning]:bg-[color-mix(in_oklab,var(--pk-fs-warning)_16%,transparent)] data-[tone=warning]:text-[color:color-mix(in_oklab,var(--pk-fs-warning)_60%,var(--foreground))] data-[tone=danger]:bg-[color-mix(in_oklab,var(--pk-fs-danger)_14%,transparent)] data-[tone=danger]:text-[color:color-mix(in_oklab,var(--pk-fs-danger)_80%,var(--foreground))]',
   link: 'inline-flex items-center gap-1 rounded-sm text-[color:var(--foreground)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:decoration-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] motion-reduce:transition-none',
   clip: 'overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
   text: 'm-0 whitespace-pre-line leading-5',
-  more: 'mt-1 inline-flex cursor-pointer items-center rounded-sm border-0 bg-transparent p-0 text-xs font-medium text-[color:var(--muted-foreground)] transition-colors hover:text-[color:var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] motion-reduce:transition-none',
+  more: 'mt-1 inline-flex cursor-pointer items-center rounded-sm border-0 bg-transparent p-0 text-xs font-medium text-[color:var(--muted-foreground)] transition-colors hover:text-[color:var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 min-h-6',
   files: 'm-0 grid list-none gap-1.5 p-0',
   file: 'flex min-w-0 items-center gap-2 rounded-md border border-solid border-[var(--border)] py-1 pr-1 pl-2',
   fname: 'min-w-0 flex-1 truncate',
   fsize: 'shrink-0 text-xs tabular-nums text-[color:var(--muted-foreground)]',
   empty: 'text-[color:var(--muted-foreground)]',
-  ghost: 'block animate-pulse rounded-md bg-[var(--muted)] motion-reduce:animate-none',
+  bone: 'my-[3px]',
   hidden: 'sr-only',
 };
 
@@ -558,10 +558,10 @@ export function FactSheet({
           ? ghosts.map((item, index) => (
               <div key={item.id} data-layout={layout} data-split={layout === 'rows' && wide} data-line={layout === 'rows' && !striped} data-striped={striped} data-align={layout === 'columns' ? 'start' : align} data-inset={inset} className={S.row}>
                 <dt className={S.label}>
-                  <span className={S.ghost} style={{ width: '40%', height: 14 }} />
+                  <Skeleton width="40%" height={14} className={S.bone} />
                 </dt>
                 <dd className={S.value}>
-                  <span className={S.ghost} style={{ width: `${70 - (index % 3) * 15}%`, height: 14 }} />
+                  <Skeleton width={`${70 - (index % 3) * 15}%`} height={14} className={S.bone} />
                 </dd>
               </div>
             ))

@@ -11,7 +11,7 @@ export default {
   order: 189,
   prompt: "Use <LiveList items={[{ title, description?, meta?, icon?, image? }]} onItemSelect={(item, index) => ...} /> for a pickable list such as files, results or notifications. Strings work as plain rows and renderItem replaces the row layout. animation picks how rows enter ('pop' | 'slide' | 'fade' | 'none'), width and maxHeight size it, theme is 'dark' or 'light', frame={false} drops the panel. Arrow keys, Home and End move the selection; Enter selects.",
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['scroll-area'],
   files: [
     {
       source: 'live-list.tsx',

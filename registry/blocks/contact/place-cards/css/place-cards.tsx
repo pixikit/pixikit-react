@@ -71,7 +71,6 @@ const S = {
   tag: 'pk-contact-place-cards__tag',
   cards: 'pk-contact-place-cards__cards',
   slot: 'pk-contact-place-cards__slot',
-  bar: 'pk-contact-place-cards__bar',
   tab: 'pk-contact-place-cards__tab',
   city: 'pk-contact-place-cards__city',
   region: 'pk-contact-place-cards__region',
@@ -455,7 +454,6 @@ export function PlaceCards({
                   onPointerEnter={() => setHot(i)}
                   onPointerLeave={() => setHot(null)}
                 >
-                  <span aria-hidden="true" data-on={i === active} className={S.bar} />
                   <button
                     ref={(el) => {
                       tabEls.current[i] = el;

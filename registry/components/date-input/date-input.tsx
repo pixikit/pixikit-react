@@ -53,22 +53,22 @@ const BUTTON =
 const S = {
   root: 'flex w-full min-w-0 flex-col',
   label: 'mb-1.5 text-sm font-medium leading-5 text-[color:var(--foreground)] data-[disabled=true]:opacity-60',
-  trigger: `${BOX} cursor-pointer select-none gap-2 px-3 text-start font-[inherit] hover:bg-[color-mix(in_oklab,var(--muted)_50%,var(--field,var(--card)))]`,
+  trigger: `${BOX} cursor-pointer select-none gap-2 px-3 text-start font-[inherit] hover:bg-[color-mix(in_oklab,var(--muted)_50%,var(--field,var(--card)))] [@media(pointer:coarse)]:min-h-11`,
   icon: 'size-4 shrink-0 text-[color:var(--muted-foreground)]',
   text: 'min-w-0 flex-1 truncate data-[empty=true]:text-[color:var(--muted-foreground)]',
   panel:
     'z-[60] box-border max-w-[calc(100vw-1rem)] rounded-lg border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] [--field:var(--background)] p-3 text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] outline-none transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[200ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[130ms] data-[state=closed]:[transform:scale(0.95)] motion-reduce:transition-none',
   body: 'grid justify-items-center gap-3',
   time: 'flex items-center justify-center gap-1.5',
-  seg: 'm-0 box-border h-9 w-12 rounded-md border border-solid border-[var(--border)] bg-[var(--field,var(--card))] p-0 text-center font-[inherit] text-sm tabular-nums text-[color:var(--foreground)] outline-none focus:border-[var(--ring)] focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)]',
+  seg: 'm-0 box-border h-9 w-12 rounded-md border border-solid border-[var(--border)] bg-[var(--field,var(--card))] p-0 text-center font-[inherit] text-sm tabular-nums text-[color:var(--foreground)] outline-none focus:border-[var(--ring)] focus:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] [@media(pointer:coarse)]:min-h-11',
   colon: 'select-none text-[color:var(--muted-foreground)]',
   period: 'ms-1 inline-flex overflow-hidden rounded-md border border-solid border-[var(--border)]',
   periodBtn:
-    'h-9 cursor-pointer border-0 bg-transparent px-2.5 font-[inherit] text-sm text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)] aria-pressed:bg-[var(--primary)] aria-pressed:text-[color:var(--primary-foreground)] motion-reduce:transition-none',
+    'h-9 cursor-pointer border-0 bg-transparent px-2.5 font-[inherit] text-sm text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)] aria-pressed:bg-[var(--primary)] aria-pressed:text-[color:var(--primary-foreground)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   foot: 'flex w-full items-center justify-between gap-2',
-  clear: `${BUTTON} border-transparent bg-transparent text-[color:var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[color:var(--foreground)]`,
-  done: `${BUTTON} ms-auto border-transparent bg-[var(--primary)] text-[color:var(--primary-foreground)] hover:bg-[color-mix(in_oklab,var(--primary)_88%,var(--background))]`,
-  message: 'mt-1.5 min-w-0 text-sm leading-5 text-[color:var(--muted-foreground)] data-[tone=error]:text-[color:var(--destructive,oklch(0.58_0.2_27))]',
+  clear: `${BUTTON} border-transparent bg-transparent text-[color:var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] [@media(pointer:coarse)]:min-h-11`,
+  done: `${BUTTON} ms-auto border-transparent bg-[var(--primary)] text-[color:var(--primary-foreground)] hover:bg-[color-mix(in_oklab,var(--primary)_88%,var(--background))] [@media(pointer:coarse)]:min-h-11`,
+  message: 'mt-1.5 min-w-0 text-sm leading-5 text-[color:var(--muted-foreground)] data-[tone=error]:text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))]',
   lock: 'inline-flex data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-60',
 };
 

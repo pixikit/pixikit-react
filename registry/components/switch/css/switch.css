@@ -175,4 +175,10 @@
   to {
     transform: rotate(360deg);
   }
+
+  @media (pointer: coarse) {
+    .pk-switch {
+      padding-block: 0.75rem;
+    }
+  }
 }

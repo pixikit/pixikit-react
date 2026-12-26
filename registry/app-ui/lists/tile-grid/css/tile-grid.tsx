@@ -13,6 +13,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { Progress } from '@/components/pixikit/progress';
+import { Skeleton } from '@/components/pixikit/skeleton';
 import './tile-grid.css';
 
 export type TileTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
@@ -116,7 +117,9 @@ const S = {
   menu: 'pk-tile-grid__menu',
   option: 'pk-tile-grid__option',
   empty: 'pk-tile-grid__empty',
-  ghost: 'pk-tile-grid__ghost',
+  boneMedia: 'pk-tile-grid__bone-media',
+  boneTitle: 'pk-tile-grid__bone-title',
+  boneText: 'pk-tile-grid__bone-text',
   hidden: 'pk-tile-grid__hidden',
 };
 
@@ -594,13 +597,13 @@ export function TileGrid({
             <div data-surface={surface} className={S.card}>
               <div data-layout={layout} className={S.main}>
                 <div data-layout={layout} data-tone="neutral" className={S.media}>
-                  <span className={S.ghost} style={{ width: '100%', height: '100%', borderRadius: 0 }} />
+                  <Skeleton shape="block" width="100%" height="100%" className={S.boneMedia} />
                 </div>
                 <div className={S.body}>
-                  <span className={S.ghost} style={{ width: '60%', height: 14 }} />
-                  <span className={S.ghost} style={{ width: '40%', height: 10 }} />
-                  <span className={S.ghost} style={{ width: '90%', height: 10, marginTop: 6 }} />
-                  <span className={S.ghost} style={{ width: '70%', height: 10 }} />
+                  <Skeleton width="60%" height={14} className={S.boneTitle} />
+                  <Skeleton width="40%" height={10} className={S.boneText} />
+                  <Skeleton width="90%" height={10} className={S.boneText} />
+                  <Skeleton width="70%" height={10} className={S.boneText} />
                 </div>
               </div>
             </div>

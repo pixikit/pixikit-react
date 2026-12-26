@@ -45,8 +45,7 @@
     margin-inline-start: 0.6em;
   }
 
-  .pk-terminal__body[data-fixed='true'] {
-    overflow: hidden;
+  .pk-terminal__body--fixed {
     height: var(--tm-height);
     mask-image: linear-gradient(to bottom, transparent, #000 2.4em);
   }
@@ -103,7 +102,6 @@
   }
 
   .pk-terminal__body {
-    overflow-x: auto;
     padding: 0.9em 1.2em 1em;
   }
 
@@ -155,6 +153,14 @@
   @media (prefers-reduced-motion: reduce) {
     .pk-terminal__line {
       transition-property: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-terminal__copy {
+      & button {
+        min-height: 1.5rem;
+      }
     }
   }
 }

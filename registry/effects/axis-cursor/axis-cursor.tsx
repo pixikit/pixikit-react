@@ -142,18 +142,18 @@ export function AxisCursor({
     };
 
     const label = (text: string, cx: number, cy: number, alpha: number) => {
-      ctx.font = '500 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.font = '500 12px ui-monospace, SFMono-Regular, Menlo, monospace';
       const tw = ctx.measureText(text).width + 10;
       const x = Math.min(w - tw - 2, Math.max(2, cx - tw / 2));
-      const y = Math.min(h - 16, Math.max(2, cy - 7));
+      const y = Math.min(h - 18, Math.max(2, cy - 8));
       ctx.globalAlpha = alpha;
       ctx.fillStyle = ink;
       ctx.beginPath();
-      ctx.roundRect(x, y, tw, 14, 3);
+      ctx.roundRect(x, y, tw, 16, 3);
       ctx.fill();
       ctx.fillStyle = paper;
       ctx.textBaseline = 'middle';
-      ctx.fillText(text, x + 5, y + 7.5);
+      ctx.fillText(text, x + 5, y + 8.5);
     };
 
     const draw = () => {

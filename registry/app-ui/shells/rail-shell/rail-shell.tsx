@@ -145,13 +145,13 @@ const S = {
   head: 'flex h-14 shrink-0 items-center px-3',
   brand: 'flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden whitespace-nowrap pl-1.5 text-sm font-semibold',
   toggle:
-    'absolute -right-3 top-[1.125rem] z-[3] inline-flex size-6 cursor-pointer items-center justify-center rounded-full border border-solid border-[var(--border)] bg-[var(--background)] p-0 text-[color:var(--muted-foreground)] shadow-[0_1px_3px_rgb(0_0_0/0.12)] outline-none transition-colors duration-150 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-3.5 [&_svg]:transition-transform [&_svg]:duration-[280ms] [&_svg]:[transform:rotate(0deg)] data-[collapsed=true]:[&_svg]:[transform:rotate(180deg)] motion-reduce:[&_svg]:transition-none',
+    'absolute -right-3 top-[1.125rem] z-[3] inline-flex size-6 cursor-pointer items-center justify-center rounded-full border border-solid border-[var(--border)] bg-[var(--background)] p-0 text-[color:var(--muted-foreground)] shadow-[0_1px_3px_rgb(0_0_0/0.12)] outline-none transition-colors duration-150 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-3.5 [&_svg]:transition-transform [&_svg]:duration-[280ms] [&_svg]:[transform:rotate(0deg)] data-[collapsed=true]:[&_svg]:[transform:rotate(180deg)] motion-reduce:[&_svg]:transition-none [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-2.5 [@media(pointer:coarse)]:after:content-[""]',
   action: 'flex shrink-0 flex-col px-3 pb-2 data-[place=drawer]:px-0 data-[place=drawer]:pb-0 data-[collapsed=true]:items-center',
   dock: 'shrink-0',
   finder: 'shrink-0 px-3 pb-2',
   search:
-    'relative box-border inline-flex h-9 w-full min-w-0 cursor-pointer items-center overflow-hidden whitespace-nowrap rounded-lg border border-solid border-[color:var(--pk-line)] bg-transparent p-0 text-left font-[inherit] text-sm text-[color:var(--pk-dim)] outline-none transition-colors duration-150 hover:bg-[var(--pk-hover)] hover:text-[color:var(--pk-fg)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[place=bar]:w-64 data-[place=bar]:max-w-[40%] data-[place=icon]:w-9 data-[place=icon]:justify-center motion-reduce:transition-none',
-  kbd: 'ml-auto mr-2 shrink-0 rounded border border-solid border-[color:var(--pk-line)] px-1 font-[inherit] text-[11px] leading-4 tabular-nums transition-opacity duration-200 data-[collapsed=true]:opacity-0 motion-reduce:transition-none',
+    'relative box-border inline-flex h-9 w-full min-w-0 cursor-pointer items-center overflow-hidden whitespace-nowrap rounded-lg border border-solid border-[color:var(--pk-line)] bg-transparent p-0 text-left font-[inherit] text-sm text-[color:var(--pk-dim)] outline-none transition-colors duration-150 hover:bg-[var(--pk-hover)] hover:text-[color:var(--pk-fg)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[place=bar]:w-64 data-[place=bar]:max-w-[40%] data-[place=icon]:w-9 data-[place=icon]:justify-center motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
+  kbd: 'ml-auto mr-2 shrink-0 rounded border border-solid border-[color:var(--pk-line)] px-1 font-[inherit] text-[12px] leading-4 tabular-nums transition-opacity duration-200 data-[collapsed=true]:opacity-0 motion-reduce:transition-none',
   scroll: 'relative flex min-h-0 flex-1 flex-col',
   fill: 'min-h-0 flex-1',
   view: 'relative',
@@ -162,8 +162,8 @@ const S = {
   heading: 'relative m-0 flex h-7 items-center px-2 text-xs font-medium text-[color:var(--pk-dim)]',
   caption: 'truncate whitespace-nowrap transition-opacity duration-200 data-[collapsed=true]:opacity-0 motion-reduce:transition-none',
   rule: 'pointer-events-none absolute inset-x-2 top-1/2 h-px bg-[var(--pk-line)] opacity-0 transition-opacity duration-200 data-[collapsed=true]:opacity-100 motion-reduce:transition-none',
-  item: `${ROW} h-9 text-sm`,
-  child: `${ROW} h-8 text-[13px]`,
+  item: `${ROW} h-9 text-sm [@media(pointer:coarse)]:min-h-11`,
+  child: `${ROW} h-8 text-[13px] [@media(pointer:coarse)]:min-h-11`,
   childicon: 'mr-2 grid size-4 shrink-0 place-items-center [&_svg]:size-4',
   flyicon: 'grid size-4 shrink-0 place-items-center [&_svg]:size-4',
   glyph: 'relative grid h-full w-10 shrink-0 place-items-center [&_svg]:size-[18px] data-[place=icon]:w-full data-[place=bar]:w-9',
@@ -171,7 +171,7 @@ const S = {
   label:
     'min-w-0 flex-1 truncate pr-2 transition-[opacity,transform] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[collapsed=true]:pointer-events-none data-[collapsed=true]:opacity-0 data-[collapsed=true]:[transform:translateX(-8px)] motion-reduce:transition-none',
   badge:
-    'mr-2 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--pk-fg)_12%,transparent)] px-1.5 text-[11px] font-medium leading-none tabular-nums text-[color:var(--pk-fg)] data-[collapsed=true]:absolute data-[collapsed=true]:right-0.5 data-[collapsed=true]:top-0.5 data-[collapsed=true]:mr-0 data-[collapsed=true]:h-4 data-[collapsed=true]:min-w-4 data-[collapsed=true]:bg-[var(--primary)] data-[collapsed=true]:px-1 data-[collapsed=true]:text-[10px] data-[collapsed=true]:text-[color:var(--primary-foreground)]',
+    'mr-2 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--pk-fg)_12%,transparent)] px-1.5 text-[12px] font-medium leading-none tabular-nums text-[color:var(--pk-fg)] data-[collapsed=true]:absolute data-[collapsed=true]:right-0.5 data-[collapsed=true]:top-0.5 data-[collapsed=true]:mr-0 data-[collapsed=true]:h-4 data-[collapsed=true]:min-w-4 data-[collapsed=true]:bg-[var(--primary)] data-[collapsed=true]:px-1 data-[collapsed=true]:text-[12px] data-[collapsed=true]:text-[color:var(--primary-foreground)]',
   dot: 'mr-3 size-1.5 shrink-0 rounded-full bg-[var(--primary)] data-[collapsed=true]:absolute data-[collapsed=true]:right-1.5 data-[collapsed=true]:top-1.5 data-[collapsed=true]:mr-0',
   chevron: 'mr-2.5 inline-flex size-4 shrink-0 items-center justify-center text-[color:var(--pk-dim)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:rotate-90 motion-reduce:transition-none [&_svg]:size-3.5',
   collapse:
@@ -184,9 +184,9 @@ const S = {
   flygroup: 'm-0 list-none p-0 [&:not(:first-child)]:mt-1',
   flysub: 'm-0 px-2 pb-0.5 pt-1.5 text-xs font-medium text-[color:var(--muted-foreground)]',
   flyrow:
-    'box-border flex h-8 w-full min-w-0 cursor-pointer select-none items-center gap-2 rounded-md border-0 bg-transparent px-2 text-left font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] no-underline outline-none transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[current=true]:bg-[var(--muted)] data-[current=true]:text-[color:var(--foreground)] motion-reduce:transition-none',
+    'box-border flex h-8 w-full min-w-0 cursor-pointer select-none items-center gap-2 rounded-md border-0 bg-transparent px-2 text-left font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] no-underline outline-none transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[current=true]:bg-[var(--muted)] data-[current=true]:text-[color:var(--foreground)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   flytext: 'min-w-0 flex-1 truncate',
-  flycount: 'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--foreground)_10%,transparent)] px-1.5 text-[11px] font-medium leading-none tabular-nums text-[color:var(--foreground)]',
+  flycount: 'inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--foreground)_10%,transparent)] px-1.5 text-[12px] font-medium leading-none tabular-nums text-[color:var(--foreground)]',
   flydot: 'mr-1.5 size-1.5 shrink-0 rounded-full bg-[var(--primary)]',
   foot: 'grid shrink-0 gap-2 border-0 border-t border-solid border-[color:var(--pk-line)] p-3',
   tools: 'flex flex-wrap items-center gap-1 text-[color:var(--pk-fg)] data-[collapsed=true]:flex-col',
@@ -202,9 +202,9 @@ const S = {
   column: 'flex min-w-0 flex-1 flex-col',
   bar: 'flex h-14 shrink-0 items-center gap-3 border-0 border-b border-solid border-[var(--border)] px-4 data-[compact=true]:h-12 data-[compact=true]:gap-2 data-[compact=true]:px-2',
   crumb: 'min-w-0 flex-1 truncate text-sm font-semibold data-[pad=true]:pl-2',
-  back: 'inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent p-0 text-[color:var(--foreground)] no-underline outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-5',
+  back: 'inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent p-0 text-[color:var(--foreground)] no-underline outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-5 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11',
   burger:
-    'inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent p-0 text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-5',
+    'inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent p-0 text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-5 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11',
   main: 'flex-1 outline-none',
   page: 'box-border w-full p-6 data-[compact=true]:p-4 data-[padding=none]:h-full data-[padding=none]:p-0 data-[padding=none]:data-[compact=true]:p-0 data-[width=contained]:mx-auto data-[width=contained]:max-w-5xl',
   drawer: 'flex min-h-full flex-col gap-3 pb-3 [--pk-fg:var(--foreground)] [--pk-dim:var(--muted-foreground)] [--pk-line:var(--border)] [--pk-pill:var(--muted)] [--pk-hover:color-mix(in_oklab,var(--muted)_55%,transparent)]',

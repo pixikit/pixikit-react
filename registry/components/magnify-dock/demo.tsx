@@ -21,7 +21,7 @@ export default function Demo() {
         showLabels
         showIndicators
         showBadges
-        badgeColor="#ff453a"
+        badgeColor="#d92d20"
         accentColor="#0a84ff"
       />
     </div>

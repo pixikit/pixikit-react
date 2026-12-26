@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './live-list.css';
 
 const cn = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
@@ -135,6 +136,7 @@ export function LiveList({
 }: LiveListProps) {
   const [selected, setSelected] = useState(initialSelectedIndex);
   const scroller = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const rows = useRef<(HTMLDivElement | null)[]>([]);
   const topFade = useRef<HTMLSpanElement>(null);
   const bottomFade = useRef<HTMLSpanElement>(null);
@@ -221,7 +223,7 @@ export function LiveList({
     <div
       data-slot="live-list"
       onPointerEnter={() => {
-        if (enableArrowNavigation && !scroller.current?.contains(document.activeElement)) scroller.current?.focus({ preventScroll: true });
+        if (enableArrowNavigation && !list.current?.contains(document.activeElement)) list.current?.focus({ preventScroll: true });
       }}
       className={cn('pk-live-list', className)}
       style={
@@ -232,76 +234,79 @@ export function LiveList({
           background: frame ? 'var(--al-panel)' : undefined,
           boxShadow: frame ? '0 0 0 1px var(--al-line), 0 12px 32px -12px rgb(0 0 0 / 0.35)' : undefined,
           '--al-accent': accentColor,
+          '--al-round': `${radius + 2}px`,
           ...(THEME[theme] as CSSProperties),
           ...style,
         } as CSSProperties
       }
     >
-      <div
-        ref={scroller}
-        role="listbox"
-        aria-label="List"
-        tabIndex={0}
-        aria-activedescendant={selected >= 0 ? `al-row-${selected}` : undefined}
-        onKeyDown={onKeyDown}
+      <ScrollArea
+        type="auto"
+        maxHeight={maxHeight}
+        viewportRef={scroller}
         onScroll={fades}
-        className={'pk-live-list__scroller'}
-        style={{
-          maxHeight,
-          gap,
-          borderRadius: radius + 2,
-          scrollbarWidth: displayScrollbar ? 'thin' : 'none',
-          scrollbarColor: 'var(--al-line) transparent',
-        }}
+        className={cn('pk-live-list__area', !displayScrollbar && 'pk-live-list__area--bare')}
+        viewportClassName={'pk-live-list__view'}
       >
-        {items.map((raw, i) => {
-          const item: LiveListItem = typeof raw === 'string' ? { title: raw } : raw;
-          const on = i === selected;
-          return (
-            <div
-              key={item.id ?? i}
-              id={`al-row-${i}`}
-              ref={(el) => {
-                rows.current[i] = el;
-              }}
-              role="option"
-              aria-selected={on}
-              onPointerMove={() => {
-                if (selectOnHover && selected !== i) setSelected(i);
-              }}
-              onClick={() => {
-                setSelected(i);
-                onItemSelect?.(raw, i);
-              }}
-              className={cn('pk-live-list__row', itemClassName)}
-              style={{
-                borderRadius: radius,
-                boxShadow: on ? 'inset 0 0 0 1.5px var(--al-accent)' : 'inset 0 0 0 1px var(--al-line)',
-                filter: on ? 'brightness(1.18)' : undefined,
-              }}
-            >
-              {renderItem ? (
-                renderItem(raw, i, on)
-              ) : (
-                <>
-                  {(item.icon || item.image) && (
-                    <span className={'pk-live-list__icon'}>
-                      {item.image ? <img src={item.image} alt="" className={'pk-live-list__image'} /> : item.icon}
-                    </span>
-                  )}
-                  <span className={'pk-live-list__text'}>
-                    <span className={'pk-live-list__title'}>{item.title}</span>
-                    {item.description && (
-                      <span className={'pk-live-list__description'}>{item.description}</span>
+        <div
+          ref={list}
+          role="listbox"
+          aria-label="List"
+          tabIndex={0}
+          aria-activedescendant={selected >= 0 ? `al-row-${selected}` : undefined}
+          onKeyDown={onKeyDown}
+          className={'pk-live-list__scroller'}
+          style={{ gap }}
+        >
+          {items.map((raw, i) => {
+            const item: LiveListItem = typeof raw === 'string' ? { title: raw } : raw;
+            const on = i === selected;
+            return (
+              <div
+                key={item.id ?? i}
+                id={`al-row-${i}`}
+                ref={(el) => {
+                  rows.current[i] = el;
+                }}
+                role="option"
+                aria-selected={on}
+                onPointerMove={() => {
+                  if (selectOnHover && selected !== i) setSelected(i);
+                }}
+                onClick={() => {
+                  setSelected(i);
+                  onItemSelect?.(raw, i);
+                }}
+                className={cn('pk-live-list__row', itemClassName)}
+                style={{
+                  borderRadius: radius,
+                  boxShadow: on ? 'inset 0 0 0 1.5px var(--al-accent)' : 'inset 0 0 0 1px var(--al-line)',
+                  filter: on ? 'brightness(1.18)' : undefined,
+                }}
+              >
+                {renderItem ? (
+                  renderItem(raw, i, on)
+                ) : (
+                  <>
+                    {(item.icon || item.image) && (
+                      <span className={'pk-live-list__icon'}>
+                        {item.image ? <img src={item.image} alt="" className={'pk-live-list__image'} /> : item.icon}
+                      </span>
                     )}
-                  </span>
-                  {item.meta && <span className={'pk-live-list__meta'}>{item.meta}</span>}
-                </>
-              )}
-            </div>
-          );
-        })}
-      </div>
+                    <span className={'pk-live-list__text'}>
+                      <span className={'pk-live-list__title'}>{item.title}</span>
+                      {item.description && (
+                        <span className={'pk-live-list__description'}>{item.description}</span>
+                      )}
+                    </span>
+                    {item.meta && <span className={'pk-live-list__meta'}>{item.meta}</span>}
+                  </>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </ScrollArea>
       {showGradients && (
         <>
           <span
