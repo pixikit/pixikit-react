@@ -142,7 +142,8 @@ export type StackListProps = {
 const S = {
   root: 'relative flex min-w-0 flex-col text-sm text-[color:var(--foreground)] [--pk-sl-bg:var(--background)] data-[surface=card]:overflow-hidden data-[surface=card]:rounded-xl data-[surface=card]:border data-[surface=card]:border-solid data-[surface=card]:border-[var(--border)] data-[surface=card]:bg-[var(--card)] data-[surface=card]:[--pk-sl-bg:var(--card)]',
   scroll: 'min-h-0 flex-1',
-  view: 'relative overscroll-contain',
+  view: 'relative',
+  viewOwn: 'overscroll-contain',
   viewRail: 'pe-9',
   section: 'block',
   heading:
@@ -814,7 +815,7 @@ export function StackList({
       <ScrollArea
         viewportRef={scroller}
         className={S.scroll}
-        viewportClassName={[S.view, rail && S.viewRail].filter(Boolean).join(' ')}
+        viewportClassName={[S.view, height && S.viewOwn, rail && S.viewRail].filter(Boolean).join(' ')}
         maxHeight={height || undefined}
         inset={rail ? 24 : undefined}
         onScroll={onScroll}

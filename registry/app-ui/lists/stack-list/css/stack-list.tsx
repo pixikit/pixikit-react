@@ -144,6 +144,7 @@ const S = {
   root: 'pk-stack-list',
   scroll: 'pk-stack-list__scroll',
   view: 'pk-stack-list__view',
+  viewOwn: 'pk-stack-list__view--own',
   viewRail: 'pk-stack-list__view--rail',
   section: 'pk-stack-list__section',
   heading: 'pk-stack-list__heading',
@@ -808,7 +809,7 @@ export function StackList({
       <ScrollArea
         viewportRef={scroller}
         className={S.scroll}
-        viewportClassName={[S.view, rail && S.viewRail].filter(Boolean).join(' ')}
+        viewportClassName={[S.view, height && S.viewOwn, rail && S.viewRail].filter(Boolean).join(' ')}
         maxHeight={height || undefined}
         inset={rail ? 24 : undefined}
         onScroll={onScroll}

@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type ElementType, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ElementType, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { Menu } from '@/components/pixikit/menu';
 import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 export type GlideTab = {
@@ -33,6 +34,10 @@ export type GlideTabsProps = {
   size?: 'sm' | 'md';
   /** Shares the full width between the tabs. */
   fullWidth?: boolean;
+  /** What a row that is too long does: `scroll` moves sideways, `menu` puts the tabs that do not fit in a menu at the end. */
+  overflow?: 'scroll' | 'menu';
+  /** The label of that menu. */
+  moreLabel?: string;
   /** Milliseconds the marker takes to glide. */
   duration?: number;
   /** How the marker moves. */
@@ -58,6 +63,15 @@ const S = {
   count:
     'inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-solid border-[var(--border)] bg-[var(--background)] px-1.5 text-[11px] leading-none tabular-nums text-[color:var(--muted-foreground)]',
   panel: 'rounded-md pt-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+  row: 'relative flex min-w-0 items-stretch data-[variant=underline]:gap-6 data-[variant=pill]:gap-1 data-[variant=bar]:gap-1 data-[variant=bar]:items-center',
+  clip: 'min-w-0 flex-1 overflow-x-clip data-[hug=true]:flex-initial',
+  ruler: 'pointer-events-none invisible h-0 min-w-0 overflow-hidden',
+  more: '!inline-flex !shrink-0 !items-center !gap-1 !whitespace-nowrap !border-0 !bg-transparent !font-medium !text-[color:var(--muted-foreground)] hover:!text-[color:var(--foreground)] data-[state=open]:!text-[color:var(--foreground)]',
+  moreSm: '!h-8 !text-xs',
+  moreMd: '!h-10 !text-sm',
+  moreLine: '!rounded-sm !px-0.5',
+  moreFill: '!rounded-full !px-3',
+  chevron: 'size-3.5 shrink-0',
 };
 
 const DEFAULT_TABS: GlideTab[] = [
@@ -77,6 +91,8 @@ const LINE = 2;
 const FADE = 28;
 
 type Box = { x: number; y: number; w: number; h: number };
+
+const useBox = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -99,7 +115,7 @@ function Count({ value }: { value: number }) {
   );
 }
 
-/** Tabs with a marker that glides to the open one, arrow keys, a strip that scrolls when it is too long, and panels that slide in. */
+/** Tabs with a marker that glides to the open one, arrow keys, a row that scrolls or folds into a menu when it is too long, and panels that slide in. */
 export function GlideTabs({
   tabs = DEFAULT_TABS,
   value,
@@ -109,6 +125,8 @@ export function GlideTabs({
   variant = 'underline',
   size = 'md',
   fullWidth = false,
+  overflow = 'scroll',
+  moreLabel = 'More',
   duration = 320,
   easing = 'smooth',
   ariaLabel = 'Sections',
@@ -125,12 +143,56 @@ export function GlideTabs({
   const list = useRef<HTMLElement>(null);
   const items = useRef<(HTMLElement | null)[]>([]);
   const panel = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const ruler = useRef<HTMLDivElement>(null);
+  const ghosts = useRef<(HTMLElement | null)[]>([]);
+  const [fit, setFit] = useState<string | null>(null);
   const lastIndex = useRef(index);
   const [box, setBox] = useState<Box | null>(null);
   const [moving, setMoving] = useState(false);
   const [fade, setFade] = useState({ start: false, end: false });
   const links = tabs.length > 0 && tabs.every((tab) => tab.href);
   const shape = tabs.map((tab) => `${tab.id}:${tab.label}:${tab.count ?? ''}:${tab.icon ? 1 : 0}`).join('\u0001');
+
+  const fold = overflow === 'menu';
+  const kept = fold && fit !== null ? fit.split('\u0001') : null;
+  const shown = (id: string) => !kept || kept.includes(id);
+  const rest = tabs.filter((tab) => !shown(tab.id));
+
+  // Which tabs fit beside the menu; the open one always stays in the row.
+  useBox(() => {
+    const outer = row.current;
+    const inner = ruler.current;
+    if (!fold || !outer || !inner) return;
+    const place = () => {
+      const width = (el: Element | null) => el?.getBoundingClientRect().width ?? 0;
+      const style = getComputedStyle(inner);
+      const gap = parseFloat(style.columnGap) || 0;
+      const pad = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+      const sizes = tabs.map((_, i) => width(ghosts.current[i]));
+      const room = width(outer) - pad + 0.5;
+      if (width(outer) === 0) return;
+      if (sizes.reduce((sum, size) => sum + size, gap * (sizes.length - 1)) <= room) {
+        setFit(null);
+        return;
+      }
+      let left = room - width(inner.lastElementChild) - gap - sizes[index];
+      const ids = [tabs[index]?.id];
+      for (let i = 0; i < tabs.length; i += 1) {
+        if (i === index) continue;
+        left -= sizes[i] + gap;
+        if (left < 0) break;
+        ids.push(tabs[i].id);
+      }
+      setFit(ids.join('\u0001'));
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(outer);
+    observer.observe(inner);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fold, index, shape, size, variant, moreLabel]);
 
   const measure = useCallback(() => {
     const el = items.current[index];
@@ -175,7 +237,7 @@ export function GlideTabs({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [measure, edges, shape, size, fullWidth]);
+  }, [measure, edges, shape, size, fullWidth, fit, fold]);
 
   // Keep the open tab inside the strip, and bring its panel in from its side.
   useEffect(() => {
@@ -212,10 +274,10 @@ export function GlideTabs({
     event.preventDefault();
     const direction = step || (edge === 0 ? 1 : -1);
     let next = edge >= 0 ? edge : (index + step + tabs.length) % tabs.length;
-    for (let tries = 0; tries < tabs.length && tabs[next]?.disabled; tries += 1) {
+    for (let tries = 0; tries < tabs.length && tabs[next] && (tabs[next].disabled || !shown(tabs[next].id)); tries += 1) {
       next = (next + direction + tabs.length) % tabs.length;
     }
-    if (!tabs[next] || tabs[next].disabled) return;
+    if (!tabs[next] || tabs[next].disabled || !shown(tabs[next].id)) return;
     pick(tabs[next].id);
     items.current[next]?.focus();
   };
@@ -225,90 +287,157 @@ export function GlideTabs({
   const Anchor: ElementType = linkComponent ?? 'a';
   const stripClass = [S.strip, variant === 'underline' && S.line, fade.start && S.fadeStart, fade.end && S.fadeEnd].filter(Boolean).join(' ');
 
+  const content = (tab: GlideTab) => (
+    <>
+      {tab.icon && (
+        <span aria-hidden="true" data-size={size} className={S.icon}>
+          {tab.icon}
+        </span>
+      )}
+      {tab.label}
+      {tab.count !== undefined && <Count value={tab.count} />}
+    </>
+  );
+
+  const follow = (event: MouseEvent<HTMLElement>, tab: GlideTab) => {
+    if (tab.disabled) event.preventDefault();
+    else if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0)) pick(tab.id);
+  };
+
+  const more = (
+    <>
+      {moreLabel}
+      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={S.chevron}>
+        <path d="M4.5 6.5 8 10l3.5-3.5" />
+      </svg>
+    </>
+  );
+  const rowClass = variant === 'underline' ? `${S.row} ${S.line}` : S.row;
+  const moreClass = [S.more, size === 'sm' ? S.moreSm : S.moreMd, variant === 'underline' ? S.moreLine : S.moreFill].join(' ');
+
+  const strips = (
+    <List
+      ref={(node: HTMLElement | null) => {
+        list.current = node;
+      }}
+      role={links ? undefined : 'tablist'}
+      aria-label={ariaLabel}
+      data-variant={variant}
+      onKeyDown={links ? undefined : onKeyDown}
+      className={S.list}
+    >
+      <span
+        aria-hidden="true"
+        data-variant={variant}
+        className={S.mark}
+        style={{
+          width: box?.w ?? 0,
+          height: box?.h ?? 0,
+          transform: `translate(${box?.x ?? 0}px, ${box?.y ?? 0}px)`,
+          opacity: box ? 1 : 0,
+          transition: moving ? `transform ${duration}ms ${curve}, width ${duration}ms ${curve}, height ${duration}ms ${curve}` : 'none',
+        }}
+      />
+      {tabs.map((tab, i) => {
+        if (!shown(tab.id)) return null;
+        const shared = {
+          ref: (node: HTMLElement | null) => {
+            items.current[i] = node;
+          },
+          'data-active': i === index,
+          'data-variant': variant,
+          'data-size': size,
+          'data-full': fullWidth,
+          className: S.tab,
+        };
+        if (links) {
+          return (
+            <Anchor
+              key={tab.id}
+              {...shared}
+              href={tab.disabled ? undefined : tab.href}
+              aria-current={i === index ? 'page' : undefined}
+              aria-disabled={tab.disabled || undefined}
+              tabIndex={tab.disabled ? -1 : undefined}
+              onClick={(event: MouseEvent<HTMLElement>) => follow(event, tab)}
+            >
+              {content(tab)}
+            </Anchor>
+          );
+        }
+        return (
+          <button
+            key={tab.id}
+            {...shared}
+            type="button"
+            role="tab"
+            id={`${uid}-tab-${tab.id}`}
+            aria-selected={i === index}
+            aria-controls={renderPanel ? `${uid}-panel` : undefined}
+            tabIndex={i === index ? 0 : -1}
+            disabled={tab.disabled}
+            onClick={() => pick(tab.id)}
+          >
+            {content(tab)}
+          </button>
+        );
+      })}
+    </List>
+  );
+
   return (
     <div data-slot="glide-tabs" className={[S.root, className].filter(Boolean).join(' ')}>
-      <ScrollArea orientation="horizontal" type="scroll" size={4} viewportRef={strip} onScroll={edges} className={stripClass} viewportClassName={S.view}>
-        <List
-          ref={(node: HTMLElement | null) => {
-            list.current = node;
-          }}
-          role={links ? undefined : 'tablist'}
-          aria-label={ariaLabel}
-          data-variant={variant}
-          onKeyDown={links ? undefined : onKeyDown}
-          className={S.list}
-        >
-          <span
-            aria-hidden="true"
-            data-variant={variant}
-            className={S.mark}
-            style={{
-              width: box?.w ?? 0,
-              height: box?.h ?? 0,
-              transform: `translate(${box?.x ?? 0}px, ${box?.y ?? 0}px)`,
-              opacity: box ? 1 : 0,
-              transition: moving ? `transform ${duration}ms ${curve}, width ${duration}ms ${curve}, height ${duration}ms ${curve}` : 'none',
-            }}
-          />
-          {tabs.map((tab, i) => {
-            const inner = (
-              <>
-                {tab.icon && (
-                  <span aria-hidden="true" data-size={size} className={S.icon}>
-                    {tab.icon}
-                  </span>
-                )}
-                {tab.label}
-                {tab.count !== undefined && <Count value={tab.count} />}
-              </>
-            );
-            const shared = {
-              ref: (node: HTMLElement | null) => {
-                items.current[i] = node;
-              },
-              'data-active': i === index,
-              'data-variant': variant,
-              'data-size': size,
-              'data-full': fullWidth,
-              className: S.tab,
-            };
-            if (links) {
+      {fold ? (
+        <div ref={row} data-variant={variant} className={rowClass}>
+          <div ref={strip} data-hug={rest.length > 0 && !fullWidth} className={S.clip}>
+            {strips}
+          </div>
+          {rest.length > 0 && (
+            <Menu
+              trigger={more}
+              triggerClassName={moreClass}
+              placement="bottom-end"
+              width={208}
+              items={rest.map((tab) => ({
+                id: tab.id,
+                label: tab.label,
+                icon: tab.icon,
+                shortcut: tab.count === undefined ? undefined : String(tab.count),
+                disabled: tab.disabled,
+                onSelect: () => (links ? ghosts.current[tabs.indexOf(tab)]?.click() : pick(tab.id)),
+              }))}
+            />
+          )}
+        </div>
+      ) : (
+        <ScrollArea orientation="horizontal" type="scroll" size={4} viewportRef={strip} onScroll={edges} className={stripClass} viewportClassName={S.view}>
+          {strips}
+        </ScrollArea>
+      )}
+      {fold && (
+        <div aria-hidden="true" className={S.ruler}>
+          <div ref={ruler} data-variant={variant} className={S.list} style={{ width: 'max-content' }}>
+            {tabs.map((tab, i) => {
+              const Ghost: ElementType = links ? Anchor : 'span';
               return (
-                <Anchor
+                <Ghost
                   key={tab.id}
-                  {...shared}
-                  href={tab.disabled ? undefined : tab.href}
-                  aria-current={i === index ? 'page' : undefined}
-                  aria-disabled={tab.disabled || undefined}
-                  tabIndex={tab.disabled ? -1 : undefined}
-                  onClick={(event: MouseEvent<HTMLElement>) => {
-                    if (tab.disabled) event.preventDefault();
-                    else if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0)) pick(tab.id);
+                  ref={(node: HTMLElement | null) => {
+                    ghosts.current[i] = node;
                   }}
+                  data-variant={variant}
+                  data-size={size}
+                  className={S.tab}
+                  {...(links ? { href: tab.href, tabIndex: -1, onClick: (event: MouseEvent<HTMLElement>) => follow(event, tab) } : null)}
                 >
-                  {inner}
-                </Anchor>
+                  {content(tab)}
+                </Ghost>
               );
-            }
-            return (
-              <button
-                key={tab.id}
-                {...shared}
-                type="button"
-                role="tab"
-                id={`${uid}-tab-${tab.id}`}
-                aria-selected={i === index}
-                aria-controls={renderPanel ? `${uid}-panel` : undefined}
-                tabIndex={i === index ? 0 : -1}
-                disabled={tab.disabled}
-                onClick={() => pick(tab.id)}
-              >
-                {inner}
-              </button>
-            );
-          })}
-        </List>
-      </ScrollArea>
+            })}
+            <span className={moreClass} style={{ position: 'absolute' }}>{more}</span>
+          </div>
+        </div>
+      )}
       {renderPanel && open !== undefined && (
         <div
           ref={panel}

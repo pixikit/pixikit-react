@@ -362,7 +362,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Number Stepper](https://pixikit.com/r/number-stepper.json) | A number with a minus and a plus button: press, type or use the arrow keys. It stays between its limits and each button turns off at its end. | `number-stepper` |
 | [Year Chart](https://pixikit.com/r/year-chart.json) | A year of days as a grid of weeks, shaded by count. Months and weekdays are labelled, a tooltip gives the count and the full date, chosen days can carry a node such as a gem, and a narrow container shows only the last weeks. | `year-chart` |
 | [Tab Bar](https://pixikit.com/r/tab-bar.json) | The bottom bar of a phone layout: destinations with a bar that glides to the open one, number badges, a blurred background that respects the safe area, and an optional raised round action in the middle. | `tab-bar` |
-| [Forecast Chart](https://pixikit.com/r/forecast-chart.json) | A line of what happened up to today and a dashed line after it, with a shaded range that widens, a Today marker, labelled points and a tooltip that follows the pointer or the arrow keys. A narrow container draws it shorter with fewer labels. | `forecast-chart` |
+| [Forecast Chart](https://pixikit.com/r/forecast-chart.json) | A line of what happened up to today and a dashed line after it, with a shaded range that widens, a Today marker, labelled points, a line for a target and a tooltip that follows the pointer or the arrow keys. A narrow container draws it shorter with fewer labels. | `forecast-chart` |
 | [Shot frame](https://pixikit.com/r/shot-frame.json) | Real UI shown as a scaled picture inside a box: choose the part with zoom and offset, and it never adds page width. | `shot-frame` |
 
 </details>
@@ -373,7 +373,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | Item | What | Name |
 | :-- | :-- | :-- |
 | [Choice Cards](https://pixikit.com/r/choice-cards.json) | One choice out of a few, as cards. A frame slides to the card you pick, a check draws itself, and it works as a radio group in a form. | `choice-cards` |
-| [Glide Tabs](https://pixikit.com/r/glide-tabs.json) | Tabs with a marker that glides to the open one. Arrow keys move between them, a long row scrolls with faded edges, and each panel slides in from the side its tab is on. | `glide-tabs` |
+| [Glide Tabs](https://pixikit.com/r/glide-tabs.json) | Tabs with a marker that glides to the open one. Arrow keys move between them, a long row scrolls with faded edges or folds into a More menu, and each panel slides in from the side its tab is on. | `glide-tabs` |
 | [Link Cards](https://pixikit.com/r/link-cards.json) | A grid of cards that link to pages, for section index pages. Cards can take their title and icon from a page map, show a badge, point outside, or sit disabled; the icon lifts and an arrow slides in on hover. | `link-cards` |
 | [Page Masthead](https://pixikit.com/r/page-masthead.json) | The top of a page: breadcrumbs, title, status, meta, actions and tabs. Actions that do not fit move into a More menu, and a sticky masthead condenses into a slim bar once the page scrolls past it. | `page-masthead` |
 | [Pulse Stats](https://pixikit.com/r/pulse-stats.json) | Headline figures that count to their value, show the change from the period before in words and colour, and draw a small chart you can read point by point. | `pulse-stats` |

@@ -7,6 +7,7 @@ export default function Demo() {
         label="FoPost followers so far and the forecast"
         historyLabel="Followers"
         marks={[{ date: '2027-03-31', label: 'Launch week', tone: 'positive' }]}
+        target={{ label: 'Goal', value: 9000 }}
         compare={{
           label: 'Post twice a week',
           data: [

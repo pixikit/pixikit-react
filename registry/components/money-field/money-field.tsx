@@ -27,6 +27,8 @@ export type MoneyFieldProps = {
   currencies?: string[];
   /** A picture for each currency, such as its country's flag, shown in the picker and in the list. */
   currencyIcon?: (currency: string) => ReactNode;
+  /** The name of a currency the browser does not know, such as `IRT`. Nothing keeps the browser's name. */
+  currencyName?: (currency: string) => string | undefined;
   /** Lets the amount go below zero. */
   allowNegative?: boolean;
   /** A BCP 47 tag for the digits, the separators and the currency names, such as `de-DE`. Default: the browser's. */
@@ -121,6 +123,7 @@ export function MoneyField({
   max,
   currencies,
   currencyIcon,
+  currencyName,
   allowNegative = false,
   locale: localeProp,
   label,
@@ -155,6 +158,7 @@ export function MoneyField({
   const text = show(draft, pieces);
 
   const names = useMemo(() => new Intl.DisplayNames(locale, { type: 'currency' }), [locale]);
+  const nameOf = (code: string) => currencyName?.(code) ?? names.of(code);
   const codes = useMemo(() => {
     const all = currencies?.length ? currencies.map((code) => code.toUpperCase()) : Intl.supportedValuesOf('currency');
     if (!all.includes(currency.toUpperCase())) all.push(currency.toUpperCase());
@@ -322,9 +326,9 @@ export function MoneyField({
                   items: codes.map((code) => ({
                     id: code,
                     label: code,
-                    description: names.of(code) ?? undefined,
+                    description: nameOf(code),
                     icon: currencyIcon?.(code),
-                    keywords: [names.of(code) ?? ''],
+                    keywords: [nameOf(code) ?? ''],
                     onSelect: () => choose(code),
                   })),
                 },

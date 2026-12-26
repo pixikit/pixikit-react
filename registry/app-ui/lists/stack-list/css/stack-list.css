@@ -25,6 +25,9 @@
 
   .pk-stack-list__view {
     position: relative;
+  }
+
+  .pk-stack-list__view--own {
     overscroll-behavior: contain;
   }
 

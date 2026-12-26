@@ -5,12 +5,14 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type K
 export type ForecastChartProps = {
   /** The line up to today, oldest first. Its last point is today. */
   history?: { date: string; value: number }[];
-  /** The dashed line after today, with the range it is likely to stay between. */
-  forecast?: { date: string; value: number; low: number; high: number }[];
+  /** The dashed line after today. `low` and `high` shade the range it is likely to stay between; leave them out for no range. */
+  forecast?: { date: string; value: number; low?: number; high?: number }[];
   /** A second dashed line after today, such as the same plan with a change. */
   compare?: { label: string; data: { date: string; value: number }[] };
   /** Dates on the forecast that get a ring and a label above the line. */
   marks?: { date: string; label: string; tone?: 'positive' | 'negative' | 'neutral' }[];
+  /** A level to reach: a line across the chart with its label above it. */
+  target?: { label: string; value: number };
   /** Formats a value in the tooltip and the screen reader table. */
   valueFormat?: (value: number) => string;
   /** Height in px; a narrow container draws it a quarter shorter. The width fills the container. */
@@ -97,6 +99,7 @@ export function ForecastChart({
   forecast = DEFAULT_FORECAST,
   compare,
   marks = [],
+  target,
   valueFormat,
   height = 320,
   color = 'var(--primary)',
@@ -129,12 +132,13 @@ export function ForecastChart({
   const rows = useMemo(() => {
     const other = new Map((compare?.data ?? []).map((p) => [p.date, p.value]));
     const out: Row[] = history.map((p, i) => ({ date: p.date, kind: i === history.length - 1 ? 'today' : 'past', value: p.value, low: p.value, high: p.value }));
-    for (const p of forecast) out.push({ date: p.date, kind: 'future', value: p.value, low: p.low, high: p.high, other: other.get(p.date) });
+    for (const p of forecast) out.push({ date: p.date, kind: 'future', value: p.value, low: p.low ?? p.value, high: p.high ?? p.value, other: other.get(p.date) });
     const today = out.find((r) => r.kind === 'today');
     if (today && compare) today.other = today.value;
     return out;
   }, [history, forecast, compare]);
 
+  const ranged = forecast.some((p) => p.low !== undefined || p.high !== undefined);
   const narrow = w > 0 && w < BREAK;
   const H = narrow ? Math.round(height * 0.75) : height;
   const T = history.length - 1;
@@ -147,16 +151,15 @@ export function ForecastChart({
     const year = new Intl.DateTimeFormat(locale, { year: '2-digit', timeZone: 'UTC' });
     const full = new Intl.DateTimeFormat(locale, { month: 'short', day: monthly ? undefined : 'numeric', year: 'numeric', timeZone: 'UTC' });
     return {
-      axis: (date: string) => {
-        const t = parse(date);
-        return axis.format(t) + (new Date(t).getUTCMonth() === 0 && months > 12 ? ` '${year.format(t)}` : '');
-      },
+      // The first label of each new year carries the year.
+      axis: (date: string, before?: string) => axis.format(parse(date)) + (months > 12 && before && before.slice(0, 4) !== date.slice(0, 4) ? ` '${year.format(parse(date))}` : ''),
       full: (date: string) => full.format(parse(date)),
     };
   }, [locale, monthly, months]);
 
   const lines = N === 0 ? null : (() => {
     const all = rows.flatMap((r) => [r.value, r.low, r.high, ...(r.other !== undefined ? [r.other] : [])]);
+    if (target) all.push(target.value);
     const ticks = niceTicks(Math.min(...all), Math.max(...all), narrow ? 4 : 5);
     const lo = ticks[0];
     const max = ticks[ticks.length - 1];
@@ -174,11 +177,12 @@ export function ForecastChart({
     const more = compare ? trace(fut.filter((r) => r.other !== undefined).map((r) => [px(index(r)), py(r.other as number)])) : '';
     const up = fut.map((r) => [px(index(r)), py(r.high)] as [number, number]);
     const dn = fut.map((r) => [px(index(r)), py(r.low)] as [number, number]).reverse();
-    const band = fut.length > 1 ? `${trace(up)} ${dn.map((q) => `L${q[0]},${q[1]}`).join(' ')}Z` : '';
+    const band = ranged && fut.length > 1 ? `${trace(up)} ${dn.map((q) => `L${q[0]},${q[1]}`).join(' ')}Z` : '';
     const every = Math.max(1, Math.ceil((6.6 * 6 + 12) / bw));
     const axis = rows
-      .map((r, i) => ({ x: px(i), text: r.kind === 'today' ? todayLabel : dateText.axis(r.date), today: r.kind === 'today', i }))
-      .filter((a) => (T >= 0 ? a.i === T || (a.i - T) % every === 0 : a.i % every === 0));
+      .map((r, i) => ({ x: px(i), date: r.date, today: r.kind === 'today', i }))
+      .filter((a) => (T >= 0 ? a.i === T || (a.i - T) % every === 0 : a.i % every === 0))
+      .map((a, k, kept) => ({ ...a, text: a.today ? todayLabel : dateText.axis(a.date, kept[k - 1]?.date) }));
     const pins = marks.flatMap((m) => {
       const i = rows.findIndex((r) => r.date === m.date);
       if (i < 0) return [];
@@ -186,7 +190,7 @@ export function ForecastChart({
       const tone = m.tone ?? 'neutral';
       return [{ x: px(i), y, ly: +(y - 12).toFixed(2), text: m.label, color: tone === 'positive' ? 'var(--success, oklch(0.6 0.15 155))' : tone === 'negative' ? 'var(--destructive, oklch(0.58 0.2 27))' : 'var(--foreground)' }];
     });
-    return { ticks, left, bw, px, py, past, fore, more, band, axis, pins, bottom: TOP + ih, grid: ticks.map((t) => ({ y: py(t), text: tickFmt(t) })) };
+    return { ticks, left, bw, px, py, past, fore, more, band, axis, pins, bottom: TOP + ih, goal: target ? py(target.value) : 0, grid: ticks.map((t) => ({ y: py(t), text: tickFmt(t) })) };
   })();
 
   const rowName = (r: Row) => (r.kind === 'today' ? todayLabel : dateText.full(r.date));
@@ -194,7 +198,7 @@ export function ForecastChart({
     r.kind === 'future'
       ? [
           { name: forecastLabel, value: fmt(r.value), color },
-          { name: rangeLabel, value: `${fmt(r.low)} to ${fmt(r.high)}`, color: `color-mix(in oklab, ${color} 35%, transparent)` },
+          ...(ranged ? [{ name: rangeLabel, value: `${fmt(r.low)} to ${fmt(r.high)}`, color: `color-mix(in oklab, ${color} 35%, transparent)` }] : []),
           ...(compare && r.other !== undefined ? [{ name: compare.label, value: fmt(r.other), color: compareColor }] : []),
         ]
       : [{ name: historyLabel, value: fmt(r.value), color }];
@@ -267,6 +271,14 @@ export function ForecastChart({
                 </text>
               ))}
               {lines.band && <path d={lines.band} fill={`color-mix(in oklab, ${color} 16%, transparent)`} />}
+              {target && (
+                <g>
+                  <line x1={lines.left} x2={w - RIGHT} y1={lines.goal} y2={lines.goal} stroke="color-mix(in oklab, var(--foreground) 45%, transparent)" strokeWidth={1.5} />
+                  <text className={S.mark} x={lines.left + 4} y={lines.goal - 8} style={{ fill: 'var(--foreground)' }}>
+                    {`${target.label} ${fmt(target.value)}`}
+                  </text>
+                </g>
+              )}
               {T >= 0 && <line x1={lines.px(T)} x2={lines.px(T)} y1={12} y2={lines.bottom} stroke="color-mix(in oklab, var(--foreground) 35%, transparent)" strokeWidth={1} strokeDasharray="2 4" />}
               {lines.past && <path d={lines.past} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />}
               {lines.fore && <path d={lines.fore} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="7 6" />}
@@ -319,10 +331,12 @@ export function ForecastChart({
           <span className={S.key} data-k="dash" aria-hidden="true" />
           {forecastLabel}
         </li>
-        <li className={S.legendItem}>
-          <span className={S.key} data-k="band" aria-hidden="true" />
-          {rangeLabel}
-        </li>
+        {ranged && (
+          <li className={S.legendItem}>
+            <span className={S.key} data-k="band" aria-hidden="true" />
+            {rangeLabel}
+          </li>
+        )}
         {compare && (
           <li className={S.legendItem}>
             <span className={S.key} data-k="more" aria-hidden="true" />
@@ -334,13 +348,13 @@ export function ForecastChart({
         {row ? `${rowName(row)}: ${tipRows(row).map((r) => `${r.name} ${r.value}`).join(', ')}` : ''}
       </div>
       <table id={`${uid}-table`} className={S.sr}>
-        <caption>{label}</caption>
+        <caption>{target ? `${label}. ${target.label}: ${fmt(target.value)}` : label}</caption>
         <thead>
           <tr>
             <th scope="col">Date</th>
             <th scope="col">{historyLabel}</th>
             <th scope="col">{forecastLabel}</th>
-            <th scope="col">{rangeLabel}</th>
+            {ranged && <th scope="col">{rangeLabel}</th>}
             {compare && <th scope="col">{compare.label}</th>}
           </tr>
         </thead>
@@ -350,7 +364,7 @@ export function ForecastChart({
               <th scope="row">{rowName(r)}</th>
               <td>{r.kind !== 'future' ? fmt(r.value) : ''}</td>
               <td>{r.kind === 'future' ? fmt(r.value) : ''}</td>
-              <td>{r.kind === 'future' ? `${fmt(r.low)} to ${fmt(r.high)}` : ''}</td>
+              {ranged && <td>{r.kind === 'future' ? `${fmt(r.low)} to ${fmt(r.high)}` : ''}</td>}
               {compare && <td>{r.kind === 'future' && r.other !== undefined ? fmt(r.other) : ''}</td>}
             </tr>
           ))}
