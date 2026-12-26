@@ -52,12 +52,12 @@ const S = {
   field: 'relative flex min-w-0 items-center',
   glass: 'pointer-events-none absolute left-3 size-4 text-[color:var(--muted-foreground)] [fill:none] [stroke:currentColor] [stroke-width:2] [stroke-linecap:round]',
   input:
-    'h-10 w-full min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] pl-9 pr-3 font-[inherit] text-sm text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+    'h-10 w-full min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] pl-9 pr-3 font-[inherit] text-sm text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
   count: 'm-0 text-sm tabular-nums text-[color:var(--muted-foreground)] data-[layout=stack]:text-center',
   main: 'min-w-0',
   list: 'm-0 flex list-none flex-col gap-2 p-0',
   item: 'm-0 list-none translate-y-2 opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-[seen=true]:translate-y-0 data-[seen=true]:opacity-100 motion-reduce:!transition-none',
-  row: 'relative overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] transition-[background-color,border-color] duration-300 hover:border-[color-mix(in_oklab,var(--foreground)_22%,var(--border))] data-[open=true]:border-[color-mix(in_oklab,var(--primary)_28%,var(--border))] data-[open=true]:bg-[color-mix(in_oklab,var(--primary)_5%,var(--card))] motion-reduce:transition-none',
+  row: 'relative overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] [--field:var(--background)] transition-[background-color,border-color] duration-300 hover:border-[color-mix(in_oklab,var(--foreground)_22%,var(--border))] data-[open=true]:border-[color-mix(in_oklab,var(--primary)_28%,var(--border))] data-[open=true]:bg-[color-mix(in_oklab,var(--primary)_5%,var(--card))] motion-reduce:transition-none',
   bar: 'pointer-events-none absolute inset-y-0 left-0 w-[3px] origin-center scale-y-0 bg-[var(--primary)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:scale-y-100 motion-reduce:transition-none',
   q: 'm-0 text-base font-medium',
   button:

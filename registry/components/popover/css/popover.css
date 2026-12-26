@@ -75,6 +75,7 @@
   }
 
   .pk-popover__panel {
+    --field: var(--background);
     z-index: 60;
     box-sizing: border-box;
     max-width: calc(100vw - 1rem);

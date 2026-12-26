@@ -18,6 +18,7 @@
   }
 
   .pk-auth-showcase-sign-in__card {
+    --field: var(--background);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
@@ -125,7 +126,7 @@
     padding: 0 0.75rem;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
-    background: var(--background);
+    background: var(--field, var(--card));
     color: var(--foreground);
     font: inherit;
     font-size: 0.875rem;

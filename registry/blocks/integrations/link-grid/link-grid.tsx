@@ -59,7 +59,7 @@ const S = {
   lead: 'm-0 text-pretty text-base text-[color:var(--muted-foreground)]',
   bar: 'flex flex-col gap-3 @[720px]:flex-row @[720px]:items-center @[720px]:justify-between',
   chips:
-    'relative flex flex-wrap gap-1 self-start rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] p-1',
+    'relative flex flex-wrap gap-1 self-start rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] [--field:var(--background)] p-1',
   marker:
     'pointer-events-none absolute left-0 top-0 rounded-lg bg-[color-mix(in_oklab,var(--primary)_12%,var(--background))] opacity-0 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_30%,var(--border))] data-[ready=true]:opacity-100 data-[ready=true]:transition-[transform,width,height] data-[ready=true]:duration-300 data-[ready=true]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none',
   chip: 'relative z-[1] cursor-pointer rounded-lg border-0 bg-transparent px-3 py-1.5 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--primary)] motion-reduce:transition-none',
@@ -67,10 +67,10 @@ const S = {
   field: 'relative flex min-w-0 flex-1 items-center @[720px]:w-64 @[720px]:flex-none',
   glass: 'pointer-events-none absolute left-3 size-4 text-[color:var(--muted-foreground)] [fill:none] [stroke:currentColor] [stroke-width:2] [stroke-linecap:round]',
   input:
-    'h-9 w-full min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] pl-9 pr-3 font-[inherit] text-sm text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+    'h-9 w-full min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] pl-9 pr-3 font-[inherit] text-sm text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
   count: 'm-0 shrink-0 whitespace-nowrap text-sm tabular-nums text-[color:var(--muted-foreground)]',
   grid: 'relative grid grid-cols-1 gap-3 @[480px]:grid-cols-2 @[768px]:grid-cols-[repeat(var(--lg-cols),minmax(0,1fr))]',
-  card: 'relative flex flex-col gap-3 rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] p-4 transition-[background-color,border-color] duration-300 hover:border-[color-mix(in_oklab,var(--foreground)_22%,var(--border))] data-[on=true]:bg-[color-mix(in_oklab,var(--primary)_5%,var(--card))] data-[leaving=true]:pointer-events-none data-[leaving=true]:absolute motion-reduce:transition-none',
+  card: 'relative flex flex-col gap-3 rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] [--field:var(--background)] p-4 transition-[background-color,border-color] duration-300 hover:border-[color-mix(in_oklab,var(--foreground)_22%,var(--border))] data-[on=true]:bg-[color-mix(in_oklab,var(--primary)_5%,var(--card))] data-[leaving=true]:pointer-events-none data-[leaving=true]:absolute motion-reduce:transition-none',
   trace: 'pointer-events-none absolute inset-0 size-full overflow-visible',
   line: '[width:calc(100%_-_1.5px)] [height:calc(100%_-_1.5px)] [fill:none] [stroke:var(--primary)] [stroke-width:1.5] [stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] data-[on=true]:[stroke-dashoffset:0] motion-reduce:!transition-none',
   top: 'flex min-w-0 items-center gap-3',

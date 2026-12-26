@@ -108,7 +108,7 @@
     padding: 0 0.75rem 0 2.25rem;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
-    background-color: var(--background);
+    background-color: var(--field, var(--card));
     font: inherit;
     font-size: 0.875rem;
     line-height: 1.25rem;
@@ -165,6 +165,7 @@
   }
 
   .pk-faq-fold-list__row {
+    --field: var(--background);
     position: relative;
     box-sizing: border-box;
     overflow: hidden;

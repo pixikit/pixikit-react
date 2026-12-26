@@ -14,6 +14,7 @@
   }
 
   .pk-setting-row[data-surface='card'] {
+    --field: var(--background);
     padding: 1rem;
     border: 1px solid var(--border);
     border-radius: 0.75rem;
@@ -303,7 +304,7 @@
     padding-inline: 0.75rem;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
-    background-color: var(--background);
+    background-color: var(--field, var(--card));
     font: inherit;
     font-size: 0.875rem;
     color: var(--foreground);

@@ -39,7 +39,7 @@
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
-    background-color: var(--background);
+    background-color: var(--field, var(--card));
     font-size: 0.875rem;
     color: var(--foreground);
     transition:

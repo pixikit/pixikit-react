@@ -161,7 +161,7 @@ const S = {
   title: 'm-0 text-2xl font-semibold leading-8 tracking-tight',
   tools: 'flex shrink-0 items-center gap-2',
   main: 'relative outline-none data-[overlap=true]:-mt-14',
-  card: 'rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] p-5 text-[color:var(--card-foreground,var(--foreground))] shadow-[0_8px_24px_-12px_rgb(0_0_0/0.2)]',
+  card: 'rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] [--field:var(--background)] p-5 text-[color:var(--card-foreground,var(--foreground))] shadow-[0_8px_24px_-12px_rgb(0_0_0/0.2)]',
   page: 'py-6',
   hidden: 'sr-only',
 };

@@ -5,7 +5,7 @@
     width: 100%;
     border: 1px solid var(--border);
     border-radius: 0.75rem;
-    background-color: var(--background);
+    background-color: var(--field, var(--card));
     color: var(--foreground);
     transition: box-shadow 150ms;
   }
@@ -290,6 +290,7 @@
   }
 
   .pk-rich-text-editor__bar {
+    --field: var(--background);
     z-index: 60;
     box-sizing: border-box;
     max-width: calc(100vw - 1rem);
@@ -343,7 +344,7 @@
     border: 1px solid var(--border);
     border-radius: 0.5rem;
     outline: none;
-    background-color: var(--background);
+    background-color: var(--field, var(--card));
     color: var(--foreground);
     font-size: 0.875rem;
   }
@@ -367,6 +368,7 @@
   }
 
   .pk-rich-text-editor__menu {
+    --field: var(--background);
     box-sizing: border-box;
     width: 18rem;
     max-width: calc(100vw - 1rem);

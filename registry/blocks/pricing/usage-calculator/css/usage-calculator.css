@@ -46,6 +46,7 @@
 
   .pk-pricing-usage-calculator__meters,
   .pk-pricing-usage-calculator__summary {
+    --field: var(--background);
     display: flex;
     flex-direction: column;
     padding: 1.25rem;
@@ -163,6 +164,7 @@
   }
 
   .pk-pricing-usage-calculator__details {
+    --field: var(--background);
     border: 1px solid var(--border);
     border-radius: 1rem;
     background: var(--card);

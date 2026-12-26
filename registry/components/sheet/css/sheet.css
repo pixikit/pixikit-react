@@ -61,6 +61,7 @@
   }
 
   .pk-sheet__panel {
+    --field: var(--background);
     position: absolute;
     display: flex;
     box-sizing: border-box;
