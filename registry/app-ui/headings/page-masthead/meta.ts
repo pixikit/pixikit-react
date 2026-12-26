@@ -22,10 +22,7 @@ export default {
     ]
   },
   dependencies: [],
-  registryDependencies: [
-    "menu",
-    "glide-tabs"
-  ],
+  registryDependencies: ['glide-tabs', 'menu', 'skeleton'],
   files: [
     {
       source: "page-masthead.tsx",

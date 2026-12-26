@@ -99,4 +99,10 @@
       transition: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-plus-accordion__trigger {
+      min-height: 2.75rem;
+    }
+  }
 }

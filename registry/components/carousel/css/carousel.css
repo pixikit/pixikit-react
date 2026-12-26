@@ -223,4 +223,20 @@
       transition: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-carousel__arrow {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    .pk-carousel__dot {
+      width: 1.5rem;
+      height: 2.75rem;
+    }
+
+    .pk-carousel__bar {
+      height: 2.75rem;
+    }
+  }
 }

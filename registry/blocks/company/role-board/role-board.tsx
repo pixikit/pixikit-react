@@ -61,7 +61,7 @@ const S = {
     'relative flex max-w-full flex-wrap gap-1 self-start rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] p-1',
   marker:
     'pointer-events-none absolute left-0 top-0 rounded-lg bg-[color-mix(in_oklab,var(--primary)_12%,var(--background))] opacity-0 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_30%,var(--border))] data-[ready=true]:opacity-100 data-[ready=true]:transition-[transform,width,height] data-[ready=true]:duration-300 data-[ready=true]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none',
-  chip: 'relative z-[1] cursor-pointer rounded-lg border-0 bg-transparent px-3 py-1.5 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--primary)] motion-reduce:transition-none',
+  chip: 'relative z-[1] cursor-pointer rounded-lg border-0 bg-transparent px-3 py-1.5 font-[inherit] text-sm font-medium text-[color:var(--muted-foreground)] outline-none transition-colors duration-200 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[active=true]:text-[color:var(--primary)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   count: 'm-0 text-sm tabular-nums text-[color:var(--muted-foreground)]',
   board: 'flex flex-col',
   group: 'grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[gone=true]:grid-rows-[0fr] data-[gone=true]:opacity-0 motion-reduce:transition-none',
@@ -71,7 +71,6 @@ const S = {
   item: 'grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[gone=true]:grid-rows-[0fr] data-[gone=true]:opacity-0 motion-reduce:transition-none',
   cell: 'min-h-0 pb-2 data-[gone=true]:[overflow:clip]',
   row: 'group/row relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 [overflow:clip] rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] py-3 pl-5 pr-4 text-[color:var(--foreground)] no-underline outline-none transition-colors duration-300 hover:bg-[color-mix(in_oklab,var(--primary)_6%,var(--card))] focus-visible:bg-[color-mix(in_oklab,var(--primary)_6%,var(--card))] focus-visible:ring-2 focus-visible:ring-[var(--ring)] @[640px]:grid-cols-[minmax(0,1fr)_auto_auto] motion-reduce:transition-none',
-  bar: 'pointer-events-none absolute inset-y-0 left-0 w-1 bg-[var(--primary)] [transform:scaleY(0)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/row:[transform:scaleY(1)] group-focus-visible/row:[transform:scaleY(1)] motion-reduce:transition-none',
   top: 'col-start-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1',
   name: 'text-base font-medium',
   fresh: 'inline-flex items-center rounded-full border border-solid border-[color-mix(in_oklab,var(--primary)_30%,var(--border))] bg-[color-mix(in_oklab,var(--primary)_12%,var(--background))] px-2 py-0.5 text-xs font-medium text-[color:var(--primary)]',
@@ -84,7 +83,7 @@ const S = {
   text: 'm-0 block max-w-prose pt-2 text-sm text-[color:var(--muted-foreground)]',
   empty: 'flex min-h-40 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[var(--border)] p-8 text-center text-sm text-[color:var(--muted-foreground)]',
   button:
-    'inline-flex h-8 cursor-pointer items-center rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-200 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
+    'inline-flex h-8 cursor-pointer items-center rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-200 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   note: 'm-0 flex flex-wrap items-center justify-center gap-x-2 text-sm text-[color:var(--muted-foreground)]',
   action: 'rounded-sm font-medium text-[color:var(--primary)] underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
   hidden: 'absolute -m-px size-px overflow-hidden whitespace-nowrap border-0 p-0 [clip:rect(0,0,0,0)]',
@@ -299,7 +298,6 @@ export function RoleBoard({
                         <li key={role.title} data-gone={off} aria-hidden={off || undefined} inert={off} className={S.item}>
                           <div data-gone={off} className={S.cell}>
                             <a href={role.href} data-row className={S.row}>
-                              <span aria-hidden="true" className={S.bar} />
                               <span className={S.top}>
                                 <span className={S.name}>{role.title}</span>
                                 {role.fresh ? <span className={S.fresh}>{freshLabel}</span> : null}

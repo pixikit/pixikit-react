@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Popover } from '@/components/pixikit/popover';
+import { Select } from '@/components/pixikit/select';
 
 const STATUSES = ['Open', 'In review', 'Done'];
 const BTN = 'inline-flex h-8 cursor-pointer items-center justify-center rounded-md border border-border px-3 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]';
@@ -52,17 +53,16 @@ export default function Demo() {
               </label>
             ))}
           </fieldset>
-          <label className="grid gap-1.5 text-xs font-medium text-muted-foreground">
-            Sort by
-            <select
-              value={sort}
-              onChange={(event) => setSort(event.target.value)}
-              className="h-9 rounded-md border border-border bg-background px-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
-            >
-              <option>Newest</option>
-              <option>Oldest</option>
-            </select>
-          </label>
+          <Select
+            label="Sort by"
+            size="sm"
+            value={sort}
+            onValueChange={setSort}
+            options={[
+              { value: 'Newest', label: 'Newest' },
+              { value: 'Oldest', label: 'Oldest' },
+            ]}
+          />
           <div className="flex justify-end gap-2">
             <button type="button" onClick={() => setPicked([])} className={`${BTN} bg-background text-foreground`}>
               Clear

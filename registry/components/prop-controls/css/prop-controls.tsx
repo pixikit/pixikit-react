@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from 'react';
 import './prop-controls.css';
+import { Select } from '@/components/pixikit/select';
 
 export type ControlSpec = {
   /** The key the value is stored under. */
@@ -192,24 +193,15 @@ function SelectCell({ spec, label, value, onChange }: CellProps) {
     <div className="pk-prop-controls__cell">
       <span className="pk-prop-controls__label">{label}</span>
       <span className="pk-prop-controls__select">
-        <select
+        <Select
+          size="sm"
+          variant="ghost"
+          ariaLabel={label}
+          menuWidth={140}
           value={String(value ?? options[0] ?? '')}
-          onChange={(event) => {
-            const raw = event.target.value;
-            onChange(options.find((o) => String(o) === raw) ?? raw);
-          }}
-          aria-label={label}
-          className="pk-prop-controls__native"
-        >
-          {options.map((option) => (
-            <option key={String(option)} value={String(option)} className="pk-prop-controls__option">
-              {labelOf(String(option))}
-            </option>
-          ))}
-        </select>
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="pk-prop-controls__chevron">
-          <path d="m4.5 6.5 3.5 3.5 3.5-3.5" />
-        </svg>
+          onValueChange={(raw) => onChange(options.find((o) => String(o) === raw) ?? raw)}
+          options={options.map((option) => ({ value: String(option), label: labelOf(String(option)) }))}
+        />
       </span>
     </div>
   );

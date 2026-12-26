@@ -45,15 +45,15 @@ const S = {
   inner: 'flex min-w-0 items-center whitespace-nowrap [overflow:clip] [overflow-clip-margin:4px] data-[clip=false]:[overflow:visible]',
   wrap: 'contents',
   probe: 'flex shrink-0 items-center whitespace-nowrap',
-  link: 'm-0 inline-flex cursor-pointer items-center gap-1.5 rounded-md border-0 bg-transparent px-1 py-0.5 font-[inherit] text-sm text-[color:var(--muted-foreground)] no-underline outline-none transition-colors duration-150 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
+  link: 'm-0 inline-flex cursor-pointer items-center gap-1.5 rounded-md border-0 bg-transparent px-1 py-0.5 font-[inherit] text-sm text-[color:var(--muted-foreground)] no-underline outline-none transition-colors duration-150 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   current: 'inline-flex items-center gap-1.5 px-1 py-0.5 font-medium text-[color:var(--foreground)]',
   label: 'block max-w-[16rem] truncate',
   icon: 'inline-flex size-4 shrink-0 items-center justify-center [&>svg]:size-4',
   sep: 'mx-1 inline-flex shrink-0 items-center text-[color:var(--muted-foreground)] opacity-60',
-  more: 'm-0 inline-flex size-6 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[open=true]:bg-[var(--muted)] data-[open=true]:text-[color:var(--foreground)] motion-reduce:transition-none',
+  more: 'm-0 inline-flex size-6 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[open=true]:bg-[var(--muted)] data-[open=true]:text-[color:var(--foreground)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11',
   menu: 'absolute left-0 top-full z-20 mt-1.5 flex min-w-44 origin-top-left flex-col gap-0.5 rounded-xl border border-solid border-[var(--border)] bg-[var(--popover)] p-1 shadow-[0_8px_24px_rgb(0_0_0/0.12)]',
   option:
-    'm-0 flex w-full cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 py-1.5 text-left font-[inherit] text-sm text-[color:var(--foreground)] no-underline outline-none hover:bg-[var(--muted)] focus-visible:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]',
+    'm-0 flex w-full cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 py-1.5 text-left font-[inherit] text-sm text-[color:var(--foreground)] no-underline outline-none hover:bg-[var(--muted)] focus-visible:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] [@media(pointer:coarse)]:min-h-11',
   measure:
     'pointer-events-none invisible absolute left-0 top-0 m-0 flex h-0 w-max list-none overflow-hidden p-0 text-sm',
   hidden: 'sr-only',

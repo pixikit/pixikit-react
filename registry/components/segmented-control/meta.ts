@@ -220,7 +220,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'Track fill.',
-      default: 'transparent',
+      default: 'var(--background)',
       control: { type: 'color' },
     },
     {

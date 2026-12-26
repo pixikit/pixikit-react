@@ -66,8 +66,8 @@ const EASES = {
 
 const S = {
   root: 'relative flex w-full items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
-  book: 'relative block [transform-style:preserve-3d]',
-  leaf: 'absolute left-0 top-0 block cursor-pointer appearance-none border-0 bg-transparent p-0 outline-none [transform-origin:0_50%] [transform-style:preserve-3d]',
+  book: 'relative block [transform-style:preserve-3d] motion-reduce:!transition-none',
+  leaf: 'absolute left-0 top-0 block cursor-pointer appearance-none border-0 bg-transparent p-0 outline-none [transform-origin:0_50%] [transform-style:preserve-3d] motion-reduce:!transition-none',
   face: 'absolute inset-0 block overflow-hidden [backface-visibility:hidden]',
   image: 'pointer-events-none block size-full max-w-none select-none object-cover',
 };

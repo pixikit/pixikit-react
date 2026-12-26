@@ -185,25 +185,6 @@
     background-color: color-mix(in oklab, var(--primary) 5%, var(--card));
   }
 
-  .pk-faq-fold-list__bar {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 3px;
-    pointer-events: none;
-    background-color: var(--primary);
-    transform-origin: center;
-    transform: scaleY(0);
-    transition-property: transform;
-    transition-duration: 300ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .pk-faq-fold-list__bar[data-open='true'] {
-    transform: scaleY(1);
-  }
-
   .pk-faq-fold-list__q {
     margin: 0;
     font-size: 1rem;
@@ -394,12 +375,17 @@
     }
 
     .pk-faq-fold-list__row,
-    .pk-faq-fold-list__bar,
     .pk-faq-fold-list__index,
     .pk-faq-fold-list__icon,
     .pk-faq-fold-list__vert,
     .pk-faq-fold-list__body {
       transition: none !important;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-faq-fold-list__input {
+      min-height: 2.75rem;
     }
   }
 }

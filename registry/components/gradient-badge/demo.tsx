@@ -14,10 +14,10 @@ export default function Demo() {
         blobSize={43}
         blobBlur={6}
         tilt={0}
-        height={16}
+        height={20}
         paddingX={8}
         radius={6}
-        fontSize={10}
+        fontSize={12}
         fontWeight={600}
         textCase="capitalize"
         textColor="#ffffff"

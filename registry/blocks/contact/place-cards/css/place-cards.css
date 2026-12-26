@@ -240,26 +240,8 @@
 
   .pk-contact-place-cards__slot[data-active='true'] {
     border-color: var(--primary);
+    background-color: color-mix(in oklab, var(--primary) 8%, var(--card));
     box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 30%, transparent);
-  }
-
-  .pk-contact-place-cards__bar {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 0.25rem;
-    pointer-events: none;
-    background-color: var(--primary);
-    transform: scaleY(0);
-    transform-origin: top;
-    transition-property: transform;
-    transition-duration: 300ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .pk-contact-place-cards__bar[data-on='true'] {
-    transform: scaleY(1);
   }
 
   .pk-contact-place-cards__tab {
@@ -423,8 +405,7 @@
   @media (prefers-reduced-motion: reduce) {
     .pk-contact-place-cards__core,
     .pk-contact-place-cards__tag,
-    .pk-contact-place-cards__slot,
-    .pk-contact-place-cards__bar {
+    .pk-contact-place-cards__slot {
       transition: none;
     }
   }

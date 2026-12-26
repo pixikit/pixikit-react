@@ -1,6 +1,8 @@
 @layer components {
   .pk-meter-list {
     --pk-ml-tone: var(--primary);
+    container-type: inline-size;
+    width: 100%;
     min-width: 0;
     font-size: 0.875rem;
     line-height: 1.25rem;
@@ -28,12 +30,21 @@
   }
 
   .pk-meter-list__list {
+    --pk-ml-label: minmax(6rem, 1.3fr);
     display: grid;
     grid-template-columns: var(--pk-ml-cols);
     gap: 0.125rem 0.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* In a narrow box the names take the space they need and the bars give way. */
+  @container (width < 28rem) {
+    .pk-meter-list__list {
+      --pk-ml-label: minmax(6rem, max-content);
+      column-gap: 0.5rem;
+    }
   }
 
   .pk-meter-list__item[data-tone='primary'] {
@@ -115,17 +126,15 @@
   }
 
   .pk-meter-list__label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: break-word;
     font-weight: 500;
     line-height: 1.25rem;
   }
 
   .pk-meter-list__detail {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: break-word;
     font-size: 0.75rem;
     line-height: 1rem;
     color: var(--muted-foreground);
@@ -173,6 +182,12 @@
     color: var(--muted-foreground);
   }
 
+  @container (width < 28rem) {
+    .pk-meter-list__share {
+      min-width: 1.75rem;
+    }
+  }
+
   .pk-meter-list__more {
     display: flex;
     margin-top: 0.25rem;
@@ -190,6 +205,12 @@
     .pk-meter-list__fill,
     .pk-meter-list__hit[data-interactive='true'] {
       transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-meter-list__hit {
+      min-height: 2.75rem;
     }
   }
 }

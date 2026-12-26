@@ -3,7 +3,6 @@ import { SceneGrid } from '@/components/marketing/bento/scene-grid';
 export default function Demo() {
   return (
     <SceneGrid
-      eyebrow="Platform"
       title="Everything your team ships with"
       description="Harborline brings requests, checks and releases into one calm workspace."
       align="start"

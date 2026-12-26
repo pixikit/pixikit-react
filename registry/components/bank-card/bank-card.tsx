@@ -48,11 +48,11 @@ const SILVER = 'linear-gradient(45deg, #ffffff 0%, #c4c4c4 100%)';
 const S = {
   root: 'inline-flex flex-col items-center gap-4',
   stage: 'relative [perspective:1000px]',
-  card: 'absolute left-0 top-0 h-[202px] w-[320px] origin-top-left cursor-pointer select-none outline-none [transform-style:preserve-3d] focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]',
-  shadow: 'pointer-events-none absolute inset-0 transition-opacity duration-300',
+  card: 'absolute left-0 top-0 h-[202px] w-[320px] origin-top-left cursor-pointer select-none outline-none [transform-style:preserve-3d] focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] motion-reduce:!transition-none',
+  shadow: 'pointer-events-none absolute inset-0 transition-opacity duration-300 motion-reduce:!transition-none',
   face: 'absolute inset-0 [backface-visibility:hidden] [transform-style:preserve-3d]',
   back: '[transform:rotateY(180deg)]',
-  shine: 'pointer-events-none absolute inset-0 transition-opacity duration-300',
+  shine: 'pointer-events-none absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none',
   chip: 'absolute left-6 top-6 h-8 w-11 object-contain',
   logo: 'absolute right-6 top-5 h-8 max-w-24 object-contain',
   number: 'absolute inset-x-6 top-[40%] whitespace-nowrap font-mono text-[22px] font-medium tracking-[0.08em]',
@@ -65,7 +65,7 @@ const S = {
   cvvLabel: 'block text-[8px] uppercase tracking-[0.1em] text-neutral-500',
   cvvValue: 'block text-[13px] font-medium',
   buttons: 'flex items-center gap-2',
-  button: 'grid size-8 cursor-pointer place-items-center rounded-full border-0 bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_2px_8px_rgb(0_0_0/0.15)] outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+  button: 'grid size-8 cursor-pointer place-items-center rounded-full border-0 bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_2px_8px_rgb(0_0_0/0.15)] outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11',
 };
 
 const group = (value: string) => {

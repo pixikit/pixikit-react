@@ -73,17 +73,17 @@ export type ComparisonTableProps = {
 };
 
 const S = {
-  root: 'mx-auto block w-full',
-  header: 'relative grid items-center border-0 border-y border-solid font-semibold data-[sticky=true]:sticky data-[sticky=true]:top-0 data-[sticky=true]:z-10 data-[sticky=true]:bg-[var(--background)]',
+  root: '@container mx-auto block w-full',
+  header: 'relative grid [grid-template-columns:var(--pk-ct-grid)] @max-[30rem]:[grid-template-columns:repeat(var(--pk-ct-count),minmax(0,1fr))] items-center border-0 border-y border-solid bg-[var(--card)] font-semibold data-[sticky=true]:sticky data-[sticky=true]:top-0 data-[sticky=true]:z-10',
   dot: 'pointer-events-none absolute rounded-full',
-  head: 'truncate text-center first:text-left',
+  head: 'min-w-0 break-words px-[var(--pk-ct-pad)] text-center first:text-left @max-[30rem]:px-1.5 @max-[30rem]:first:sr-only',
   title: 'flex items-center justify-center gap-3 font-medium',
   line: 'h-px flex-1',
   mark: 'size-1 shrink-0 rounded-full',
-  group: 'overflow-hidden border border-solid',
-  row: 'grid items-stretch border-0 border-solid transition-colors duration-200 data-[divided=true]:border-b data-[striped=true]:bg-[var(--pk-ct-tint)] data-[hover=true]:hover:bg-[var(--pk-ct-tint)] motion-reduce:transition-none',
-  label: 'flex min-w-0 items-center',
-  cell: 'flex items-center justify-center text-center data-[tint=true]:bg-[var(--pk-ct-tint)]',
+  group: 'overflow-hidden border border-solid bg-[var(--card)]',
+  row: 'grid [grid-template-columns:var(--pk-ct-grid)] @max-[30rem]:[grid-template-columns:repeat(var(--pk-ct-count),minmax(0,1fr))] items-stretch border-0 border-solid transition-colors duration-200 data-[divided=true]:border-b data-[striped=true]:bg-[var(--pk-ct-tint)] data-[hover=true]:hover:bg-[var(--pk-ct-tint)] motion-reduce:transition-none',
+  label: 'flex min-w-0 items-center px-[var(--pk-ct-pad)] @max-[30rem]:col-span-full @max-[30rem]:pt-3',
+  cell: 'flex min-w-0 items-center justify-center px-[var(--pk-ct-pad)] text-center @max-[30rem]:px-1.5 @max-[30rem]:py-2.5 data-[tint=true]:bg-[var(--pk-ct-tint)]',
   icon: 'inline-flex items-center justify-center rounded-md',
   sr: 'sr-only',
 };
@@ -150,8 +150,7 @@ export function ComparisonTable({
   className = '',
   style,
 }: ComparisonTableProps) {
-  const grid = { gridTemplateColumns: `minmax(0, 1fr) repeat(${columns.length}, minmax(48px, ${valueColumnWidth}px))` };
-  const pad = { padding: `0 ${cellPaddingX}px` };
+  const grid = { ['--pk-ct-grid' as string]: `minmax(8rem, 1fr) repeat(${columns.length}, minmax(48px, ${valueColumnWidth}px))`, ['--pk-ct-count' as string]: columns.length };
   const glyph = Math.round(iconSize * (iconStyle === 'boxed' ? 0.6 : 0.8));
 
   return (
@@ -159,15 +158,15 @@ export function ComparisonTable({
       role="table"
       aria-label={ariaLabel}
       className={[S.root, className].filter(Boolean).join(' ')}
-      style={{ maxWidth: width, fontSize, color: textColor, ['--pk-ct-tint' as string]: highlightColor, ...style }}
+      style={{ maxWidth: width, fontSize, color: textColor, ['--pk-ct-tint' as string]: highlightColor, ['--pk-ct-pad' as string]: `${cellPaddingX}px`, ...style }}
     >
       <div role="rowgroup">
-        <div role="row" data-sticky={stickyHeader} className={S.header} style={{ ...grid, height: rowHeight, borderColor }}>
-          <span role="columnheader" className={S.head} style={pad}>
+        <div role="row" data-sticky={stickyHeader} className={S.header} style={{ ...grid, minHeight: rowHeight, borderColor }}>
+          <span role="columnheader" className={S.head}>
             {featuresLabel}
           </span>
           {columns.map((column) => (
-            <span key={column} role="columnheader" className={S.head} style={pad}>
+            <span key={column} role="columnheader" className={S.head}>
               {column}
             </span>
           ))}
@@ -204,7 +203,7 @@ export function ComparisonTable({
                 className={S.row}
                 style={{ ...grid, minHeight: rowHeight, borderColor }}
               >
-                <span role="rowheader" className={S.label} style={pad}>
+                <span role="rowheader" className={S.label}>
                   {row.label}
                 </span>
                 {columns.map((column, c) => {
@@ -212,7 +211,7 @@ export function ComparisonTable({
                   const yes = value === true;
                   const color = yes ? yesColor : noColor;
                   return (
-                    <span key={column} role="cell" data-tint={c === highlightColumn} className={S.cell} style={pad}>
+                    <span key={column} role="cell" data-tint={c === highlightColumn} className={S.cell}>
                       {typeof value === 'string' ? (
                         value
                       ) : (

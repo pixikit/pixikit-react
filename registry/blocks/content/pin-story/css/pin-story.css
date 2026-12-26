@@ -537,4 +537,12 @@
       transition: none !important;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-content-pin-story__dot::after {
+      position: absolute;
+      inset: -6px -10px;
+      content: '';
+    }
+  }
 }

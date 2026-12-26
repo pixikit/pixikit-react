@@ -72,9 +72,11 @@ export type CardStackProps = {
   style?: CSSProperties;
 };
 
+const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const S = {
   root: 'relative touch-none select-none [perspective:900px]',
-  card: 'absolute inset-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring',
+  card: 'absolute inset-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:!transition-none',
 };
 
 const scene = (sky: string, ground: string, wall: string, roof: string) =>
@@ -145,15 +147,17 @@ export function CardStack({
       const now = prev.length === count ? prev : Array.from({ length: count }, (_, i) => i);
       if (now.length < 2) return now;
       const next = [...now.slice(1), now[0]];
-      setLeaving(now[0]);
-      window.setTimeout(() => setLeaving((v) => (v === now[0] ? -1 : v)), dur * 450);
+      if (!calm()) {
+        setLeaving(now[0]);
+        window.setTimeout(() => setLeaving((v) => (v === now[0] ? -1 : v)), dur * 450);
+      }
       notify.current?.(next[0]);
       return next;
     });
   }, [count, dur]);
 
   useEffect(() => {
-    if (!autoplay || count < 2) return;
+    if (!autoplay || count < 2 || calm()) return;
     const timer = window.setInterval(() => {
       if (!(pauseOnHover && paused.current) && hold.current.id < 0 && !document.hidden) sendBack();
     }, Math.max(300, autoplayDelay));

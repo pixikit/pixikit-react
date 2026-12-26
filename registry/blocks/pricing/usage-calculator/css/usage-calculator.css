@@ -151,7 +151,7 @@
     padding: 0;
     list-style: none;
     font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted-foreground);
   }
 
@@ -238,7 +238,7 @@
 
   .pk-pricing-usage-calculator__band-label--active,
   .pk-pricing-usage-calculator__band-label--active .pk-pricing-usage-calculator__band-range {
-    color: var(--uc-accent);
+    color: color-mix(in oklab, var(--uc-accent) 80%, var(--foreground));
   }
 
   .pk-pricing-usage-calculator__chips {
@@ -267,9 +267,7 @@
   }
 
   .pk-pricing-usage-calculator__chip-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     color: var(--muted-foreground);
   }
 
@@ -459,6 +457,18 @@
   @media (min-width: 64rem) {
     .pk-pricing-usage-calculator__inner {
       padding-inline: 2rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-pricing-usage-calculator__cta {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-pricing-usage-calculator__cta {
+      transition: none;
     }
   }
 }

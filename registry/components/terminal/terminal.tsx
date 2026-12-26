@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type Ref } from 'react';
 import { CopyButton } from '@/components/pixikit/copy-button';
 import { cn } from '@/lib/utils';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 /** One line: a command is typed after the prompt, the others appear whole. */
 export type TerminalLine = { text: string; type: 'command' | 'output' | 'success' | 'muted' };
@@ -119,7 +120,8 @@ const S = {
   bar: 'flex items-center gap-[0.45em] border-b border-[var(--tm-border)] bg-[var(--tm-bar)] px-[0.9em] py-[0.75em] text-[0.88em] leading-none text-[var(--tm-muted)] data-[frame=inset]:bg-[var(--tm-bg)]',
   dot: 'size-[0.7em] shrink-0 rounded-full bg-[var(--tm-dot)]',
   title: 'truncate data-[dots=true]:ms-[0.6em]',
-  body: 'overflow-x-auto px-[1.2em] pt-[0.9em] pb-[1em] data-[fixed=true]:overflow-hidden data-[fixed=true]:h-[var(--tm-height)] data-[fixed=true]:[mask-image:linear-gradient(to_bottom,transparent,#000_2.4em)]',
+  body: 'px-[1.2em] pt-[0.9em] pb-[1em]',
+  fixed: 'h-[var(--tm-height)] [mask-image:linear-gradient(to_bottom,transparent,#000_2.4em)]',
   line: 'group/line relative whitespace-pre transition-[opacity,transform] duration-300 motion-reduce:transition-none',
   muted: 'text-[var(--tm-muted)]',
   command: 'text-[var(--tm-command)]',
@@ -128,7 +130,7 @@ const S = {
   check: 'text-[var(--tm-success)]',
   caret: 'inline-block bg-[var(--tm-cursor)]',
   rest: 'invisible',
-  copy: 'absolute right-0 top-1/2 -translate-y-1/2 whitespace-normal opacity-0 transition-opacity group-hover/line:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100',
+  copy: 'absolute right-0 top-1/2 -translate-y-1/2 whitespace-normal opacity-0 transition-opacity group-hover/line:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100 [@media(pointer:coarse)]:[&_button]:min-h-6',
   sr: 'sr-only',
 };
 
@@ -385,7 +387,9 @@ export function Terminal({
       tabIndex={interactive ? 0 : undefined}
       className={cn(S.root, className)}
       style={{ ...vars, ...style }}
-      onClick={activate}
+      onClick={(event) => {
+        if (!(event.target as Element).closest('[data-show]')) activate();
+      }}
       onKeyDown={onKeyDown}
     >
       <div data-frame={frame} className={S.panel}>
@@ -400,7 +404,7 @@ export function Terminal({
             )}
           </div>
         )}
-        <div ref={body} data-fixed={fixed} className={S.body}>
+        <ScrollArea orientation="horizontal" viewportRef={body} viewportClassName={cn(S.body, fixed && S.fixed)}>
           {lines.map((line, i) => {
             const start = starts[i]!;
             const shown = time >= start;
@@ -437,7 +441,7 @@ export function Terminal({
               </div>
             );
           })}
-        </div>
+        </ScrollArea>
       </div>
       <div className={S.sr}>
         {lines.map((line, i) => (

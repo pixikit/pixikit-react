@@ -10,7 +10,7 @@ export default {
   access: 'free',
   order: 170,
   thumb: { props: { fontSize: '4.5rem' } },
-  prompt: 'Render <ExtrudeText text="Elevate" />. layers and depth (pixels between layers) set the extrusion; depthColor tints it toward the back and faceColor is the front (follows the text colour). tilt is the rest angle and the most the pointer can turn it; autoOrbit moves it when the pointer is idle. hoverPush (0 to 1) presses the stack in on hover, float bobs it, outline draws stacked outlines, gradientDepth fades the extrusion out. Keep the text to a word or short phrase.',
+  prompt: 'Render <ExtrudeText text="Depth" />. layers and depth (pixels between layers) set the extrusion; depthColor tints it toward the back and faceColor is the front (follows the text colour). tilt is the rest angle and the most the pointer can turn it; autoOrbit moves it when the pointer is idle. hoverPush (0 to 1) presses the stack in on hover, float bobs it, outline draws stacked outlines, gradientDepth fades the extrusion out. Keep the text to a word or short phrase.',
   dependencies: [],
   registryDependencies: [],
   files: [{ source: 'extrude-text.tsx', target: 'components/effects/extrude-text.tsx' }],
@@ -21,7 +21,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'The word or short phrase.',
-      default: 'Elevate',
+      default: 'Depth',
       control: { type: 'text' }
     },
     {

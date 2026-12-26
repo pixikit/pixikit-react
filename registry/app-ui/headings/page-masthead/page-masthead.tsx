@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Menu, type MenuEntry } from '@/components/pixikit/menu';
 import { GlideTabs } from '@/components/blocks/glide-tabs';
+import { Skeleton } from '@/components/pixikit/skeleton';
 
 export type MastheadCrumb = {
   /** Names the crumb; unique in the trail. */
@@ -103,7 +104,7 @@ const S = {
   trail: 'min-w-0',
   crumbs: 'm-0 flex min-w-0 list-none flex-wrap items-center gap-1 p-0 text-sm text-[color:var(--muted-foreground)]',
   crumb: 'inline-flex min-w-0 items-center gap-1',
-  link: 'inline-flex max-w-[16rem] items-center gap-1 truncate rounded-sm text-[color:var(--muted-foreground)] no-underline outline-none transition-colors duration-150 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] aria-[current=page]:font-medium aria-[current=page]:text-[color:var(--foreground)] motion-reduce:transition-none',
+  link: 'inline-flex max-w-[16rem] items-center gap-1 truncate rounded-sm text-[color:var(--muted-foreground)] no-underline outline-none transition-colors duration-150 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] aria-[current=page]:font-medium aria-[current=page]:text-[color:var(--foreground)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 min-h-6',
   sep: 'size-3.5 shrink-0 opacity-60',
   glyph: 'size-4',
   head: 'relative mt-3 flex items-start gap-4 data-[narrow=true]:flex-col data-[narrow=true]:gap-3',
@@ -118,7 +119,7 @@ const S = {
   facts: 'm-0 mt-3 flex list-none flex-wrap items-center gap-x-4 gap-y-1 p-0 text-sm text-[color:var(--muted-foreground)]',
   fact: 'inline-flex items-center gap-1.5 [&_svg]:size-3.5',
   actions: 'flex shrink-0 items-center justify-end gap-2 data-[ready=false]:invisible data-[narrow=true]:w-full data-[narrow=true]:justify-start',
-  btn: 'inline-flex h-9 shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-45 data-[kind=secondary]:hover:bg-[var(--muted)] data-[kind=primary]:border-transparent data-[kind=primary]:bg-[var(--primary)] data-[kind=primary]:text-[color:var(--primary-foreground)] data-[kind=primary]:hover:opacity-90 data-[kind=danger]:border-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_40%,var(--border))] data-[kind=danger]:text-[color:var(--destructive,oklch(0.58_0.2_27))] data-[kind=danger]:hover:bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_10%,transparent)] [&_svg]:size-4 motion-reduce:transition-none',
+  btn: 'inline-flex h-9 shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-45 data-[kind=secondary]:hover:bg-[var(--muted)] data-[kind=primary]:border-transparent data-[kind=primary]:bg-[var(--primary)] data-[kind=primary]:text-[color:var(--primary-foreground)] data-[kind=primary]:hover:opacity-90 data-[kind=danger]:border-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_40%,var(--border))] data-[kind=danger]:text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))] data-[kind=danger]:hover:bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_10%,transparent)] [&_svg]:size-4 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   probe: 'pointer-events-none invisible absolute left-0 top-0 flex h-0 w-max items-center gap-2 overflow-hidden whitespace-nowrap',
   slim: 'grid transition-[grid-template-rows,opacity] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] [grid-template-rows:0fr] opacity-0 data-[condensed=true]:pointer-events-auto data-[condensed=true]:opacity-100 data-[condensed=true]:[grid-template-rows:1fr] motion-reduce:!transition-none',
   slimin: 'min-h-0 overflow-hidden',
@@ -127,7 +128,9 @@ const S = {
   compact:
     'min-w-0 flex-1 translate-y-1.5 truncate text-sm font-semibold text-[color:var(--foreground)] opacity-0 transition-[opacity,transform] delay-100 duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[condensed=true]:translate-y-0 data-[condensed=true]:opacity-100 motion-reduce:!transition-none',
   tabs: 'pb-0 pt-2',
-  skel: 'block animate-pulse rounded-md bg-[var(--muted)] motion-reduce:animate-none',
+  boneTitle: 'my-1',
+  boneText: 'my-1',
+  boneButton: 'rounded-lg',
 };
 
 const NARROW = 560;
@@ -425,8 +428,8 @@ export function PageMasthead({
                 <div data-narrow={narrow} className={S.text}>
                   {loading ? (
                     <>
-                      <span className={S.skel} style={{ width: '14rem', height: '1.75rem' }} />
-                      <span className={S.skel} style={{ width: '9rem', height: '1rem' }} />
+                      <Skeleton width="14rem" height={size === 'lg' ? '2.25rem' : '1.5rem'} className={S.boneTitle} />
+                      <Skeleton width="9rem" className={S.boneText} />
                     </>
                   ) : (
                     <>
@@ -446,8 +449,8 @@ export function PageMasthead({
                 {loading
                   ? hasActions && (
                       <div data-narrow={narrow} data-ready="true" className={S.actions}>
-                        <span className={S.skel} style={{ width: '5.5rem', height: '2.25rem' }} />
-                        <span className={S.skel} style={{ width: '6.5rem', height: '2.25rem' }} />
+                        <Skeleton shape="block" width="5.5rem" height="2.25rem" className={S.boneButton} />
+                        <Skeleton shape="block" width="6.5rem" height="2.25rem" className={S.boneButton} />
                       </div>
                     )
                   : hasActions && <Actions actions={actions} mode={mode} budget={budget} widths={widths} narrow={narrow} portal={portal} />}
@@ -471,9 +474,9 @@ export function PageMasthead({
               </div>
               {loading ? (
                 <div className={S.facts}>
-                  <span className={S.skel} style={{ width: '7rem', height: '1rem' }} />
-                  <span className={S.skel} style={{ width: '5rem', height: '1rem' }} />
-                  <span className={S.skel} style={{ width: '6rem', height: '1rem' }} />
+                  <Skeleton width="7rem" className={S.boneText} />
+                  <Skeleton width="5rem" className={S.boneText} />
+                  <Skeleton width="6rem" className={S.boneText} />
                 </div>
               ) : (
                 meta.length > 0 && (

@@ -152,7 +152,7 @@
   .pk-checkbox__error {
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: var(--destructive, oklch(0.58 0.2 27));
+    color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 80%, var(--foreground));
   }
 
   .pk-checkbox__group {
@@ -202,6 +202,26 @@
 
     .pk-checkbox__input:active + .pk-checkbox__box {
       transform: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-checkbox {
+      padding-block: 0.75rem;
+    }
+
+    .pk-checkbox__input {
+      top: 50%;
+      left: 50%;
+      width: 2.75rem;
+      height: 2.75rem;
+      transform: translate(-50%, -50%);
+    }
+
+    .pk-checkbox__list {
+      &[data-divided='false'] {
+        gap: 0;
+      }
     }
   }
 }

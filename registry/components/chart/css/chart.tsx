@@ -173,7 +173,7 @@ export function Chart({
   const bottom = ticks[0];
 
   const labels = ticks.map(valueFormat);
-  const left = Math.max(...labels.map((t) => t.length), 1) * 6.6 + 16;
+  const left = Math.max(...labels.map((t) => t.length), 1) * 7.2 + 16;
   const innerW = Math.max(1, w - left - MARGIN.right);
   const innerH = Math.max(1, height - MARGIN.top - MARGIN.bottom);
   const bw = innerW / Math.max(n, 1);

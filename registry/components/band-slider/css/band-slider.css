@@ -114,4 +114,12 @@
     background: var(--bs-accent);
     color: #fff;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-band-slider__fill--glide,
+    .pk-band-slider__thumb--glide,
+    .pk-band-slider__label {
+      transition: none !important;
+    }
+  }
 }

@@ -42,8 +42,8 @@ const S = {
   root: 'relative block w-full min-w-0 select-none text-[color:var(--foreground)]',
   frame: 'relative',
   svg: 'block overflow-visible rounded-md outline-none [touch-action:pan-y] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ring)]',
-  tick: 'fill-[var(--muted-foreground)] text-[11px] tabular-nums',
-  mark: 'text-[11px] font-medium tabular-nums',
+  tick: 'fill-[var(--muted-foreground)] text-[12px] tabular-nums',
+  mark: 'text-[12px] font-medium tabular-nums',
   tip: 'pointer-events-none absolute z-10 min-w-[9rem] -translate-y-1/2 translate-x-3.5 rounded-lg border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] px-3 py-2 text-xs text-[color:var(--popover-foreground,var(--foreground))] opacity-0 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.2)] transition-opacity duration-150 data-[flip=true]:-translate-x-[calc(100%+0.875rem)] data-[on=true]:opacity-100 motion-reduce:transition-none',
   tipHead: 'mb-1.5 font-medium',
   tipRow: 'grid grid-cols-[auto_auto_1fr] items-center gap-x-2 py-0.5',
@@ -163,7 +163,7 @@ export function ForecastChart({
     const ticks = niceTicks(Math.min(...all), Math.max(...all), narrow ? 4 : 5);
     const lo = ticks[0];
     const max = ticks[ticks.length - 1];
-    const left = Math.max(...ticks.map((t) => tickFmt(t).length)) * 6.6 + 16;
+    const left = Math.max(...ticks.map((t) => tickFmt(t).length)) * 7.2 + 16;
     const iw = Math.max(1, w - left - RIGHT);
     const ih = Math.max(1, H - TOP - BOTTOM);
     const bw = iw / N;

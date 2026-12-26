@@ -155,7 +155,7 @@ export function Countdown({
                 <Digit key={chars.length - i} char={char} />
               ))}
             </span>
-            <span className="text-[length:max(11px,0.27em)] leading-tight text-muted-foreground">{label}</span>
+            <span className="text-[length:max(12px,0.27em)] leading-tight text-muted-foreground">{label}</span>
           </div>
         );
       })}

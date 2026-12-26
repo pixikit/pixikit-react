@@ -29,7 +29,7 @@ export type SwitchProps = {
 };
 
 const S = {
-  root: 'relative flex w-full cursor-pointer select-none items-start gap-3 data-[side=end]:flex-row-reverse data-[pending=true]:cursor-progress data-[disabled=true]:cursor-not-allowed',
+  root: 'relative flex w-full cursor-pointer select-none items-start gap-3 data-[side=end]:flex-row-reverse data-[pending=true]:cursor-progress data-[disabled=true]:cursor-not-allowed [@media(pointer:coarse)]:py-3',
   control: 'relative inline-flex shrink-0 data-[size=sm]:mt-0.5 data-[size=sm]:h-4 data-[size=sm]:w-7 data-[size=sm]:[--w:0.75rem] data-[size=md]:h-5 data-[size=md]:w-9 data-[size=md]:[--w:1rem] data-[size=lg]:-mt-0.5 data-[size=lg]:h-6 data-[size=lg]:w-11 data-[size=lg]:[--w:1.25rem]',
   input: 'peer absolute inset-0 z-10 m-0 size-full appearance-none opacity-0',
   track: 'pointer-events-none relative size-full rounded-full bg-[color-mix(in_oklab,var(--muted-foreground)_35%,var(--background))] transition-[background-color] duration-200 data-[checked=true]:bg-[var(--primary)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--ring)] data-[dim=true]:opacity-50 motion-reduce:transition-none',

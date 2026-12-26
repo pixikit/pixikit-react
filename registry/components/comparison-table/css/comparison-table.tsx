@@ -151,8 +151,7 @@ export function ComparisonTable({
   className = '',
   style,
 }: ComparisonTableProps) {
-  const grid = { gridTemplateColumns: `minmax(0, 1fr) repeat(${columns.length}, minmax(48px, ${valueColumnWidth}px))` };
-  const pad = { padding: `0 ${cellPaddingX}px` };
+  const grid = { ['--pk-ct-grid' as string]: `minmax(8rem, 1fr) repeat(${columns.length}, minmax(48px, ${valueColumnWidth}px))`, ['--pk-ct-count' as string]: columns.length };
   const glyph = Math.round(iconSize * (iconStyle === 'boxed' ? 0.6 : 0.8));
 
   return (
@@ -160,15 +159,15 @@ export function ComparisonTable({
       role="table"
       aria-label={ariaLabel}
       className={[S.root, className].filter(Boolean).join(' ')}
-      style={{ maxWidth: width, fontSize, color: textColor, ['--pk-ct-tint' as string]: highlightColor, ...style }}
+      style={{ maxWidth: width, fontSize, color: textColor, ['--pk-ct-tint' as string]: highlightColor, ['--pk-ct-pad' as string]: `${cellPaddingX}px`, ...style }}
     >
       <div role="rowgroup">
-        <div role="row" data-sticky={stickyHeader} className={S.header} style={{ ...grid, height: rowHeight, borderColor }}>
-          <span role="columnheader" className={S.head} style={pad}>
+        <div role="row" data-sticky={stickyHeader} className={S.header} style={{ ...grid, minHeight: rowHeight, borderColor }}>
+          <span role="columnheader" className={S.head}>
             {featuresLabel}
           </span>
           {columns.map((column) => (
-            <span key={column} role="columnheader" className={S.head} style={pad}>
+            <span key={column} role="columnheader" className={S.head}>
               {column}
             </span>
           ))}
@@ -205,7 +204,7 @@ export function ComparisonTable({
                 className={S.row}
                 style={{ ...grid, minHeight: rowHeight, borderColor }}
               >
-                <span role="rowheader" className={S.label} style={pad}>
+                <span role="rowheader" className={S.label}>
                   {row.label}
                 </span>
                 {columns.map((column, c) => {
@@ -213,7 +212,7 @@ export function ComparisonTable({
                   const yes = value === true;
                   const color = yes ? yesColor : noColor;
                   return (
-                    <span key={column} role="cell" data-tint={c === highlightColumn} className={S.cell} style={pad}>
+                    <span key={column} role="cell" data-tint={c === highlightColumn} className={S.cell}>
                       {typeof value === 'string' ? (
                         value
                       ) : (

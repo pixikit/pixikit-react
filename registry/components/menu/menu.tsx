@@ -73,7 +73,7 @@ export type MenuProps = {
 const S = {
   root: 'inline-flex',
   trigger:
-    'inline-flex h-9 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[state=open]:bg-[var(--muted)] motion-reduce:transition-none',
+    'inline-flex h-9 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[state=open]:bg-[var(--muted)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   panel:
     'z-[60] box-border max-w-[calc(100vw-1rem)] overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_-2px_rgb(0_0_0/0.08)] transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[200ms] data-[state=closed]:pointer-events-none data-[state=closed]:opacity-0 data-[state=closed]:duration-[130ms] data-[state=closed]:[transform:scale(0.94)] motion-reduce:transition-none',
   header: 'border-b border-solid border-[var(--border)] px-3 py-2.5',
@@ -81,9 +81,9 @@ const S = {
   list: 'relative box-border p-1',
   menu: 'outline-none',
   mark: 'pointer-events-none absolute inset-x-1 top-0 rounded-md bg-[var(--muted)] opacity-0 transition-opacity duration-150 data-[on=true]:opacity-100 data-[tone=danger]:bg-[color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_12%,transparent)] data-[glide=true]:transition-[opacity,transform,height,background-color] data-[glide=true]:duration-[220ms] data-[glide=true]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none',
-  item: 'relative z-[1] flex h-8 w-full cursor-pointer select-none items-center gap-2 rounded-md border-0 bg-transparent px-2 text-left font-[inherit] text-sm text-[color:var(--foreground)] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] aria-disabled:cursor-not-allowed aria-disabled:opacity-45 data-[tone=danger]:text-[color:var(--destructive,oklch(0.58_0.2_27))]',
+  item: 'relative z-[1] flex min-h-8 w-full cursor-pointer select-none items-center gap-2 rounded-md border-0 bg-transparent px-2 py-1.5 text-left font-[inherit] text-sm text-[color:var(--foreground)] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] aria-disabled:cursor-not-allowed aria-disabled:opacity-45 data-[tone=danger]:text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))] [@media(pointer:coarse)]:min-h-11',
   icon: 'inline-flex size-4 shrink-0 items-center justify-center opacity-70 [&_svg]:size-4',
-  text: 'min-w-0 flex-1 truncate',
+  text: 'min-w-0 flex-1 break-words',
   shortcut: 'ml-4 shrink-0 font-[inherit] text-xs tabular-nums tracking-wide text-[color:var(--muted-foreground)]',
   chevron: 'size-4 shrink-0 text-[color:var(--muted-foreground)] rtl:-scale-x-100',
   check: 'size-4 shrink-0',

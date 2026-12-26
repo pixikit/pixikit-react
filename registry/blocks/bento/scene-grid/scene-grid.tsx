@@ -73,7 +73,7 @@ const S = {
   groove: 'fill-none stroke-[var(--border)]',
   value: 'fill-none stroke-[var(--primary)]',
   num: 'absolute inset-x-0 top-[1.55em] text-center text-[2em] font-semibold leading-none tabular-nums',
-  cap: 'mt-[0.5em] text-center text-[0.9em] text-[color:var(--muted-foreground)] transition-colors duration-300 data-[done=true]:text-[color:var(--success,oklch(0.6_0.15_155))] motion-reduce:transition-none',
+  cap: 'mt-[0.5em] text-center text-[0.9em] text-[color:var(--muted-foreground)] transition-colors duration-300 data-[done=true]:text-[color:color-mix(in_oklab,var(--success,oklch(0.6_0.15_155))_75%,var(--foreground))] motion-reduce:transition-none',
   doc: 'relative box-border flex w-full flex-col gap-[0.9em] rounded-[0.7em] border border-solid border-[var(--border)] bg-[var(--card)] p-[1em]',
   ln: 'block h-[0.7em] rounded-full bg-[var(--muted)] transition-colors duration-300 data-[head=true]:bg-[var(--border)] data-[sel=true]:bg-[color-mix(in_oklab,var(--primary)_30%,transparent)] motion-reduce:transition-none',
   ptr: 'pointer-events-none absolute left-0 top-0 z-[2] text-[color:var(--c)] transition-[left,top] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
@@ -430,7 +430,7 @@ function Tile({ tile, cell, index, count, shown, live, interactive, calm }: { ti
 
 /** A feature section of uneven tiles, each with a scene that idles in a loop and plays a short beat on hover. */
 export function SceneGrid({
-  eyebrow = 'Platform',
+  eyebrow = '',
   title = 'Everything your team ships with',
   description,
   align = 'start',

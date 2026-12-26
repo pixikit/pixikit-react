@@ -102,7 +102,7 @@ export function NameTagCursor({
   arrow,
   label,
   color = '#F39C2A',
-  textColor = '#ffffff',
+  textColor = '#1c1917',
   size = 28,
   tilt = -14,
   directionAwareTilt = true,

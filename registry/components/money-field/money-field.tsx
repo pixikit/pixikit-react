@@ -51,7 +51,7 @@ export type MoneyFieldProps = {
 
 const S = {
   trigger:
-    'inline-flex h-6 cursor-pointer select-none items-center gap-1.5 rounded-md border-0 bg-transparent px-1.5 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)] data-[open=true]:bg-[var(--muted)] disabled:cursor-not-allowed motion-reduce:transition-none',
+    'inline-flex h-6 cursor-pointer select-none items-center gap-1.5 rounded-md border-0 bg-transparent px-1.5 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ring)] data-[open=true]:bg-[var(--muted)] disabled:cursor-not-allowed motion-reduce:transition-none [@media(pointer:coarse)]:min-h-[2.625rem]',
   icon: 'inline-flex w-5 shrink-0 items-center justify-center [&_svg]:!h-3.5 [&_svg]:!w-auto',
   fixed: 'inline-flex h-6 select-none items-center gap-1.5 px-1.5 text-sm font-medium text-[color:var(--muted-foreground)]',
   chevron: 'size-4 shrink-0 text-[color:var(--muted-foreground)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:rotate-180 motion-reduce:transition-none',

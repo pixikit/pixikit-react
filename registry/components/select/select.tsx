@@ -58,8 +58,8 @@ const BOX =
 const S = {
   root: 'flex w-full min-w-0 flex-col',
   label: 'mb-1.5 text-sm font-medium leading-5 text-[color:var(--foreground)] data-[disabled=true]:opacity-60',
-  trigger: `${BOX} cursor-pointer select-none gap-2 px-3 text-start font-[inherit] hover:bg-[color-mix(in_oklab,var(--muted)_50%,var(--field,var(--card)))]`,
-  native: `${BOX} m-0 min-w-0 cursor-pointer appearance-none py-0 pe-9 ps-3 font-[inherit] data-[empty=true]:text-[color:var(--muted-foreground)] [@media(pointer:coarse)]:text-[16px]`,
+  trigger: `${BOX} cursor-pointer select-none gap-2 px-3 text-start font-[inherit] hover:bg-[color-mix(in_oklab,var(--muted)_50%,var(--field,var(--card)))] [@media(pointer:coarse)]:min-h-11`,
+  native: `${BOX} m-0 min-w-0 cursor-pointer appearance-none py-0 pe-9 ps-3 font-[inherit] data-[empty=true]:text-[color:var(--muted-foreground)] [@media(pointer:coarse)]:text-[16px] [@media(pointer:coarse)]:min-h-11`,
   nativeWrap: 'relative flex w-full min-w-0',
   nativeChevron: 'pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-[color:var(--muted-foreground)]',
   value: 'flex min-w-0 flex-1 items-center gap-2 data-[empty=true]:text-[color:var(--muted-foreground)]',
@@ -73,12 +73,12 @@ const S = {
   listbox: 'outline-none',
   mark: 'pointer-events-none absolute inset-x-1 top-0 rounded-md bg-[var(--muted)] opacity-0 transition-opacity duration-150 data-[on=true]:opacity-100 data-[glide=true]:transition-[opacity,transform,height] data-[glide=true]:duration-[220ms] data-[glide=true]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none',
   heading: 'px-2 pb-1 pt-2 text-xs font-medium text-[color:var(--muted-foreground)]',
-  option: 'relative z-[1] flex min-h-8 w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm text-[color:var(--foreground)] aria-disabled:cursor-not-allowed aria-disabled:opacity-45',
+  option: 'relative z-[1] flex min-h-8 w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm text-[color:var(--foreground)] aria-disabled:cursor-not-allowed aria-disabled:opacity-45 [@media(pointer:coarse)]:min-h-11',
   optionText: 'grid min-w-0 flex-1',
-  description: 'truncate text-xs leading-4 text-[color:var(--muted-foreground)]',
+  description: 'min-w-0 break-words text-xs leading-4 text-[color:var(--muted-foreground)]',
   check: 'size-4 shrink-0',
   tick: '[stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[on=true]:[stroke-dashoffset:0] motion-reduce:transition-none',
-  message: 'min-w-0 text-sm leading-5 text-[color:var(--muted-foreground)] data-[on=true]:mt-1.5 data-[tone=error]:text-[color:var(--destructive,oklch(0.58_0.2_27))]',
+  message: 'min-w-0 text-sm leading-5 text-[color:var(--muted-foreground)] data-[on=true]:mt-1.5 data-[tone=error]:text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))]',
 };
 
 const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

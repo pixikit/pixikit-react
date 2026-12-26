@@ -11,7 +11,7 @@ const MENU = [
 ];
 
 const TEAM: StackItem[] = [
-  { id: 'mara', title: 'Mara Lindqvist', subtitle: 'Design lead', group: 'Design', status: 'online', meta: 'Today', metaDetail: '10:42', badge: { label: 'Lead', tone: 'info' }, actions: MENU },
+  { id: 'mara', title: 'Mara Lindqvist', subtitle: 'Design lead', group: 'Design', status: 'online', meta: 'Today', metaDetail: '10:42', actions: MENU },
   { id: 'jonas', title: 'Jonas Okafor', subtitle: 'Product designer', group: 'Design', status: 'away', meta: 'Today', metaDetail: '09:15', actions: MENU },
   { id: 'iris', title: 'Iris Vandenberg', subtitle: 'Design systems', group: 'Design', status: 'offline', meta: 'Mon', metaDetail: '17:30', unread: true, actions: MENU },
   { id: 'teo', title: 'Teo Marchetti', subtitle: 'Staff engineer, platform', group: 'Engineering', status: 'online', meta: 'Today', metaDetail: '10:58', badge: { label: 'On call', tone: 'warning' }, people: [{ id: 'a', name: 'Mara Lindqvist' }, { id: 'b', name: 'Jonas Okafor' }, { id: 'c', name: 'Iris Vandenberg' }, { id: 'd', name: 'Nika Aalto' }], actions: MENU },
@@ -22,7 +22,7 @@ const TEAM: StackItem[] = [
 ];
 
 const PRODUCTS: StackItem[] = [
-  { id: 'p1', title: 'Market basket', subtitle: 'Seasonal, five items', avatar: '/media/photos/market.webp', badge: { label: 'In stock', tone: 'success', variant: 'solid' }, meta: '$24' },
+  { id: 'p1', title: 'Market basket', subtitle: 'Seasonal, five items', avatar: '/media/photos/market.webp', meta: '$24' },
   { id: 'p2', title: 'Pond print', subtitle: 'A3, matte paper', avatar: '/media/photos/pond.webp', badge: { label: 'Low', tone: 'warning', variant: 'outline' }, meta: '$38' },
   { id: 'p3', title: 'Temple print', subtitle: 'A3, matte paper', avatar: '/media/photos/temple.webp', badge: { label: 'Sold out', tone: 'danger', variant: 'soft' }, meta: '$38' },
 ];
@@ -32,7 +32,6 @@ const PLANS: StackItem[] = [
     id: 'bike',
     title: 'City bike',
     subtitle: 'Saved $620 of $900',
-    badge: { label: 'On track', tone: 'success' },
     badges: [{ label: 'Shared', tone: 'info' }],
     end: (
       <span className="text-end">

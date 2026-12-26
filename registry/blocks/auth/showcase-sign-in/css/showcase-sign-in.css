@@ -196,7 +196,7 @@
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: var(--destructive, oklch(0.58 0.2 27));
+    color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 80%, var(--foreground));
   }
 
   .pk-auth-showcase-sign-in__row {
@@ -600,5 +600,35 @@
 @keyframes pk-auth-showcase-sign-in-spin {
   to {
     transform: rotate(360deg);
+  }
+
+  @media (pointer: coarse) {
+    .pk-auth-showcase-sign-in__submit {
+      min-height: 2.75rem;
+    }
+
+    .pk-auth-showcase-sign-in__provider {
+      min-height: 2.75rem;
+    }
+
+    .pk-auth-showcase-sign-in__input {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-auth-showcase-sign-in__reveal::after {
+      position: absolute;
+      inset: -6px;
+      content: '';
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-auth-showcase-sign-in__pill::after {
+      position: absolute;
+      inset: -10px 0;
+      content: '';
+    }
   }
 }

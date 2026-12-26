@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
+import { useScrollLock } from '@/lib/pixikit/layer';
 
 export type GrowCardData = { id: string; imageUrl: string; title: string; description: string; gradientColor?: string };
 
@@ -74,12 +76,14 @@ const S = {
   cardShade: 'pointer-events-none absolute inset-x-0 bottom-0 block h-3/5 bg-gradient-to-t from-black/70 to-transparent',
   cardTitle: 'pointer-events-none absolute bottom-3 left-4 block text-base font-semibold text-white',
   plus: 'pointer-events-none absolute bottom-3 right-3 grid size-7 place-items-center rounded-full bg-white/25 text-white backdrop-blur-sm',
-  backdrop: 'fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4',
+  backdrop: 'fixed inset-0 z-50',
+  scroll: 'h-full',
+  place: 'grid min-h-full place-items-center p-4',
   modal: 'relative w-full max-w-[768px] overflow-hidden rounded-2xl bg-[var(--card)] text-[var(--foreground)] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.4)] outline-none',
   hero: 'relative block aspect-[2/1] w-full overflow-hidden bg-[var(--muted)]',
   heroImage: 'absolute inset-0 block size-full max-w-none object-cover',
   heroTitle: 'absolute bottom-4 left-6 block text-2xl font-semibold text-white',
-  close: 'absolute bottom-4 right-6 grid size-7 cursor-pointer place-items-center rounded-full border-0 bg-white/25 p-0 text-white outline-none backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-white',
+  close: 'absolute bottom-4 right-6 grid size-7 cursor-pointer place-items-center rounded-full border-0 bg-white/25 p-0 text-white outline-none backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-white [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-y-[8px] [@media(pointer:coarse)]:after:-inset-x-[8px] [@media(pointer:coarse)]:after:content-[""]',
   body: 'block p-6 text-[15px] leading-relaxed',
 };
 
@@ -165,10 +169,10 @@ export function GrowCards({
     a.onfinish = done;
   };
 
+  useScrollLock(openId !== null);
+
   useEffect(() => {
     if (!openId) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key === 'Escape' && closeOnEscape) {
         e.preventDefault();
@@ -177,7 +181,6 @@ export function GrowCards({
     };
     document.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prev;
       document.removeEventListener('keydown', onKey);
     };
   });
@@ -219,25 +222,26 @@ export function GrowCards({
               data-slot="grow-cards-backdrop"
               className={[S.backdrop, backdropClassName].filter(Boolean).join(' ')}
               style={{ background: `radial-gradient(125% 125% at ${backdropGradientPosition}, var(--background) 40%, color-mix(in srgb, ${tint} 40%, var(--background)) 100%)` }}
-              onClick={(e) => {
-                if (closeOnBackdropClick && e.target === e.currentTarget) close();
-              }}
             >
-              <div ref={modalRef} role="dialog" aria-modal="true" aria-label={ariaLabel} tabIndex={-1} data-slot="grow-cards-modal" data-variant={animationVariant} className={[S.modal, modalClassName].filter(Boolean).join(' ')} onKeyDown={trap}>
-                <span className={S.hero}>
-                  <img src={card.imageUrl} alt="" draggable={false} className={S.heroImage} />
-                  <span className={S.cardShade} />
-                  <span className={S.heroTitle}>{card.title}</span>
-                  {showCloseButton ? (
-                    <button type="button" aria-label="Close" className={S.close} onClick={close}>
-                      <Icon plus={false} />
-                    </button>
-                  ) : null}
-                </span>
-                <span ref={bodyRef} className={S.body}>
-                  {card.description}
-                </span>
-              </div>
+              <ScrollArea className={S.scroll}>
+                <div className={S.place} onClick={(e) => closeOnBackdropClick && e.target === e.currentTarget && close()}>
+                  <div ref={modalRef} role="dialog" aria-modal="true" aria-label={ariaLabel} tabIndex={-1} data-slot="grow-cards-modal" data-variant={animationVariant} className={[S.modal, modalClassName].filter(Boolean).join(' ')} onKeyDown={trap}>
+                    <span className={S.hero}>
+                      <img src={card.imageUrl} alt="" draggable={false} className={S.heroImage} />
+                      <span className={S.cardShade} />
+                      <span className={S.heroTitle}>{card.title}</span>
+                      {showCloseButton ? (
+                        <button type="button" aria-label="Close" className={S.close} onClick={close}>
+                          <Icon plus={false} />
+                        </button>
+                      ) : null}
+                    </span>
+                    <span ref={bodyRef} className={S.body}>
+                      {card.description}
+                    </span>
+                  </div>
+                </div>
+              </ScrollArea>
             </div>,
             document.body,
           )

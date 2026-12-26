@@ -26,7 +26,6 @@ export default function Demo() {
     <div className="w-full max-w-3xl resize-x overflow-auto rounded-xl border border-border bg-background p-5 text-foreground">
       <SectionBar
         title="Members"
-        description="People who can open this workspace."
         count={inTab.length}
         badge="Team plan"
         tabs={[

@@ -91,13 +91,13 @@ const S = {
   root: 'relative box-border w-full p-2 text-left',
   rail: 'relative flex items-center justify-between gap-1 rounded-2xl p-1',
   pill: 'pointer-events-none absolute rounded-xl transition-[left,top,width,height,opacity] duration-300 ease-out',
-  step: 'relative flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border-0 bg-transparent px-3.5 text-[13px] font-semibold leading-4 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-current disabled:cursor-default',
-  badge: 'flex size-[22px] shrink-0 items-center justify-center rounded-full text-[11.5px] font-semibold leading-none transition-colors duration-200',
+  step: 'relative flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border-0 bg-transparent px-3.5 text-[13px] font-semibold leading-4 outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-current disabled:cursor-default [@media(pointer:coarse)]:min-h-11',
+  badge: 'flex size-[22px] shrink-0 items-center justify-center rounded-full text-[12px] font-semibold leading-none transition-colors duration-200',
   dots: 'flex items-center justify-center gap-0.5 px-3 pb-0 pt-[9px]',
   dot: 'grid size-[22px] cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-current disabled:cursor-default',
   dotMark: 'block size-2 rounded-full transition-[scale,background-color] duration-300',
   bars: 'flex items-center gap-1.5 p-3',
-  bar: 'h-1 flex-1 cursor-pointer rounded-full border-0 p-0 outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-current disabled:cursor-default',
+  bar: 'h-1 flex-1 cursor-pointer rounded-full border-0 p-0 outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-current disabled:cursor-default [@media(pointer:coarse)]:relative [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-y-[20px] [@media(pointer:coarse)]:after:inset-x-0 [@media(pointer:coarse)]:after:content-[""]',
   side: 'relative m-0 flex w-[212px] shrink-0 list-none flex-col gap-1 rounded-2xl p-1',
   sideItem: 'relative',
   sideStep: 'relative flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 rounded-xl border-0 bg-transparent px-2.5 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-current disabled:cursor-default',
@@ -110,8 +110,8 @@ const S = {
   heading: 'm-0 text-[17px] font-semibold leading-[22px]',
   text: 'mb-0 mt-1.5 text-[13.5px] leading-[21px]',
   footer: 'flex items-center justify-between gap-2 px-3 pb-3 pt-5',
-  back: 'inline-flex h-[38px] cursor-pointer items-center gap-1 rounded-xl border border-solid py-0 pl-2.5 pr-3.5 text-[13.5px] font-semibold outline-none transition-opacity duration-200 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-current disabled:cursor-not-allowed disabled:opacity-50',
-  next: 'ml-auto inline-flex h-[38px] cursor-pointer items-center gap-1 rounded-xl border-0 py-0 pl-3.5 pr-2.5 text-[13.5px] font-semibold outline-none transition-opacity duration-200 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-current disabled:cursor-not-allowed disabled:opacity-50',
+  back: 'inline-flex h-[38px] cursor-pointer items-center gap-1 rounded-xl border border-solid py-0 pl-2.5 pr-3.5 text-[13.5px] font-semibold outline-none transition-opacity duration-200 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-current disabled:cursor-not-allowed disabled:opacity-50 [@media(pointer:coarse)]:min-h-11',
+  next: 'ml-auto inline-flex h-[38px] cursor-pointer items-center gap-1 rounded-xl border-0 py-0 pl-3.5 pr-2.5 text-[13.5px] font-semibold outline-none transition-opacity duration-200 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-current disabled:cursor-not-allowed disabled:opacity-50 [@media(pointer:coarse)]:min-h-11',
 };
 
 const body = (heading: string, text: string) => (

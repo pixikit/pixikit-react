@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type Ref } from 'react';
 import { CopyButton } from '@/components/pixikit/copy-button';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './terminal.css';
 
 const cn = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ');
@@ -122,6 +123,7 @@ const S = {
   dot: 'pk-terminal__dot',
   title: 'pk-terminal__title',
   body: 'pk-terminal__body',
+  fixed: 'pk-terminal__body--fixed',
   line: 'pk-terminal__line',
   muted: 'pk-terminal__line--muted',
   command: 'pk-terminal__line--command',
@@ -387,7 +389,9 @@ export function Terminal({
       tabIndex={interactive ? 0 : undefined}
       className={cn(S.root, className)}
       style={{ ...vars, ...style }}
-      onClick={activate}
+      onClick={(event) => {
+        if (!(event.target as Element).closest('[data-show]')) activate();
+      }}
       onKeyDown={onKeyDown}
     >
       <div data-frame={frame} className={S.panel}>
@@ -402,7 +406,7 @@ export function Terminal({
             )}
           </div>
         )}
-        <div ref={body} data-fixed={fixed} className={S.body}>
+        <ScrollArea orientation="horizontal" viewportRef={body} viewportClassName={cn(S.body, fixed && S.fixed)}>
           {lines.map((line, i) => {
             const start = starts[i]!;
             const shown = time >= start;
@@ -439,7 +443,7 @@ export function Terminal({
               </div>
             );
           })}
-        </div>
+        </ScrollArea>
       </div>
       <div className={S.sr}>
         {lines.map((line, i) => (

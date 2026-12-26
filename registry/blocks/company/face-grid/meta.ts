@@ -38,7 +38,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'A short line above the heading. Leave empty for none.',
-      default: 'The team',
+      default: '',
       control: { type: 'text' },
     },
     {

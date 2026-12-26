@@ -431,7 +431,7 @@ function Tile({ tile, cell, index, count, shown, live, interactive, calm }: { ti
 
 /** A feature section of uneven tiles, each with a scene that idles in a loop and plays a short beat on hover. */
 export function SceneGrid({
-  eyebrow = 'Platform',
+  eyebrow = '',
   title = 'Everything your team ships with',
   description,
   align = 'start',

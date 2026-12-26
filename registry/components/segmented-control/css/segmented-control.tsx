@@ -102,7 +102,7 @@ export function SegmentedControl({
   fontWeight = 400,
   duration = 0.3,
   easing = 'ease',
-  trackColor = 'transparent',
+  trackColor = 'var(--background)',
   borderColor = 'var(--border)',
   borderWidth = 1,
   pillColor = 'var(--muted)',

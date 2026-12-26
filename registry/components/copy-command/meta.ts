@@ -19,7 +19,7 @@ export default {
     ],
   },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['scroll-area'],
   files: [{ source: 'copy-command.tsx', target: 'components/pixikit/copy-command.tsx' }],
   component: 'CopyCommand',
   props: [

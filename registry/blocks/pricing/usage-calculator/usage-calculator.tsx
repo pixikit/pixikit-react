@@ -266,7 +266,7 @@ function DetailedMeter({ meter, value, subtotal, baseFee, onChange, money, numbe
         style={{ gridTemplateColumns: `repeat(${bands.length}, minmax(0, 1fr))` }}
       >
         {bands.map((band, i) => (
-          <li key={band.from} className={cn('min-w-0', i === active && 'text-[color:var(--uc-accent)]')}>
+          <li key={band.from} className={cn('min-w-0', i === active && 'text-[color:color-mix(in_oklab,var(--uc-accent)_80%,var(--foreground))]')}>
             <span className={cn('block font-semibold', i !== active && 'text-foreground')}>{rangeOf(band, i)}</span>
             {priceOf(band.tier, labels, money)}
           </li>
@@ -281,7 +281,7 @@ function DetailedMeter({ meter, value, subtotal, baseFee, onChange, money, numbe
           const n = Math.max(0, Math.min(value, chip.to) - chip.from);
           return (
             <li key={chip.from} className="flex min-w-0 flex-col justify-center rounded-lg border border-border bg-background px-2 text-xs leading-5 @[38rem]:px-2.5 @[38rem]:text-[13px]">
-              <span className="truncate text-muted-foreground">{chipLabel(chip, n)}</span>
+              <span className="min-w-0 text-muted-foreground">{chipLabel(chip, n)}</span>
               <span className="font-semibold">
                 <Amount value={chip.included ? baseFee : n * chip.unitPrice} currency={currency} locale={locale} />
               </span>
@@ -368,7 +368,7 @@ function CompactMeter({
           style={{ left: `${pct}%`, borderColor: 'var(--uc-accent)' }}
         />
       </div>
-      <ol className="m-0 mt-2 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 font-mono text-[11px] text-muted-foreground">
+      <ol className="m-0 mt-2 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 font-mono text-[12px] text-muted-foreground">
         {bands.map((band, i) => {
           const range =
             i === 0 && band.tier.upTo !== null
@@ -398,7 +398,7 @@ export function UsageCalculator({
   period = 'month',
   baseFee = 9,
   note = 'Prices before tax.',
-  cta = { label: 'Get started', href: '#' },
+  cta = { label: 'Choose this plan', href: '#' },
   labels = DEFAULT_LABELS,
   variant = 'compact',
   accentColor = '#7c3aed',
@@ -530,7 +530,7 @@ export function UsageCalculator({
                 <a
                   href={cta.href}
                   className={cn(
-                    'mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-foreground px-4 text-sm font-medium text-background no-underline outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                    'mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-foreground px-4 text-sm font-medium text-background no-underline outline-none transition-opacity hover:opacity-90 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                     !detailed && '@3xl:mt-auto',
                   )}
                 >

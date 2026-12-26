@@ -84,7 +84,7 @@ const SAMPLE = (
         </svg>
       </span>
       <strong style={{ fontSize: 15, fontWeight: 600 }}>Pro</strong>
-      <span style={{ marginLeft: 'auto', fontSize: 11, opacity: 0.8 }}>Popular</span>
+      <span style={{ marginLeft: 'auto', fontSize: 12, opacity: 0.8 }}>Popular</span>
     </div>
     <div style={{ marginTop: 22, display: 'flex', alignItems: 'baseline', gap: 4, height: 34.5 }}>
       <span style={{ fontSize: 34, fontWeight: 600, lineHeight: '34px' }}>$24</span>

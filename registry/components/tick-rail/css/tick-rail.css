@@ -51,4 +51,12 @@
     font-size: 0.85em;
     font-variant-numeric: tabular-nums;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-tick-rail__marker,
+    .pk-tick-rail__tick,
+    .pk-tick-rail__item {
+      transition: none !important;
+    }
+  }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './copy-command.css';
 
 /** One tab: its name and the command it shows. */
@@ -78,19 +79,21 @@ export function CopyCommand({
       style={style}
     >
       {tabs && (
-        <div role="group" aria-label="Variant" className="pk-copy-command__tabs">
-          {tabs.map((item, i) => (
-            <button
-              key={item.label}
-              type="button"
-              aria-pressed={i === tab}
-              onClick={() => setTab(i)}
-              className={i === tab ? 'pk-copy-command__tab pk-copy-command__tab--active' : 'pk-copy-command__tab'}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        <ScrollArea orientation="horizontal" size={4} inset={1} className="pk-copy-command__scroll">
+          <div role="group" aria-label="Variant" className="pk-copy-command__tabs">
+            {tabs.map((item, i) => (
+              <button
+                key={item.label}
+                type="button"
+                aria-pressed={i === tab}
+                onClick={() => setTab(i)}
+                className={i === tab ? 'pk-copy-command__tab pk-copy-command__tab--active' : 'pk-copy-command__tab'}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </ScrollArea>
       )}
       <div className="pk-copy-command__row">
         <code className="pk-copy-command__code">

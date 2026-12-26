@@ -60,6 +60,8 @@ const scene = (i: number) => {
 const NAMES = ['Stacked in White', 'Long Curve', 'Quiet Line', 'Glass and Gravity', 'Cut From the Sky', 'Cobalt Face', 'Concrete Court', 'City in Motion', 'Water and Wall', 'Vanishing Point'];
 const DEFAULT_ITEMS: ShearCarouselItem[] = NAMES.map((title, i) => ({ src: scene(i), alt: `${title}, a drawn facade`, title }));
 
+const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const S = {
   root: 'pk-shear-carousel',
   stage: 'pk-shear-carousel__stage',
@@ -120,7 +122,7 @@ export function ShearCarousel({
   const step = (delta: number) => setView((v) => settle(v, Math.round(v.pos) + delta, n, loop));
 
   useEffect(() => {
-    if (!autoplay || n < 2) return;
+    if (!autoplay || n < 2 || calm()) return;
     const id = window.setInterval(() => setView((v) => (!loop && Math.round(v.pos) >= n - 1 ? settle(v, 0, n, false) : settle(v, Math.round(v.pos) + 1, n, loop))), Math.max(autoplayDelay, 300));
     return () => window.clearInterval(id);
   }, [autoplay, autoplayDelay, loop, n]);

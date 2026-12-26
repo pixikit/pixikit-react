@@ -145,4 +145,16 @@
   .pk-popover__panel {
     transition: none;
   }
+
+  @media (pointer: coarse) {
+    .pk-popover__trigger {
+      min-height: 2.75rem;
+    }
+
+    .pk-popover__icon {
+      &::after {
+        inset: -0.75rem;
+      }
+    }
+  }
 }

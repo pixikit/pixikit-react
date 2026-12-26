@@ -110,10 +110,10 @@ const S = {
   label: 'text-sm font-medium leading-5',
   control: 'relative flex items-center',
   input:
-    'h-10 w-full min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-3 font-[inherit] text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[color:var(--muted-foreground)] data-[pad=true]:pr-10 data-[invalid=false]:focus-visible:border-[var(--ring)] data-[invalid=false]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[invalid=true]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[invalid=true]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] motion-reduce:transition-none',
+    'h-10 w-full min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-3 font-[inherit] text-sm text-[color:var(--foreground)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[color:var(--muted-foreground)] data-[pad=true]:pr-10 data-[invalid=false]:focus-visible:border-[var(--ring)] data-[invalid=false]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--ring)_30%,transparent)] data-[invalid=true]:border-[var(--destructive,oklch(0.58_0.2_27))] data-[invalid=true]:focus-visible:shadow-[0_0_0_3px_color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_30%,transparent)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   reveal:
-    'absolute right-1 inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-4',
-  error: 'm-0 text-sm leading-5 text-[color:var(--destructive,oklch(0.58_0.2_27))]',
+    'absolute right-1 inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-4 [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:content-[""] [@media(pointer:coarse)]:after:-inset-1.5',
+  error: 'm-0 text-sm leading-5 text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))]',
   row: 'flex items-center justify-between gap-3',
   remember: 'inline-flex cursor-pointer items-center gap-2 text-sm leading-5',
   check: 'm-0 size-4 cursor-pointer accent-[var(--primary)]',
@@ -124,13 +124,13 @@ const S = {
   seg: 'h-1 rounded-full bg-[var(--muted)] transition-colors duration-300 data-[on=true]:data-[level=1]:bg-[var(--destructive,oklch(0.58_0.2_27))] data-[on=true]:data-[level=2]:bg-[var(--warning,oklch(0.72_0.16_70))] data-[on=true]:data-[level=3]:bg-[var(--info,oklch(0.6_0.15_250))] data-[on=true]:data-[level=4]:bg-[var(--success,oklch(0.6_0.15_155))] motion-reduce:transition-none',
   rating: 'm-0 text-xs leading-4 text-[color:var(--muted-foreground)]',
   submit:
-    'inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-solid border-[var(--primary)] bg-[var(--primary)] px-4 font-[inherit] text-sm font-medium text-[color:var(--primary-foreground)] outline-none transition-[opacity,transform] duration-150 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] disabled:cursor-not-allowed disabled:opacity-70 motion-reduce:transition-none',
+    'inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-solid border-[var(--primary)] bg-[var(--primary)] px-4 font-[inherit] text-sm font-medium text-[color:var(--primary-foreground)] outline-none transition-[opacity,transform] duration-150 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] disabled:cursor-not-allowed disabled:opacity-70 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   spinner: 'size-4 animate-spin motion-reduce:animate-none',
   divider:
     'flex items-center gap-3 text-xs leading-4 text-[color:var(--muted-foreground)] before:h-px before:flex-1 before:bg-[var(--border)] after:h-px after:flex-1 after:bg-[var(--border)]',
   providers: 'grid gap-2',
   provider:
-    'inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-4 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-4',
+    'inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-4 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [&_svg]:size-4 [@media(pointer:coarse)]:min-h-11',
   switch: 'm-0 text-center text-sm leading-5 text-[color:var(--muted-foreground)]',
   toggle:
     'cursor-pointer rounded-sm border-0 bg-transparent p-0 font-[inherit] text-sm font-medium text-[color:var(--foreground)] underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
@@ -146,7 +146,7 @@ const S = {
   name: 'text-sm font-medium leading-5',
   role: 'text-sm leading-5 text-[color:var(--muted-foreground)]',
   pills: 'relative z-[1] mt-8 flex gap-2',
-  pill: 'relative h-6 w-14 cursor-pointer rounded-full border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+  pill: 'relative h-6 w-14 cursor-pointer rounded-full border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:content-[""] [@media(pointer:coarse)]:after:inset-x-0 [@media(pointer:coarse)]:after:-inset-y-2.5',
   track:
     'absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-[color-mix(in_oklab,var(--foreground)_16%,transparent)]',
   fill: 'block size-full origin-left rounded-full bg-[var(--primary)] [transform:scaleX(0)] data-[full=true]:[transform:scaleX(1)]',

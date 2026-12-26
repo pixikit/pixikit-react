@@ -80,7 +80,7 @@ const DEFAULT_LINKS: PillHeaderLink[] = [
   { label: 'Company', href: '#company' },
 ];
 
-const DEFAULT_ACTION: PillHeaderAction = { label: 'Get started', href: '#start' };
+const DEFAULT_ACTION: PillHeaderAction = { label: 'Create account', href: '#start' };
 const DEFAULT_SECONDARY: PillHeaderAction = { label: 'Sign in', href: '#signin' };
 
 const DEFAULT_BRAND = (

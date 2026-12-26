@@ -333,7 +333,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Hub Pulses](https://pixikit.com/r/hub-pulses.json) | A hub with lines out to evenly spaced nodes: a pulse of light runs down every line, the nodes flash as it lands and a glow breathes out of the hub. | `hub-pulses` |
 | [Doc Converter](https://pixikit.com/r/doc-converter.json) | Documents scroll toward a glowing axis and are cut by it; as each one crosses, a spray of colored particles flies out and a tagged result card fans out on the other side. | `doc-converter` |
 | [Book Turn](https://pixikit.com/r/book-turn.json) | A stack of leaves like a book: click, hover or drag a leaf to turn it through 180 degrees while the book slides to centre the open spread. | `book-turn` |
-| [Table](https://pixikit.com/r/table.json) | A semantic data table: columns and rows, two densities, a header that stays in view, clickable rows with keyboard focus and sideways scrolling with faded edges on narrow screens. | `table` |
+| [Table](https://pixikit.com/r/table.json) | A semantic data table: columns and rows, two densities, a header that stays in view, clickable rows with keyboard focus and rows that stack on narrow screens. | `table` |
 | [Pagination](https://pixikit.com/r/pagination.json) | Page links for a list: a window of page numbers around the current one, ellipses for what is skipped, previous and next buttons, and a compact form that takes over on a narrow container. | `pagination` |
 | [Calendar](https://pixikit.com/r/calendar.json) | A month grid for picking a date or a date range: one or two months, today marked, disabled dates, a range with a hover preview, keyboard movement and a slide between months. | `calendar` |
 | [Chart](https://pixikit.com/r/chart.json) | Bar, line and area charts drawn as plain SVG: grid, ticks, a legend for several series, stacking, smooth curves and a tooltip that follows the pointer or the arrow keys. | `chart` |
@@ -418,12 +418,12 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [Stat Band](https://pixikit.com/r/proof-stat-band.json) | A band of three or four large numbers that count up when it scrolls into view, with accent bars, drawing dividers and a note that opens on hover. | `proof-stat-band` |
 | [Beam Banner](https://pixikit.com/r/cta-beam-banner.json) | A closing call-to-action card with a light beam that runs around its border, a spotlight that follows the pointer, words that rise in and an arrow button. | `cta-beam-banner` |
 | [Command CTA](https://pixikit.com/r/cta-command-cta.json) | A developer call to action: heading and buttons beside a terminal-style box with package-manager tabs, a command that types itself and re-types only what differs, and a copy button. | `cta-command-cta` |
-| [Fold List](https://pixikit.com/r/faq-fold-list.json) | A question and answer accordion with a smooth fold, a plus that turns into a minus, a tinted open row with an accent bar, and a search field that highlights matches and opens the rows they appear in. | `faq-fold-list` |
+| [Fold List](https://pixikit.com/r/faq-fold-list.json) | A question and answer accordion with a smooth fold, a plus that turns into a minus, a tinted open row, and a search field that highlights matches and opens the rows they appear in. | `faq-fold-list` |
 | [Topic Tabs](https://pixikit.com/r/faq-topic-tabs.json) | An FAQ grouped by topic: a topic list with a gliding highlight and a progress rail beside the questions of the chosen topic, which cross-fade and resize as you switch. The list becomes a scrolling row in a narrow container. | `faq-topic-tabs` |
 | [Pin Story](https://pixikit.com/r/content-pin-story.json) | A long-form section: short chapters scroll past while one media panel stays pinned and changes to match the chapter in view. A rail of buttons fills to the active chapter. The panel sits inline above each chapter in a narrow container. | `content-pin-story` |
 | [Release Feed](https://pixikit.com/r/content-release-feed.json) | A changelog section: releases in date order on a vertical line that draws as you scroll, filtered by kind with a gliding chip marker and a live count. Long point lists fold behind a Show more toggle. | `content-release-feed` |
 | [Face Grid](https://pixikit.com/r/company-face-grid.json) | A team section: a grid of people cards where the name bar rises on hover or focus to show a bio line by line and a row of links, with team chips that glide a marker and shuffle the cards into place. | `company-face-grid` |
-| [Role Board](https://pixikit.com/r/company-role-board.json) | A careers section: open roles grouped under sticky team headings, with team and place filters that glide a marker, rows that collapse as they leave, and an arrow and a straight accent bar that appear on hover or focus. | `company-role-board` |
+| [Role Board](https://pixikit.com/r/company-role-board.json) | A careers section: open roles grouped under sticky team headings, with team and place filters that glide a marker, rows that collapse as they leave, and an arrow that appears on hover or focus. | `company-role-board` |
 | [Showcase Sign In](https://pixikit.com/r/auth-showcase-sign-in.json) | A split sign-in screen: a form that flips between sign in and sign up with a strength meter, beside a showcase panel with a drifting gradient backdrop and quotes that rotate under progress pills. | `auth-showcase-sign-in` |
 | [Code Entry](https://pixikit.com/r/auth-code-entry.json) | A verification card with one box per character: typing, deleting, arrows and paste move between boxes, a blinking caret marks the active one, and busy, error and success states play on the row. | `auth-code-entry` |
 | [Reach Form](https://pixikit.com/r/contact-reach-form.json) | A contact section: a pitch with route cards on one side and a form on the other, with topic chips that glide, validation, a busy button and a sent panel that folds in. | `contact-reach-form` |
@@ -432,7 +432,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 </details>
 
 <details>
-<summary><strong>Helpers</strong> (9)</summary>
+<summary><strong>Helpers</strong> (10)</summary>
 
 | Item | What | Name |
 | :-- | :-- | :-- |
@@ -444,6 +444,7 @@ Everything in this repository is free for good. [PixiKit Pro](https://pixikit.co
 | [World Land](https://pixikit.com/r/world-land.json) | A one-degree land mask of the world and a list of large cities, for dotted maps and globes. | `world-land` |
 | [Hex Dots](https://pixikit.com/r/hex-dots.json) | Draws a 3D scene as glowing dots on a hexagonal grid, each dot taking the light of the surface behind it, with sway, pointer lean, focus and dimming handled. The dot objects build on it. | `hex-dots` |
 | [Wire 3D](https://pixikit.com/r/wire-3d.json) | Draws a 3D line scene on a canvas in orthographic view: back edges dotted, corner markers in an accent colour, lines brightening on hover or when active, paused offscreen and while still. The wire effects build on it. | `wire-3d` |
+| [Tab Fit](https://pixikit.com/r/tab-fit.json) | Keeps a row of tabs on one line. It folds the parts you mark first, then says which tabs belong in a More menu. | `tab-fit` |
 | [Nav Tree](https://pixikit.com/r/nav-tree.json) | Helpers for a nested navigation list: which item the current path names, the path down to it, and the counts and dots a closed section shows. The shells build on it. | `nav-tree` |
 
 </details>

@@ -47,12 +47,14 @@ const swatch = (i: number) => {
 const DEFAULT_ITEMS: GlideGridItem[] = Array.from({ length: 12 }, (_, i) => ({ src: swatch(i), alt: `Gradient tile ${i + 1}` }));
 const DEFAULT_BOUNDS = { x: 200, y: 100 };
 
+const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const S = {
   root: 'inset-0 cursor-grab touch-none select-none overflow-hidden outline-none data-[mode=absolute]:absolute data-[mode=fixed]:fixed data-[dragging=true]:cursor-grabbing data-[draggable=false]:cursor-default',
   grid: 'absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 will-change-transform',
   column: 'flex flex-col',
-  item: 'group relative block aspect-square cursor-pointer appearance-none border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]',
-  image: 'pointer-events-none block size-full max-w-none object-cover transition-transform duration-300 ease-in-out group-hover:scale-105',
+  item: 'group relative block aspect-square cursor-pointer appearance-none border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] motion-reduce:!transition-none',
+  image: 'pointer-events-none block size-full max-w-none object-cover transition-transform duration-300 ease-in-out group-hover:scale-105 motion-reduce:transition-none',
 };
 
 export function GlideGrid({
@@ -100,6 +102,7 @@ export function GlideGrid({
     const root = rootRef.current;
     const grid = gridRef.current;
     if (!root || !grid) return;
+    const still = calm();
     const pos = { x: 0, y: 0 };
     const tgt = { x: 0, y: 0 };
     const vel = { x: 0, y: 0 };
@@ -129,7 +132,7 @@ export function GlideGrid({
       prev = now;
       const f = dt * 60;
       if (!dragging) {
-        if (Math.abs(vel.x) > 0.05 || Math.abs(vel.y) > 0.05) {
+        if (!still && (Math.abs(vel.x) > 0.05 || Math.abs(vel.y) > 0.05)) {
           drag('x', vel.x * f, limX);
           drag('y', vel.y * f, limY);
           vel.x *= Math.pow(0.91, f);
@@ -139,14 +142,14 @@ export function GlideGrid({
         } else {
           vel.x = 0;
           vel.y = 0;
-          const k = 1 - Math.exp(-dt / Math.max(0.03, wheelSmoothing / 3));
+          const k = still ? 1 : 1 - Math.exp(-dt / Math.max(0.03, wheelSmoothing / 3));
           pos.x += (tgt.x - pos.x) * k;
           pos.y += (tgt.y - pos.y) * k;
         }
         const homeX = clampTo(pos.x, limX);
         const homeY = clampTo(pos.y, limY);
         if (homeX !== pos.x || homeY !== pos.y) {
-          const k = 1 - Math.pow(0.85, f);
+          const k = still ? 1 : 1 - Math.pow(0.85, f);
           pos.x += (homeX - pos.x) * k;
           pos.y += (homeY - pos.y) * k;
           tgt.x = pos.x;

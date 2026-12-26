@@ -55,25 +55,25 @@ const S = {
   main: 'flex min-w-0 data-[layout=inline]:flex-row data-[layout=inline]:items-center data-[layout=inline]:justify-between data-[layout=inline]:gap-4 data-[layout=stacked]:flex-col data-[layout=stacked]:items-stretch data-[layout=stacked]:gap-3',
   text: 'flex min-w-0 flex-1 flex-col gap-0.5',
   head: 'flex min-w-0 items-center gap-2',
-  title: 'text-sm font-medium leading-5 text-[color:var(--foreground)]',
-  check: 'size-4 shrink-0 text-[color:var(--pk-sr-success)] opacity-0 transition-opacity duration-500 data-[show=true]:opacity-100 motion-reduce:transition-none',
+  title: 'text-sm font-medium leading-5 text-[color:var(--foreground)] data-[toggle=true]:cursor-pointer data-[toggle=true]:select-none',
+  check: 'size-4 shrink-0 text-[color:color-mix(in_oklab,var(--pk-sr-success)_75%,var(--foreground))] opacity-0 transition-opacity duration-500 data-[show=true]:opacity-100 motion-reduce:transition-none',
   path: '[stroke-dasharray:14] [stroke-dashoffset:14] transition-[stroke-dashoffset] duration-300 data-[show=true]:[stroke-dashoffset:0] motion-reduce:transition-none',
   description: 'm-0 text-sm leading-5 text-[color:var(--muted-foreground)]',
   control: 'flex min-w-0 shrink-0 items-center gap-2 data-[layout=stacked]:w-full data-[layout=stacked]:shrink',
-  switch: 'relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border-0 bg-[color-mix(in_oklab,var(--foreground)_20%,var(--background))] p-0 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 data-[checked=true]:bg-[var(--primary)] motion-reduce:transition-none',
+  switch: 'relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border-0 bg-[color-mix(in_oklab,var(--foreground)_20%,var(--background))] p-0 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 data-[checked=true]:bg-[var(--primary)] motion-reduce:transition-none [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-x-0.5 [@media(pointer:coarse)]:after:-inset-y-2.5 [@media(pointer:coarse)]:after:content-[""]',
   thumb: 'absolute left-0.5 top-0.5 inline-flex size-5 items-center justify-center rounded-full bg-[var(--background)] text-[color:var(--muted-foreground)] shadow-[0_1px_2px_rgb(0_0_0/0.25)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.5,1)] data-[checked=true]:translate-x-4 motion-reduce:transition-none',
   spinner: 'size-3 animate-spin motion-reduce:animate-none',
-  button: 'inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 text-sm font-medium text-[color:var(--foreground)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[var(--background)] disabled:active:scale-100 data-[tone=danger]:border-[color-mix(in_oklab,var(--pk-sr-danger)_45%,var(--border))] data-[tone=danger]:data-[solid=false]:text-[color:var(--pk-sr-danger)] data-[tone=danger]:data-[solid=false]:hover:bg-[color-mix(in_oklab,var(--pk-sr-danger)_10%,transparent)] data-[solid=true]:border-[var(--pk-sr-danger)] data-[solid=true]:bg-[var(--pk-sr-danger)] data-[solid=true]:text-[color:var(--destructive-foreground,oklch(0.985_0_0))] data-[solid=true]:hover:bg-[color-mix(in_oklab,var(--pk-sr-danger)_88%,black)] motion-reduce:transition-none motion-reduce:active:scale-100',
-  link: 'inline-flex cursor-pointer items-center gap-1.5 rounded-sm border-0 bg-transparent p-0 text-sm font-medium text-[color:var(--foreground)] underline decoration-[color-mix(in_oklab,currentColor_40%,transparent)] underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 data-[tone=danger]:text-[color:var(--pk-sr-danger)]',
+  button: 'inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 text-sm font-medium text-[color:var(--foreground)] transition-[background-color,border-color,transform] duration-150 hover:bg-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[var(--background)] disabled:active:scale-100 data-[tone=danger]:border-[color-mix(in_oklab,var(--pk-sr-danger)_45%,var(--border))] data-[tone=danger]:data-[solid=false]:text-[color:color-mix(in_oklab,var(--pk-sr-danger)_80%,var(--foreground))] data-[tone=danger]:data-[solid=false]:hover:bg-[color-mix(in_oklab,var(--pk-sr-danger)_10%,transparent)] data-[solid=true]:border-[var(--pk-sr-danger)] data-[solid=true]:bg-[var(--pk-sr-danger)] data-[solid=true]:text-[color:var(--destructive-foreground,oklch(0.985_0_0))] data-[solid=true]:hover:bg-[color-mix(in_oklab,var(--pk-sr-danger)_88%,black)] motion-reduce:transition-none motion-reduce:active:scale-100 [@media(pointer:coarse)]:min-h-11',
+  link: 'inline-flex cursor-pointer items-center gap-1.5 rounded-sm border-0 bg-transparent p-0 text-sm font-medium text-[color:var(--foreground)] underline decoration-[color-mix(in_oklab,currentColor_40%,transparent)] underline-offset-4 transition-[text-decoration-color] duration-150 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 data-[tone=danger]:text-[color:color-mix(in_oklab,var(--pk-sr-danger)_80%,var(--foreground))] [@media(pointer:coarse)]:min-h-11 min-h-6',
   confirm: 'inline-flex flex-wrap items-center gap-2',
   ask: 'text-sm font-medium text-[color:var(--foreground)]',
   field: 'flex min-w-0 items-center gap-2 data-[layout=inline]:w-[min(20rem,100%)] data-[layout=stacked]:w-full',
-  input: 'h-9 min-w-0 flex-1 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-3 text-sm text-[color:var(--foreground)] placeholder:text-[color:var(--muted-foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50',
+  input: 'h-9 min-w-0 flex-1 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] px-3 text-sm text-[color:var(--foreground)] placeholder:text-[color:var(--muted-foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 [@media(pointer:coarse)]:min-h-11',
   detail: 'mt-3 min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[color-mix(in_oklab,var(--muted)_50%,var(--background))] px-3 py-2.5 text-sm text-[color:var(--foreground)]',
   extra: 'grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100 motion-reduce:transition-none',
   inner: 'min-h-0 overflow-hidden',
-  message: 'flex items-center gap-2 pt-3 text-sm text-[color:var(--muted-foreground)] data-[tone=error]:text-[color:var(--pk-sr-danger)]',
-  retry: 'cursor-pointer rounded-sm border-0 bg-transparent p-0 text-sm font-medium text-[color:var(--foreground)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]',
+  message: 'flex items-center gap-2 pt-3 text-sm text-[color:var(--muted-foreground)] data-[tone=error]:text-[color:color-mix(in_oklab,var(--pk-sr-danger)_80%,var(--foreground))]',
+  retry: 'cursor-pointer rounded-sm border-0 bg-transparent p-0 text-sm font-medium text-[color:var(--foreground)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] [@media(pointer:coarse)]:min-h-11 min-h-6',
   hidden: 'sr-only',
 };
 
@@ -241,6 +241,7 @@ export function SettingRow({
     control_ = (
       <button
         type="button"
+        id={`${uid}-switch`}
         role="switch"
         aria-checked={on}
         aria-labelledby={titleId}
@@ -326,9 +327,15 @@ export function SettingRow({
       <div data-layout={placed} className={S.main}>
         <div className={S.text}>
           <div className={S.head}>
-            <span id={titleId} className={S.title}>
-              {title}
-            </span>
+            {control === 'switch' ? (
+              <label id={titleId} htmlFor={`${uid}-switch`} data-toggle={!off && !busy} className={S.title}>
+                {title}
+              </label>
+            ) : (
+              <span id={titleId} className={S.title}>
+                {title}
+              </span>
+            )}
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" data-show={flash} className={S.check}>
               <path
                 d="M3.5 8.5 6.5 11.5 12.5 4.5"

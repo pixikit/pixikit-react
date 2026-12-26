@@ -25,7 +25,7 @@ export type SignalAlertProps = {
   actions?: SignalAction[];
   /** A link at the far end on wide containers, under the text on narrow ones. */
   link?: { label: string; href: string };
-  /** `soft` tints the box, `outline` draws a coloured edge, `accent` adds a thick bar on the start edge. */
+  /** `soft` tints the box, `outline` draws a coloured edge, `accent` puts the icon on a solid tile in the tone. */
   variant?: 'soft' | 'outline' | 'accent';
   /** Shows the icon. */
   icon?: boolean;
@@ -48,7 +48,6 @@ const S = {
   root: 'pk-signal-alert',
   clip: 'pk-signal-alert__clip',
   box: 'pk-signal-alert__box',
-  edge: 'pk-signal-alert__edge',
   icon: 'pk-signal-alert__icon',
   glyph: 'pk-signal-alert__glyph',
   trace: 'pk-signal-alert__trace',
@@ -234,9 +233,8 @@ export function SignalAlert({
           onBlur={() => setHeld(false)}
           className={S.box}
         >
-          {variant === 'accent' && <span aria-hidden="true" className={S.edge} />}
           {icon && (
-            <span className={S.icon}>
+            <span data-variant={variant} className={S.icon}>
               <Glyph tone={tone} />
             </span>
           )}

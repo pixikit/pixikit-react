@@ -58,7 +58,7 @@ export default {
       type: 'string',
       optional: true,
       description: 'Colour of the text on the tag.',
-      default: '#ffffff',
+      default: '#1c1917',
       control: { type: 'color' }
     },
     {

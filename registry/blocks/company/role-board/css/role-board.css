@@ -238,25 +238,6 @@
     box-shadow: 0 0 0 2px var(--ring);
   }
 
-  .pk-company-role-board__bar {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 0.25rem;
-    pointer-events: none;
-    background-color: var(--primary);
-    transform: scaleY(0);
-    transition-property: transform;
-    transition-duration: 300ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .pk-company-role-board__row:hover .pk-company-role-board__bar,
-  .pk-company-role-board__row:focus-visible .pk-company-role-board__bar {
-    transform: scaleY(1);
-  }
-
   .pk-company-role-board__top {
     grid-column-start: 1;
     display: flex;
@@ -492,11 +473,20 @@
     .pk-company-role-board__group,
     .pk-company-role-board__item,
     .pk-company-role-board__row,
-    .pk-company-role-board__bar,
     .pk-company-role-board__arrow,
     .pk-company-role-board__more,
     .pk-company-role-board__button {
       transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-company-role-board__chip {
+      min-height: 2.75rem;
+    }
+
+    .pk-company-role-board__button {
+      min-height: 2.75rem;
     }
   }
 }

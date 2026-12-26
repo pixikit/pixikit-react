@@ -4,7 +4,7 @@ export default {
   name: 'company-role-board',
   title: 'Role Board',
   label: 'Role Board',
-  description: 'A careers section: open roles grouped under sticky team headings, with team and place filters that glide a marker, rows that collapse as they leave, and an arrow and a straight accent bar that appear on hover or focus.',
+  description: 'A careers section: open roles grouped under sticky team headings, with team and place filters that glide a marker, rows that collapse as they leave, and an arrow that appears on hover or focus.',
   kind: 'block',
   category: 'company',
   categories: ['company'],

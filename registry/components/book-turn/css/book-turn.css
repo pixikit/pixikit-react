@@ -49,4 +49,11 @@
     user-select: none;
     object-fit: cover;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-book-turn__book,
+    .pk-book-turn__leaf {
+      transition: none !important;
+    }
+  }
 }

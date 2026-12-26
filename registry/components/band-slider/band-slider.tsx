@@ -199,7 +199,7 @@ export function BandSlider({
                 className={cn(
                   'absolute inset-y-0 start-0',
                   i === active ? 'bg-[var(--bs-accent)]' : 'bg-foreground',
-                  glide && 'transition-[width] duration-300 ease-out',
+                  glide && 'transition-[width] duration-300 ease-out motion-reduce:transition-none',
                 )}
                 style={{ width: `${clamp((fill - (i * 100) / count) * count, 0, 100)}%` }}
               />
@@ -226,7 +226,7 @@ export function BandSlider({
           aria-hidden
           className={cn(
             'pointer-events-none absolute top-1/2 size-[var(--bs-thumb)] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[var(--bs-accent)] bg-background peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background rtl:translate-x-1/2',
-            glide && 'transition-[inset-inline-start] duration-300 ease-out',
+            glide && 'transition-[inset-inline-start] duration-300 ease-out motion-reduce:transition-none',
           )}
           style={{ insetInlineStart: `${fill}%` }}
         />
@@ -241,7 +241,7 @@ export function BandSlider({
             <li
               key={i}
               className={cn(
-                'block h-[2.2em] min-w-0 truncate rounded-[0.55em] border px-[0.4em] text-center font-mono leading-[calc(2.2em-2px)] font-medium transition-colors',
+                'block h-[2.2em] min-w-0 truncate rounded-[0.55em] border px-[0.4em] text-center font-mono leading-[calc(2.2em-2px)] font-medium transition-colors motion-reduce:transition-none',
                 i === active
                   ? 'border-[var(--bs-accent)] bg-[var(--bs-accent)] text-white'
                   : 'border-border bg-card text-muted-foreground',

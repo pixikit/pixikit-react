@@ -52,7 +52,7 @@
   }
 
   .pk-masonry__description {
-    font-size:11px;
+    font-size:12px;
     line-height:1.25;
     opacity:0.8;
   }
@@ -139,6 +139,12 @@
     .pk-masonry__image,
     .pk-masonry__caption {
       transition: none !important;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-masonry__close {
+      min-height: 2.75rem;
     }
   }
 }

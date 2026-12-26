@@ -18,7 +18,7 @@ export default {
     exports: ['FactSheet'],
   },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['skeleton'],
   files: [{ source: 'fact-sheet.tsx', target: 'components/blocks/fact-sheet.tsx' }],
   component: 'FactSheet',
   props: [

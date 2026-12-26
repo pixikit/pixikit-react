@@ -102,9 +102,9 @@ const S = {
   layer: 'pointer-events-none absolute inset-0',
   tick: 'absolute opacity-60',
   inner: 'absolute flex items-center justify-center',
-  text: 'absolute inset-0 flex items-center justify-center text-[11px] font-semibold tabular-nums leading-none',
+  text: 'absolute inset-0 flex items-center justify-center text-[12px] font-semibold tabular-nums leading-none',
   thumb: 'pointer-events-none absolute rounded-full transition-[height,width] duration-200 ease-out',
-  bubble: 'pointer-events-none absolute whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-4 transition-[opacity,scale] duration-150',
+  bubble: 'pointer-events-none absolute whitespace-nowrap rounded-md px-1.5 py-0.5 text-[12px] font-semibold tabular-nums leading-4 transition-[opacity,scale] duration-150',
   ring: 'pointer-events-none absolute rounded-[inherit]',
 };
 

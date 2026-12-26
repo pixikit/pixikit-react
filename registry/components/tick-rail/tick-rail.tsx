@@ -47,9 +47,9 @@ const DEFAULT_ITEMS = ['Overview', 'Components', 'Animations', 'Backgrounds', 'S
 const S = {
   root: 'relative m-0 inline-flex list-none flex-col p-0',
   row: 'relative flex items-center',
-  marker: 'block h-px shrink-0 origin-left',
-  tick: 'pointer-events-none absolute left-0 h-px origin-left',
-  item: 'flex cursor-pointer items-baseline gap-2.5 border-0 bg-transparent p-0 text-left leading-[1.25] outline-none focus-visible:underline',
+  marker: 'block h-px shrink-0 origin-left motion-reduce:!transition-none',
+  tick: 'pointer-events-none absolute left-0 h-px origin-left motion-reduce:!transition-none',
+  item: 'flex cursor-pointer items-baseline gap-2.5 border-0 bg-transparent p-0 text-left leading-[1.25] outline-none focus-visible:underline motion-reduce:!transition-none',
   index: 'font-mono text-[0.85em] tabular-nums',
 };
 

@@ -14,7 +14,7 @@ export type KbdProps = {
 
 const S = {
   group: 'inline-flex items-center gap-0.5 align-baseline',
-  key: 'inline-flex select-none items-center justify-center rounded-[0.3125rem] border border-b-2 border-solid border-[var(--border)] bg-[var(--muted)] font-sans font-medium leading-none tabular-nums text-[color:var(--muted-foreground)] data-[size=sm]:h-5 data-[size=sm]:min-w-5 data-[size=sm]:px-1 data-[size=sm]:text-[0.6875rem] data-[size=md]:h-6 data-[size=md]:min-w-6 data-[size=md]:px-1.5 data-[size=md]:text-xs',
+  key: 'inline-flex select-none items-center justify-center rounded-[0.3125rem] border border-b-2 border-solid border-[var(--border)] bg-[var(--muted)] font-sans font-medium leading-none tabular-nums text-[color:var(--muted-foreground)] data-[size=sm]:h-5 data-[size=sm]:min-w-5 data-[size=sm]:px-1 data-[size=sm]:text-[0.75rem] data-[size=md]:h-6 data-[size=md]:min-w-6 data-[size=md]:px-1.5 data-[size=md]:text-xs',
 };
 
 const subscribe = () => () => {};

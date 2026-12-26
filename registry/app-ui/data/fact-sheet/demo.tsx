@@ -8,7 +8,7 @@ const INITIAL: FactItem[] = [
   { id: 'ref', label: 'Customer ID', value: 'cus_4F7Q2M9K', copyable: true, badge: 'New' },
   { id: 'since', label: 'Customer since', value: new Date(2024, 2, 14), type: 'date', format: { dateStyle: 'long' } },
   { id: 'mrr', label: 'Monthly spend', value: 1840, type: 'money', format: { currency: 'USD' } },
-  { id: 'status', label: 'Status', value: 'Active', type: 'badge', tone: 'success', description: 'Active accounts are billed on the first of the month and can be paused at any time from the plan page.' },
+  { id: 'status', label: 'Status', value: 'Past due', type: 'badge', tone: 'warning', description: 'Past due accounts keep working for 14 days and are then paused until the open invoice is paid.' },
   { id: 'site', label: 'Website', value: 'maplestreet.example', type: 'link', href: 'https://maplestreet.example' },
   {
     id: 'notes',
@@ -44,7 +44,6 @@ export default function Demo() {
     <div className="mx-auto grid w-full max-w-2xl gap-3 p-8">
       <FactSheet
         title="Customer record"
-        description="Edit the name, copy the ID, open the files."
         items={items}
         layout="rows"
         striped={false}

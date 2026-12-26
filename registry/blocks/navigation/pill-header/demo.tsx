@@ -1,10 +1,11 @@
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import { PillHeader } from '@/components/marketing/navigation/pill-header';
 
 const BLOCKS = [0, 1, 2, 3];
 
 export default function Demo() {
   return (
-    <div className="relative h-[520px] w-full overflow-y-auto rounded-xl border border-border bg-background text-foreground">
+    <ScrollArea className="h-[520px] w-full overflow-hidden rounded-xl border border-border bg-background text-foreground" viewportClassName="relative">
       <PillHeader
         brandHref="/"
         scrollTarget="parent"
@@ -27,6 +28,6 @@ export default function Demo() {
           </section>
         ))}
       </main>
-    </div>
+    </ScrollArea>
   );
 }

@@ -47,6 +47,8 @@ const swatch = (i: number) => {
 };
 const DEFAULT_IMAGES: AmbientCarouselImage[] = Array.from({ length: 6 }, (_, i) => ({ src: swatch(i), alt: `Gradient card ${i + 1}` }));
 
+const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const S = {
   root: 'pk-ambient-carousel',
   glow: 'pk-ambient-carousel__glow',
@@ -94,6 +96,7 @@ export function AmbientCarousel({
     const root = rootRef.current;
     if (!root) return;
     const s = state.current;
+    const still = calm();
     let W = root.clientWidth;
     let H = root.clientHeight;
     let cardW = Math.min(window.innerWidth * 0.26, 360);
@@ -140,13 +143,13 @@ export function AmbientCarousel({
       prev = now;
       if (!dragging) {
         if (s.target !== null) {
-          s.pos += (s.target - s.pos) * (1 - Math.pow(0.93, f));
+          s.pos += (s.target - s.pos) * (still ? 1 : 1 - Math.pow(0.93, f));
           s.vel = 0;
           if (Math.abs(s.target - s.pos) < 0.001) {
             s.pos = s.target;
             s.target = null;
           }
-        } else if (Math.abs(s.vel) > 0.0015) {
+        } else if (!still && Math.abs(s.vel) > 0.0015) {
           s.pos += s.vel * f;
           s.vel *= Math.pow(frictionFactor, f);
         } else s.vel = 0;
@@ -169,6 +172,10 @@ export function AmbientCarousel({
       const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       e.preventDefault();
       s.target = null;
+      if (still) {
+        s.pos += (d / pitch) * wheelSensitivity;
+        return;
+      }
       s.vel = clamp(s.vel + (d / pitch) * 0.3 * wheelSensitivity, -0.6, 0.6);
     };
     const onDown = (e: PointerEvent) => {

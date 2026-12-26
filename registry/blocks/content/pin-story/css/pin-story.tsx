@@ -288,7 +288,7 @@ function findScroller(from: HTMLElement): HTMLElement | null {
 
 /** A long-form section: chapters scroll past while one media panel stays pinned and follows the chapter in view. */
 export function PinStory({
-  eyebrow = 'How it comes together',
+  eyebrow = '',
   heading = 'From first draft to final check',
   lead = 'Four short chapters that follow one piece of work from start to finish.',
   chapters = DEFAULT_CHAPTERS,

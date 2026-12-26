@@ -66,6 +66,8 @@ const S = {
   hidden: 'sr-only',
   icon: 'inline-flex size-[1.25em] shrink-0 items-center justify-center [&>svg]:size-full',
   item: 'relative inline-flex cursor-pointer select-none items-center justify-center gap-[0.5em] whitespace-nowrap border-0 bg-transparent font-[inherit] leading-none text-[color:var(--pk-sc-text)] outline-none transition-colors duration-[250ms] hover:text-[color:var(--pk-sc-active)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-[color:var(--pk-sc-text)] data-[active=true]:text-[color:var(--pk-sc-active)] data-[full=true]:flex-1 motion-reduce:transition-none',
+  reach: '[@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:inset-x-0 [@media(pointer:coarse)]:after:top-1/2 [@media(pointer:coarse)]:after:h-11 [@media(pointer:coarse)]:after:-translate-y-1/2 [@media(pointer:coarse)]:after:content-[""]',
+  tall: '[@media(pointer:coarse)]:!min-h-11',
 };
 
 const DEFAULT_OPTIONS = ['Personal', 'Team'];
@@ -101,7 +103,7 @@ export function SegmentedControl({
   fontWeight = 400,
   duration = 0.3,
   easing = 'ease',
-  trackColor = 'transparent',
+  trackColor = 'var(--background)',
   borderColor = 'var(--border)',
   borderWidth = 1,
   pillColor = 'var(--muted)',
@@ -247,7 +249,7 @@ export function SegmentedControl({
           data-active={i === index}
           data-full={fullWidth}
           onClick={() => pick(entry.value)}
-          className={S.item}
+          className={`${S.item} ${orientation === 'column' ? S.tall : S.reach}`}
           style={{ padding: `0 ${itemPaddingX}px`, minHeight: orientation === 'column' ? height - padding * 2 - borderWidth * 2 : undefined, borderRadius: pillRadius }}
         >
           {entry.icon && (

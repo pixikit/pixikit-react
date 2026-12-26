@@ -369,7 +369,7 @@ export function PinStack({
       data-slot="pin-stack"
       tabIndex={useWindowScroll ? undefined : 0}
       style={{ '--ps-radius': `${borderRadius}px`, ...(cardHeight > 0 ? { '--ps-height': `${cardHeight <= 1 ? Math.round(cardHeight * (view || 500)) : cardHeight}px` } : null) } as CSSProperties}
-      className={cn(useWindowScroll ? 'relative w-full' : 'relative h-[500px] w-full overflow-y-auto overscroll-contain outline-none [scrollbar-width:none]', className)}
+      className={cn(useWindowScroll ? 'relative w-full' : 'relative h-[500px] w-full overflow-y-auto overscroll-contain outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-[var(--ring)] [scrollbar-width:none]', className)}
     >
       {(showProgress || showCounter) && (
         <div aria-hidden className={S.hud}>

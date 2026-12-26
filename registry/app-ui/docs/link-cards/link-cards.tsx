@@ -54,9 +54,9 @@ const S = {
   chip: 'inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-solid border-[var(--border)] bg-[var(--muted)] text-[color:var(--foreground)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.5,1)] group-hover/card:[transform:translateY(-2px)] group-focus-visible/card:[transform:translateY(-2px)] group-data-[disabled=true]/card:[transform:none] motion-reduce:transition-none [&_svg]:size-[18px]',
   text: 'grid min-w-0 flex-1 gap-0.5 pr-5',
   name: 'flex min-w-0 items-center gap-2 text-sm font-medium leading-5',
-  label: 'min-w-0 truncate',
+  label: 'min-w-0 [overflow-wrap:anywhere]',
   blurb: 'text-sm leading-5 text-[color:var(--muted-foreground)]',
-  badge: 'inline-flex h-5 shrink-0 items-center rounded-full border border-solid border-[var(--border)] bg-[var(--muted)] px-2 text-[11px] font-medium leading-none text-[color:var(--muted-foreground)]',
+  badge: 'inline-flex h-5 shrink-0 items-center rounded-full border border-solid border-[var(--border)] bg-[var(--muted)] px-2 text-[12px] font-medium leading-none text-[color:var(--muted-foreground)]',
   arrow: 'pointer-events-none absolute right-3.5 top-3.5 size-4 text-[color:var(--muted-foreground)] opacity-0 [&_svg]:size-full transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [transform:translateX(-6px)] data-[external=true]:opacity-60 data-[external=true]:[transform:none] group-hover/card:text-[color:var(--foreground)] group-hover/card:opacity-100 group-hover/card:[transform:none] group-focus-visible/card:text-[color:var(--foreground)] group-focus-visible/card:opacity-100 group-focus-visible/card:[transform:none] group-data-[external=true]/card:group-hover/card:[transform:translate(2px,-2px)] group-data-[external=true]/card:group-focus-visible/card:[transform:translate(2px,-2px)] motion-reduce:transition-none',
   hidden: 'sr-only',
 };

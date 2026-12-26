@@ -5,7 +5,6 @@ export default function Demo() {
     <div className="flex min-h-[520px] w-full items-center">
       <div className="w-full">
         <CommandCta
-          eyebrow="Get started"
           heading="Start building in one command"
           text="Install the package, import it and ship. It works with the tools you already use."
           primary={{ label: 'Read the docs', href: '#' }}

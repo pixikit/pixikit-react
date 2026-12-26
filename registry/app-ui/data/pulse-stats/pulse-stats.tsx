@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { Tooltip } from '@/components/pixikit/tooltip';
+import { Skeleton } from '@/components/pixikit/skeleton';
 
 export type PulseStat = {
   id: string;
@@ -66,19 +67,21 @@ const S = {
   value:
     'm-0 text-[1.75rem] font-semibold leading-9 tracking-tight tabular-nums text-[color:var(--foreground)] data-[size=lg]:text-[2.25rem] data-[size=lg]:leading-[2.75rem]',
   delta:
-    'm-0 inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium tabular-nums data-[tone=good]:bg-[color-mix(in_oklab,var(--pk-ps-good)_12%,transparent)] data-[tone=good]:text-[color:var(--pk-ps-good)] data-[tone=bad]:bg-[color-mix(in_oklab,var(--pk-ps-bad)_12%,transparent)] data-[tone=bad]:text-[color:var(--pk-ps-bad)] data-[tone=flat]:bg-[var(--muted)] data-[tone=flat]:text-[color:var(--muted-foreground)]',
+    'm-0 inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium tabular-nums data-[tone=good]:bg-[color-mix(in_oklab,var(--pk-ps-good)_12%,transparent)] data-[tone=good]:text-[color:color-mix(in_oklab,var(--pk-ps-good)_75%,var(--foreground))] data-[tone=bad]:bg-[color-mix(in_oklab,var(--pk-ps-bad)_12%,transparent)] data-[tone=bad]:text-[color:color-mix(in_oklab,var(--pk-ps-bad)_80%,var(--foreground))] data-[tone=flat]:bg-[var(--muted)] data-[tone=flat]:text-[color:var(--muted-foreground)]',
   arrow: 'size-3 transition-transform duration-300 data-[direction=down]:rotate-180 data-[direction=flat]:rotate-90 motion-reduce:transition-none',
   shift: 'm-0 mt-0.5 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1',
   shiftLabel: 'text-xs text-[color:var(--muted-foreground)]',
-  note: 'm-0 truncate text-xs leading-5 text-[color:var(--muted-foreground)]',
+  note: 'm-0 text-xs leading-5 text-[color:var(--muted-foreground)] [overflow-wrap:anywhere]',
   chart:
-    'relative m-0 mt-3 h-10 w-full touch-none data-[tone=good]:text-[color:var(--pk-ps-good)] data-[tone=bad]:text-[color:var(--pk-ps-bad)] data-[tone=flat]:text-[color:var(--muted-foreground)]',
+    'relative m-0 mt-3 h-10 w-full touch-none data-[tone=good]:text-[color:color-mix(in_oklab,var(--pk-ps-good)_75%,var(--foreground))] data-[tone=bad]:text-[color:color-mix(in_oklab,var(--pk-ps-bad)_80%,var(--foreground))] data-[tone=flat]:text-[color:var(--muted-foreground)]',
   draw: 'absolute inset-0',
   svg: 'block size-full overflow-visible',
   dot: 'pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-current shadow-[0_0_0_3px_var(--card)]',
   guide: 'pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-[var(--border)]',
-  tip: 'pointer-events-none absolute bottom-full mb-1 -translate-x-1/2 whitespace-nowrap rounded-md bg-[var(--foreground)] px-1.5 py-0.5 text-[11px] font-medium leading-4 tabular-nums text-[color:var(--background)]',
-  ghost: 'animate-pulse rounded-md bg-[var(--muted)] motion-reduce:animate-none',
+  tip: 'pointer-events-none absolute bottom-full mb-1 -translate-x-1/2 whitespace-nowrap rounded-md bg-[var(--foreground)] px-1.5 py-0.5 text-[12px] font-medium leading-4 tabular-nums text-[color:var(--background)]',
+  boneLabel: 'my-[3px]',
+  boneValue: 'my-1',
+  boneChart: 'mt-3 rounded-md',
   hidden: 'sr-only',
 };
 
@@ -310,7 +313,7 @@ export function PulseStats({
   showTrend = true,
   loading = false,
   compareLabel = 'from the period before',
-  wrapLabels = false,
+  wrapLabels = true,
   size = 'md',
   iconStyle = 'plain',
   className,
@@ -330,9 +333,9 @@ export function PulseStats({
       {loading
         ? stats.map((stat) => (
             <div key={stat.id} data-surface={surface} className={S.cell}>
-              <span className={S.ghost} style={{ width: '45%', height: 14, marginBlock: 3 }} />
-              <span className={S.ghost} style={{ width: '70%', height: 28, marginBlock: 4 }} />
-              {showTrend && <span className={S.ghost} style={{ width: '100%', height: 40, marginTop: 12 }} />}
+              <Skeleton width="45%" height={14} className={S.boneLabel} />
+              <Skeleton width="70%" height={size === 'lg' ? 36 : 28} className={S.boneValue} />
+              {showTrend && stat.trend && stat.trend.length > 1 && <Skeleton shape="block" height={40} className={S.boneChart} />}
             </div>
           ))
         : stats.map((stat) => (

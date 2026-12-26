@@ -169,7 +169,7 @@ const BUILT_IN = [LinkArt, SlidersArt, CardArt];
 
 /** A how-it-works section: numbered steps joined by a track that fills as each step plays. */
 export function StepTrack({
-  eyebrow = 'How it works',
+  eyebrow = '',
   heading = 'Go from idea to live in three steps',
   lead = 'Connect your tools, tune the details and publish when you are ready.',
   steps = DEFAULT_STEPS,

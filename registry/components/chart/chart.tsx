@@ -38,7 +38,7 @@ const TONES = ['oklch(0.62 0.19 260)', 'oklch(0.7 0.15 160)', 'oklch(0.76 0.16 7
 const S = {
   root: 'relative block w-full min-w-0 select-none text-[color:var(--foreground)]',
   svg: 'block overflow-visible rounded-md outline-none [touch-action:pan-y] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ring)]',
-  tick: 'fill-[var(--muted-foreground)] text-[11px] tabular-nums',
+  tick: 'fill-[var(--muted-foreground)] text-[12px] tabular-nums',
   reveal: 'transition-[width] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
   bar: 'transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
   guide: 'pointer-events-none transition-opacity duration-150 motion-reduce:transition-none',
@@ -172,7 +172,7 @@ export function Chart({
   const bottom = ticks[0];
 
   const labels = ticks.map(valueFormat);
-  const left = Math.max(...labels.map((t) => t.length), 1) * 6.6 + 16;
+  const left = Math.max(...labels.map((t) => t.length), 1) * 7.2 + 16;
   const innerW = Math.max(1, w - left - MARGIN.right);
   const innerH = Math.max(1, height - MARGIN.top - MARGIN.bottom);
   const bw = innerW / Math.max(n, 1);

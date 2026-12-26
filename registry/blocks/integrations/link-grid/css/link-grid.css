@@ -273,9 +273,7 @@
   }
 
   .pk-integrations-link-grid__name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     border-radius: 0.125rem;
     font-size: 0.875rem;
     line-height: 1.25rem;
@@ -294,9 +292,7 @@
   }
 
   .pk-integrations-link-grid__text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.25rem;
@@ -478,6 +474,20 @@
     .pk-integrations-link-grid__tick,
     .pk-integrations-link-grid__label {
       transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-integrations-link-grid__chip {
+      min-height: 2.75rem;
+    }
+
+    .pk-integrations-link-grid__input {
+      min-height: 2.75rem;
+    }
+
+    .pk-integrations-link-grid__button {
+      min-height: 2.75rem;
     }
   }
 }

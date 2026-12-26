@@ -18,7 +18,7 @@ export default {
     exports: ["SectionBar"],
   },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['menu', 'tab-fit'],
   files: [{ source: 'section-bar.tsx', target: 'components/blocks/section-bar.tsx' }],
   component: 'SectionBar',
   props: [

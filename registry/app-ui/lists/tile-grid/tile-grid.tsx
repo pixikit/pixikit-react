@@ -13,6 +13,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { Progress } from '@/components/pixikit/progress';
+import { Skeleton } from '@/components/pixikit/skeleton';
 
 export type TileTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
 
@@ -92,14 +93,14 @@ const S = {
   card: 'group/tile relative flex h-full min-w-0 flex-col overflow-hidden bg-[var(--card)] text-[color:var(--card-foreground,var(--foreground))] transition-[transform,box-shadow,background-color] duration-200 data-[clickable=true]:cursor-pointer data-[surface=cards]:rounded-xl data-[surface=cards]:border data-[surface=cards]:border-solid data-[surface=cards]:border-[var(--border)] data-[surface=cards]:hover:-translate-y-0.5 data-[surface=cards]:hover:shadow-[0_6px_18px_-8px_rgb(0_0_0/0.18)] data-[surface=joined]:border-b data-[surface=joined]:border-e data-[surface=joined]:border-solid data-[surface=joined]:border-[var(--border)] data-[surface=joined]:hover:bg-[color-mix(in_oklab,var(--muted)_40%,var(--card))] has-[[data-tile-focus]:focus-visible]:outline-2 has-[[data-tile-focus]:focus-visible]:outline-offset-2 has-[[data-tile-focus]:focus-visible]:outline-[var(--ring)] data-[selected=true]:shadow-[0_0_0_2px_var(--primary)] data-[surface=joined]:data-[selected=true]:shadow-[inset_0_0_0_2px_var(--primary)] motion-reduce:transition-none',
   main: 'flex min-w-0 flex-1 flex-col data-[layout=horizontal]:flex-row',
   media:
-    'relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden bg-[color-mix(in_oklab,var(--pk-tg-tone,var(--muted-foreground))_14%,var(--muted))] text-[color:var(--pk-tg-tone,var(--muted-foreground))] data-[layout=horizontal]:aspect-auto data-[layout=horizontal]:w-28 data-[tone=primary]:[--pk-tg-tone:var(--primary)] data-[tone=success]:[--pk-tg-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=warning]:[--pk-tg-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-tg-tone:var(--destructive,oklch(0.58_0.2_27))] data-[tone=info]:[--pk-tg-tone:var(--info,oklch(0.6_0.15_250))]',
+    'relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden bg-[color-mix(in_oklab,var(--pk-tg-tone,var(--muted-foreground))_14%,var(--muted))] text-[color:color-mix(in_oklab,var(--pk-tg-tone,var(--muted-foreground))_62%,var(--foreground))] data-[layout=horizontal]:aspect-auto data-[layout=horizontal]:w-28 data-[tone=primary]:[--pk-tg-tone:var(--primary)] data-[tone=success]:[--pk-tg-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=warning]:[--pk-tg-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-tg-tone:var(--destructive,oklch(0.58_0.2_27))] data-[tone=info]:[--pk-tg-tone:var(--info,oklch(0.6_0.15_250))]',
   image:
     'absolute inset-0 size-full scale-105 object-cover opacity-0 blur-xl transition-[opacity,filter,transform] duration-500 data-[loaded=true]:scale-100 data-[loaded=true]:opacity-100 data-[loaded=true]:blur-0 motion-reduce:transition-none',
   art: 'absolute inset-0 flex items-center justify-center overflow-hidden',
   bar: 'mt-1',
   mark: 'inline-flex items-center justify-center text-xl font-semibold leading-none tracking-wide [&_svg]:size-6',
   check:
-    'absolute start-2 top-2 z-[2] inline-flex size-6 cursor-pointer items-center justify-center rounded-md border border-solid border-[var(--border)] bg-[var(--card)] p-0 text-[color:var(--primary-foreground)] opacity-0 shadow-sm outline-none transition-[opacity,background-color,border-color] duration-150 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[checked=true]:border-[var(--primary)] data-[checked=true]:bg-[var(--primary)] data-[checked=true]:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none',
+    'absolute start-2 top-2 z-[2] inline-flex size-6 cursor-pointer items-center justify-center rounded-md border border-solid border-[var(--border)] bg-[var(--card)] p-0 text-[color:var(--primary-foreground)] opacity-0 shadow-sm outline-none transition-[opacity,background-color,border-color] duration-150 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[checked=true]:border-[var(--primary)] data-[checked=true]:bg-[var(--primary)] data-[checked=true]:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-2.5 [@media(pointer:coarse)]:after:content-[""]',
   tick: 'size-3.5 [stroke-dasharray:20] [stroke-dashoffset:20] transition-[stroke-dashoffset] duration-300 data-[drawn=true]:[stroke-dashoffset:0] motion-reduce:transition-none',
   body: 'flex min-w-0 flex-1 flex-col gap-1.5 p-3.5',
   head: 'flex min-w-0 items-start gap-2',
@@ -113,16 +114,18 @@ const S = {
   fields: 'm-0 grid gap-1 border-t border-solid border-[var(--border)] px-3.5 py-2.5 text-xs leading-4',
   field: 'flex items-baseline justify-between gap-3',
   label: 'm-0 shrink-0 text-[color:var(--muted-foreground)]',
-  value: 'm-0 min-w-0 truncate text-end font-medium text-[color:var(--foreground)]',
+  value: 'm-0 min-w-0 text-end font-medium text-[color:var(--foreground)] [overflow-wrap:anywhere]',
   footer: 'm-0 flex border-t border-solid border-[var(--border)]',
-  foot: 'min-w-0 flex-1 cursor-pointer truncate border-s border-solid border-[var(--border)] bg-transparent px-3 py-2 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors first:border-s-0 hover:bg-[var(--muted)] focus-visible:bg-[var(--muted)] focus-visible:shadow-[inset_0_0_0_2px_var(--ring)] motion-reduce:transition-none',
+  foot: 'min-w-0 flex-1 cursor-pointer border-s border-solid border-[var(--border)] bg-transparent px-3 py-2 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors first:border-s-0 hover:bg-[var(--muted)] focus-visible:bg-[var(--muted)] focus-visible:shadow-[inset_0_0_0_2px_var(--ring)] motion-reduce:transition-none',
   trigger:
-    'relative -me-1.5 -mt-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[color:var(--muted-foreground)] outline-none transition-colors hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[open=true]:bg-[var(--muted)] data-[open=true]:text-[color:var(--foreground)]',
+    'relative -me-1.5 -mt-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[color:var(--muted-foreground)] outline-none transition-colors hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[open=true]:bg-[var(--muted)] data-[open=true]:text-[color:var(--foreground)] [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-2 [@media(pointer:coarse)]:after:content-[""]',
   menu: 'fixed left-0 top-0 z-[200] box-border min-w-[10rem] overflow-hidden rounded-lg border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] p-1 text-sm text-[color:var(--popover-foreground,var(--foreground))] shadow-[0_8px_24px_-6px_rgb(0_0_0/0.16),0_2px_6px_-2px_rgb(0_0_0/0.08)]',
   option:
-    'flex w-full cursor-pointer items-center rounded-md border-0 bg-transparent px-2.5 py-1.5 text-start font-[inherit] text-sm text-[color:inherit] outline-none transition-colors hover:bg-[var(--muted)] focus-visible:bg-[var(--muted)] data-[tone=danger]:text-[color:var(--destructive,oklch(0.58_0.2_27))]',
+    'flex w-full cursor-pointer items-center rounded-md border-0 bg-transparent px-2.5 py-1.5 text-start font-[inherit] text-sm text-[color:inherit] outline-none transition-colors hover:bg-[var(--muted)] focus-visible:bg-[var(--muted)] data-[tone=danger]:text-[color:color-mix(in_oklab,var(--destructive,oklch(0.58_0.2_27))_80%,var(--foreground))] [@media(pointer:coarse)]:min-h-11',
   empty: 'flex flex-col items-center justify-center gap-1 px-4 py-12 text-center text-sm text-[color:var(--muted-foreground)]',
-  ghost: 'animate-pulse rounded-md bg-[var(--muted)] motion-reduce:animate-none',
+  boneMedia: 'rounded-none',
+  boneTitle: 'my-[3px]',
+  boneText: 'my-[5px]',
   hidden: 'sr-only',
 };
 
@@ -600,13 +603,13 @@ export function TileGrid({
             <div data-surface={surface} className={S.card}>
               <div data-layout={layout} className={S.main}>
                 <div data-layout={layout} data-tone="neutral" className={S.media}>
-                  <span className={S.ghost} style={{ width: '100%', height: '100%', borderRadius: 0 }} />
+                  <Skeleton shape="block" width="100%" height="100%" className={S.boneMedia} />
                 </div>
                 <div className={S.body}>
-                  <span className={S.ghost} style={{ width: '60%', height: 14 }} />
-                  <span className={S.ghost} style={{ width: '40%', height: 10 }} />
-                  <span className={S.ghost} style={{ width: '90%', height: 10, marginTop: 6 }} />
-                  <span className={S.ghost} style={{ width: '70%', height: 10 }} />
+                  <Skeleton width="60%" height={14} className={S.boneTitle} />
+                  <Skeleton width="40%" height={10} className={S.boneText} />
+                  <Skeleton width="90%" height={10} className={S.boneText} />
+                  <Skeleton width="70%" height={10} className={S.boneText} />
                 </div>
               </div>
             </div>

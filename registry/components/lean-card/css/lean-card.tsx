@@ -544,7 +544,7 @@ export function LeanCard({
         <figcaption
           ref={tip}
           className={S.tip}
-          style={{ padding: '4px 10px', borderRadius: 4, background: '#fff', color: '#18181b', fontSize: 10, fontWeight: 500, opacity: 0, transition: 'opacity 150ms', transformOrigin: '0 0', boxShadow: '0 4px 14px rgba(0,0,0,0.25)' }}
+          style={{ padding: '4px 10px', borderRadius: 4, background: '#fff', color: '#18181b', fontSize: 12, fontWeight: 500, opacity: 0, transition: 'opacity 150ms', transformOrigin: '0 0', boxShadow: '0 4px 14px rgba(0,0,0,0.25)' }}
         >
           {captionText}
         </figcaption>

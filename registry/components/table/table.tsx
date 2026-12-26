@@ -1,7 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { ScrollArea } from '@/components/pixikit/scroll-area';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 export type TableRow = Record<string, unknown>;
 
@@ -46,22 +45,26 @@ export type TableProps = {
 
 const S = {
   root: 'relative w-full min-w-0',
-  caption: 'caption-top px-4 pb-3 pt-4 text-start text-sm font-medium text-[color:var(--foreground)]',
-  frame: 'w-full overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--background)]',
-  view: 'relative overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,#000_var(--fl,0px),#000_calc(100%-var(--fr,0px)),transparent)]',
-  fadeLeft: '[--fl:28px]',
-  fadeRight: '[--fr:28px]',
-  table: 'w-full border-collapse text-start text-sm text-[color:var(--foreground)]',
-  head: 'relative z-[1]',
+  caption: 'group-data-[stack=true]/table:block caption-top px-4 pb-3 pt-4 text-start text-sm font-medium text-[color:var(--foreground)]',
+  frame: 'group/table w-full overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--background)]',
+  table: 'group-data-[stack=true]/table:block w-full border-collapse tabular-nums text-start text-sm text-[color:var(--foreground)]',
+  head: 'relative z-[1] group-data-[stack=true]/table:sr-only',
   th: 'text-start whitespace-nowrap bg-[var(--muted)] font-medium text-[color:var(--muted-foreground)] data-[highlight=true]:bg-[color-mix(in_oklab,var(--primary)_14%,var(--muted))] data-[highlight=true]:text-[color:var(--foreground)] transition-shadow duration-150 data-[align=center]:text-center data-[align=end]:text-end data-[density=compact]:px-3 data-[density=compact]:py-2 data-[density=compact]:text-xs data-[density=normal]:px-4 data-[density=normal]:py-3 data-[density=normal]:text-xs data-[stuck=true]:shadow-[0_1px_0_var(--border),0_8px_12px_-8px_rgb(0_0_0/0.2)] motion-reduce:transition-none',
-  row: 'border-t border-solid border-[var(--border)] transition-colors duration-150 first:border-t-0 data-[action=true]:cursor-pointer data-[action=true]:hover:bg-[var(--muted)] data-[action=true]:active:bg-[color-mix(in_oklab,var(--muted)_80%,var(--foreground))] data-[action=true]:focus-visible:outline-none data-[action=true]:focus-visible:ring-2 data-[action=true]:focus-visible:ring-inset data-[action=true]:focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
+  body: 'group-data-[stack=true]/table:block',
+  foot: 'group-data-[stack=true]/table:block',
+  row: 'group-data-[stack=true]/table:block group-data-[stack=true]/table:py-1.5 border-t border-solid border-[var(--border)] transition-colors duration-150 first:border-t-0 data-[action=true]:cursor-pointer data-[action=true]:hover:bg-[var(--muted)] data-[action=true]:active:bg-[color-mix(in_oklab,var(--muted)_80%,var(--foreground))] has-[[data-open-row]:focus-visible]:ring-2 has-[[data-open-row]:focus-visible]:ring-inset has-[[data-open-row]:focus-visible]:ring-[var(--ring)] motion-reduce:transition-none',
   note: 'block text-xs font-normal text-[color:var(--muted-foreground)]',
-  total: 'border-t border-solid border-[var(--border)] bg-[var(--muted)] font-semibold',
-  td: 'whitespace-nowrap data-[highlight=true]:bg-[color-mix(in_oklab,var(--primary)_6%,transparent)] data-[align=center]:text-center data-[align=end]:text-end data-[density=compact]:px-3 data-[density=compact]:py-1.5 data-[density=normal]:px-4 data-[density=normal]:py-3',
-  empty: 'px-4 py-10 text-center text-sm text-[color:var(--muted-foreground)]',
+  total: 'group-data-[stack=true]/table:block group-data-[stack=true]/table:py-1.5 border-t border-solid border-[var(--border)] bg-[var(--muted)] font-semibold',
+  open: 'sr-only',
+  td: 'group-data-[stack=true]/table:flex group-data-[stack=true]/table:justify-between group-data-[stack=true]/table:gap-4 group-data-[stack=true]/table:whitespace-normal group-data-[stack=true]/table:!px-4 group-data-[stack=true]/table:!py-1 group-data-[stack=true]/table:first:font-medium relative whitespace-nowrap data-[highlight=true]:bg-[color-mix(in_oklab,var(--primary)_6%,transparent)] data-[align=center]:text-center data-[align=end]:text-end data-[density=compact]:px-3 data-[density=compact]:py-1.5 data-[density=normal]:px-4 data-[density=normal]:py-3',
+  label: 'hidden shrink-0 text-[color:var(--muted-foreground)] group-data-[stack=true]/table:block',
+  value: 'contents group-data-[stack=true]/table:block group-data-[stack=true]/table:min-w-0 group-data-[stack=true]/table:text-end group-data-[stack=true]/table:[overflow-wrap:anywhere]',
+  empty: 'group-data-[stack=true]/table:block px-4 py-10 text-center text-sm text-[color:var(--muted-foreground)]',
 };
 
-/** A semantic data table with fixed columns, two densities, a sticky header and clickable rows; it scrolls sideways with faded edges when it is wider than its frame. */
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+/** A semantic data table with fixed columns, two densities, a sticky header and clickable rows; rows stack into labelled lines when the columns do not fit. */
 export function Table({
   columns,
   rows,
@@ -74,32 +77,32 @@ export function Table({
   caption,
   className,
 }: TableProps) {
-  const captionId = useId();
   const frame = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLTableSectionElement>(null);
-  const [edges, setEdges] = useState({ left: false, right: false });
   const [stuck, setStuck] = useState(false);
 
-  const measure = useCallback(() => {
+  const fit = useCallback(() => {
     const el = frame.current;
-    if (!el) return;
-    const rtl = getComputedStyle(el).direction === 'rtl';
-    const travel = Math.abs(el.scrollLeft);
-    const hasStart = travel > 1;
-    const hasEnd = travel + el.clientWidth < el.scrollWidth - 1;
-    const next = { left: rtl ? hasEnd : hasStart, right: rtl ? hasStart : hasEnd };
-    setEdges((prev) => (prev.left === next.left && prev.right === next.right ? prev : next));
+    const table = el?.firstElementChild;
+    if (!el || !(table instanceof HTMLElement)) return;
+    el.dataset.stack = 'false';
+    el.dataset.stack = String(table.offsetWidth > el.clientWidth + 1);
   }, []);
+
+  useIsoLayoutEffect(fit, [fit, columns, rows, totalRow, density]);
 
   useEffect(() => {
     const el = frame.current;
     if (!el) return;
-    const ro = new ResizeObserver(measure);
+    let width = -1;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth === width) return;
+      width = el.clientWidth;
+      fit();
+    });
     ro.observe(el);
-    if (el.firstElementChild) ro.observe(el.firstElementChild);
-    measure();
     return () => ro.disconnect();
-  }, [measure, columns, rows]);
+  }, [fit]);
 
   useEffect(() => {
     const el = frame.current;
@@ -132,50 +135,38 @@ export function Table({
   const keyOf = (row: TableRow, index: number) =>
     typeof rowKey === 'function' ? rowKey(row, index) : rowKey ? String(row[rowKey]) : String(index);
 
-  const onKey = (event: KeyboardEvent<HTMLTableRowElement>, row: TableRow, index: number) => {
-    if (event.target !== event.currentTarget) return;
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      onRowClick?.(row, index);
-    }
+  const nameOf = (row: TableRow, index: number) => {
+    const value = row[columns[0]?.key ?? ''];
+    return typeof value === 'string' || typeof value === 'number' ? String(value) : String(index + 1);
   };
 
-  const scrollable = edges.left || edges.right;
-
-  const hasCaption = !!caption;
-
-  useEffect(() => {
-    const el = frame.current;
-    if (!el) return;
-    if (scrollable) {
-      el.setAttribute('role', 'region');
-      el.tabIndex = 0;
-    }
-    if (scrollable && hasCaption) el.setAttribute('aria-labelledby', captionId);
-    return () => {
-      el.removeAttribute('role');
-      el.removeAttribute('tabindex');
-      el.removeAttribute('aria-labelledby');
-    };
-  }, [scrollable, hasCaption, captionId]);
-
-  const frameClass = [S.frame, edges.left && S.fadeLeft, edges.right && S.fadeRight].filter(Boolean).join(' ');
+  const cell = (column: TableColumn, row: TableRow, place: number) => {
+    const note = column.note?.(row);
+    return (
+      <>
+        {place > 0 && <span className={S.label}>{column.header}</span>}
+        <div className={S.value}>
+          {column.render ? column.render(row) : (row[column.key] as ReactNode)}
+          {note != null && <span className={S.note}>{note}</span>}
+        </div>
+      </>
+    );
+  };
 
   return (
     <div data-slot="table" className={[S.root, className].filter(Boolean).join(' ')}>
-      <ScrollArea orientation="horizontal" className={frameClass} viewportClassName={S.view} viewportRef={frame} onScroll={measure}>
-        <table className={S.table}>
+      <div ref={frame} className={S.frame}>
+        <table role="table" className={S.table}>
           {caption != null && (
-            <caption id={captionId} className={S.caption}>
-              {caption}
-            </caption>
+            <caption className={S.caption}>{caption}</caption>
           )}
-          <thead ref={head} className={S.head}>
-            <tr>
+          <thead ref={head} role="rowgroup" className={S.head}>
+            <tr role="row">
               {columns.map((column) => (
                 <th
                   key={column.key}
                   scope="col"
+                  role="columnheader"
                   data-align={column.align ?? 'start'}
                   data-density={density}
                   data-stuck={stuck}
@@ -188,20 +179,19 @@ export function Table({
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup" className={S.body}>
             {rows.map((row, index) => (
               <tr
                 key={keyOf(row, index)}
+                role="row"
                 data-action={onRowClick ? true : undefined}
-                tabIndex={onRowClick ? 0 : undefined}
                 onClick={onRowClick ? () => onRowClick(row, index) : undefined}
-                onKeyDown={onRowClick ? (event) => onKey(event, row, index) : undefined}
                 className={S.row}
               >
-                {columns.map((column) => (
-                  <td key={column.key} data-align={column.align ?? 'start'} data-density={density} data-highlight={column.highlight || undefined} className={S.td}>
-                    {column.render ? column.render(row) : (row[column.key] as ReactNode)}
-                    {column.note?.(row) != null && <span className={S.note}>{column.note(row)}</span>}
+                {columns.map((column, place) => (
+                  <td key={column.key} role="cell" data-align={column.align ?? 'start'} data-density={density} data-highlight={column.highlight || undefined} className={S.td}>
+                    {onRowClick && place === 0 && <button type="button" data-open-row="" aria-label={nameOf(row, index)} className={S.open} />}
+                    {cell(column, row, place)}
                   </td>
                 ))}
               </tr>
@@ -215,19 +205,18 @@ export function Table({
             )}
           </tbody>
           {totalRow && (
-            <tfoot>
-              <tr className={S.total}>
-                {columns.map((column) => (
-                  <td key={column.key} data-align={column.align ?? 'start'} data-density={density} data-highlight={column.highlight || undefined} className={S.td}>
-                    {column.render ? column.render(totalRow) : (totalRow[column.key] as ReactNode)}
-                    {column.note?.(totalRow) != null && <span className={S.note}>{column.note(totalRow)}</span>}
+            <tfoot role="rowgroup" className={S.foot}>
+              <tr role="row" className={S.total}>
+                {columns.map((column, place) => (
+                  <td key={column.key} role="cell" data-align={column.align ?? 'start'} data-density={density} data-highlight={column.highlight || undefined} className={S.td}>
+                    {cell(column, totalRow, place)}
                   </td>
                 ))}
               </tr>
             </tfoot>
           )}
         </table>
-      </ScrollArea>
+      </div>
     </div>
   );
 }

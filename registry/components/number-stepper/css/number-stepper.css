@@ -60,4 +60,21 @@
       font-size: 0.875rem;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-number-stepper__button {
+      transition: none !important;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-number-stepper__button {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    .pk-number-stepper__input {
+      min-height: 2.75rem;
+    }
+  }
 }

@@ -5,7 +5,7 @@ import { useControlledOpen, usePresence } from '@/lib/pixikit/layer';
 
 const S = {
   root: 'w-full',
-  trigger: 'group/trigger flex w-full cursor-pointer select-none items-center justify-between gap-3 rounded-lg border-0 bg-transparent px-3 py-2 text-left font-[inherit] text-sm font-medium leading-5 text-[color:var(--foreground)] outline-none transition-[background-color,transform] duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent motion-reduce:transition-none',
+  trigger: 'group/trigger flex w-full cursor-pointer select-none items-center justify-between gap-3 rounded-lg border-0 bg-transparent px-3 py-2 text-left font-[inherit] text-sm font-medium leading-5 text-[color:var(--foreground)] outline-none transition-[background-color,transform] duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   label: 'min-w-0 flex-1',
   chevron: 'inline-flex size-4 shrink-0 items-center justify-center text-[color:var(--muted-foreground)] transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[state=open]/trigger:rotate-180 motion-reduce:transition-none [&_svg]:size-4',
   panel: 'grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:grid-rows-[1fr] data-[state=closed]:invisible motion-reduce:transition-none',

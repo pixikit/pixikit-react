@@ -398,7 +398,7 @@ export function UsageCalculator({
   period = 'month',
   baseFee = 9,
   note = 'Prices before tax.',
-  cta = { label: 'Get started', href: '#' },
+  cta = { label: 'Choose this plan', href: '#' },
   labels = DEFAULT_LABELS,
   variant = 'compact',
   accentColor = '#7c3aed',

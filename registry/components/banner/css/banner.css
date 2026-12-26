@@ -67,15 +67,15 @@
   }
 
   .pk-banner[data-tone='info'] .pk-banner__icon {
-    color: var(--info, oklch(0.6 0.15 250));
+    color: color-mix(in oklab, var(--info, oklch(0.6 0.15 250)) 75%, var(--foreground));
   }
 
   .pk-banner[data-tone='warning'] .pk-banner__icon {
-    color: var(--warning, oklch(0.72 0.16 70));
+    color: color-mix(in oklab, var(--warning, oklch(0.72 0.16 70)) 60%, var(--foreground));
   }
 
   .pk-banner[data-tone='danger'] .pk-banner__icon {
-    color: var(--destructive, oklch(0.58 0.2 27));
+    color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 80%, var(--foreground));
   }
 
   .pk-banner__message {
@@ -130,6 +130,17 @@
     .pk-banner,
     .pk-banner__close {
       transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-banner__close {
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -8px -8px;
+      }
     }
   }
 }

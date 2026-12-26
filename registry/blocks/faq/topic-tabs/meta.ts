@@ -25,7 +25,7 @@ export default {
     ],
   },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['menu', 'tab-fit'],
   files: [
     {
       source: 'topic-tabs.tsx',

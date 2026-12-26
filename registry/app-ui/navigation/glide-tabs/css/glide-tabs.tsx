@@ -125,7 +125,7 @@ export function GlideTabs({
   variant = 'underline',
   size = 'md',
   fullWidth = false,
-  overflow = 'scroll',
+  overflow = 'menu',
   moreLabel = 'More',
   duration = 320,
   easing = 'smooth',

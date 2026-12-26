@@ -55,7 +55,7 @@ const S = {
   label:
     'pointer-events-none absolute top-0 flex -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-solid border-[#3f3f46] bg-[rgba(24,24,27,0.9)] py-1.5 pl-2.5 pr-3 text-xs font-medium leading-none text-[#f4f4f5] opacity-0 transition-[opacity,translate] duration-500 data-[side=left]:right-3 data-[side=right]:left-3 data-[side=left]:translate-x-2 data-[side=right]:-translate-x-2 data-[active=true]:translate-x-0 data-[active=true]:opacity-100 motion-reduce:transition-none',
   labelDot: 'size-2 shrink-0 rounded-full bg-[var(--c)]',
-  hotspot: 'absolute -left-4 -top-4 size-8 cursor-pointer rounded-full border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+  hotspot: 'absolute -left-4 -top-4 size-8 cursor-pointer rounded-full border-0 bg-transparent p-0 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:left-1/2 [@media(pointer:coarse)]:after:top-1/2 [@media(pointer:coarse)]:after:size-11 [@media(pointer:coarse)]:after:-translate-x-1/2 [@media(pointer:coarse)]:after:-translate-y-1/2 [@media(pointer:coarse)]:after:content-[""]',
 };
 
 const KINDS: GlyphKind[] = ['dot', 'square', 'diamond', 'hexagon', 'fork', 'ring'];

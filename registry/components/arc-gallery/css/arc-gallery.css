@@ -98,4 +98,14 @@
       transition: none;
     }
   }
+
+  @media (pointer: coarse) {
+    .pk-arc-gallery__close {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -6px -6px;
+      }
+    }
+  }
 }

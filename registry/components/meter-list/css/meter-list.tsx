@@ -174,7 +174,7 @@ export function MeterList({
   const top = max !== undefined && max > 0 ? max : Math.max(1, ...items.map((item) => item.value));
   const columns = [
     items.some((item) => item.leading) ? 'auto' : '',
-    'minmax(6rem, 1.3fr)',
+    'var(--pk-ml-label)',
     'minmax(2rem, 1fr)',
     'auto',
     items.some((item) => item.share !== undefined) ? 'auto' : '',

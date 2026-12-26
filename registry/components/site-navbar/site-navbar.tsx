@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ElementType, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 
 export type SiteNavbarLink = {
   label: string;
@@ -92,11 +93,11 @@ const S = {
   root: 'top-0 z-40 block w-full border-0 border-b border-solid',
   bar: 'grid h-full grid-cols-[auto_1fr_auto] items-stretch',
   brand: 'flex items-center gap-2 pl-5 pr-3 text-lg font-bold leading-none text-inherit no-underline outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]',
-  badge: 'rounded-md bg-[var(--pk-sn-text)] px-[5px] py-0.5 text-[11px] font-semibold uppercase leading-none text-[color:var(--pk-sn-bg)]',
+  badge: 'rounded-md bg-[var(--pk-sn-text)] px-[5px] py-0.5 text-[12px] font-semibold uppercase leading-none text-[color:var(--pk-sn-bg)]',
   nav: 'relative flex min-w-0 items-stretch data-[align=center]:justify-self-center data-[align=end]:justify-self-end data-[align=start]:justify-self-start',
   group: 'relative flex items-stretch',
-  link: 'relative flex cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent pb-1 pt-0 font-[inherit] leading-none text-inherit no-underline opacity-[var(--pk-sn-dim)] outline-none transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[on=true]:opacity-100 motion-reduce:transition-none',
-  tag: 'rounded-md bg-[var(--pk-sn-text)] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[color:var(--pk-sn-bg)]',
+  link: 'relative flex cursor-pointer items-center gap-1.5 whitespace-nowrap border-0 bg-transparent pb-1 pt-0 font-[inherit] leading-none text-inherit no-underline opacity-[var(--pk-sn-dim)] outline-none transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[on=true]:opacity-100 motion-reduce:transition-none [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:inset-x-0 [@media(pointer:coarse)]:after:top-1/2 [@media(pointer:coarse)]:after:h-11 [@media(pointer:coarse)]:after:-translate-y-1/2 [@media(pointer:coarse)]:after:content-[""]',
+  tag: 'rounded-md bg-[var(--pk-sn-text)] px-1.5 py-0.5 text-[12px] font-semibold leading-none text-[color:var(--pk-sn-bg)]',
   caret: 'transition-transform duration-300 data-[open=true]:rotate-180 motion-reduce:transition-none',
   hint: 'pointer-events-none absolute -bottom-px h-0.5 rounded-full bg-[var(--pk-sn-text)] opacity-0 transition-opacity duration-300 data-[open=true]:opacity-30',
   marker: 'pointer-events-none absolute -bottom-px left-0 rounded-full motion-reduce:transition-none',
@@ -105,13 +106,14 @@ const S = {
   glyph: 'inline-flex size-5 shrink-0 items-center justify-center [&>svg]:size-full',
   words: 'flex min-w-0 flex-col gap-0.5',
   note: 'text-[0.8em] leading-snug opacity-70',
-  sub: 'flex h-10 items-center whitespace-nowrap px-5 data-[rich=true]:h-auto data-[rich=true]:min-h-10 data-[rich=true]:items-start data-[rich=true]:gap-3 data-[rich=true]:whitespace-normal data-[rich=true]:py-2 text-inherit no-underline opacity-[var(--pk-sn-dim)] outline-none transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none',
+  sub: 'flex h-10 items-center whitespace-nowrap px-5 data-[rich=true]:h-auto data-[rich=true]:min-h-10 data-[rich=true]:items-start data-[rich=true]:gap-3 data-[rich=true]:whitespace-normal data-[rich=true]:py-2 text-inherit no-underline opacity-[var(--pk-sn-dim)] outline-none transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:data-[rich=true]:min-h-11',
   actions: 'flex items-center gap-1.5 pr-5',
   primary: 'inline-flex h-[46px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[25px] border-0 bg-[var(--pk-sn-text)] px-[25px] text-[15px] leading-none text-[color:var(--pk-sn-bg)] no-underline outline-none transition-[opacity,transform] duration-300 hover:opacity-85 focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 active:scale-[0.97] motion-reduce:transition-none',
   secondary: 'inline-flex h-[46px] cursor-pointer items-center justify-center whitespace-nowrap rounded-[25px] border-2 border-solid border-[var(--pk-sn-line)] bg-transparent px-[25px] text-[15px] leading-none text-inherit no-underline outline-none transition-[border-color,transform] duration-300 hover:border-[var(--pk-sn-text)] focus-visible:border-[var(--pk-sn-text)] active:scale-[0.97] motion-reduce:transition-none',
   burger: 'flex cursor-pointer flex-col items-center justify-center gap-[3px] border-0 bg-transparent p-0 text-inherit outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]',
   line: 'block h-0.5 rounded-full bg-current transition-[transform,opacity] duration-300 motion-reduce:transition-none',
-  menu: 'absolute inset-x-0 top-full flex flex-col overflow-auto border-0 border-b border-solid p-[15px]',
+  menu: 'absolute inset-x-0 top-full flex flex-col border-0 border-b border-solid',
+  menuView: 'flex flex-col p-[15px]',
   row: 'flex gap-1.5 py-2.5 [&>*]:flex-1',
   mlink: 'flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] border-0 bg-transparent px-5 text-left font-[inherit] text-inherit no-underline outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] data-[on=true]:bg-[var(--muted)] data-[rich=true]:justify-start data-[rich=true]:gap-3',
   fold: 'grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none',
@@ -427,47 +429,49 @@ export function SiteNavbar({
       </div>
       {compact && menuOpen && (
         <div id={`${id}-menu`} className={S.menu} style={{ backgroundColor: 'var(--pk-sn-bg)', borderColor, maxHeight: `calc(100dvh - ${height}px)`, fontSize }}>
-          <div className={S.row}>{buttons}</div>
-          <nav aria-label="Main">
-            {items.map((item, index) =>
-              item.children?.length ? (
-                <div key={item.label}>
-                  <button type="button" aria-expanded={folded === index} onClick={() => setFolded((open) => (open === index ? -1 : index))} className={S.mlink}>
-                    {item.label}
-                    <span aria-hidden="true" data-open={folded === index} className={S.plus} />
-                  </button>
-                  <div className={S.fold} style={{ gridTemplateRows: folded === index ? '1fr' : '0fr' }}>
-                    <div className={S.inner} style={{ visibility: folded === index ? 'visible' : 'hidden' }}>
-                      {item.children.map((child) => (
-                        <Anchor
-                          key={child.label}
-                          href={child.href ?? '#'}
-                          data-on={child.label === current}
-                          data-rich={Boolean(child.icon || child.description)}
-                          onClick={(event: MouseEvent<HTMLElement>) => go(child.label, child.href, event)}
-                          className={S.mlink}
-                        >
-                          {childBody(child)}
-                        </Anchor>
-                      ))}
+          <ScrollArea viewportClassName={S.menuView}>
+            <div className={S.row}>{buttons}</div>
+            <nav aria-label="Main">
+              {items.map((item, index) =>
+                item.children?.length ? (
+                  <div key={item.label}>
+                    <button type="button" aria-expanded={folded === index} onClick={() => setFolded((open) => (open === index ? -1 : index))} className={S.mlink}>
+                      {item.label}
+                      <span aria-hidden="true" data-open={folded === index} className={S.plus} />
+                    </button>
+                    <div className={S.fold} style={{ gridTemplateRows: folded === index ? '1fr' : '0fr' }}>
+                      <div className={S.inner} style={{ visibility: folded === index ? 'visible' : 'hidden' }}>
+                        {item.children.map((child) => (
+                          <Anchor
+                            key={child.label}
+                            href={child.href ?? '#'}
+                            data-on={child.label === current}
+                            data-rich={Boolean(child.icon || child.description)}
+                            onClick={(event: MouseEvent<HTMLElement>) => go(child.label, child.href, event)}
+                            className={S.mlink}
+                          >
+                            {childBody(child)}
+                          </Anchor>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ) : (
-                <Anchor
-                  key={item.label}
-                  href={item.href ?? '#'}
-                  aria-current={index === activeIndex ? 'page' : undefined}
-                  data-on={index === activeIndex}
-                  onClick={(event: MouseEvent<HTMLElement>) => go(item.label, item.href, event)}
-                  className={S.mlink}
-                >
-                  <span>{item.label}</span>
-                  {item.badge && <span className={S.tag}>{item.badge}</span>}
-                </Anchor>
-              ),
-            )}
-          </nav>
+                ) : (
+                  <Anchor
+                    key={item.label}
+                    href={item.href ?? '#'}
+                    aria-current={index === activeIndex ? 'page' : undefined}
+                    data-on={index === activeIndex}
+                    onClick={(event: MouseEvent<HTMLElement>) => go(item.label, item.href, event)}
+                    className={S.mlink}
+                  >
+                    <span>{item.label}</span>
+                    {item.badge && <span className={S.tag}>{item.badge}</span>}
+                  </Anchor>
+                ),
+              )}
+            </nav>
+          </ScrollArea>
         </div>
       )}
     </header>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { Skeleton } from '@/components/pixikit/skeleton';
 import './fact-sheet.css';
 
 export type FactType = 'text' | 'long' | 'date' | 'number' | 'money' | 'badge' | 'link' | 'files';
@@ -101,7 +102,7 @@ const S = {
   fname: 'pk-fact-sheet__fname',
   fsize: 'pk-fact-sheet__fsize',
   empty: 'pk-fact-sheet__empty',
-  ghost: 'pk-fact-sheet__ghost',
+  bone: 'pk-fact-sheet__bone',
   hidden: 'pk-fact-sheet__hidden',
 };
 
@@ -556,10 +557,10 @@ export function FactSheet({
           ? ghosts.map((item, index) => (
               <div key={item.id} data-layout={layout} data-split={layout === 'rows' && wide} data-line={layout === 'rows' && !striped} data-striped={striped} data-align={layout === 'columns' ? 'start' : align} data-inset={inset} className={S.row}>
                 <dt className={S.label}>
-                  <span className={S.ghost} style={{ width: '40%', height: 14 }} />
+                  <Skeleton width="40%" height={14} className={S.bone} />
                 </dt>
                 <dd className={S.value}>
-                  <span className={S.ghost} style={{ width: `${70 - (index % 3) * 15}%`, height: 14 }} />
+                  <Skeleton width={`${70 - (index % 3) * 15}%`} height={14} className={S.bone} />
                 </dd>
               </div>
             ))

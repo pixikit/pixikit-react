@@ -63,14 +63,14 @@ function Terminal({ lines }: { lines: string[] }) {
       {lines.map((line, i) =>
         line.startsWith('$ ') ? (
           <div key={i}>
-            <span className="text-neutral-500">$</span> {line.slice(2)}
+            <span className="text-neutral-400">$</span> {line.slice(2)}
           </div>
         ) : line.startsWith('✓ ') ? (
           <div key={i}>
             <span className="text-green-400">✓</span> {line.slice(2)}
           </div>
         ) : (
-          <div key={i} className="text-neutral-500">
+          <div key={i} className="text-neutral-400">
             {line}
           </div>
         ),

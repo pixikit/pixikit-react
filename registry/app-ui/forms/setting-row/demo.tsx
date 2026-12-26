@@ -33,7 +33,7 @@ export default function Demo() {
           control="button"
           actionLabel="Delete workspace"
           tone="danger"
-          confirm="Yes, delete"
+          confirm="Delete workspace"
           onAction={() => wait(1200)}
         />
         <SettingRow

@@ -56,7 +56,6 @@ const S = {
   list: 'pk-faq-fold-list__list',
   item: 'pk-faq-fold-list__item',
   row: 'pk-faq-fold-list__row',
-  bar: 'pk-faq-fold-list__bar',
   q: 'pk-faq-fold-list__q',
   button: 'pk-faq-fold-list__button',
   index: 'pk-faq-fold-list__index',
@@ -140,7 +139,7 @@ function marked(text: string, needle: string): ReactNode {
 
 /** A question and answer accordion with search, highlighted matches and a gentle fold. */
 export function FoldList({
-  eyebrow = 'FAQ',
+  eyebrow = '',
   heading = 'Questions, answered',
   lead = 'Short answers to what people ask us most.',
   items = DEFAULT_ITEMS,
@@ -280,7 +279,6 @@ export function FoldList({
                   style={{ transitionDelay: shown && !calm ? `${Math.min(pos, 12) * 40}ms` : '0ms' }}
                 >
                   <div data-open={on} className={S.row}>
-                    <span aria-hidden="true" data-open={on} className={S.bar} />
                     <h3 className={S.q}>
                       <button
                         ref={(el) => {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ElementType, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { ScrollArea } from '@/components/pixikit/scroll-area';
 import './site-navbar.css';
 
 export type SiteNavbarLink = {
@@ -113,6 +114,7 @@ const S = {
   burger: 'pk-site-navbar__burger',
   line: 'pk-site-navbar__line',
   menu: 'pk-site-navbar__menu',
+  menuView: 'pk-site-navbar__menu-view',
   row: 'pk-site-navbar__row',
   mlink: 'pk-site-navbar__mlink',
   fold: 'pk-site-navbar__fold',
@@ -428,47 +430,49 @@ export function SiteNavbar({
       </div>
       {compact && menuOpen && (
         <div id={`${id}-menu`} className={S.menu} style={{ backgroundColor: 'var(--pk-sn-bg)', borderColor, maxHeight: `calc(100dvh - ${height}px)`, fontSize }}>
-          <div className={S.row}>{buttons}</div>
-          <nav aria-label="Main">
-            {items.map((item, index) =>
-              item.children?.length ? (
-                <div key={item.label}>
-                  <button type="button" aria-expanded={folded === index} onClick={() => setFolded((open) => (open === index ? -1 : index))} className={S.mlink}>
-                    {item.label}
-                    <span aria-hidden="true" data-open={folded === index} className={S.plus} />
-                  </button>
-                  <div className={S.fold} style={{ gridTemplateRows: folded === index ? '1fr' : '0fr' }}>
-                    <div className={S.inner} style={{ visibility: folded === index ? 'visible' : 'hidden' }}>
-                      {item.children.map((child) => (
-                        <Anchor
-                          key={child.label}
-                          href={child.href ?? '#'}
-                          data-on={child.label === current}
-                          data-rich={Boolean(child.icon || child.description)}
-                          onClick={(event: MouseEvent<HTMLElement>) => go(child.label, child.href, event)}
-                          className={S.mlink}
-                        >
-                          {childBody(child)}
-                        </Anchor>
-                      ))}
+          <ScrollArea viewportClassName={S.menuView}>
+            <div className={S.row}>{buttons}</div>
+            <nav aria-label="Main">
+              {items.map((item, index) =>
+                item.children?.length ? (
+                  <div key={item.label}>
+                    <button type="button" aria-expanded={folded === index} onClick={() => setFolded((open) => (open === index ? -1 : index))} className={S.mlink}>
+                      {item.label}
+                      <span aria-hidden="true" data-open={folded === index} className={S.plus} />
+                    </button>
+                    <div className={S.fold} style={{ gridTemplateRows: folded === index ? '1fr' : '0fr' }}>
+                      <div className={S.inner} style={{ visibility: folded === index ? 'visible' : 'hidden' }}>
+                        {item.children.map((child) => (
+                          <Anchor
+                            key={child.label}
+                            href={child.href ?? '#'}
+                            data-on={child.label === current}
+                            data-rich={Boolean(child.icon || child.description)}
+                            onClick={(event: MouseEvent<HTMLElement>) => go(child.label, child.href, event)}
+                            className={S.mlink}
+                          >
+                            {childBody(child)}
+                          </Anchor>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ) : (
-                <Anchor
-                  key={item.label}
-                  href={item.href ?? '#'}
-                  aria-current={index === activeIndex ? 'page' : undefined}
-                  data-on={index === activeIndex}
-                  onClick={(event: MouseEvent<HTMLElement>) => go(item.label, item.href, event)}
-                  className={S.mlink}
-                >
-                  <span>{item.label}</span>
-                  {item.badge && <span className={S.tag}>{item.badge}</span>}
-                </Anchor>
-              ),
-            )}
-          </nav>
+                ) : (
+                  <Anchor
+                    key={item.label}
+                    href={item.href ?? '#'}
+                    aria-current={index === activeIndex ? 'page' : undefined}
+                    data-on={index === activeIndex}
+                    onClick={(event: MouseEvent<HTMLElement>) => go(item.label, item.href, event)}
+                    className={S.mlink}
+                  >
+                    <span>{item.label}</span>
+                    {item.badge && <span className={S.tag}>{item.badge}</span>}
+                  </Anchor>
+                ),
+              )}
+            </nav>
+          </ScrollArea>
         </div>
       )}
     </header>

@@ -189,7 +189,7 @@
     font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
-    color: color-mix(in oklab, var(--background) 55%, transparent);
+    color: color-mix(in oklab, var(--background) 66%, transparent);
     cursor: pointer;
     outline: none;
     transition-property: color;
@@ -446,5 +446,27 @@
 @keyframes pk-cta-command-cta-pulse {
   50% {
     opacity: 0.5;
+  }
+
+  @media (pointer: coarse) {
+    .pk-cta-command-cta__primary {
+      min-height: 2.75rem;
+    }
+
+    .pk-cta-command-cta__secondary {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-cta-command-cta__copy {
+      position: relative;
+    }
+
+    .pk-cta-command-cta__copy::after {
+      position: absolute;
+      inset: -6px 0;
+      content: '';
+    }
   }
 }

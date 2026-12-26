@@ -71,8 +71,7 @@ const S = {
   tag: 'pointer-events-none absolute whitespace-nowrap rounded-md border border-solid border-[var(--border)] bg-[var(--popover)] px-[0.6em] py-[0.25em] text-[1em] font-medium leading-tight text-[color:var(--foreground)] opacity-0 transition-opacity duration-200 data-[show=true]:opacity-100 data-[flip=false]:bottom-[calc(50%+1em)] data-[flip=true]:top-[calc(50%+1em)] data-[edge=mid]:left-1/2 data-[edge=mid]:-translate-x-1/2 data-[edge=start]:left-[0.2em] data-[edge=end]:right-[0.2em] motion-reduce:transition-none',
   cards:
     'relative -mx-4 flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] @[900px]:mx-0 @[900px]:grid @[900px]:grid-cols-2 @[900px]:overflow-visible @[900px]:p-0',
-  slot: 'relative flex w-[min(17rem,78%)] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] transition-[border-color,background-color,box-shadow] duration-200 data-[hot=true]:border-[color-mix(in_oklab,var(--primary)_40%,var(--border))] data-[hot=true]:bg-[color-mix(in_oklab,var(--primary)_5%,var(--card))] data-[active=true]:border-[var(--primary)] data-[active=true]:shadow-[0_0_0_2px_color-mix(in_oklab,var(--primary)_30%,transparent)] @[900px]:w-auto motion-reduce:transition-none',
-  bar: 'pointer-events-none absolute inset-y-0 left-0 w-1 origin-top bg-[var(--primary)] [transform:scaleY(0)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[on=true]:[transform:scaleY(1)] motion-reduce:transition-none',
+  slot: 'relative flex w-[min(17rem,78%)] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] transition-[border-color,background-color,box-shadow] duration-200 data-[hot=true]:border-[color-mix(in_oklab,var(--primary)_40%,var(--border))] data-[hot=true]:bg-[color-mix(in_oklab,var(--primary)_5%,var(--card))] data-[active=true]:border-[var(--primary)] data-[active=true]:bg-[color-mix(in_oklab,var(--primary)_8%,var(--card))] data-[active=true]:shadow-[0_0_0_2px_color-mix(in_oklab,var(--primary)_30%,transparent)] @[900px]:w-auto motion-reduce:transition-none',
   tab: 'flex w-full min-w-0 flex-1 cursor-pointer flex-col gap-1 border-0 bg-transparent p-4 pb-3 pl-5 text-left font-[inherit] text-[color:var(--foreground)] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]',
   city: 'text-base font-semibold leading-6',
   region: 'text-xs leading-4 text-[color:var(--muted-foreground)]',
@@ -456,7 +455,6 @@ export function PlaceCards({
                   onPointerEnter={() => setHot(i)}
                   onPointerLeave={() => setHot(null)}
                 >
-                  <span aria-hidden="true" data-on={i === active} className={S.bar} />
                   <button
                     ref={(el) => {
                       tabEls.current[i] = el;

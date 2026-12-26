@@ -269,7 +269,7 @@ export function IncidentChart({
                         style={{ left: flip ? `calc(${x}% - 14px)` : `calc(${x}% + 14px)`, top: `${py(i)}%` }}
                       >
                         <span
-                          className="block whitespace-nowrap rounded-md bg-card px-1.5 py-0.5 font-mono text-[11px]"
+                          className="block whitespace-nowrap rounded-md bg-card px-1.5 py-0.5 font-mono text-[12px]"
                           style={{ color, ...style }}
                         >
                           {event.label}
@@ -280,7 +280,7 @@ export function IncidentChart({
                 })}
               </div>
               {xLabels.length > 0 && (
-                <div className="mt-3 flex justify-between gap-2 overflow-hidden font-mono text-[11px] text-muted-foreground" aria-hidden>
+                <div className="mt-3 flex justify-between gap-2 overflow-hidden font-mono text-[12px] text-muted-foreground" aria-hidden>
                   {xLabels.map((label, i) => (
                     <span key={`${label}-${i}`} className="min-w-0 truncate">
                       {label}
@@ -291,7 +291,7 @@ export function IncidentChart({
             </figure>
             <div className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-3">
               <div className="mx-auto mb-3 h-1.5 w-14 rounded-full bg-muted" aria-hidden />
-              <p className="m-0 px-2 font-mono text-[11px] text-muted-foreground">{panelLabel}</p>
+              <p className="m-0 px-2 font-mono text-[12px] text-muted-foreground">{panelLabel}</p>
               <ol
                 className="m-0 mt-3 flex min-h-44 flex-1 list-none flex-col justify-end gap-2 rounded-xl bg-background p-3"
               >

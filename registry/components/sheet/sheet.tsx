@@ -59,7 +59,7 @@ const PRESETS = {
 
 const S = {
   trigger:
-    'inline-flex h-9 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
+    'inline-flex h-9 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-solid border-[var(--border)] bg-[var(--background)] px-3 font-[inherit] text-sm font-medium text-[color:var(--foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   root: 'pointer-events-none z-50 box-border overflow-hidden data-[portal=true]:fixed data-[portal=true]:inset-0 data-[portal=false]:absolute data-[portal=false]:inset-0',
   backdrop:
     'pointer-events-auto absolute inset-0 bg-[color-mix(in_oklab,var(--foreground)_40%,transparent)] transition-opacity ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=open]:duration-[260ms] data-[state=closed]:opacity-0 data-[state=closed]:duration-[200ms] motion-reduce:transition-none',
@@ -77,9 +77,9 @@ const S = {
   footer:
     'relative z-[1] flex shrink-0 flex-wrap items-center justify-end gap-2 bg-[var(--popover,var(--card))] px-5 py-4 transition-shadow duration-200 data-[raised=true]:shadow-[0_-10px_16px_-10px_rgb(0_0_0/0.18)] motion-reduce:transition-none',
   close:
-    'absolute right-3 top-3 z-[2] inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none',
+    'absolute right-3 top-3 z-[2] inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[color:var(--muted-foreground)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-y-[6px] [@media(pointer:coarse)]:after:-inset-x-[6px] [@media(pointer:coarse)]:after:content-[""]',
   outside:
-    'absolute inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] text-[color:var(--foreground)] shadow-[0_4px_12px_-2px_rgb(0_0_0/0.2)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[side=right]:right-[calc(100%+0.75rem)] data-[side=right]:top-3 data-[side=left]:left-[calc(100%+0.75rem)] data-[side=left]:top-3 data-[side=top]:right-3 data-[side=top]:top-[calc(100%+0.75rem)] data-[side=bottom]:bottom-[calc(100%+0.75rem)] data-[side=bottom]:right-3 motion-reduce:transition-none',
+    'absolute inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-solid border-[var(--border)] bg-[var(--popover,var(--card))] text-[color:var(--foreground)] shadow-[0_4px_12px_-2px_rgb(0_0_0/0.2)] outline-none transition-colors duration-150 hover:bg-[var(--muted)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[side=right]:right-[calc(100%+0.75rem)] data-[side=right]:top-3 data-[side=left]:left-[calc(100%+0.75rem)] data-[side=left]:top-3 data-[side=top]:right-3 data-[side=top]:top-[calc(100%+0.75rem)] data-[side=bottom]:bottom-[calc(100%+0.75rem)] data-[side=bottom]:right-3 motion-reduce:transition-none [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-y-[4px] [@media(pointer:coarse)]:after:-inset-x-[4px] [@media(pointer:coarse)]:after:content-[""]',
   hidden: 'sr-only',
 };
 

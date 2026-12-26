@@ -1,6 +1,6 @@
 import { Card } from '@/components/pixikit/card';
 
-const LINK = 'font-medium text-foreground underline underline-offset-4 outline-none';
+const LINK = 'font-medium text-foreground underline underline-offset-4 outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-[var(--ring)]';
 
 export default function Demo() {
   return (

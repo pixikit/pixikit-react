@@ -58,10 +58,10 @@ const DEFAULT_DATA: TrendPoint[] = [
 const S = {
   root: 'relative block max-w-full select-none',
   svg: 'block overflow-visible',
-  line: 'fill-none transition-[stroke-dashoffset] ease-in-out',
-  dot: 'cursor-default',
-  glow: 'pointer-events-none opacity-0 transition-opacity duration-200 data-[active=true]:opacity-25',
-  area: 'transition-opacity ease-in-out',
+  line: 'fill-none transition-[stroke-dashoffset] ease-in-out motion-reduce:transition-none',
+  dot: 'cursor-default motion-reduce:!transition-none',
+  glow: 'pointer-events-none opacity-0 transition-opacity duration-200 data-[active=true]:opacity-25 motion-reduce:transition-none',
+  area: 'transition-opacity ease-in-out motion-reduce:transition-none',
   tip: 'pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-[var(--border)] bg-[var(--card)] px-2 py-1 text-xs text-[var(--foreground)] shadow-sm',
   tipDelta: 'ml-1.5 text-[var(--muted-foreground)]',
 };

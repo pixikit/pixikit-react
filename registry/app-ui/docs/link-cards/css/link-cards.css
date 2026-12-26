@@ -121,9 +121,7 @@
 
   .pk-link-cards__label {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 
   .pk-link-cards__blurb {
@@ -142,7 +140,7 @@
     border: 1px solid var(--border);
     border-radius: calc(infinity * 1px);
     background-color: var(--muted);
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 500;
     line-height: 1;
     color: var(--muted-foreground);

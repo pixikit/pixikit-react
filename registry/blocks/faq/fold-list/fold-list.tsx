@@ -52,13 +52,12 @@ const S = {
   field: 'relative flex min-w-0 items-center',
   glass: 'pointer-events-none absolute left-3 size-4 text-[color:var(--muted-foreground)] [fill:none] [stroke:currentColor] [stroke-width:2] [stroke-linecap:round]',
   input:
-    'h-10 w-full min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] pl-9 pr-3 font-[inherit] text-sm text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+    'h-10 w-full min-w-0 rounded-lg border border-solid border-[var(--border)] bg-[var(--field,var(--card))] pl-9 pr-3 font-[inherit] text-sm text-[color:var(--foreground)] outline-none placeholder:text-[color:var(--muted-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] [@media(pointer:coarse)]:min-h-11',
   count: 'm-0 text-sm tabular-nums text-[color:var(--muted-foreground)] data-[layout=stack]:text-center',
   main: 'min-w-0',
   list: 'm-0 flex list-none flex-col gap-2 p-0',
   item: 'm-0 list-none translate-y-2 opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-[seen=true]:translate-y-0 data-[seen=true]:opacity-100 motion-reduce:!transition-none',
   row: 'relative overflow-hidden rounded-xl border border-solid border-[var(--border)] bg-[var(--card)] [--field:var(--background)] transition-[background-color,border-color] duration-300 hover:border-[color-mix(in_oklab,var(--foreground)_22%,var(--border))] data-[open=true]:border-[color-mix(in_oklab,var(--primary)_28%,var(--border))] data-[open=true]:bg-[color-mix(in_oklab,var(--primary)_5%,var(--card))] motion-reduce:transition-none',
-  bar: 'pointer-events-none absolute inset-y-0 left-0 w-[3px] origin-center scale-y-0 bg-[var(--primary)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=true]:scale-y-100 motion-reduce:transition-none',
   q: 'm-0 text-base font-medium',
   button:
     'flex w-full cursor-pointer items-center gap-3 border-0 bg-transparent px-4 py-3.5 text-left font-[inherit] text-base font-medium text-[color:var(--foreground)] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]',
@@ -144,7 +143,7 @@ function marked(text: string, needle: string): ReactNode {
 
 /** A question and answer accordion with search, highlighted matches and a gentle fold. */
 export function FoldList({
-  eyebrow = 'FAQ',
+  eyebrow = '',
   heading = 'Questions, answered',
   lead = 'Short answers to what people ask us most.',
   items = DEFAULT_ITEMS,
@@ -284,7 +283,6 @@ export function FoldList({
                   style={{ transitionDelay: shown && !calm ? `${Math.min(pos, 12) * 40}ms` : '0ms' }}
                 >
                   <div data-open={on} className={S.row}>
-                    <span aria-hidden="true" data-open={on} className={S.bar} />
                     <h3 className={S.q}>
                       <button
                         ref={(el) => {

@@ -155,7 +155,7 @@
 
   .pk-dialog__icon[data-tone='danger'] {
     background-color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 14%, transparent);
-    color: var(--destructive, oklch(0.58 0.2 27));
+    color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 80%, var(--foreground));
   }
 
   .pk-dialog__text {
@@ -189,6 +189,10 @@
 
   .pk-dialog__body-view {
     padding: 1rem 1.25rem 0;
+  }
+
+  .pk-dialog__body-view--end {
+    padding-bottom: 1.25rem;
   }
 
   .pk-dialog__footer {
@@ -258,5 +262,19 @@
   .pk-dialog__panel,
   .pk-dialog__close {
     transition: none;
+  }
+
+  @media (pointer: coarse) {
+    .pk-dialog__trigger {
+      min-height: 2.75rem;
+    }
+
+    .pk-dialog__close {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -6px -6px;
+      }
+    }
   }
 }

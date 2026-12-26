@@ -87,7 +87,7 @@ const EDGE = { position: 'absolute', top: '50%', translate: '0 -50%' } as const;
 
 const S = {
   root: 'relative flex size-full min-h-[18rem] flex-col overflow-hidden',
-  row: 'relative flex min-h-[6rem] flex-[1_0_150px] cursor-pointer items-center gap-4 border-0 bg-transparent px-[4vw] no-underline outline-none',
+  row: 'relative flex min-h-[6rem] flex-[1_0_150px] cursor-pointer items-center gap-4 border-0 bg-transparent px-[4vw] no-underline outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-[var(--ring)]',
   label: 'block text-[clamp(2rem,4.15vw,3.75rem)] font-medium leading-[1.1] transition-opacity duration-300',
   tail: 'flex items-center gap-3',
   note: 'text-[13px] font-medium uppercase tracking-[0.08em] opacity-60',

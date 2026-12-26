@@ -169,4 +169,20 @@
       box-shadow: 0 0 0 2px var(--ring);
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-bank-card__shadow,
+    .pk-bank-card__shine,
+    .pk-bank-card__button,
+    .pk-bank-card__card {
+      transition: none !important;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-bank-card__button {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
 }

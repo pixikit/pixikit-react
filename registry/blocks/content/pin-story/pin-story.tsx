@@ -57,7 +57,7 @@ const S = {
   track:
     'pointer-events-none absolute bottom-3 left-1/2 top-3 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-[color-mix(in_oklab,var(--foreground)_12%,transparent)]',
   fill: 'block size-full origin-top rounded-full bg-[var(--primary)] transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:!transition-none',
-  dot: 'group relative z-[1] flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 outline-none focus-visible:[outline:2px_solid_var(--ring)] focus-visible:[outline-offset:2px]',
+  dot: 'group relative z-[1] flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 outline-none focus-visible:[outline:2px_solid_var(--ring)] focus-visible:[outline-offset:2px] [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:content-[""] [@media(pointer:coarse)]:after:-inset-x-2.5 [@media(pointer:coarse)]:after:-inset-y-1.5',
   pip: 'block size-2.5 rounded-full border border-solid border-[var(--border)] bg-[var(--background)] transition-[background-color,border-color,transform] duration-300 group-hover:border-[var(--primary)] data-[state=done]:border-[var(--primary)] data-[state=done]:bg-[var(--primary)] data-[state=active]:scale-125 data-[state=active]:border-[var(--primary)] data-[state=active]:bg-[var(--primary)] motion-reduce:transition-none',
   hidden: 'sr-only',
   list: 'm-0 list-none p-0',
@@ -291,7 +291,7 @@ function findScroller(from: HTMLElement): HTMLElement | null {
 
 /** A long-form section: chapters scroll past while one media panel stays pinned and follows the chapter in view. */
 export function PinStory({
-  eyebrow = 'How it comes together',
+  eyebrow = '',
   heading = 'From first draft to final check',
   lead = 'Four short chapters that follow one piece of work from start to finish.',
   chapters = DEFAULT_CHAPTERS,

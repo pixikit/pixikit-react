@@ -43,7 +43,7 @@ const S = {
   heading: 'm-0 text-balance text-3xl font-semibold tracking-tight @[720px]:text-4xl',
   lead: 'm-0 text-pretty text-base text-[color:var(--muted-foreground)]',
   action:
-    'inline-flex items-center rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[color:var(--primary-foreground)] no-underline outline-none transition-opacity duration-200 hover:opacity-90 focus-visible:[outline:2px_solid_var(--ring)] focus-visible:[outline-offset:2px] motion-reduce:transition-none',
+    'inline-flex items-center rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[color:var(--primary-foreground)] no-underline outline-none transition-opacity duration-200 hover:opacity-90 focus-visible:[outline:2px_solid_var(--ring)] focus-visible:[outline-offset:2px] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11',
   names: 'm-0 flex list-none flex-wrap gap-2 p-0',
   name: 'inline-flex items-center gap-2 rounded-full border border-solid border-[var(--border)] bg-[var(--card)] px-3 py-1 text-sm text-[color:var(--muted-foreground)] transition-[border-color,color,background-color] duration-200 data-[hot=true]:border-[color-mix(in_oklab,var(--primary)_45%,var(--border))] data-[hot=true]:bg-[color-mix(in_oklab,var(--primary)_8%,var(--card))] data-[hot=true]:text-[color:var(--foreground)] motion-reduce:transition-none',
   pip: 'size-1.5 rounded-full bg-[color-mix(in_oklab,var(--foreground)_25%,transparent)] transition-colors duration-200 data-[hot=true]:bg-[var(--primary)] motion-reduce:transition-none',
@@ -161,7 +161,7 @@ type Hot = { i: number; flip: boolean };
 
 /** An integrations section: text on one side and, on the other, chips orbiting a hub that beams run to. */
 export function OrbitHub({
-  eyebrow = 'Integrations',
+  eyebrow = '',
   heading = 'Works with the tools your team already uses',
   lead = 'Bring your work together in one place. Hover a name to see where it connects.',
   action = null,

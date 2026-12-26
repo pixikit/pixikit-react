@@ -59,20 +59,22 @@ const scene = (i: number) => {
 const NAMES = ['Stacked in White', 'Long Curve', 'Quiet Line', 'Glass and Gravity', 'Cut From the Sky', 'Cobalt Face', 'Concrete Court', 'City in Motion', 'Water and Wall', 'Vanishing Point'];
 const DEFAULT_ITEMS: ShearCarouselItem[] = NAMES.map((title, i) => ({ src: scene(i), alt: `${title}, a drawn facade`, title }));
 
+const calm = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const S = {
   root: 'relative w-full touch-pan-y select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[dragging=true]:cursor-grabbing',
   stage: 'relative mx-auto my-6 w-full',
-  strip: 'absolute left-1/2 top-0 h-full w-0 will-change-transform',
+  strip: 'absolute left-1/2 top-0 h-full w-0 will-change-transform motion-reduce:!transition-none',
   slide: 'absolute top-0',
-  card: 'relative size-full overflow-hidden will-change-transform',
+  card: 'relative size-full overflow-hidden will-change-transform motion-reduce:!transition-none',
   button: 'relative block size-full cursor-pointer appearance-none overflow-hidden border-0 bg-transparent p-0 outline-none',
   image: 'pointer-events-none block size-full max-w-none object-cover',
   caption: 'pointer-events-none absolute inset-x-0 bottom-0 flex bg-gradient-to-t from-black/60 to-transparent p-3 pt-10 text-left',
-  title: 'text-sm font-medium text-white transition-[filter,opacity] duration-300',
+  title: 'text-sm font-medium text-white transition-[filter,opacity] duration-300 motion-reduce:transition-none',
   controls: 'flex items-center justify-center gap-3 pb-4',
-  arrow: 'grid size-7 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:cursor-default disabled:opacity-40 disabled:hover:text-[var(--muted-foreground)]',
+  arrow: 'grid size-7 cursor-pointer place-items-center rounded-full border-0 bg-transparent p-0 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:cursor-default disabled:opacity-40 disabled:hover:text-[var(--muted-foreground)] motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11',
   dots: 'flex items-center gap-1',
-  dot: 'h-[3px] w-5 cursor-pointer appearance-none rounded-full border-0 bg-[var(--border)] p-0 transition-colors data-[active=true]:bg-[var(--foreground)]',
+  dot: 'h-[3px] w-5 cursor-pointer appearance-none rounded-full border-0 bg-[var(--border)] p-0 transition-colors data-[active=true]:bg-[var(--foreground)] motion-reduce:transition-none [@media(pointer:coarse)]:relative [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:-inset-y-[21px] [@media(pointer:coarse)]:after:-inset-x-[2px] [@media(pointer:coarse)]:after:content-[""]',
 };
 
 type View = { pos: number; ks: number[]; flips: boolean[] };
@@ -119,7 +121,7 @@ export function ShearCarousel({
   const step = (delta: number) => setView((v) => settle(v, Math.round(v.pos) + delta, n, loop));
 
   useEffect(() => {
-    if (!autoplay || n < 2) return;
+    if (!autoplay || n < 2 || calm()) return;
     const id = window.setInterval(() => setView((v) => (!loop && Math.round(v.pos) >= n - 1 ? settle(v, 0, n, false) : settle(v, Math.round(v.pos) + 1, n, loop))), Math.max(autoplayDelay, 300));
     return () => window.clearInterval(id);
   }, [autoplay, autoplayDelay, loop, n]);

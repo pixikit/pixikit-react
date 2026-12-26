@@ -89,7 +89,7 @@ function Sheet({ item }: { item: PaperFolderItem }) {
     return (
       <>
         <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-        {item.title && <span style={{ position: 'absolute', left: 10, bottom: 8, right: 10, fontSize: 10, fontWeight: 600, color: '#fff', textShadow: '0 1px 4px rgba(0,0,0,0.6)' }}>{item.title}</span>}
+        {item.title && <span style={{ position: 'absolute', left: 10, bottom: 8, right: 10, fontSize: 12, fontWeight: 600, color: '#fff', textShadow: '0 1px 4px rgba(0,0,0,0.6)' }}>{item.title}</span>}
       </>
     );
   }
@@ -97,7 +97,7 @@ function Sheet({ item }: { item: PaperFolderItem }) {
   const text = typeof item === 'string' ? undefined : item.description;
   return (
     <div style={{ padding: '14px 13px' }}>
-      <div style={{ fontSize: 11, fontWeight: 700, lineHeight: 1.25 }}>{title}</div>
+      <div style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.25 }}>{title}</div>
       {text ? (
         <div style={{ marginTop: 8, fontSize: 8.5, lineHeight: 1.5, opacity: 0.65 }}>{text}</div>
       ) : (
@@ -342,7 +342,7 @@ export function PaperFolder({
           style={{ inset: 0, top: 20, borderRadius: book ? '0 12px 12px 0' : '12px 12px 14px 14px', background: book ? `linear-gradient(90deg, color-mix(in srgb, ${color} 70%, #000), color-mix(in srgb, ${color} 92%, #000) 9%)` : back, boxShadow: `0 18px 34px -16px ${shadow}`, transform: book ? `translateX(${isOpen ? W / 2 : 0}px)` : undefined, transition: `transform ${dur}s ${ease}` }}
         >
           {(
-            <span style={{ position: 'absolute', bottom: '100%', marginBottom: -1, ...tabSide, height: 20, display: 'flex', alignItems: 'stretch', color: '#fff', fontSize: 10.5, fontWeight: 600, whiteSpace: 'nowrap' }}>
+            <span style={{ position: 'absolute', bottom: '100%', marginBottom: -1, ...tabSide, height: 20, display: 'flex', alignItems: 'stretch', color: '#fff', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}>
               <svg aria-hidden width="30" height="20" viewBox="0 0 30 20" style={{ display: 'block', marginRight: -0.5, fill: back }}>
                 <path d="M0 20C15 20 15 0 30 0V20Z" />
               </svg>

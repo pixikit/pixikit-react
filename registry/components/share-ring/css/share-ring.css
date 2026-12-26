@@ -85,11 +85,9 @@
   }
 
   .pk-share-ring__name {
+    overflow-wrap: break-word;
     min-width: 0;
     flex: 1 1 0%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
     font-weight: 600;
   }
 
@@ -101,16 +99,14 @@
   }
 
   .pk-share-ring__line {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: break-word;
     font-weight: 600;
   }
 
   .pk-share-ring__sub {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: break-word;
     font-size: 0.75rem;
     line-height: 1rem;
     color: var(--muted-foreground);

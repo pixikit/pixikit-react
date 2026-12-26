@@ -24,7 +24,7 @@ export type SignalAlertProps = {
   actions?: SignalAction[];
   /** A link at the far end on wide containers, under the text on narrow ones. */
   link?: { label: string; href: string };
-  /** `soft` tints the box, `outline` draws a coloured edge, `accent` adds a thick bar on the start edge. */
+  /** `soft` tints the box, `outline` draws a coloured edge, `accent` puts the icon on a solid tile in the tone. */
   variant?: 'soft' | 'outline' | 'accent';
   /** Shows the icon. */
   icon?: boolean;
@@ -46,9 +46,8 @@ export type SignalAlertProps = {
 const S = {
   root: 'grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=false]:grid-rows-[0fr] data-[open=false]:opacity-0 motion-reduce:transition-none',
   clip: 'min-h-0 overflow-hidden',
-  box: 'relative box-border flex w-full min-w-0 items-start gap-3 overflow-hidden rounded-xl border border-solid p-3.5 text-[color:var(--foreground)] data-[tone=success]:[--pk-sa-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=info]:[--pk-sa-tone:var(--info,oklch(0.6_0.15_250))] data-[tone=warning]:[--pk-sa-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-sa-tone:var(--destructive,oklch(0.58_0.2_27))] data-[variant=soft]:border-[color-mix(in_oklab,var(--pk-sa-tone,var(--foreground))_26%,var(--background))] data-[variant=soft]:bg-[color-mix(in_oklab,var(--pk-sa-tone,var(--foreground))_8%,var(--background))] data-[variant=outline]:border-[color-mix(in_oklab,var(--pk-sa-tone,var(--foreground))_55%,var(--background))] data-[variant=outline]:bg-[var(--background)] data-[variant=accent]:border-[var(--border)] data-[variant=accent]:bg-[var(--card)] data-[variant=accent]:pl-5',
-  edge: 'absolute inset-y-0 left-0 w-1 bg-[var(--pk-sa-tone,var(--foreground))]',
-  icon: 'mt-px inline-flex size-5 shrink-0 text-[color:var(--pk-sa-tone,var(--foreground))]',
+  box: 'relative box-border flex w-full min-w-0 items-start gap-3 overflow-hidden rounded-xl border border-solid p-3.5 text-[color:var(--foreground)] data-[tone=success]:[--pk-sa-tone:var(--success,oklch(0.6_0.15_155))] data-[tone=info]:[--pk-sa-tone:var(--info,oklch(0.6_0.15_250))] data-[tone=warning]:[--pk-sa-tone:var(--warning,oklch(0.72_0.16_70))] data-[tone=danger]:[--pk-sa-tone:var(--destructive,oklch(0.58_0.2_27))] data-[variant=soft]:border-[color-mix(in_oklab,var(--pk-sa-tone,var(--foreground))_26%,var(--background))] data-[variant=soft]:bg-[color-mix(in_oklab,var(--pk-sa-tone,var(--foreground))_8%,var(--background))] data-[variant=outline]:border-[color-mix(in_oklab,var(--pk-sa-tone,var(--foreground))_55%,var(--background))] data-[variant=outline]:bg-[var(--background)] data-[variant=accent]:border-[var(--border)] data-[variant=accent]:bg-[var(--card)]',
+  icon: 'mt-px inline-flex size-5 shrink-0 text-[color:color-mix(in_oklab,var(--pk-sa-tone,var(--foreground))_62%,var(--foreground))] data-[variant=accent]:-my-1 data-[variant=accent]:size-7 data-[variant=accent]:items-center data-[variant=accent]:justify-center data-[variant=accent]:rounded-lg data-[variant=accent]:bg-[var(--pk-sa-tone,var(--foreground))] data-[variant=accent]:text-[color:var(--background)] data-[variant=accent]:[&>svg]:size-4',
   glyph: 'size-5',
   trace:
     '[stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] delay-100 duration-500 data-[drawn=true]:[stroke-dashoffset:0] motion-reduce:transition-none',
@@ -58,10 +57,10 @@ const S = {
   list: 'm-0 flex list-disc flex-col gap-0.5 pl-4 text-sm leading-5 text-[color:var(--muted-foreground)]',
   buttons: 'mt-1.5 flex flex-wrap items-center gap-2',
   button:
-    'inline-flex h-7 cursor-pointer items-center rounded-md border-0 px-2.5 font-[inherit] text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 data-[kind=primary]:bg-[var(--foreground)] data-[kind=primary]:text-[color:var(--background)] data-[kind=primary]:hover:opacity-85 data-[kind=quiet]:bg-transparent data-[kind=quiet]:text-[color:var(--foreground)] data-[kind=quiet]:hover:bg-[color-mix(in_oklab,var(--foreground)_8%,transparent)]',
-  link: 'inline-flex shrink-0 items-center gap-1 rounded-sm text-sm font-medium leading-5 text-[color:var(--foreground)] underline decoration-[color-mix(in_oklab,var(--foreground)_30%,transparent)] underline-offset-4 outline-none hover:decoration-[var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[wide=true]:self-center',
+    'inline-flex h-7 cursor-pointer items-center rounded-md border-0 px-2.5 font-[inherit] text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 data-[kind=primary]:bg-[var(--foreground)] data-[kind=primary]:text-[color:var(--background)] data-[kind=primary]:hover:opacity-85 data-[kind=quiet]:bg-transparent data-[kind=quiet]:text-[color:var(--foreground)] data-[kind=quiet]:hover:bg-[color-mix(in_oklab,var(--foreground)_8%,transparent)] [@media(pointer:coarse)]:min-h-11',
+  link: 'inline-flex shrink-0 items-center gap-1 rounded-sm text-sm font-medium leading-5 text-[color:var(--foreground)] underline decoration-[color-mix(in_oklab,var(--foreground)_30%,transparent)] underline-offset-4 outline-none hover:decoration-[var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] data-[wide=true]:self-center [@media(pointer:coarse)]:min-h-11 min-h-6',
   close:
-    '-mr-1 -mt-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[color:var(--muted-foreground)] outline-none transition-colors hover:bg-[color-mix(in_oklab,var(--foreground)_8%,transparent)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+    '-mr-1 -mt-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-[color:var(--muted-foreground)] outline-none transition-colors hover:bg-[color-mix(in_oklab,var(--foreground)_8%,transparent)] hover:text-[color:var(--foreground)] focus-visible:ring-2 focus-visible:ring-[var(--ring)] [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11',
   bar: 'absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[var(--pk-sa-tone,var(--muted-foreground))] opacity-60',
   hidden: 'sr-only',
 };
@@ -236,9 +235,8 @@ export function SignalAlert({
           onBlur={() => setHeld(false)}
           className={S.box}
         >
-          {variant === 'accent' && <span aria-hidden="true" className={S.edge} />}
           {icon && (
-            <span className={S.icon}>
+            <span data-variant={variant} className={S.icon}>
               <Glyph tone={tone} />
             </span>
           )}

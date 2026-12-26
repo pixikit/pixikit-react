@@ -69,7 +69,7 @@ export default {
       name: 'variant',
       type: "'soft' | 'outline' | 'accent'",
       optional: true,
-      description: '`soft` tints the box, `outline` draws a coloured edge, `accent` adds a thick bar on the start edge.',
+      description: '`soft` tints the box, `outline` draws a coloured edge, `accent` puts the icon on a solid tile in the tone.',
       default: 'soft',
       control: { type: 'select', options: ['soft', 'outline', 'accent'] },
     },

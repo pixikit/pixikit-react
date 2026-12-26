@@ -25,7 +25,7 @@ export default {
     ],
   },
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['select'],
   files: [{ source: 'prop-controls.tsx', target: 'components/pixikit/prop-controls.tsx' }],
   component: 'PropControls',
   props: [

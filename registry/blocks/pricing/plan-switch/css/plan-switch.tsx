@@ -280,7 +280,7 @@ function Card({ plan, index, period, currency, locale, currencyCode, perLabel, b
 
 /** Pricing cards with a monthly or yearly switch: a gliding thumb, rolling prices and a featured card with a slow sheen. */
 export function PlanSwitch({
-  eyebrow = 'Pricing',
+  eyebrow = '',
   heading = 'Simple plans that grow with you',
   lead = 'Pay monthly, or switch to yearly and pay less each month.',
   plans = DEFAULT_PLANS,

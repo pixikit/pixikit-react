@@ -137,12 +137,11 @@
   }
 
   .pk-split-bar__note {
-    overflow: hidden;
+    min-width: 0;
+    overflow-wrap: break-word;
     font-size: 0.75rem;
     line-height: 1rem;
     color: var(--muted-foreground);
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .pk-split-bar__figure {
@@ -162,14 +161,12 @@
   }
 
   .pk-split-bar__name {
+    overflow-wrap: break-word;
     min-width: 0;
-    overflow: hidden;
     font-size: 0.875rem;
     line-height: 1.25rem;
     font-weight: 500;
     color: var(--foreground);
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .pk-split-bar__share {

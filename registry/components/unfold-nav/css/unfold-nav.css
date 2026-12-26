@@ -201,4 +201,10 @@
   .pk-unfold-nav__link:hover .pk-unfold-nav__arrow > svg:last-child {
     translate: 0 0;
   }
+
+  @media (pointer: coarse) {
+    .pk-unfold-nav__link {
+      min-height: 2.75rem;
+    }
+  }
 }

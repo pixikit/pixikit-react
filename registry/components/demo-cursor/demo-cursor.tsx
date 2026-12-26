@@ -386,7 +386,7 @@ export function DemoCursor({
               onClick={() => setScene((s) => ({ ...s, done: !s.done }))}
               className={cn(
                 'mt-auto inline-flex h-9 max-w-full cursor-pointer items-center gap-1.5 self-end rounded-lg px-4 text-sm font-medium transition-colors duration-300 group-data-[story-reset]/demo-cursor:transition-none',
-                scene.done ? 'bg-[#16a34a] text-white' : 'bg-foreground text-background',
+                scene.done ? 'bg-[#15803d] text-white' : 'bg-foreground text-background',
               )}
             >
               {scene.done && (

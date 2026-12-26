@@ -101,7 +101,7 @@ const S = {
   title: 'Unfold Nav',
   text: 'm-0 mt-1 text-[13px] leading-[19px] opacity-60',
   links: 'm-0 flex list-none flex-col p-0',
-  link: 'group/card-link inline-flex h-[26px] cursor-pointer items-center gap-1.5 rounded-[6px] border-0 bg-transparent p-0 pr-1.5 text-[14px] font-medium no-underline outline-none focus-visible:ring-2 focus-visible:ring-current',
+  link: 'group/card-link inline-flex h-[26px] cursor-pointer items-center gap-1.5 rounded-[6px] border-0 bg-transparent p-0 pr-1.5 text-[14px] font-medium no-underline outline-none focus-visible:ring-2 focus-visible:ring-current [@media(pointer:coarse)]:min-h-11',
   arrow: 'relative block size-3.5 overflow-hidden [&>svg]:absolute [&>svg]:inset-0 [&>svg]:size-3.5 [&>svg]:transition-[translate] [&>svg]:duration-300 [&>svg:last-child]:-translate-x-full [&>svg:last-child]:translate-y-full group-hover/card-link:[&>svg:first-child]:translate-x-full group-hover/card-link:[&>svg:first-child]:-translate-y-full group-hover/card-link:[&>svg:last-child]:translate-x-0 group-hover/card-link:[&>svg:last-child]:translate-y-0',
 };
 

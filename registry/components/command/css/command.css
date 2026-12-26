@@ -153,15 +153,13 @@
   }
 
   .pk-command__label {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: break-word;
   }
 
   .pk-command__description {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: break-word;
     color: var(--muted-foreground);
     font-size: 0.75rem;
     line-height: 1rem;
@@ -209,5 +207,11 @@
   .pk-command__mark,
   .pk-command__mark[data-glide='true'] {
     transition: none;
+  }
+
+  @media (pointer: coarse) {
+    .pk-command__option {
+      min-height: 2.75rem;
+    }
   }
 }

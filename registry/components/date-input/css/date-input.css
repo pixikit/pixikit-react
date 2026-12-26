@@ -263,7 +263,7 @@
   }
 
   .pk-date-input__message[data-tone='error'] {
-    color: var(--destructive, oklch(0.58 0.2 27));
+    color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 80%, var(--foreground));
   }
 
   .pk-date-input__lock {
@@ -281,6 +281,28 @@
     .pk-date-input__period-btn,
     .pk-date-input__button {
       transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-date-input__trigger {
+      min-height: 2.75rem;
+    }
+
+    .pk-date-input__seg {
+      min-height: 2.75rem;
+    }
+
+    .pk-date-input__period-btn {
+      min-height: 2.75rem;
+    }
+
+    .pk-date-input__button--clear {
+      min-height: 2.75rem;
+    }
+
+    .pk-date-input__button--done {
+      min-height: 2.75rem;
     }
   }
 }

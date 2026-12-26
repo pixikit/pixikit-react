@@ -53,7 +53,7 @@ export type PixelBloomCardProps = {
 };
 
 const S = {
-  root: 'relative isolate grid place-items-center overflow-hidden outline-none',
+  root: 'relative isolate grid place-items-center overflow-hidden outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-[var(--ring)]',
   fill: 'pointer-events-none absolute inset-0 size-full',
   body: 'relative z-10',
 };
@@ -82,7 +82,7 @@ const SAMPLE = (
         </svg>
       </span>
       <strong style={{ fontSize: 15, fontWeight: 600 }}>Pro</strong>
-      <span style={{ marginLeft: 'auto', fontSize: 11, opacity: 0.8 }}>Popular</span>
+      <span style={{ marginLeft: 'auto', fontSize: 12, opacity: 0.8 }}>Popular</span>
     </div>
     <div style={{ marginTop: 22, display: 'flex', alignItems: 'baseline', gap: 4, height: 34.5 }}>
       <span style={{ fontSize: 34, fontWeight: 600, lineHeight: '34px' }}>$24</span>

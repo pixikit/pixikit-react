@@ -126,6 +126,8 @@ const S = {
   svg: 'block overflow-visible',
   input: 'absolute m-0 cursor-text appearance-none border-0 bg-transparent p-0 opacity-0 outline-none',
   button: 'absolute m-0 cursor-pointer appearance-none border-0 bg-transparent p-0 opacity-0',
+  halo: 'motion-reduce:!transition-none',
+  press: 'motion-reduce:!transition-none',
 };
 
 export function ArcInput({
@@ -284,6 +286,7 @@ export function ArcInput({
           fill="none"
           stroke={colors.button}
           strokeWidth={borderWidth + 4}
+          className={S.halo}
           style={{ opacity: focused ? 0.4 : 0, transition: 'opacity 180ms ease' }}
         />
         {borderWidth > 0 && <path d={bar} fill="none" stroke={colors.line} strokeWidth={borderWidth} />}
@@ -309,7 +312,7 @@ export function ArcInput({
         </rect>
         {showButton && (
           <>
-            <path d={buttonShape} fill={colors.button} style={{ filter: lift, transition: 'filter 160ms ease' }} />
+            <path className={S.press} d={buttonShape} fill={colors.button} style={{ filter: lift, transition: 'filter 160ms ease' }} />
             {press === 'focus' && <path d={buttonShape} fill="none" stroke={colors.label} strokeWidth={2} opacity={0.7} />}
             <path id={`${id}-label`} d={g.line(base, buttonFrom, buttonTo)} fill="none" />
             <text fontSize={fontSize} fontWeight={600} fill={colors.label}>

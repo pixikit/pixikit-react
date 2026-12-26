@@ -136,7 +136,7 @@ export function BlurRamp({
   const step = 100 / (count + 1);
 
   return (
-    <div ref={root} data-slot="blur-ramp" aria-hidden className={cn('pointer-events-none isolate', className)} style={{ ...box, ...style }}>
+    <div ref={root} data-slot="blur-ramp" aria-hidden className={cn('pointer-events-none isolate motion-reduce:!transition-none', className)} style={{ ...box, ...style }}>
       {Array.from({ length: count }, (_, i) => {
         const p = shape((i + 1) / count);
         const amount = 12 * strength * (exponential ? (2 ** (p * 4) - 1) / 15 : p);
@@ -146,7 +146,7 @@ export function BlurRamp({
         return (
           <div
             key={i}
-            className="absolute inset-0"
+            className="absolute inset-0 motion-reduce:!transition-none"
             style={{
               opacity,
               backdropFilter: filter,

@@ -114,4 +114,19 @@
     font-weight:500;
     color:var(--foreground);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pk-somersault-carousel__title,
+    .pk-somersault-carousel__arrow,
+    .pk-somersault-carousel__card {
+      transition: none !important;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-somersault-carousel__arrow {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
 }

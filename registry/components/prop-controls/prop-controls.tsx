@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
+import { Select } from '@/components/pixikit/select';
 
 export type ControlSpec = {
   /** The key the value is stored under. */
@@ -62,11 +63,11 @@ const HEX = /^#[0-9a-f]{6}$/i;
 const MIN_CELL = 200;
 
 const CELL =
-  'relative flex h-[42px] min-w-0 items-center gap-2 rounded-[10px] border border-border bg-background ps-3 pe-1.5 text-[13px] transition-[border-color,box-shadow] hover:border-muted-foreground/40 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/20';
+  'relative flex h-[42px] [@media(pointer:coarse)]:h-12 min-w-0 items-center gap-2 rounded-[10px] border border-border bg-background ps-3 pe-1.5 text-[13px] transition-[border-color,box-shadow] hover:border-muted-foreground/40 focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/20 motion-reduce:transition-none';
 const LABEL = 'shrink-0 text-muted-foreground';
 const ICON_BUTTON =
-  'inline-grid size-[26px] shrink-0 cursor-pointer place-items-center rounded-[7px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent';
-const SWATCH = 'relative size-5 shrink-0 cursor-pointer overflow-hidden rounded-md border border-border';
+  'inline-grid size-[26px] [@media(pointer:coarse)]:size-11 shrink-0 cursor-pointer place-items-center rounded-[7px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent';
+const SWATCH = 'relative size-5 [@media(pointer:coarse)]:size-7 shrink-0 cursor-pointer overflow-hidden rounded-md border border-border';
 const PICKER = 'absolute inset-0 size-full cursor-pointer opacity-0';
 
 const labelOf = (name: string) => {
@@ -169,7 +170,7 @@ function ColorsCell({ label, value, onChange }: CellProps) {
           </label>
         ))}
       </span>
-      <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+      <span className="shrink-0 font-mono text-[12px] text-muted-foreground">
         {list.length} of {MAX_COLORS}
       </span>
       <span className="flex shrink-0 gap-0.5">
@@ -205,25 +206,16 @@ function SelectCell({ spec, label, value, onChange }: CellProps) {
   return (
     <div className={CELL}>
       <span className={LABEL}>{label}</span>
-      <span className="relative ms-auto flex min-w-0 items-center">
-        <select
+      <span className="ms-auto min-w-0">
+        <Select
+          size="sm"
+          variant="ghost"
+          ariaLabel={label}
+          menuWidth={140}
           value={String(value ?? options[0] ?? '')}
-          onChange={(event) => {
-            const raw = event.target.value;
-            onChange(options.find((o) => String(o) === raw) ?? raw);
-          }}
-          aria-label={label}
-          className="h-[30px] min-w-0 cursor-pointer appearance-none truncate rounded-[7px] bg-transparent ps-2 pe-6 text-[13px] text-foreground outline-none hover:bg-muted"
-        >
-          {options.map((option) => (
-            <option key={String(option)} value={String(option)} className="bg-background text-foreground">
-              {labelOf(String(option))}
-            </option>
-          ))}
-        </select>
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="pointer-events-none absolute end-1.5 size-3.5 text-muted-foreground">
-          <path d="m4.5 6.5 3.5 3.5 3.5-3.5" />
-        </svg>
+          onValueChange={(raw) => onChange(options.find((o) => String(o) === raw) ?? raw)}
+          options={options.map((option) => ({ value: String(option), label: labelOf(String(option)) }))}
+        />
       </span>
     </div>
   );
@@ -241,14 +233,14 @@ function SwitchCell({ label, value, onChange }: CellProps) {
         aria-label={label}
         onClick={() => onChange(!on)}
         className={cn(
-          'relative ms-auto me-1.5 h-5 w-[34px] shrink-0 cursor-pointer rounded-full transition-colors outline-none',
+          'relative ms-auto me-1.5 h-5 [@media(pointer:coarse)]:after:absolute [@media(pointer:coarse)]:after:left-1/2 [@media(pointer:coarse)]:after:top-1/2 [@media(pointer:coarse)]:after:size-11 [@media(pointer:coarse)]:after:-translate-x-1/2 [@media(pointer:coarse)]:after:-translate-y-1/2 [@media(pointer:coarse)]:after:content-[""] w-[34px] shrink-0 cursor-pointer rounded-full transition-colors outline-none motion-reduce:transition-none',
           on ? 'bg-foreground' : 'bg-muted-foreground/35',
         )}
       >
         <span
           aria-hidden
           className={cn(
-            'absolute start-0.5 top-0.5 size-4 rounded-full bg-background transition-transform',
+            'absolute start-0.5 top-0.5 size-4 rounded-full bg-background transition-transform motion-reduce:transition-none',
             on && 'translate-x-3.5 rtl:-translate-x-3.5',
           )}
         />
@@ -303,7 +295,7 @@ export function PropControls({
   return (
     <div
       data-slot="prop-controls"
-      className={cn('@container grid w-full max-w-[var(--pc-width)] gap-2 rounded-[14px] border border-border bg-muted/40 p-2', className)}
+      className={cn('@container grid w-full max-w-[var(--pc-width)] gap-2 rounded-[14px] border border-border bg-[color-mix(in_oklab,var(--muted)_40%,var(--background))] p-2', className)}
       style={
         {
           '--pc-width': `${width}px`,

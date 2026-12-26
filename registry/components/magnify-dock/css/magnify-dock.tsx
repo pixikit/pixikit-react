@@ -180,7 +180,7 @@ export function MagnifyDock({
   showLabels = true,
   showIndicators = true,
   showBadges = true,
-  badgeColor = '#ff453a',
+  badgeColor = '#d92d20',
   accentColor = '#0a84ff',
   className = '',
   style,

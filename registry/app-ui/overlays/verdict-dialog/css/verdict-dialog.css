@@ -14,7 +14,7 @@
     height: 2.5rem;
     border-radius: 9999px;
     background-color: color-mix(in oklab, var(--pk-vd-tone, var(--foreground)) 14%, var(--popover, var(--card)));
-    color: var(--pk-vd-tone, var(--foreground));
+    color: color-mix(in oklab, var(--pk-vd-tone, var(--foreground)) 62%, var(--foreground));
     transition: background-color 300ms, color 300ms;
   }
 
@@ -49,7 +49,7 @@
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: var(--destructive, oklch(0.58 0.2 27));
+    color: color-mix(in oklab, var(--destructive, oklch(0.58 0.2 27)) 80%, var(--foreground));
   }
 
   .pk-verdict-dialog__error[data-layout='centered'] {
@@ -64,6 +64,7 @@
     color: var(--muted-foreground);
     cursor: pointer;
     user-select: none;
+    min-height: 1.5rem;
   }
 
   .pk-verdict-dialog__ask[data-layout='centered'] {
@@ -236,6 +237,13 @@
     .pk-verdict-dialog__button,
     .pk-verdict-dialog__slot {
       transition: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .pk-verdict-dialog__ask,
+    .pk-verdict-dialog__button {
+      min-height: 2.75rem;
     }
   }
 }

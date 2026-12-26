@@ -12,7 +12,7 @@ export default {
   prompt: "Use <GrowCards cards={[{ id, imageUrl, title, description, gradientColor }]} />; each card opens a modal. animationVariant is scale (the modal grows out of its card), fade or slide; animationSpeed is slow, normal, fast or none, and springStiffness and springDamping override the spring. gradientColor and backdropGradientPosition tint the backdrop; closeOnBackdropClick, closeOnEscape and showCloseButton set how it closes. modalClassName and backdropClassName style the modal and backdrop; ariaLabel names the dialog.",
   thumb: {"props":{"className":"!p-2","cards":[{"id":"market","imageUrl":"/media/photos/market.webp","title":"Night market","description":"Stalls open as the light drops."},{"id":"pond","imageUrl":"/media/photos/pond.webp","title":"Still pond","description":"A flat pond holds the sky at dusk."},{"id":"temple","imageUrl":"/media/photos/temple.webp","title":"Temple gate","description":"The gate stands open at dawn."}]},"script":[{"type":"move","from":[20,50],"to":[80,50],"ms":900},{"type":"wait","ms":400}]},
   dependencies: [],
-  registryDependencies: [],
+  registryDependencies: ['layer', 'scroll-area'],
   files: [{"source":"grow-cards.tsx","target":"components/pixikit/grow-cards.tsx"}],
   component: "GrowCards",
   props: [

@@ -164,7 +164,7 @@
     background: #0a0a0a;
     color: #d4d4d4;
     font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.8;
   }
 
@@ -232,5 +232,12 @@
   }
   to {
     top: 100%;
+  }
+
+  @media (pointer: coarse) {
+    .pk-features-card-rail__button {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
   }
 }
